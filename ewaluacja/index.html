@@ -211,6 +211,7 @@ footer{margin-top:28px;color:var(--dim);font-size:15px;text-align:center}
   var CFG = window.EWAL_CONFIG || {};
   var ENDPOINT = CFG.ENDPOINT || '';
   var TO = CFG.FALLBACK_EMAIL || '';
+  var FS = CFG.FORMSUBMIT_KEY || TO;
   var INNE = '__inne__';
   var qs = new URLSearchParams(location.search);
   var DEBUG = qs.get('debug') === '1';
@@ -348,7 +349,7 @@ footer{margin-top:28px;color:var(--dim);font-size:15px;text-align:center}
   }
   function viaEmail(x) {
     var p = emailPayload(x);
-    return post('https://formsubmit.co/ajax/' + TO, function (ctl) {
+    return post('https://formsubmit.co/ajax/' + FS, function (ctl) {
       return { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(p), signal: ctl ? ctl.signal : undefined };
     }).then(function (j) { if (!(j && (j.success === true || j.success === 'true'))) throw new Error(JSON.stringify(j)); });
   }
@@ -362,7 +363,7 @@ footer{margin-top:28px;color:var(--dim);font-size:15px;text-align:center}
     var back = location.origin + location.pathname + '?wyslano=1' + (pS ? '&s=' + encodeURIComponent(qs.get('s')) : '');
     p._next = back; p._captcha = 'false';
     var fm = document.createElement('form');
-    fm.method = 'POST'; fm.action = 'https://formsubmit.co/' + TO; fm.acceptCharset = 'UTF-8'; fm.style.display = 'none';
+    fm.method = 'POST'; fm.action = 'https://formsubmit.co/' + FS; fm.acceptCharset = 'UTF-8'; fm.style.display = 'none';
     for (var k in p) { var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = p[k]; fm.appendChild(i); }
     document.body.appendChild(fm);
     try { localStorage.setItem('ewal-pending', JSON.stringify({ k: sentKey(x) })); } catch (e) {}

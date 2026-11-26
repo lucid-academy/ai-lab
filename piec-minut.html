@@ -112,7 +112,10 @@ footer{margin-top:28px;color:var(--dim);font-size:14px;text-align:center}
 
 <script>
 (function () {
-  var TO = 'piotr.jarczyk.ai@gmail.com';
+  // Adres składany w przeglądarce, żeby boty zbierające e-maile nie znalazły go w kodzie strony (mailto i podpowiedź z adresem).
+  var TO = ['piotr.jarczyk.ai', 'gmail.com'].join('@');
+  // Alias FormSubmit zamiast jawnego adresu (z maila aktywacyjnego FormSubmit).
+  var FS_KEY = '53ea0cb1c49b9a4f91fef2615631054f';
   // Klucz z web3forms.com (Access Key). Gdy jest wpisany, formularz wysyła przez Web3Forms. Gdy pusty — przez FormSubmit.
   var WEB3FORMS_KEY = '';
   var params = new URLSearchParams(location.search);
@@ -187,7 +190,7 @@ footer{margin-top:28px;color:var(--dim);font-size:14px;text-align:center}
       url = 'https://api.web3forms.com/submit';
       payload = { access_key: WEB3FORMS_KEY, subject: subject(), from_name: 'Pięć minut z AI' };
     } else {
-      url = 'https://formsubmit.co/ajax/' + TO;
+      url = 'https://formsubmit.co/ajax/' + FS_KEY;
       payload = { _subject: subject(), _template: 'table', _captcha: 'false' };
     }
     for (var k in fields) payload[k] = fields[k];

@@ -570,6 +570,115 @@ footer .foot-grid{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1f
 .clean-list{margin:0;padding-left:1.1em}.clean-list li{margin-bottom:6px}
 .vtip{position:fixed;z-index:3000;pointer-events:none;background:#1F1B3D;color:#fff;font-size:.85rem;line-height:1.35;padding:6px 10px;border-radius:8px;max-width:260px;box-shadow:0 4px 14px rgba(20,16,50,.25)}
 .vtip[hidden]{display:none}
+/* statystyki, wersja 2: pas liczb, kalendarz roku, okręgi, godziny, szkice */
+.smeta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:4px 0 0;padding:0;font-size:.84rem;color:var(--ink-2)}
+.smeta span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.kband{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:20px 0 18px}
+.kb{background:var(--surface);padding:18px 20px 16px;display:flex;flex-direction:column;min-width:0}
+.kb>b{display:block;font-family:'Sora',sans-serif;font-size:2.5rem;font-weight:700;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.kb>b i{font-style:normal}
+.kb>b em.unit{font-style:normal;font-size:.46em;font-weight:600;margin-left:.22em;letter-spacing:0}
+.kb-l{display:block;margin-top:6px;line-height:1.3;font-size:.97rem}
+.kb-v{margin-top:auto;padding-top:14px}
+.kb small{display:block;color:var(--ink-2);font-size:.83rem;line-height:1.35;margin-top:6px}
+.kb .kb-v+small{margin-top:4px}
+@media (max-width:1000px){.kband{grid-template-columns:repeat(2,minmax(0,1fr))}.kband>.kb:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:420px){.kb{padding:14px 14px 12px}.kb>b{font-size:2rem}}
+.spark{display:block;width:100%;max-width:190px;height:auto;overflow:visible}
+.spark-x{display:flex;justify-content:space-between;max-width:190px;font-size:.72rem;color:var(--ink-2);margin-top:3px}
+.rv .spark .sb{transform:scaleY(0);transform-origin:50% 100%;transform-box:fill-box;transition:transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*45ms + .2s)}
+.rv.seen .spark .sb{transform:none}
+.rv .spark .sd{opacity:0;transition:opacity .5s ease;transition-delay:calc(var(--i)*25ms + .2s)}
+.rv.seen .spark .sd{opacity:1}
+.kb-meter{height:6px;background:#EEF0F4;border-radius:3px;overflow:hidden;margin:6px 0 0;max-width:190px}
+.kb-meter span{display:block;height:100%;width:0;background:var(--c,#5B2BD6);border-radius:3px;transition:width 1.1s cubic-bezier(.2,.7,.2,1) .2s}
+.kb-split{display:flex;gap:2px;height:6px;max-width:190px;border-radius:3px;overflow:hidden}
+.kb-now{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.kb-now li{font-size:.84rem;line-height:1.3}
+.kb-now a{color:var(--ink);text-decoration:none;font-weight:700}
+.kb-now a:hover{text-decoration:underline}
+.kb-now small{margin-top:3px!important;font-size:.76rem!important}
+.scard.wide{margin:16px 0}
+.sgrid{margin:16px 0}
+/* kalendarz roku */
+.hy{--cs:15px;--g:3px;display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(7*var(--cs) + 6*var(--g)),1fr));gap:18px 26px;margin-top:6px}
+.hm{min-width:0}
+.rv .hm{opacity:0;transition:opacity .5s ease;transition-delay:calc(var(--i)*55ms + .1s)}
+.rv.seen .hm{opacity:1}
+.hm-n{font-size:.8rem;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+.hd{display:grid;grid-template-columns:repeat(7,var(--cs));gap:var(--g)}
+.hd i,.hlg i{display:block;width:var(--cs,13px);height:var(--cs,13px);border-radius:3px;background:#ECEEF3;position:relative;font-style:normal}
+.hd i.e{background:none}
+.hd i.l1,.hlg i.l1{background:#DCD2FB}
+.hd i.l2,.hlg i.l2{background:#BBA6F5}
+.hd i.l3,.hlg i.l3{background:#9474EA}
+.hd i.l4,.hlg i.l4{background:#6E45DE}
+.hd i.l5,.hlg i.l5{background:#4A1DB8}
+.hd i.f,.hlg i.f{opacity:.45}
+.hd i.t,.hlg i.t{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--ink)}
+.hd i.m::after,.hlg i.m::after{content:'';position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#0A8FA3;box-shadow:0 0 0 1.5px #fff}
+.hd i:not(.e):hover{outline:2px solid var(--ink);outline-offset:1px}
+.hlg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:18px;font-size:.84rem;color:var(--ink-2)}
+.hlg span{display:inline-flex;align-items:center;gap:6px}
+.hlg .hlg-t{color:var(--ink);font-weight:700}
+@media (max-width:560px){.hy{--cs:12px;--g:2px;gap:14px 14px}}
+/* okręgi */
+.otw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:860px){.otw{grid-template-columns:minmax(0,1fr)}}
+.otm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto auto 26px auto;gap:6px}
+.ot{background:#F1F2F6;border-radius:10px;padding:7px 9px 8px;min-height:64px;display:flex;flex-direction:column;font-size:.8rem;line-height:1.2;color:var(--ink-2);min-width:0;hyphens:manual}
+.ot .ot-nr{font-size:.7rem;opacity:.8}
+.ot .ot-name{flex:1}
+.ot b{font-family:'Sora',sans-serif;font-size:1.25rem;line-height:1.1;color:#9BA1B4;margin-top:4px}
+.ot.l1{background:#DCD2FB;color:var(--ink)}.ot.l1 b{color:var(--ink)}
+.ot.l2{background:#6E45DE;color:#fff}.ot.l2 b{color:#fff}.ot.l2 .ot-nr{opacity:.85}
+.ot:hover{outline:2px solid var(--ink);outline-offset:1px}
+.ot-river{grid-row:4;grid-column:1/-1;background:linear-gradient(90deg,#E2F0F3,#D3E8ED 50%,#E2F0F3);border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0B5F6C;display:flex;align-items:center;justify-content:center}
+@media (max-width:520px){.otm{gap:4px}.ot{padding:6px 6px 7px;min-height:58px;font-size:.68rem}.ot b{font-size:1.05rem}}
+/* poziome słupki */
+.hb2{display:grid;gap:13px}
+.hb2-r{border-radius:6px}
+.hb2-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.93rem;line-height:1.3;margin-bottom:5px}
+.hb2-t b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hb2-t b small{font-weight:400;color:var(--ink-2);margin-left:8px;font-size:.85em}
+.hb2-k{height:8px;background:#EEF0F4;border-radius:4px;overflow:hidden}
+.hb2-k span{display:block;height:100%;width:0;background:var(--c);border-radius:4px;transition:width .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*70ms)}
+.hb2-r:hover .hb2-k{background:#E3E6EE}
+/* godziny spotkań */
+.hgw{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:760px){.hgw{grid-template-columns:minmax(0,1fr);gap:18px}}
+.kmini{display:grid;gap:16px}
+.kmini b{display:block;font-family:'Sora',sans-serif;font-size:2rem;font-weight:700;line-height:1.05;letter-spacing:-.02em}
+.kmini span{display:block;margin-top:2px;line-height:1.3}
+.kmini small{display:block;color:var(--ink-2);font-size:.83rem;margin-top:2px}
+@media (max-width:760px){.kmini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hg{display:grid;grid-template-columns:2em repeat(12,minmax(0,1fr));gap:3px;align-items:center;max-width:540px}
+.hg-h{font-size:.74rem;color:var(--ink-2);text-align:center}
+.hg-h.ev{color:var(--ink);font-weight:700}
+.hg-d{font-size:.8rem;color:var(--ink-2)}
+.hg i{aspect-ratio:1;border-radius:5px;background:#F1F2F6;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.76rem;font-weight:700;color:var(--ink);min-width:0}
+.hg i.ev{background:#E9EBF1}
+.hg i.l1{background:#D3EEF1}.hg i.l2{background:#9DD6DE}.hg i.l3{background:#5DBBC8}
+.hg i.l4{background:#0A8FA3;color:#fff}.hg i.l5{background:#0B6E7F;color:#fff}
+.rv .hg i{transform:scale(.6);opacity:0;transition:transform .45s ease,opacity .45s ease;transition-delay:.15s}
+.rv.seen .hg i{transform:none;opacity:1}
+/* budżet obywatelski */
+.bo-cmp{margin:0 0 12px}
+.bo-cmp .hb2-t{font-size:.97rem}
+.bo-cmp .hb2-k{height:12px;border-radius:6px}
+.bo-cmp .hb2-k span{border-radius:6px}
+.bo-diff{display:flex;align-items:baseline;gap:12px;margin:16px 0 2px;font-size:.93rem}
+.bo-diff b{font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:700;color:var(--ink)}
+/* szkice „po wdrożeniu” */
+.ghosts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.ghosts{grid-template-columns:minmax(0,1fr)}}
+.ghost{border:1px dashed #BFC4D1;border-radius:12px;padding:16px 18px;background:#FBFBFD;position:relative;min-width:0}
+.ghost h3{font-size:1.02rem;margin:0 0 4px;padding-right:118px}
+.ghost p{font-size:.9rem;color:var(--ink-2);margin:10px 0 0}
+.ghost .gtag{position:absolute;top:14px;right:14px;font-size:.74rem;font-weight:700;color:var(--slate);background:var(--slate-soft);border-radius:999px;padding:2px 10px}
+.ghost svg{display:block;width:100%;max-width:340px;height:auto;margin-top:12px;font-family:'Atkinson Hyperlegible',sans-serif}
+@media (max-width:420px){.ghost h3{padding-right:0;margin-top:26px}}
+
 .subh{font-size:1.05rem;margin:26px 0 6px}
 .ana-list{list-style:none;margin:6px 0 0;padding:0}
 .ana-list li{display:flex;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;padding:9px 0 9px 14px;border-left:3px solid #0A8FA3;margin-bottom:6px;background:#F4FAFB;border-radius:0 8px 8px 0;padding-right:12px}
@@ -2352,7 +2461,7 @@ function statsData(){
   const bins = [['do 2 tygodni', d => d <= 14], ['od 15 do 30 dni', d => d > 14 && d <= 30], ['od 31 do 60 dni', d => d > 30 && d <= 60], ['ponad 60 dni', d => d > 60]].map(b => [b[0], durs.filter(b[1]).length]);
   const open = E26.filter(e => !e.closed), timed = open.filter(e => e.start);
   const soon = P26.filter(p => p.status === 'wkrotce').sort((a, b) => a.start.localeCompare(b.start));
-  return {P26:P26, E26:E26, months:months, median:median, min:durs[0], max:durs[durs.length - 1], bins:bins,
+  return {P26:P26, E26:E26, months:months, median:median, durs:durs, min:durs[0], max:durs[durs.length - 1], bins:bins,
     themes:Object.keys(TEMATY).map(k => [TEMATY[k], P26.filter(p => p.temat === k).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]),
     scope:[['Cały Toruń', P26.filter(p => !p.okreg && !p.area).length, CH1], ['Konkretne miejsce lub ulica', P26.filter(p => !p.okreg && p.area).length, CH2], ['Jeden okręg', P26.filter(p => p.okreg).length, CH3]],
     kinds:count(E26, kind), venues:count(E26, venue),
@@ -2362,10 +2471,50 @@ function statsData(){
     now:P26.filter(p => p.status === 'trwa').length, soon:soon};
 }
 const nfmt = (v, dec) => Number(v).toLocaleString('pl-PL', {minimumFractionDigits:dec || 0, maximumFractionDigits:dec || 0});
-function sTile(v, label, sub, o){
-  o = o || {};
-  const shown = nfmt(v, o.dec) + (o.suf || '');
-  return '<div class="stile' + (o.cls ? ' ' + o.cls : '') + '"><b aria-hidden="true"><i class="countup" data-count="' + v + '"' + (o.dec ? ' data-dec="' + o.dec + '"' : '') + (o.suf ? ' data-suf="' + esc(o.suf) + '"' : '') + '>' + shown + '</i>' + (o.unit ? '<em class="unit">' + esc(o.unit) + '</em>' : '') + '</b><span class="sr">' + shown + (o.unit ? ' ' + esc(o.unit) : '') + ' </span><span>' + label + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>';
+/* --- pas liczb: duża liczba, podpis i mały wykres pod spodem --- */
+function kband(items, n){
+  return '<div class="kband rv" style="--n:' + (n || items.length) + '">' + items.map(it => {
+    const shown = nfmt(it.v, it.dec) + (it.suf || '');
+    return '<div class="kb"><b aria-hidden="true"><i class="countup" data-count="' + it.v + '"' + (it.dec ? ' data-dec="' + it.dec + '"' : '') + (it.suf ? ' data-suf="' + esc(it.suf) + '"' : '') + '>' + shown + '</i>' + (it.unit ? '<em class="unit">' + esc(it.unit) + '</em>' : '') + '</b>' +
+      '<span class="sr">' + shown + (it.unit ? ' ' + esc(it.unit) : '') + ' </span><span class="kb-l">' + it.l + '</span>' +
+      (it.viz ? '<div class="kb-v">' + it.viz + '</div>' : '') + (it.s ? '<small>' + it.s + '</small>' : '') + '</div>';
+  }).join('') + '</div>';
+}
+function sparkBars(vals, c, cur, aria, tipF){
+  const max = Math.max(1, Math.max.apply(null, vals)), W = 132, H = 34, slot = W / vals.length, bw = Math.min(7, slot - 3);
+  return '<svg class="spark" viewBox="0 0 ' + W + ' ' + (H + 1) + '" role="img" aria-label="' + esc(aria) + '">' + vals.map((v, i) => {
+    const bh = v ? Math.max(2, v / max * H) : 0, x = i * slot + (slot - bw) / 2;
+    return '<g data-tip="' + esc(tipF(i, v)) + '"><rect x="' + (i * slot).toFixed(1) + '" y="0" width="' + slot.toFixed(1) + '" height="' + H + '" fill="transparent"/>' +
+      (v ? '<rect class="sb" style="--i:' + i + '" x="' + x.toFixed(1) + '" y="' + (H - bh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="1.5" fill="' + c + '" fill-opacity="' + (i === cur ? '1' : '.75') + '"/>' : '') + '</g>';
+  }).join('') + '<line x1="0" y1="' + (H + .5) + '" x2="' + W + '" y2="' + (H + .5) + '" stroke="#C9CDD8" stroke-width="1"/></svg><div class="spark-x" aria-hidden="true"><span>sty</span><span>gru</span></div>';
+}
+function dotStrip(vals, med){
+  const max = Math.max.apply(null, vals), X = v => 5 + v / max * 122;
+  return '<svg class="spark" viewBox="0 0 132 35" role="img" aria-label="Czas zbierania uwag w każdej konsultacji, mediana ' + med + ' dni">' +
+    '<line x1="5" y1="20.5" x2="127" y2="20.5" stroke="#C9CDD8" stroke-width="1"/>' +
+    vals.map((v, i) => '<circle class="sd" style="--i:' + i + '" cx="' + X(v).toFixed(1) + '" cy="20.5" r="4" fill="' + CH1 + '" fill-opacity=".28" data-tip="' + v + ' ' + plural(v, 'dzień', 'dni', 'dni') + '"/>').join('') +
+    '<line x1="' + X(med).toFixed(1) + '" y1="8" x2="' + X(med).toFixed(1) + '" y2="33" stroke="' + CH1 + '" stroke-width="2" stroke-linecap="round"/></svg>' +
+    '<div class="spark-x" aria-hidden="true"><span>' + Math.min.apply(null, vals) + ' d.</span><span>' + max + ' dni</span></div>';
+}
+function kMeter(v, tot, c){ return '<div class="kb-meter" style="--c:' + c + '"><span data-w="' + (v / Math.max(1, tot) * 100).toFixed(1) + '%"></span></div>'; }
+function nowViz(s){
+  const cur = s.P26.filter(p => p.status === 'trwa').sort((a, b) => a.end.localeCompare(b.end)).slice(0, 3);
+  if (!cur.length) return '';
+  return '<ul class="kb-now">' + cur.map(p => {
+    const tot = daysBetween(p.start, p.end) + 1, el = Math.min(tot, daysBetween(p.start, todayISO()) + 1);
+    return '<li data-tip="' + esc(p.title + ': ' + fmtRange(p.start, p.end) + ', minęło ' + el + ' z ' + tot + ' dni') + '"><a href="#/proces/' + p.id + '">' + esc(p.title) + '</a>' + kMeter(el, tot, CH1) + '<small>do ' + fmt(p.end) + '</small></li>';
+  }).join('') + '</ul>';
+}
+function kpiItems(s){
+  const cur = Number(todayISO().slice(5, 7)) - 1, n = s.P26.length;
+  const mtip = (key, unitF) => (i, v) => MON_NOM[i].charAt(0).toUpperCase() + MON_NOM[i].slice(1) + ': ' + v + ' ' + unitF(v);
+  return [
+    {v:n, l:lblKons(n), viz:sparkBars(s.months.map(m => m.active), CH1, cur, 'Konsultacje trwające w kolejnych miesiącach', mtip('active', unitKons)), s:'trwające w każdym miesiącu 2026 r.'},
+    {v:s.E26.length, l:lblSp(s.E26.length), viz:sparkBars(s.months.map(m => m.meet), CH2, cur, 'Spotkania w kolejnych miesiącach', mtip('meet', unitSp)), s:'w tym ' + s.E26.filter(e => e.closed).length + ' warsztatów dla uczniów'},
+    {v:s.now, l:lblNow(s.now), viz:nowViz(s), s:s.soon.length ? 'Kolejne od ' + D(s.soon[0].start).getDate() + ' ' + MON_GEN[D(s.soon[0].start).getMonth()] : ''},
+    {v:s.median, l:'dni: typowy czas zbierania uwag', viz:dotStrip(s.durs, s.median), s:'mediana; każda kropka to jedna konsultacja'},
+    {v:s.ngo, l:plural(s.ngo, 'konsultacja', 'konsultacje', 'konsultacji') + ' z fundacją jako partnerem', viz:kMeter(s.ngo, n, CH2), s:s.ngo + ' z ' + n + ', m.in. Fundacja Stabilo i Fundacja „Pracownia Zrównoważonego Rozwoju”'}
+  ];
 }
 function colChart(rows, o){
   const max = Math.max(1, Math.max.apply(null, rows.map(r => r.v)));
@@ -2376,16 +2525,23 @@ function colChart(rows, o){
     '<div class="cc-cols">' + rows.map((r, i) => '<div class="cc-col' + (r.hi ? ' hi' : '') + '" data-tip="' + esc(r.tip) + '"><div class="cc-bar" style="--c:' + o.c + ';--i:' + i + '" data-h="' + (r.v / top * 100).toFixed(2) + '%">' + (r.lab ? '<b>' + r.v + '</b>' : '') + '</div></div>').join('') + '</div></div>' +
     '<div class="cc-x" aria-hidden="true">' + rows.map(r => '<span' + (r.hi ? ' class="hi"' : '') + '>' + esc(r.label) + '</span>').join('') + '</div></div>';
 }
+/* poziome słupki: etykieta i wartość nad cienkim paskiem */
 function hbars(rows, o){
-  const max = Math.max(1, Math.max.apply(null, rows.map(r => r[1])));
-  return '<div class="hb" role="img" aria-label="' + esc(o.aria) + '">' + rows.map((r, i) => '<div class="hb-row" data-tip="' + esc(r[0] + ': ' + r[1] + ' ' + o.unit(r[1])) + '"><span class="hb-l">' + esc(r[0]) + '</span><span class="hb-t"><span class="hb-b" style="--c:' + o.c + ';--i:' + i + '" data-w="' + (r[1] / max * 86).toFixed(2) + '%"></span><b>' + r[1] + '</b></span></div>').join('') + '</div>';
+  const max = Math.max(1, Math.max.apply(null, rows.map(r => r[1]))), tot = o.tot || rows.reduce((a, r) => a + r[1], 0);
+  return '<div class="hb2" role="img" aria-label="' + esc(o.aria) + '">' + rows.map((r, i) => '<div class="hb2-r" data-tip="' + esc(r[0] + ': ' + r[1] + ' ' + o.unit(r[1])) + '"><div class="hb2-t"><span>' + esc(r[0]) + '</span><b>' + nfmt(r[1]) + (o.pct ? '<small>' + Math.round(r[1] / tot * 100) + '%</small>' : '') + '</b></div><div class="hb2-k"><span style="--c:' + o.c + ';--i:' + i + '" data-w="' + (r[1] / max * 100).toFixed(2) + '%"></span></div></div>').join('') + '</div>';
+}
+/* procenty, które sumują się do 100 (metoda największych reszt) */
+function pct100(vals){
+  const tot = vals.reduce((a, v) => a + v, 0) || 1, raw = vals.map(v => v / tot * 100), base = raw.map(Math.floor);
+  let left = 100 - base.reduce((a, v) => a + v, 0);
+  raw.map((v, i) => [v - base[i], i]).sort((a, b) => b[0] - a[0]).forEach(x => { if (left > 0){ base[x[1]]++; left--; } });
+  return base;
 }
 function segBar(parts, aria){
-  const tot = parts.reduce((a, p) => a + p[1], 0) || 1;
-  return '<div class="sbar" role="img" aria-label="' + esc(aria) + '">' + parts.map((p, i) => { const pc = Math.round(p[1] / tot * 100); return '<span style="background:' + p[2] + ';--i:' + i + '" data-fg="' + p[1] + '" data-tip="' + esc(p[0] + ': ' + p[1] + ' (' + pc + '%)') + '">' + (pc >= 15 ? pc + '%' : '') + '</span>'; }).join('') + '</div>' +
-    '<div class="lg">' + parts.map(p => '<span><i style="background:' + p[2] + '"></i>' + esc(p[0]) + ': ' + p[1] + '</span>').join('') + '</div>';
+  const pc = pct100(parts.map(p => p[1]));
+  return '<div class="sbar" role="img" aria-label="' + esc(aria) + '">' + parts.map((p, i) => '<span style="background:' + p[2] + ';--i:' + i + '" data-fg="' + p[1] + '" data-tip="' + esc(p[0] + ': ' + p[1] + ' (' + pc[i] + '%)') + '">' + (pc[i] >= 15 ? pc[i] + '%' : '') + '</span>').join('') + '</div>' +
+    '<div class="lg">' + parts.map((p, i) => '<span><i style="background:' + p[2] + '"></i>' + esc(p[0]) + ': ' + p[1] + ' (' + pc[i] + '%)</span>').join('') + '</div>';
 }
-function meterHTML(v, tot, c, soft){ return '<div class="meter" style="background:' + soft + '"><span style="--c:' + c + '" data-w="' + (v / Math.max(1, tot) * 100).toFixed(1) + '%"></span></div>'; }
 function dataTable(head, rows){
   return '<details class="dt"><summary>Dane w tabeli</summary><div class="tw"><table><thead><tr>' + head.map(x => '<th scope="col">' + x + '</th>').join('') + '</tr></thead><tbody>' +
     rows.map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div></details>';
@@ -2399,64 +2555,129 @@ const lblSp = n => plural(n, 'spotkanie, spacer lub warsztat', 'spotkania, space
 const lblNow = n => plural(n, 'konsultacja trwa teraz', 'konsultacje trwają teraz', 'konsultacji trwa teraz');
 const unitKons = n => plural(n, 'konsultacja', 'konsultacje', 'konsultacji');
 const unitSp = n => plural(n, 'spotkanie', 'spotkania', 'spotkań');
+const trwaN = n => n === 1 ? 'trwa 1 konsultacja' : plural(n, '', 'trwają ' + n + ' konsultacje', 'trwa ' + n + ' konsultacji');
 function peakText(s, key){
   const max = Math.max.apply(null, s.months.map(m => m[key])), pk = s.months.filter(m => m[key] === max);
   return 'w ' + pk.map(m => m.loc).join(' i w ') + (pk.length > 1 ? ' (po ' + max + ')' : ' (' + max + ')');
 }
+/* rok dzień po dniu: dwanaście małych kalendarzy */
+function yearHeat(s){
+  const Y = 2026, meet = {}, today = todayISO(), lvl = n => n >= 6 ? 5 : n >= 4 ? 4 : n;
+  s.E26.forEach(e => { meet[e.date] = (meet[e.date] || 0) + 1; });
+  let peak = {n:0, d:''}, busy = 0, idle = 0;
+  const rows = [];
+  const months = MON_NOM.map((name, m) => {
+    const days = new Date(Y, m + 1, 0).getDate(), off = (new Date(Y, m, 1).getDay() + 6) % 7;
+    let cells = '', mBusy = 0, mMax = 0;
+    for (let k = 0; k < off; k++) cells += '<i class="e" aria-hidden="true"></i>';
+    for (let d = 1; d <= days; d++){
+      const iso = Y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      const n = s.P26.filter(p => p.start <= iso && p.end >= iso).length, mt = meet[iso] || 0;
+      if (n > peak.n) peak = {n:n, d:iso};
+      if (n){ mBusy++; if (iso <= today) busy++; } else if (iso <= today) idle++;
+      mMax = Math.max(mMax, n);
+      cells += '<i class="l' + lvl(n) + (mt ? ' m' : '') + (iso === today ? ' t' : '') + (iso > today ? ' f' : '') + '" data-tip="' + esc(fmt(iso) + ': ' + (n ? trwaN(n) : 'brak trwających konsultacji') + (mt ? ', ' + mt + ' ' + unitSp(mt) : '')) + '"></i>';
+    }
+    rows.push([name, mBusy, mMax, s.months[m].meet]);
+    return '<div class="hm" style="--i:' + m + '"><div class="hm-n">' + name + '</div><div class="hd">' + cells + '</div></div>';
+  });
+  const sw = ['0', '1', '2', '3', '4–5', '6+'].map((t, i) => '<span><i class="l' + i + '"></i>' + t + '</span>').join('');
+  return {busy:busy, idle:idle, peak:peak, rows:rows,
+    html:'<div class="hy" role="img" aria-label="Kalendarz 2026: liczba konsultacji trwających każdego dnia. Najwięcej naraz: ' + peak.n + ', ' + fmt(peak.d) + '.">' + months.join('') + '</div>' +
+      '<div class="hlg"><span class="hlg-t">Konsultacje trwające danego dnia:</span>' + sw + '<span><i class="l0 m"></i>dzień ze spotkaniem</span><span><i class="l0 t"></i>dziś</span><span><i class="l2 f"></i>terminy już ogłoszone</span></div>'};
+}
+/* okręgi w uproszczonym układzie: północ u góry, Wisła w środku */
+/* miękkie dzielenie długich nazw, żeby na telefonie łamały się w sylabach */
+const OKR_SHY = {'Bydgoskie':'Byd\u00ADgo\u00ADskie', 'Chełmińskie':'Cheł\u00ADmiń\u00ADskie', 'Staromiejskie':'Staro\u00ADmiej\u00ADskie', 'Rubinkowo':'Rubin\u00ADkowo', 'Kaszczorek':'Kasz\u00ADczo\u00ADrek', 'Czerniewice':'Czer\u00ADnie\u00ADwice', 'Jakubskie-Mokre':'Jakub\u00ADskie-Mokre', 'Bielawy-Grębocin':'Bielawy-Grę\u00ADbo\u00ADcin', 'Podgórz':'Pod\u00ADgórz'};
+const OKR_GRID = {'Wrzosy':[1,2], 'Bielawy-Grębocin':[1,4], 'Bydgoskie':[2,1], 'Chełmińskie':[2,2], 'Skarpa':[2,3], 'Rubinkowo':[2,4], 'Staromiejskie':[3,2], 'Jakubskie-Mokre':[3,3], 'Kaszczorek':[3,5], 'Stawki':[5,1], 'Podgórz':[5,2], 'Rudak':[5,3], 'Czerniewice':[5,4]};
+function okrTiles(s){
+  const by = {}; s.P26.filter(p => p.okreg).forEach(p => { (by[p.okreg] = by[p.okreg] || []).push(p); });
+  return '<div class="otm" role="img" aria-label="Konsultacje przypisane w ogłoszeniach do okręgów: ' + Object.keys(by).map(k => k + ' ' + by[k].length).join(', ') + '; pozostałe okręgi: 0.">' +
+    OKR.map(o => { const g = OKR_GRID[o[1]], list = by[o[1]] || [], n = list.length;
+      return '<div class="ot l' + Math.min(n, 2) + '" style="grid-row:' + g[0] + ';grid-column:' + g[1] + '" data-tip="' + esc(okrName(o[1]) + ': ' + (n ? list.map(p => p.title).join('; ') : 'brak konsultacji przypisanej do okręgu')) + '"><span class="ot-nr">' + o[0] + '</span><span class="ot-name">' + (OKR_SHY[o[1]] || o[1]) + '</span><b>' + (n || '–') + '</b></div>'; }).join('') +
+    '<div class="ot-river" aria-hidden="true">Wisła</div></div>';
+}
+/* godziny otwartych spotkań: dzień tygodnia × godzina rozpoczęcia */
+function hourGrid(s){
+  const ev = s.E26.filter(e => !e.closed && e.start), H = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+  const dn = ['pn', 'wt', 'śr', 'cz', 'pt', 'so', 'nd'], full = ['poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota', 'niedziela'];
+  const g = {}, lv = n => n >= 8 ? 5 : n >= 5 ? 4 : n >= 3 ? 3 : n;
+  ev.forEach(e => { const d = (D(e.date).getDay() + 6) % 7, h = Math.min(20, Math.max(9, parseInt(e.start, 10))); g[d + '-' + h] = (g[d + '-' + h] || 0) + 1; });
+  const top = Object.keys(g).sort((a, b) => g[b] - g[a]).slice(0, 3).map(k => { const x = k.split('-'); return full[+x[0]] + ' ' + x[1] + ':00 (' + g[k] + ')'; });
+  return '<div class="hg" role="img" aria-label="' + esc('Otwarte spotkania według dnia tygodnia i godziny rozpoczęcia. Najczęściej: ' + top.join(', ') + '.') + '">' +
+    '<span></span>' + H.map(h => '<span class="hg-h' + (h >= 17 ? ' ev' : '') + '">' + h + '</span>').join('') +
+    dn.map((d, di) => '<span class="hg-d">' + d + '</span>' + H.map(h => { const n = g[di + '-' + h] || 0; return '<i class="l' + lv(n) + (h >= 17 ? ' ev' : '') + '"' + (n ? ' data-tip="' + esc(full[di] + ', ' + h + ':00: ' + n + ' ' + unitSp(n)) + '"' : '') + '>' + (n || '') + '</i>'; }).join('')).join('') + '</div>';
+}
+/* szkice „po wdrożeniu”: kształty bez liczb */
+function ghostCards(){
+  const pat = '<defs><pattern id="gh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#E9EBF1"/><line x1="0" y1="0" x2="0" y2="6" stroke="#D6DAE3" stroke-width="2.5"/></pattern></defs>';
+  const tilesG = (() => { const L = [[0,1,.5],[0,3,.8],[1,0,.6],[1,1,1],[1,2,.4],[1,3,.7],[2,1,.9],[2,2,.5],[2,4,.3],[3.4,0,.4],[3.4,1,.8],[3.4,2,.5],[3.4,3,.3]]; return L.map(t => '<rect x="' + (8 + t[1] * 44) + '" y="' + (6 + t[0] * 24) + '" width="38" height="18" rx="4" fill="' + (t[2] > .6 ? 'url(#gh)' : '#EEF0F4') + '" stroke="#CDD1DB"/>').join('') + '<rect x="8" y="78" width="214" height="5" rx="2.5" fill="#E2EEF1"/>'; })();
+  const g = [
+    ['Kto zabrał głos, według okręgów', '<svg viewBox="0 0 230 112" aria-hidden="true">' + pat + tilesG + '</svg>', 'Liczba osób z każdego okręgu w każdej konsultacji. Widać, które części miasta trzeba zaprosić mocniej.'],
+    ['Co stało się z uwagami', '<svg viewBox="0 0 230 112" aria-hidden="true">' + pat + '<rect x="6" y="30" width="96" height="30" rx="4" fill="url(#gh)"/><rect x="104" y="30" width="66" height="30" fill="#DDE0E8"/><rect x="172" y="30" width="52" height="30" rx="4" fill="#EEF0F4"/><text x="6" y="82" font-size="10" fill="#8A90A3">uwzględnione</text><text x="104" y="82" font-size="10" fill="#8A90A3">w części</text><text x="172" y="82" font-size="10" fill="#8A90A3">nie</text></svg>', 'Ile uwag miasto uwzględniło w całości, w części i nie uwzględniło, z uzasadnieniem przy każdej.'],
+    ['Jak szybko urząd odpowiada', '<svg viewBox="0 0 230 112" aria-hidden="true"><line x1="10" y1="96" x2="224" y2="96" stroke="#D6DAE3"/><line x1="10" y1="16" x2="10" y2="96" stroke="#D6DAE3"/><polyline points="14,40 48,52 82,46 116,64 150,70 184,78 218,80" fill="none" stroke="#B9BECB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="218" cy="80" r="4" fill="#B9BECB" stroke="#fff" stroke-width="2"/><text x="16" y="110" font-size="10" fill="#8A90A3">dni do odpowiedzi, miesiąc po miesiącu</text></svg>', 'Czas od zgłoszenia uwagi do opublikowanej odpowiedzi, dla każdego wydziału.'],
+    ['Którędy przychodzą uwagi', '<svg viewBox="0 0 230 112" aria-hidden="true">' + pat + [['platforma', 170], ['spotkania i dyżury', 110], ['e-mail', 70], ['poczta i papier', 40]].map((r, i) => '<text x="6" y="' + (14 + i * 26) + '" font-size="10" fill="#8A90A3">' + r[0] + '</text><rect x="6" y="' + (18 + i * 26) + '" width="' + r[1] + '" height="7" rx="3.5" fill="' + (i ? '#E2E5EC' : 'url(#gh)') + '"/>').join('') + '</svg>', 'Udział każdego kanału i liczba osób, które wróciły do kolejnych konsultacji.']
+  ];
+  return '<div class="ghosts">' + g.map(x => '<div class="ghost"><span class="gtag">po wdrożeniu</span><h3>' + x[0] + '</h3>' + x[1] + '<p>' + x[2] + '</p></div>').join('') + '</div>';
+}
 function statsTeaserHTML(){
   const s = statsData();
   return '<section class="wrap block" aria-labelledby="h-liczby"><div class="block-head"><h2 id="h-liczby">Konsultacje w liczbach 2026</h2><a href="#/liczby">Wszystkie statystyki</a></div>' +
-    '<div class="teaser"><div class="stiles rv">' +
-      sTile(s.P26.length, lblKons(s.P26.length)) + sTile(s.E26.length, lblSp(s.E26.length), '', {cls:'t2'}) +
-      sTile(s.now, lblNow(s.now), s.soon.length ? 'Kolejne ruszają ' + D(s.soon[0].start).getDate() + ' ' + MON_GEN[D(s.soon[0].start).getMonth()] : '') + sTile(s.median, 'dni: typowy czas zbierania uwag', 'mediana') +
-    '</div><div class="scard rv"><h3>Ile konsultacji trwało w każdym miesiącu</h3><p class="sub">Najwięcej ' + peakText(s, 'active') + '</p>' + monthsChart(s, 'active', CH1, unitKons, 'Liczba konsultacji trwających w kolejnych miesiącach 2026 r.') + '</div></div>' +
+    kband(kpiItems(s).slice(0, 4), 4) +
     '<p class="small muted" style="margin-top:10px">Wyliczone z obwieszczeń w BIP, stan na ' + fmt(DATA_ASOF) + ' r. Bez danych przykładowych. <a href="#/liczby">Co liczymy</a></p></section>';
 }
 function viewStats(){
-  const s = statsData(), n = s.P26.length;
-  const card = (title, sub, body, note, table) => '<section class="scard rv"><h2 class="h3">' + title + '</h2>' + (sub ? '<p class="sub">' + sub + '</p>' : '') + body + (note ? '<p class="note">' + note + '</p>' : '') + (table || '') + '</section>';
+  const s = statsData(), n = s.P26.length, hy = yearHeat(s);
+  const card = (title, sub, body, note, table, cls) => '<section class="scard rv' + (cls ? ' ' + cls : '') + '"><h2 class="h3">' + title + '</h2>' + (sub ? '<p class="sub">' + sub + '</p>' : '') + body + (note ? '<p class="note">' + note + '</p>' : '') + (table || '') + '</section>';
   const evPct = Math.round(s.evening / Math.max(1, s.timed) * 100);
+  const byOkr = s.P26.filter(p => p.okreg), byPlace = s.P26.filter(p => !p.okreg && p.area);
+  const boDiff = 23643 - 18239, boPct = Math.round(boDiff / 23643 * 100);
   return '<div class="wrap nums"><div class="crumbs"><a href="#/">Konsultacje</a> / Konsultacje w liczbach</div>' +
     '<h1 tabindex="-1">Konsultacje w liczbach 2026</h1>' +
-    '<p class="lead muted" style="max-width:48em">Wszystkie liczby na tej stronie są wyliczone z obwieszczeń o konsultacjach społecznych w Biuletynie Informacji Publicznej, stan na ' + fmt(DATA_ASOF) + ' r. Nie ma tu danych przykładowych. W działającej platformie strona aktualizuje się sama po każdym nowym ogłoszeniu.</p>' +
-    '<div class="stiles rv">' +
-      sTile(n, lblKons(n), 'w 2026 r., stan na ' + fmt(DATA_ASOF) + ' r.') +
-      sTile(s.E26.length, lblSp(s.E26.length), 'w tym ' + s.E26.filter(e => e.closed).length + ' warsztatów dla uczniów', {cls:'t2'}) +
-      sTile(s.now, lblNow(s.now), s.soon.length ? 'Kolejne: „' + esc(s.soon[0].title) + '”, od ' + D(s.soon[0].start).getDate() + ' ' + MON_GEN[D(s.soon[0].start).getMonth()] : '') +
-      sTile(s.median, 'dni: typowy czas zbierania uwag', 'mediana; najkrócej ' + s.min + ', najdłużej ' + s.max + ' dni') +
-      sTile(s.ngo, plural(s.ngo, 'konsultacja', 'konsultacje', 'konsultacji') + ' z fundacją jako partnerem', 'm.in. Fundacja Stabilo i Fundacja „Pracownia Zrównoważonego Rozwoju”') +
-    '</div>' +
+    '<p class="lead muted" style="max-width:48em">Wszystkie liczby na tej stronie są wyliczone z obwieszczeń o konsultacjach społecznych. W działającej platformie strona aktualizuje się sama po każdym nowym ogłoszeniu.</p>' +
+    '<p class="smeta"><span>Stan na ' + fmt(DATA_ASOF) + ' r.</span><span>Źródło: BIP Urzędu Miasta Torunia i Miejska Pracownia Urbanistyczna</span><span>Bez danych przykładowych</span></p>' +
+    kband(kpiItems(s), 5) +
+    card('Rok 2026 dzień po dniu', 'Od 1 stycznia do dziś przez ' + hy.busy + ' ' + plural(hy.busy, 'dzień', 'dni', 'dni') + ' trwała co najmniej jedna konsultacja, a przez ' + hy.idle + ' żadna. Najwięcej naraz: ' + hy.peak.n + ', ' + fmt(hy.peak.d) + '.', hy.html, '',
+      dataTable(['Miesiąc', 'Dni z konsultacją', 'Najwięcej naraz', 'Spotkania'], hy.rows), 'wide') +
     '<div class="sgrid">' +
-      card('Ile konsultacji trwało w każdym miesiącu', 'Najwięcej ' + peakText(s, 'active') + '. Listopad wyróżniony.', monthsChart(s, 'active', CH1, unitKons, 'Liczba konsultacji trwających w kolejnych miesiącach 2026 r.'), '',
+      card('Ile konsultacji trwało w każdym miesiącu', 'Najwięcej ' + peakText(s, 'active') + '. Bieżący miesiąc wyróżniony.', monthsChart(s, 'active', CH1, unitKons, 'Liczba konsultacji trwających w kolejnych miesiącach 2026 r.'), '',
         dataTable(['Miesiąc', 'Konsultacje'], s.months.map(m => [m.name, m.active]))) +
       card('Spotkania z mieszkańcami, miesiąc po miesiącu', 'Najwięcej ' + peakText(s, 'meet') + '. Grudzień to terminy już ogłoszone.', monthsChart(s, 'meet', CH2, unitSp, 'Liczba spotkań, spacerów i warsztatów w kolejnych miesiącach 2026 r.'), '',
         dataTable(['Miesiąc', 'Spotkania'], s.months.map(m => [m.name, m.meet]))) +
-      card('Tematy konsultacji', 'Na podstawie przedmiotu konsultacji w obwieszczeniu', hbars(s.themes, {c:CH1, unit:unitKons, aria:'Konsultacje według tematów: ' + s.themes.map(t => t[0] + ' ' + t[1]).join(', ')}), '',
-        dataTable(['Temat', 'Konsultacje'], s.themes)) +
-      card('Czego dotyczyły', 'Zasięg konsultacji', segBar(s.scope, 'Zasięg konsultacji: ' + s.scope.map(x => x[0] + ' ' + x[1]).join(', ')),
-        'Większość konsultacji dotyczy całego miasta. Powiadomienia o własnej okolicy pomagają nie przegapić tych lokalnych.', dataTable(['Zasięg', 'Konsultacje'], s.scope.map(x => [x[0], x[1]]))) +
-      card('Rodzaje spotkań', 'Wszystkie formy spotkań z ogłoszeń', hbars(s.kinds, {c:CH2, unit:unitSp, aria:'Spotkania według rodzaju: ' + s.kinds.map(t => t[0] + ' ' + t[1]).join(', ')}), '',
-        dataTable(['Rodzaj', 'Spotkania'], s.kinds)) +
-      card('Gdzie miasto spotykało się z mieszkańcami', 'Miejsce spotkania podane w ogłoszeniu', hbars(s.venues, {c:CH2, unit:unitSp, aria:'Spotkania według miejsca: ' + s.venues.map(t => t[0] + ' ' + t[1]).join(', ')}), '',
-        dataTable(['Miejsce', 'Spotkania'], s.venues)) +
-      card('Jak długo zbierano uwagi', 'Od ogłoszenia do ostatniego dnia zbierania uwag', hbars(s.bins, {c:CH1, unit:unitKons, aria:'Czas trwania konsultacji: ' + s.bins.map(t => t[0] + ' ' + t[1]).join(', ')}), '',
-        dataTable(['Czas trwania', 'Konsultacje'], s.bins)) +
-      card('Kiedy odbywały się otwarte spotkania', 'Spotkania dostępne dla wszystkich, bez warsztatów szkolnych',
-        '<div class="mrow"><div><b>' + evPct + '%</b><span class="small"> zaczynało się o 17:00 lub później</span>' + meterHTML(s.evening, s.timed, CH2, '#E2F2F4') + '<span class="small muted">' + s.evening + ' z ' + s.timed + ' spotkań z podaną godziną</span></div>' +
-        '<div><b>' + s.weekend + '</b><span class="small"> w sobotę lub niedzielę</span>' + meterHTML(s.weekend, s.open, CH1, '#EEE8FD') + '<span class="small muted">' + s.weekend + ' z ' + s.open + ' otwartych spotkań</span></div></div>',
-        'Platforma pokaże też, które terminy przyciągają najwięcej osób, i podpowie najlepsze pory kolejnych spotkań.') +
     '</div>' +
-    '<section class="block" aria-labelledby="h-bo-l"><h2 id="h-bo-l">Budżet obywatelski w liczbach</h2><div class="stiles rv">' +
-      sTile(10.8, 'pula budżetu obywatelskiego 2027', '3,24 mln zł ogólnomiejskie i 7,56 mln zł lokalne', {dec:1, unit:'mln zł', cls:'t3'}) +
-      sTile(130, 'projektów na listach do głosowania', 'edycja 2027', {cls:'t3'}) +
-      sTile(13, 'punktów z kartami papierowymi', 'głosowanie 7–20 września 2026 r.', {cls:'t3'}) +
-      sTile(18239, 'kart do głosowania w edycji 2027', '18 129 ważnych; w edycji na 2025 r. było 23 643 karty', {cls:'t3'}) +
-      sTile(67, 'projektów wybranych do realizacji', '59 lokalnych i 8 ogólnomiejskich, edycja 2027', {cls:'t3'}) +
-    '</div><p class="small muted">Liczba kart to nie liczba osób: jedna karta to jeden głosujący, ale gmina nie publikuje liczby uprawnionych, więc frekwencji nie da się policzyć z danych publicznych. Źródła: ' + extLink(SRC_DOCS.bo2027, 'ogłoszenie o naborze do BO 2027') + ', ' + extLink(BO_SRC.glos, 'głosowanie w BO 2027') + ', ' + extLink(SRC_DOCS.bo2027wyniki, 'wyniki BO 2027 (9 października 2026 r.)') + ', ' + extLink(SRC_DOCS.bo2025wyniki, 'wyniki BO na 2025 r.') + '.</p></section>' +
-    '<section class="block grid-2" aria-labelledby="h-nie"><div class="panel"><h2 id="h-nie" style="font-size:1.2rem">Czego dziś nie da się policzyć, a platforma policzy</h2><ul class="clean-list">' +
-      ['Ile osób zabrało głos w każdej konsultacji i z których okręgów', 'Ile uwag miasto uwzględniło w całości, w części i nie uwzględniło', 'Jak szybko mieszkańcy dostają odpowiedź na swoją uwagę', 'Ile osób wraca do kolejnych konsultacji', 'Które tematy i okolice obserwuje najwięcej mieszkańców', 'Którą drogą przychodzą uwagi: platforma, spotkania, e-mail, poczta'].map(x => '<li>' + x + '</li>').join('') +
-    '</ul></div><aside class="notice">Na przykładzie konsultacji „' + esc(P(SHOW).title) + '” takie zestawienia pokazuje <a href="#/panel/udzial">panel urzędu</a>, na danych przykładowych. Ogłoszenie o konsultacjach urzędnik wpisuje raz, a platforma robi z niego treść do BIP, wpis w kalendarzu i te statystyki.</aside></section>' +
-    '<section class="block" id="co-liczymy" aria-labelledby="h-cl"><h2 id="h-cl" style="font-size:1.1rem">Co liczymy</h2><p class="small" style="max-width:60em">Liczba ' + n + ' obejmuje konsultacje ogłoszone w 2026 r. w dziale konsultacji społecznych w ' + extLink(SRC_DOCS.bipLista, 'Biuletynie Informacji Publicznej UMT') + ' oraz konsultacje projektu planu ogólnego, które prowadziła Miejska Pracownia Urbanistyczna (' + extLink(SRC_DOCS.planOgolny, 'ogłoszenie') + '). Nie liczymy naboru wniosków do Planu Konsultacji Społecznych, budżetu obywatelskiego ani ogłoszeń, które nie otwierały nowego zbierania uwag, np. o spotkaniu w sprawie układu drogowego Lewobrzeża (BDIM-1.0056.90.2026) czy podsumowania ankiety o kierunku ruchu na ul. Krasińskiego. Te same zasady liczenia działają na stronie głównej, w kalendarzu i na tej stronie.</p></section></div>';
+    card('Czego i gdzie dotyczyły', 'Zasięg konsultacji według ogłoszeń',
+      '<div class="otw"><div>' + okrTiles(s) + '<p class="small muted" style="margin:8px 0 0">Układ okręgów uproszczony: północ u góry, Wisła pośrodku.</p></div><div>' +
+        segBar(s.scope, 'Zasięg konsultacji: ' + s.scope.map(x => x[0] + ' ' + x[1]).join(', ')) +
+        '<p class="small" style="margin:16px 0 4px"><strong>Przypisane do okręgu:</strong> ' + byOkr.map(p => '<a href="#/proces/' + p.id + '">' + esc(p.title) + '</a> (' + esc(p.okreg) + ')').join(', ') + '.</p>' +
+        '<p class="small" style="margin:0"><strong>Konkretne miejsce, bez okręgu w ogłoszeniu:</strong> ' + byPlace.map(p => '<a href="#/proces/' + p.id + '">' + esc(p.area) + '</a>').join(', ') + '.</p></div></div>',
+      'Ogłoszenie przypisuje do okręgu tylko ' + byOkr.length + ' z ' + n + ' konsultacji. Platforma przypisze każdą konsultację do okręgu automatycznie, z mapy, i na tej podstawie wyśle powiadomienia mieszkańcom tej okolicy.',
+      dataTable(['Zasięg', 'Konsultacje'], s.scope.map(x => [x[0], x[1]])), 'wide') +
+    '<div class="sgrid">' +
+      card('Tematy konsultacji', 'Na podstawie przedmiotu konsultacji w obwieszczeniu', hbars(s.themes, {c:CH1, unit:unitKons, pct:true, tot:n, aria:'Konsultacje według tematów: ' + s.themes.map(t => t[0] + ' ' + t[1]).join(', ')}), '',
+        dataTable(['Temat', 'Konsultacje'], s.themes)) +
+      card('Jak długo zbierano uwagi', 'Od ogłoszenia do ostatniego dnia zbierania uwag', hbars(s.bins, {c:CH1, unit:unitKons, pct:true, tot:n, aria:'Czas trwania konsultacji: ' + s.bins.map(t => t[0] + ' ' + t[1]).join(', ')}), 'Mediana: ' + s.median + ' dni. Najkrócej ' + s.min + ', najdłużej ' + s.max + ' dni.',
+        dataTable(['Czas trwania', 'Konsultacje'], s.bins)) +
+      card('Rodzaje spotkań', 'Wszystkie formy spotkań z ogłoszeń', hbars(s.kinds, {c:CH2, unit:unitSp, pct:true, aria:'Spotkania według rodzaju: ' + s.kinds.map(t => t[0] + ' ' + t[1]).join(', ')}), '',
+        dataTable(['Rodzaj', 'Spotkania'], s.kinds)) +
+      card('Gdzie miasto spotykało się z mieszkańcami', 'Miejsce spotkania podane w ogłoszeniu', hbars(s.venues, {c:CH2, unit:unitSp, pct:true, aria:'Spotkania według miejsca: ' + s.venues.map(t => t[0] + ' ' + t[1]).join(', ')}), '',
+        dataTable(['Miejsce', 'Spotkania'], s.venues)) +
+    '</div>' +
+    card('Kiedy odbywały się otwarte spotkania', 'Dzień tygodnia i godzina rozpoczęcia; bez warsztatów w szkołach',
+      '<div class="hgw"><div class="kmini"><div><b>' + evPct + '%</b><span>spotkań zaczynało się o 17:00 lub później</span><small>' + s.evening + ' z ' + s.timed + ' z podaną godziną</small></div><div><b>' + s.weekend + '</b><span>' + plural(s.weekend, 'spotkanie', 'spotkania', 'spotkań') + ' w weekend</span><small>z ' + s.open + ' otwartych spotkań</small></div></div>' + hourGrid(s) + '</div>',
+      'Pogrubione godziny to pora po typowym dniu pracy. Platforma pokaże też, które terminy przyciągają najwięcej osób, i podpowie najlepsze pory kolejnych spotkań.', '', 'wide') +
+    '<section class="block" aria-labelledby="h-bo-l"><h2 id="h-bo-l">Budżet obywatelski w liczbach</h2>' +
+      kband([
+        {v:10.8, dec:1, unit:'mln zł', l:'pula budżetu obywatelskiego 2027', viz:'<div class="kb-split"><span style="flex:3.24;background:' + CH3 + '"></span><span style="flex:7.56;background:' + CH3 + ';opacity:.45"></span></div>', s:'3,24 mln zł ogólnomiejskie i 7,56 mln zł lokalne'},
+        {v:130, l:'projektów na listach do głosowania', viz:kMeter(130, 205, CH3), s:'ze 205 zgłoszonych'},
+        {v:67, l:'projektów wybranych do realizacji', viz:kMeter(67, 130, CH3), s:'59 lokalnych i 8 ogólnomiejskich'},
+        {v:13, l:'punktów z kartami papierowymi', s:'głosowanie 7–20 września 2026 r.'}
+      ], 4) +
+      '<div class="scard rv bo-cmp"><h3>Ile kart oddano w głosowaniu</h3><p class="sub">Dwie ostatnie edycje z opublikowaną liczbą kart</p>' +
+        hbars([['Edycja na 2025 r. (głosowanie w 2024 r.)', 23643], ['Edycja 2027 (głosowanie we wrześniu 2026 r.)', 18239]], {c:CH3, unit:n => plural(n, 'karta', 'karty', 'kart'), aria:'Karty do głosowania: edycja na 2025 r. 23 643, edycja 2027 18 239'}) +
+        '<p class="bo-diff"><b>−' + boPct + '%</b><span>o ' + nfmt(boDiff) + ' ' + plural(boDiff, 'kartę', 'karty', 'kart') + ' mniej. Liczby edycji na 2026 r. nie znaleźliśmy w opublikowanych materiałach.</span></p></div>' +
+      '<p class="small muted">Frekwencji nie da się policzyć z danych publicznych, bo gmina nie publikuje liczby osób uprawnionych do głosowania. Źródła: ' + extLink(SRC_DOCS.bo2027, 'ogłoszenie o naborze do BO 2027') + ', ' + extLink(BO_SRC.glos, 'głosowanie w BO 2027') + ', ' + extLink(SRC_DOCS.bo2027wyniki, 'wyniki BO 2027 (9 października 2026 r.)') + ', ' + extLink(SRC_DOCS.bo2025wyniki, 'wyniki BO na 2025 r.') + '.</p></section>' +
+    '<section class="block rv" aria-labelledby="h-nie"><div class="block-head"><h2 id="h-nie">Co policzy platforma</h2></div><p class="muted" style="max-width:52em;margin:-4px 0 16px">Tych zestawień nie da się dziś zrobić z ogłoszeń w BIP. Szkice pokazują ich kształt, bez liczb. Na przykładzie konsultacji „' + esc(P(SHOW).title) + '” część z nich działa już w <a href="#/panel/udzial">panelu urzędu</a>, na danych przykładowych.</p>' + ghostCards() + '</section>' +
+    '<section class="block" id="co-liczymy" aria-labelledby="h-cl"><h2 id="h-cl" style="font-size:1.1rem">Co liczymy</h2><p class="small" style="max-width:60em">Liczba ' + n + ' obejmuje konsultacje ogłoszone w 2026 r. w dziale konsultacji społecznych w ' + extLink(SRC_DOCS.bipLista, 'Biuletynie Informacji Publicznej UMT') + ' oraz konsultacje projektu planu ogólnego, które prowadziła Miejska Pracownia Urbanistyczna (' + extLink(SRC_DOCS.planOgolny, 'ogłoszenie') + '). Nie liczymy naboru wniosków do Planu Konsultacji Społecznych, budżetu obywatelskiego ani ogłoszeń, które nie otwierały nowego zbierania uwag, np. o spotkaniu w sprawie układu drogowego Lewobrzeża (BDIM-1.0056.90.2026) czy podsumowania ankiety o kierunku ruchu na ul. Krasińskiego. Te same zasady liczenia działają na stronie głównej, w kalendarzu i na tej stronie. Ogłoszenie o konsultacjach urzędnik wpisuje raz, a platforma robi z niego treść do BIP, wpis w kalendarzu i te statystyki.</p></section></div>';
 }
 let revealIO = null;
 function countUp(el){
@@ -2493,7 +2714,7 @@ function setupReveal(instant){
 const vtip = document.createElement('div'); vtip.className = 'vtip'; vtip.setAttribute('role', 'tooltip'); vtip.hidden = true; document.body.appendChild(vtip);
 function tipFor(t){
   vtip.textContent = t.dataset.tip; vtip.hidden = false;
-  const anchor = $('.cc-bar', t) || $('.hb-b', t) || t, r = anchor.getBoundingClientRect(), w = vtip.offsetWidth, hh = vtip.offsetHeight;
+  const anchor = $('.cc-bar', t) || $('.hb-b', t) || $('.hb2-k span', t) || t, r = anchor.getBoundingClientRect(), w = vtip.offsetWidth, hh = vtip.offsetHeight;
   let x = r.left + r.width / 2 - w / 2; x = Math.max(8, Math.min(window.innerWidth - w - 8, x));
   let y = r.top - hh - 8; if (y < 8) y = r.bottom + 8;
   vtip.style.left = x + 'px'; vtip.style.top = y + 'px';

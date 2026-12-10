@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pięć minut z AI</title>
-<meta name="description" content="Formularz do ćwiczenia „Pięć minut z AI” — warsztaty Fundacji Lucid Academy.">
+<meta name="description" content="Formularz do ćwiczenia „Pięć minut z AI” — warsztaty i szkolenia Lucid Academy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Archivo:wght@400;600&family=JetBrains+Mono:wght@700&display=swap">
@@ -68,17 +68,24 @@ footer{margin-top:28px;color:var(--dim);font-size:14px;text-align:center}
 <body>
 <div class="wrap">
 <header>
-  <p class="eyebrow">Warsztaty AI · Fundacja Lucid Academy</p>
+  <p class="eyebrow" id="eyebrow">Warsztaty AI · Lucid Academy</p>
   <h1>Pięć minut z&nbsp;AI</h1>
   <p class="lead" id="round-label">Zajęcia 1 · na start</p>
+  <p class="hint" id="anon" hidden>Anonimowo: nie pytamy o imię ani kontakt.</p>
   <div class="rule"></div>
 </header>
 
 <form id="f" novalidate>
-  <div class="field">
+  <div class="field" id="name-field">
     <label for="name">IMIĘ</label>
     <input type="text" id="name" name="name" autocomplete="given-name" placeholder="np. Ania albo p. Halina" required>
     <p class="err-field" id="name-err" hidden>Wpisz imię, żebyśmy mogli porównać Twoje odpowiedzi na koniec.</p>
+  </div>
+
+  <div class="field" id="subject-field" hidden>
+    <label for="subject">UCZĘ</label>
+    <p class="hint">przedmiot albo etap, np. historia, edukacja wczesnoszkolna, świetlica (nieobowiązkowo)</p>
+    <input type="text" id="subject" name="subject" autocomplete="off" placeholder="np. matematyka">
   </div>
 
   <div class="field">
@@ -107,7 +114,7 @@ footer{margin-top:28px;color:var(--dim);font-size:14px;text-align:center}
   <div id="result" aria-live="polite"></div>
 </form>
 
-<footer>Odpowiedzi trafiają do prowadzących warsztaty: Piotr Jarczyk, Sylwia Kulczyk · Lucid Academy</footer>
+<footer id="foot">Odpowiedzi trafiają do fundacji Lucid Academy i służą wyłącznie do podnoszenia jakości naszych warsztatów i nauczania.</footer>
 </div>
 
 <script>
@@ -123,6 +130,21 @@ footer{margin-top:28px;color:var(--dim);font-size:14px;text-align:center}
   var round = params.get('runda') === '2' ? 2 : 1;
   var roundText = round === 2 ? 'koniec warsztatów' : 'start';
   document.getElementById('round-label').textContent = round === 2 ? 'Zajęcia 3 · na koniec warsztatów' : 'Zajęcia 1 · na start';
+  // Tryb dla nauczycieli (?t=n): anonimowo, bez imienia, z pytaniem o przedmiot. ?m= to miejsce, np. szkoła.
+  var PLACE = (params.get('m') || '').trim().slice(0, 80);
+  var TEACHERS = params.get('t') === 'n';
+  if (TEACHERS) {
+    roundText = PLACE || 'szkolenie dla nauczycieli';
+    document.getElementById('eyebrow').textContent = 'Szkolenie AI dla nauczycieli · Lucid Academy';
+    document.getElementById('round-label').textContent = PLACE ? 'Szkolenie dla nauczycieli · ' + PLACE : 'Szkolenie dla nauczycieli';
+    document.getElementById('name-field').hidden = true;
+    document.getElementById('subject-field').hidden = false;
+    document.getElementById('anon').hidden = false;
+    document.getElementById('ideas').placeholder = 'np. karty pracy na jutro\nsprawdzanie wypracowań\nwiadomość do rodziców\n…';
+    document.getElementById('foot').textContent = 'Ankieta jest anonimowa: nie pytamy o imię ani kontakt. Odpowiedzi trafiają do fundacji Lucid Academy i pomagają nam podnosić jakość szkoleń i nauczania.';
+  } else if (PLACE) {
+    document.getElementById('round-label').textContent += ' · ' + PLACE;
+  }
 
   var scale = document.getElementById('scale');
   for (var i = 1; i <= 10; i++) {
@@ -130,30 +152,34 @@ footer{margin-top:28px;color:var(--dim);font-size:14px;text-align:center}
   }
   var f = document.getElementById('f');
   var nameEl = document.getElementById('name'), lastEl = document.getElementById('last'), ideasEl = document.getElementById('ideas');
+  var subjEl = document.getElementById('subject');
   var countEl = document.getElementById('count'), result = document.getElementById('result'), sendBtn = document.getElementById('send');
-  var KEY = 'piec-minut-draft-' + round;
+  var KEY = 'piec-minut-draft-' + (TEACHERS ? 'n' : round);
 
   function pl(n) { if (n === 1) return 'pomysł'; var d = n % 10, h = n % 100; return (d >= 2 && d <= 4 && !(h >= 12 && h <= 14)) ? 'pomysły' : 'pomysłów'; }
   function ideas() { return ideasEl.value.split('\n').map(function (s) { return s.replace(/^\s*[-–•*\d.)]+\s*/, '').trim(); }).filter(function (s) { return s.length > 1; }); }
   function scaleVal() { var c = f.querySelector('input[name=scale]:checked'); return c ? c.value : ''; }
   function updateCount() { var n = ideas().length; countEl.textContent = n + ' ' + pl(n); }
 
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ name: nameEl.value, last: lastEl.value, ideas: ideasEl.value, scale: scaleVal() })); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ name: nameEl.value, subj: subjEl.value, last: lastEl.value, ideas: ideasEl.value, scale: scaleVal() })); } catch (e) {} }
   try {
     var d = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (d) { nameEl.value = d.name || ''; lastEl.value = d.last || ''; ideasEl.value = d.ideas || ''; if (d.scale) { var r = document.getElementById('s' + d.scale); if (r) r.checked = true; } }
+    if (d) { nameEl.value = d.name || ''; subjEl.value = d.subj || ''; lastEl.value = d.last || ''; ideasEl.value = d.ideas || ''; if (d.scale) { var r = document.getElementById('s' + d.scale); if (r) r.checked = true; } }
   } catch (e) {}
   updateCount();
   f.addEventListener('input', function () { updateCount(); save(); var m = document.getElementById('mail'); if (m) m.href = mailtoHref(); });
   f.addEventListener('change', save);
 
   function plainText() {
-    return 'IMIĘ: ' + nameEl.value.trim() + '\n' +
+    return (TEACHERS ? ('GDZIE: ' + (PLACE || '—') + '\n' + 'UCZĘ: ' + (subjEl.value.trim() || '—') + '\n') : ('IMIĘ: ' + nameEl.value.trim() + '\n')) +
       'OSTATNIO UŻYŁEM/AM AI DO: ' + lastEl.value.trim().replace(/\s*\n\s*/g, ' ') + '\n' +
       'UMIEM WYKORZYSTAĆ AI (1-10): ' + scaleVal() + '\n' +
       'W CZYM AI MOGŁOBY MI POMÓC:\n' + ideas().map(function (s) { return '- ' + s; }).join('\n');
   }
-  function subject() { return 'Pięć minut z AI — ' + (nameEl.value.trim() || 'bez imienia') + ' — ' + roundText; }
+  function subject() {
+    if (TEACHERS) return 'Pięć minut z AI — nauczyciele — ' + (PLACE || 'bez miejsca') + (subjEl.value.trim() ? ' — ' + subjEl.value.trim() : '');
+    return 'Pięć minut z AI — ' + (nameEl.value.trim() || 'bez imienia') + ' — ' + roundText;
+  }
   function mailtoHref() { return 'mailto:' + TO + '?subject=' + encodeURIComponent(subject()) + '&body=' + encodeURIComponent(plainText()); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -174,17 +200,18 @@ footer{margin-top:28px;color:var(--dim);font-size:14px;text-align:center}
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var nameErr = document.getElementById('name-err');
-    if (!nameEl.value.trim()) { nameErr.hidden = false; nameEl.focus(); return; }
+    if (!TEACHERS && !nameEl.value.trim()) { nameErr.hidden = false; nameEl.focus(); return; }
     nameErr.hidden = true;
     if (!ideas().length && !confirmEmpty()) return;
     sendBtn.disabled = true; sendBtn.textContent = 'Wysyłam…';
     result.innerHTML = '';
-    var fields = {
-      'IMIĘ:': nameEl.value.trim(),
+    var fields = TEACHERS ? { 'GDZIE:': PLACE || '—', 'UCZĘ:': subjEl.value.trim() || '—' } : { 'IMIĘ:': nameEl.value.trim() };
+    var more = {
       'OSTATNIO UŻYŁEM/AM AI DO:': lastEl.value.trim() || '—',
       'UMIEM WYKORZYSTAĆ AI (1-10):': scaleVal() || '—',
       'W CZYM AI MOGŁOBY MI POMÓC:': ideas().join(';\n') || '—'
     };
+    for (var mk in more) fields[mk] = more[mk];
     var url, payload = {};
     if (WEB3FORMS_KEY) {
       url = 'https://api.web3forms.com/submit';
@@ -206,7 +233,7 @@ footer{margin-top:28px;color:var(--dim);font-size:14px;text-align:center}
         clearTimeout(timer);
         if (j && (j.success === true || j.success === 'true')) {
           try { localStorage.removeItem(KEY); } catch (e) {}
-          result.innerHTML = '<div class="msg ok"><b>Wysłano ✓</b>Dziękujemy! Twoje odpowiedzi są u prowadzących.<pre>' + esc(plainText()) + '</pre></div>';
+          result.innerHTML = '<div class="msg ok"><b>Wysłano ✓</b>Dziękujemy! Odpowiedzi dotarły do Lucid Academy.<pre>' + esc(plainText()) + '</pre></div>';
           sendBtn.textContent = 'Wysłano ✓';
         } else {
           sendBtn.disabled = false; sendBtn.textContent = 'Wyślij odpowiedzi';

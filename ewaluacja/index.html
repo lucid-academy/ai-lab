@@ -118,6 +118,7 @@ footer{margin-top:28px;color:var(--dim);font-size:15px;text-align:center}
     <div class="chips big" role="radiogroup" aria-labelledby="qTyp">
       <input type="radio" name="typ" id="ty1" value="senior"><label for="ty1">Senior / seniorka</label>
       <input type="radio" name="typ" id="ty2" value="urzednik"><label for="ty2">Urzędnik / urzędniczka</label>
+      <input type="radio" name="typ" id="ty4" value="nauczyciel"><label for="ty4">Nauczyciel / nauczycielka</label>
       <input type="radio" name="typ" id="ty3" value="inna"><label for="ty3">Inna osoba</label>
     </div>
     <p class="err-field" id="typ-err" hidden>Zaznacz jedną odpowiedź.</p>
@@ -254,7 +255,7 @@ footer{margin-top:28px;color:var(--dim);font-size:15px;text-align:center}
     document.head.appendChild(s);
   }
 
-  // --- Parametry z kodu QR: ?s=szkolenie&d=RRRR-MM-DD&m=miejsce&t=senior|urzednik|inna&z=zrodlo
+  // --- Parametry z kodu QR: ?s=szkolenie&d=RRRR-MM-DD&m=miejsce&t=senior|urzednik|nauczyciel|inna&z=zrodlo
   var ALIASES = CFG.ALIASES || {};
   var pS = (qs.get('s') || '').trim(); if (ALIASES[pS.toLowerCase()]) pS = ALIASES[pS.toLowerCase()];
   var pD = qs.get('d') || '', pM = (qs.get('m') || '').trim(), pT = qs.get('t') || '';
@@ -271,7 +272,7 @@ footer{margin-top:28px;color:var(--dim);font-size:15px;text-align:center}
     $('ctxSum').hidden = false; $('ctxForm').hidden = true;
   }
   $('ctxEdit').addEventListener('click', function () { $('ctxSum').hidden = true; $('ctxForm').hidden = false; sel.focus(); });
-  if (/^(senior|urzednik|inna)$/.test(pT)) { var r = f.querySelector('input[name="typ"][value="' + pT + '"]'); if (r) r.checked = true; }
+  if (/^(senior|urzednik|nauczyciel|inna)$/.test(pT)) { var r = f.querySelector('input[name="typ"][value="' + pT + '"]'); if (r) r.checked = true; }
 
   // --- Dane formularza
   function val(name) { var c = f.querySelector('input[name="' + name + '"]:checked'); return c ? c.value : ''; }
@@ -283,7 +284,10 @@ footer{margin-top:28px;color:var(--dim);font-size:15px;text-align:center}
       najcenniejsze: $('naj').value.trim(), do_poprawy: $('popr').value.trim(), zrodlo: source, website: $('kz7q').value
     };
   }
-  var TYP = { senior: 'senior/seniorka', urzednik: 'urzędnik/urzędniczka', inna: 'inna osoba' };
+  var TYP = { senior: 'senior/seniorka', urzednik: 'urzędnik/urzędniczka', nauczyciel: 'nauczyciel/nauczycielka', inna: 'inna osoba' };
+  // Numer odpowiedzi: ten sam przy ponownych próbach wysłania, więc duplikaty w skrzynce łatwo rozpoznać.
+  var RID = '';
+  function newRid() { RID = Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 6); return RID; }
   function plain(x) {
     return 'SZKOLENIE: ' + x.szkolenie + '\nDATA: ' + x.data_szkolenia + '\nMIEJSCE: ' + (x.miejsce || '—') + '\nKTO: ' + (TYP[x.typ] || x.typ) +
       '\nOCENA (1-5): ' + x.ocena + '\nPRZYDATNOŚĆ: ' + (x.przydatnosc || '—') + '\nPROWADZĄCY (1-5): ' + (x.prowadzacy || '—') +
@@ -338,11 +342,11 @@ footer{margin-top:28px;color:var(--dim);font-size:15px;text-align:center}
   function post(url, body) {
     var ctl = ('AbortController' in window) ? new AbortController() : null;
     var timer = setTimeout(function () { ctl && ctl.abort(); }, 30000);
-    return fetch(url, body(ctl)).then(function (r) { clearTimeout(timer); return r.json().catch(function () { return {}; }); },
+    return fetch(url, body(ctl)).then(function (r) { clearTimeout(timer); return r.json().catch(function () { return r.ok ? { success: true, ok: true, nojson: true } : {}; }); },
       function (e) { clearTimeout(timer); throw e; });
   }
   function emailPayload(x) {
-    var p = { _subject: 'Ankieta — ' + x.szkolenie + ' ' + x.data_szkolenia, _template: 'table', _captcha: 'false' };
+    var p = { _subject: 'Ankieta — ' + x.szkolenie + ' ' + x.data_szkolenia, _template: 'table', _captcha: 'false', 'Nr odpowiedzi': RID || newRid() };
     var labels = { szkolenie: 'Szkolenie', data_szkolenia: 'Data', miejsce: 'Miejsce', typ: 'Kto', ocena: 'Ocena (1-5)', przydatnosc: 'Przydatność', prowadzacy: 'Prowadzący (1-5)', tempo: 'Tempo', pewnosc: 'Pewniej po zajęciach', polecenie: 'Polecenie', najcenniejsze: 'Najcenniejsze', do_poprawy: 'Do poprawy' };
     for (var k in labels) p[labels[k]] = (k === 'typ' ? TYP[x[k]] : x[k]) || '—';
     return p;
@@ -384,7 +388,7 @@ footer{margin-top:28px;color:var(--dim);font-size:15px;text-align:center}
     $('ocena-err').hidden = !!x.ocena; if (!x.ocena) bad = bad || $('ocena-err');
     if (bad) { bad.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     if (x.website) { showDone(false); return; }
-    sendBtn.disabled = true; sendBtn.textContent = 'Wysyłam…'; result.innerHTML = '';
+    sendBtn.disabled = true; sendBtn.textContent = 'Wysyłam…'; result.innerHTML = ''; newRid();
     var errs = [];
     var chain = ENDPOINT ? retry(function () { return viaSheet(x); }) : Promise.reject(new Error('brak ENDPOINT'));
     chain.catch(function (err) {

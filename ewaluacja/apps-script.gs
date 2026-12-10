@@ -26,7 +26,7 @@ var COLUMNS = [
 ];
 
 var ALLOWED = {
-  typ: ['senior', 'urzednik', 'inna'],
+  typ: ['senior', 'urzednik', 'nauczyciel', 'inna'],
   ocena: ['1', '2', '3', '4', '5'],
   przydatnosc: ['tak', 'raczej tak', 'raczej nie', 'nie', ''],
   prowadzacy: ['1', '2', '3', '4', '5', ''],

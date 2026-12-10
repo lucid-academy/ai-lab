@@ -19,7 +19,7 @@ Adresy po publikacji na GitHub Pages:
 ## Co jest w ankiecie
 
 Kontekst: szkolenie, data (domyślnie dzisiaj), miejsce (opcjonalnie).
-Pytania: kim jesteś (senior / urzędnik / inna osoba)*, ocena 1–5*, przydatność, zrozumiałość prowadzących 1–5, tempo,
+Pytania: kim jesteś (senior / urzędnik / nauczyciel / inna osoba)*, ocena 1–5*, przydatność, zrozumiałość prowadzących 1–5, tempo,
 „czuję się pewniej”, polecenie znajomym, co najcenniejsze, co poprawić. Gwiazdka = obowiązkowe.
 
 Ankieta nie pyta o imię ani kontakt, a zaplecze nie zapisuje IP ani przeglądarki.
@@ -31,7 +31,7 @@ Parametry linku (wszystkie opcjonalne):
 - `s` nazwa szkolenia albo krótki kod z `config.js` (np. `s=efajfy`),
 - `m` miejsce, np. `m=Ciechocinek`,
 - `d` data `RRRR-MM-DD` (bez niej ankieta wstawia dzień wypełnienia, więc jeden kod QR działa na wszystkie terminy),
-- `t` z góry zaznaczony typ: `senior` albo `urzednik`.
+- `t` z góry zaznaczony typ: `senior`, `urzednik` albo `nauczyciel`.
 
 Przykład: `https://lucid-academy.github.io/ai-lab/ewaluacja/?s=efajfy`.
 Gdy link ma `s`, uczestnik widzi gotowe „Szkolenie / Data” i od razu odpowiada na pytania (może to zmienić).

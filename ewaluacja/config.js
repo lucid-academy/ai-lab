@@ -12,12 +12,14 @@ window.EWAL_CONFIG = {
   TRAININGS: [
     'Sprawdź, zanim zaufasz (eFajfy)',
     'Warsztaty AI',
-    'Wykład o AI'
+    'Wykład o AI',
+    'Nowoczesna edukacja z AI'
   ],
   // Krótkie kody do linków i QR: ?s=efajfy zamiast pełnej nazwy szkolenia.
   ALIASES: {
     efajfy: 'Sprawdź, zanim zaufasz (eFajfy)',
-    ai: 'Warsztaty AI'
+    ai: 'Warsztaty AI',
+    nauczyciele: 'Nowoczesna edukacja z AI'
   },
   // Adres publiczny ankiety (do kodów QR w panelu).
   PUBLIC_URL: 'https://lucid-academy.github.io/ai-lab/ewaluacja/'

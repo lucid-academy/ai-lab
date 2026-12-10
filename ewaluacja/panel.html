@@ -117,6 +117,7 @@ tr.click{cursor:pointer}
       <div class="chips" id="fT">
         <label><input type="checkbox" value="senior" checked> seniorzy</label>
         <label><input type="checkbox" value="urzednik" checked> urzędnicy</label>
+        <label><input type="checkbox" value="nauczyciel" checked> nauczyciele</label>
         <label><input type="checkbox" value="inna" checked> inne osoby</label>
       </div>
       <div class="row">
@@ -162,7 +163,7 @@ tr.click{cursor:pointer}
           <label class="f">Szkolenie<input type="text" id="qS" list="qSList" placeholder="np. Sprawdź, zanim zaufasz (eFajfy)"><datalist id="qSList"></datalist></label>
           <label class="f">Miejsce (opcjonalnie)<input type="text" id="qM" placeholder="np. Ciechocinek"></label>
           <label class="f">Data (puste = dzień wypełnienia)<input type="date" id="qD"></label>
-          <label class="f">Grupa (opcjonalnie)<select id="qT"><option value="">— pytaj w ankiecie —</option><option value="senior">seniorzy</option><option value="urzednik">urzędnicy</option></select></label>
+          <label class="f">Grupa (opcjonalnie)<select id="qT"><option value="">— pytaj w ankiecie —</option><option value="senior">seniorzy</option><option value="urzednik">urzędnicy</option><option value="nauczyciel">nauczyciele</option></select></label>
         </div>
         <div class="url" id="qUrl"></div>
         <div class="row"><button class="btn" id="qCopy">Kopiuj link</button><button class="btn" id="qPng">Pobierz QR (PNG)</button><button class="btn" id="qSvg">Pobierz QR (SVG)</button></div>
@@ -185,7 +186,7 @@ tr.click{cursor:pointer}
   var KEYSTORE = 'ewal-admin-key';
   var $ = function (id) { return document.getElementById(id); };
   var ALL = [], VIEW = [];
-  var TYP = { senior: 'senior', urzednik: 'urzędnik', inna: 'inna osoba' };
+  var TYP = { senior: 'senior', urzednik: 'urzędnik', nauczyciel: 'nauczyciel', inna: 'inna osoba' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function plDate(iso) { var p = (iso || '').split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : iso; }
   function iso(d) { d = new Date(d); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
@@ -303,7 +304,7 @@ tr.click{cursor:pointer}
     $('tiles').innerHTML = tiles.map(function (t) { return '<div class="card tile"><div class="l">' + t[0] + '</div><div class="v">' + t[1] + '</div><div class="s">' + t[2] + '</div></div>'; }).join('');
 
     bars('bOcena', 'ocena', ['5', '4', '3', '2', '1'], { 5: '5 bardzo dobrze', 1: '1 bardzo słabo' });
-    bars('bTyp', 'typ', ['senior', 'urzednik', 'inna'], { senior: 'seniorzy', urzednik: 'urzędnicy', inna: 'inne osoby' });
+    bars('bTyp', 'typ', ['senior', 'urzednik', 'nauczyciel', 'inna'], { senior: 'seniorzy', urzednik: 'urzędnicy', nauczyciel: 'nauczyciele', inna: 'inne osoby' });
     bars('bPrz', 'przydatnosc', ['tak', 'raczej tak', 'raczej nie', 'nie']);
     bars('bTempo', 'tempo', ['za wolne', 'w sam raz', 'za szybkie']);
     bars('bPew', 'pewnosc', ['tak', 'trochę', 'nie']);

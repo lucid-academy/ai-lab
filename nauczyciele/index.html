@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ściąga z AI dla nauczycieli · Lucid Academy</title>
+<meta name="description" content="Prompty i narzędzia AI ze szkolenia Lucid Academy dla nauczycieli.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Archivo:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --ink:#F4F0FF; --muted:#B3A7DE; --dim:#8A7CB8;
+  --violet:#A855F7; --cyan:#3DE3F0; --magenta:#F0369F;
+  --line:rgba(168,85,247,.34);
+  --display:"Bricolage Grotesque","Archivo",system-ui,sans-serif;
+  --body:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background-color:#0C0720;color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5;
+  padding:env(safe-area-inset-top,0px) 16px calc(40px + env(safe-area-inset-bottom,0px));
+  background-image:radial-gradient(700px 520px at 0% -10%, rgba(124,58,237,.42), transparent 62%),radial-gradient(600px 460px at 100% 40%, rgba(61,227,240,.12), transparent 60%);
+  background-attachment:fixed;}
+.wrap{max-width:720px;margin-inline:auto}
+header{padding-block:32px 8px;display:flex;flex-direction:column;gap:8px}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin:0}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,11vw,62px);line-height:1.02;letter-spacing:-.03em;margin:0;
+  background:linear-gradient(104deg,#FFFFFF 6%,#C9A6FF 45%,#6FE9F3 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,6.5vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 4px}
+.lead{margin:0;color:var(--muted)}
+.rule{height:3px;width:110px;border-radius:3px;background:linear-gradient(90deg,var(--violet),var(--cyan));box-shadow:0 0 18px rgba(168,85,247,.8);margin-top:4px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+nav a{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:rgba(124,58,237,.14)}
+section{margin-top:34px;display:flex;flex-direction:column;gap:14px}
+.k{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin:0}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:linear-gradient(160deg,rgba(124,58,237,.16),rgba(124,58,237,.04))}
+.card.hi{border-color:rgba(61,227,240,.55);background:linear-gradient(160deg,rgba(61,227,240,.12),rgba(124,58,237,.05))}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:baseline;border:1px solid rgba(168,85,247,.22);border-radius:12px;padding:10px 14px;background:rgba(124,58,237,.10)}
+.steps .n{font-family:var(--mono);font-weight:700;font-size:15px;color:var(--violet)}
+.steps b{font-family:var(--display);font-size:20px}
+.steps span{color:var(--muted);font-size:16px}
+.prompt{position:relative;border:1px solid rgba(61,227,240,.4);border-radius:14px;background:rgba(3,2,12,.6);padding:14px 16px 16px}
+.prompt pre{margin:0;font-family:var(--mono);font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;color:#E6E0FF;-webkit-user-select:text;user-select:text;padding-right:4px}
+.prompt .ph{color:var(--cyan)}
+.prompt .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.btn{font:inherit;font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.04em;color:var(--ink);border:1px solid rgba(168,85,247,.6);background:rgba(124,58,237,.28);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn.ok{border-color:rgba(61,227,240,.7);background:rgba(61,227,240,.18)}
+.weak{border-left:4px solid var(--magenta);padding:10px 14px;border-radius:10px;background:rgba(240,54,159,.10);margin:0}
+.tools{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:560px){.tools{grid-template-columns:1fr 1fr}}
+.tool{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:linear-gradient(160deg,rgba(124,58,237,.16),rgba(124,58,237,.03))}
+.tool:hover,.tool:focus-visible{border-color:rgba(61,227,240,.6)}
+.tool .by{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+.tool b{font-family:var(--display);font-size:24px;letter-spacing:-.01em}
+.tool span{color:var(--muted);font-size:16px}
+.tool .url{font-family:var(--mono);font-size:13px;color:var(--dim);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:15px;border:1px solid rgba(168,85,247,.38);border-radius:999px;padding:6px 12px;background:rgba(124,58,237,.12)}
+.note{color:var(--muted);font-size:16px;margin:0}
+a{color:var(--cyan)}
+.cta{display:flex;flex-direction:column;gap:10px}
+.cta a.big{display:block;text-align:center;font-family:var(--mono);font-weight:700;font-size:16px;letter-spacing:.04em;color:#fff;text-decoration:none;border-radius:12px;padding:15px 18px;background:linear-gradient(90deg,rgba(168,85,247,.9),rgba(61,227,240,.65))}
+footer{margin-top:38px;color:var(--dim);font-size:14px;text-align:center;line-height:1.6}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Szkolenie AI dla nauczycieli · Lucid Academy</p>
+  <h1>Ściąga</h1>
+  <p class="lead" id="place">Prompty i narzędzia ze szkolenia. Zapisz stronę albo zrób zrzut ekranu.</p>
+  <div class="rule"></div>
+</header>
+
+<nav aria-label="Na tej stronie">
+  <a href="#prompt">Dobry prompt</a>
+  <a href="#optymalizacja">Ulepsz prompt</a>
+  <a href="#narzedzia">Narzędzia</a>
+  <a href="#grafika">Zmień rzeczywistość</a>
+  <a href="#dalej">Co dalej</a>
+</nav>
+
+<section id="prompt" aria-labelledby="h-prompt">
+  <p class="k">Poziom 0</p>
+  <h2 id="h-prompt">Dobry prompt w skrócie</h2>
+  <p class="note">Model nie zna Ciebie, Twojej sytuacji ani celu. Wszystko, czego nie napiszesz, zgaduje. Prompt to dobre zlecenie, jak dla nowej osoby w zespole.</p>
+  <ol class="steps">
+    <li><span class="n">01</span><div><b>Kontekst</b> <span>kim jesteś, dla kogo to jest</span></div></li>
+    <li><span class="n">02</span><div><b>Cel</b> <span>co dokładnie ma powstać</span></div></li>
+    <li><span class="n">03</span><div><b>Szczegóły</b> <span>długość, ton, format</span></div></li>
+    <li><span class="n">04</span><div><b>Przykład</b> <span>pokaż, co Ci się podoba</span></div></li>
+    <li><span class="n">05</span><div><b>Pytania</b> <span>„Zanim zaczniesz, zadaj mi pytania”</span></div></li>
+  </ol>
+  <p class="weak"><b>Słaby:</b> „Zrób kartkówkę z ułamków.”</p>
+  <div class="prompt">
+    <div class="bar"><p class="k" style="margin:0;">Lepszy</p><button class="btn" type="button" data-copy="p-lepszy">kopiuj</button></div>
+    <pre id="p-lepszy">Uczę matematyki w 5 klasie szkoły podstawowej. Przygotuj kartkówkę na 10 minut z dodawania ułamków o różnych mianownikach: 5 zadań, od najłatwiejszego do najtrudniejszego, w dwóch grupach (A i B) o tej samej trudności. Zadania w stylu: ½ + ⅓ = ? Dodaj klucz odpowiedzi i wersję dla ucznia z dysleksją: prostsze polecenia, większa czcionka. Zanim zaczniesz, zadaj mi pytania.</pre>
+  </div>
+  <p class="note">Podmień przedmiot, klasę i temat na swoje.</p>
+</section>
+
+<section id="optymalizacja" aria-labelledby="h-opt">
+  <p class="k">Prompt optimizer</p>
+  <h2 id="h-opt">Niech AI ulepszy Twój prompt</h2>
+  <div class="prompt">
+    <div class="bar"><p class="k" style="margin:0;">Polecam w Claude · działa też w ChatGPT i Gemini</p><button class="btn" type="button" data-copy="p-opt">kopiuj</button></div>
+    <pre id="p-opt"><span class="ph">[tu wklej swój prompt]</span>
+
+Zoptymalizuj ten prompt, żeby dał lepsze i dokładniejsze wyniki. Wyjaśnij, co zmieniłeś i dlaczego.</pre>
+  </div>
+  <p class="note">Potem uruchom oba prompty, najlepiej w dwóch osobnych rozmowach, i porównaj odpowiedzi.</p>
+</section>
+
+<section id="narzedzia" aria-labelledby="h-tools">
+  <p class="k">Narzędzia</p>
+  <h2 id="h-tools">Od czego zacząć</h2>
+  <div class="tools">
+    <a class="tool" href="https://claude.ai" target="_blank" rel="noopener"><span class="by">Anthropic</span><b>Claude</b><span>czat; Claude Projects: stałe instrukcje i pliki w jednym miejscu</span><span class="url">claude.ai ↗</span></a>
+    <a class="tool" href="https://chatgpt.com" target="_blank" rel="noopener"><span class="by">OpenAI</span><b>ChatGPT</b><span>czat; Projects do pracy na stałych materiałach</span><span class="url">chatgpt.com ↗</span></a>
+    <a class="tool" href="https://gemini.google.com" target="_blank" rel="noopener"><span class="by">Google</span><b>Gemini</b><span>czat; Gems, czyli własni asystenci z instrukcjami</span><span class="url">gemini.google.com ↗</span></a>
+    <a class="tool" href="https://notebooklm.google.com" target="_blank" rel="noopener"><span class="by">Google · praca ze źródłami</span><b>NotebookLM</b><span>odpowiada na podstawie Twoich materiałów, z przypisami; robi podsumowania audio i wideo, mapy myśli, fiszki i quizy</span><span class="url">notebooklm.google.com ↗</span></a>
+    <a class="tool" href="https://www.perplexity.ai" target="_blank" rel="noopener"><span class="by">wyszukiwanie</span><b>Perplexity</b><span>wyszukiwarka z AI, która podaje źródła; tryb Deep Research przygotowuje dłuższy raport</span><span class="url">perplexity.ai ↗</span></a>
+    <a class="tool" href="https://www.notion.com" target="_blank" rel="noopener"><span class="by">notatki i bazy</span><b>Notion</b><span>notatki, bazy danych i strony z wbudowanym AI</span><span class="url">notion.com ↗</span></a>
+    <a class="tool" href="https://gamma.app" target="_blank" rel="noopener"><span class="by">prezentacje</span><b>Gamma</b><span>prezentacje i dokumenty z opisu albo z notatek</span><span class="url">gamma.app ↗</span></a>
+  </div>
+  <p class="note">Nie wklejaj do czatów danych osobowych uczniów ani ocen z nazwiskami.</p>
+</section>
+
+<section id="grafika" aria-labelledby="h-graf">
+  <p class="k">Ćwiczenie</p>
+  <h2 id="h-graf">Zmień rzeczywistość</h2>
+  <p class="note">Zrób zdjęcie miejsca albo przedmiotu w Gemini lub ChatGPT i poproś o przekształcenie. Zdjęcia osób tylko za ich zgodą. Brak pomysłu? Dopisz do polecenia:</p>
+  <div class="chips"><span>„…jakby to był rok 2080”</span><span>„…jako obraz olejny”</span><span>„…jakby to miejsce zarosła dżungla”</span><span>„…w stylu starej pocztówki”</span><span>„…w epoce, o której uczę”</span></div>
+</section>
+
+<section id="dalej" aria-labelledby="h-dalej">
+  <p class="k">Co dalej</p>
+  <h2 id="h-dalej">Więcej dla Waszej szkoły</h2>
+  <div class="card hi cta">
+    <p style="margin:0;">Szkolenie „Nowoczesna edukacja z AI” w wariantach 3, 6 i 9 godzin: narzędzia AI w pracy nauczyciela, bezpieczeństwo uczniów oraz vibe coding, czyli własne pomoce dydaktyczne tworzone w rozmowie z AI.</p>
+    <a class="big" href="https://lucidacademy.pl/szkoly/" target="_blank" rel="noopener">Zobacz ofertę dla szkół ↗</a>
+    <p class="note" style="text-align:center;">Kontakt: <a href="https://lucidacademy.pl/#kontakt" target="_blank" rel="noopener">lucidacademy.pl</a></p>
+  </div>
+</section>
+
+<footer>Lucid Academy · edukacja o sztucznej inteligencji<br>Strona nie zbiera żadnych danych.</footer>
+</div>
+
+<script>
+(function () {
+  var p = new URLSearchParams(location.search).get('m');
+  if (p) { document.getElementById('place').textContent = 'Prompty i narzędzia ze szkolenia · ' + p.trim().slice(0, 80) + '. Zapisz stronę albo zrób zrzut ekranu.'; }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy]'); if (!b) return;
+    var pre = document.getElementById(b.getAttribute('data-copy')); var text = pre.textContent;
+    function done() { b.textContent = 'skopiowano ✓'; b.classList.add('ok'); setTimeout(function () { b.textContent = 'kopiuj'; b.classList.remove('ok'); }, 1800); }
+    function fallback() { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'zaznaczone: kopiuj'; setTimeout(function () { b.textContent = 'kopiuj'; }, 2600); }
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (err) { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>

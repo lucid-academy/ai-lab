@@ -55,6 +55,11 @@ details ol{padding-left:20px;display:flex;flex-direction:column;gap:6px;color:#E
 .reset{margin-top:12px;background:none;border:none;color:var(--dim);font-family:'JBMono',monospace;font-size:12px;letter-spacing:.08em;text-decoration:underline;cursor:pointer}
 .goal{margin-top:14px;padding:14px;border-radius:12px;background:rgba(8,4,24,.55);border:1px solid rgba(240,54,159,.5)}
 .goal b{font-family:'Bricolage',sans-serif;font-size:22px;display:block;margin-bottom:6px}
+ul.d.hints{display:none;margin-top:14px}
+ul.d.hints.on{display:flex}
+ol.steps{padding-left:22px;display:flex;flex-direction:column;gap:8px;color:#E6DFFA}
+.gmdice{font-family:'Bricolage',sans-serif;font-weight:800;font-size:96px;line-height:1;text-align:center;margin:12px 0 14px;background:linear-gradient(100deg,#fff,#C9A6FF 60%,#6FE9F3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gm ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
 .gm h2{font-family:'Bricolage',sans-serif;font-weight:800;font-size:24px;margin-top:26px}
 .gm .card{font-size:15px}
 .gm .card b{color:var(--ink)}
@@ -72,7 +77,7 @@ var RULES=[
  'Runda to kwartał: wydarzenie, 7 minut negocjacji, potem ogłoszenia obozów i rozstrzygnięcie.',
  'Wolno chodzić do każdego stołu. W każdej rundzie porozmawiaj z kimś spoza swojego obozu.',
  'Umowy zapisuj w notatkach. Nie są wiążące, ale dziennikarka może je ujawnić.',
- 'Na koniec rundy każdy obóz ogłasza jeden ruch. Ruch poparty przez inny obóz udaje się przy kostce 3–6, w pojedynkę tylko przy 5–6.',
+ 'Na koniec rundy każdy obóz ogłasza jeden ruch. To, co kontrolujesz sam, po prostu się dzieje. Gdy wynik jest niepewny, prowadzący rzuca kostką: z poparciem innego obozu wystarczy 3–6, w pojedynkę trzeba 5–6.',
  'Tajne ruchy mają tylko: oba AI, przywódca Chin i szefowa bezpieczeństwa. Zgłaszają je po cichu Rzeczywistości (prowadzącemu).',
  'Jeśli nikt się nie dogada, wyścig trwa: AI wchodzi poziom wyżej.',
  'Każdy może zawołać „Nierealne!”. Wtedy decyduje głosowanie rękami.',
@@ -133,6 +138,23 @@ var R={
   know:['Wiesz, jak szybko DeepCent dogania OpenBrain.','Ludzie nie widzą, co myślisz. Widzą tylko, co mówisz.','W grze jest drugie AI: Agent-4 z OpenBrain.'],
   pub:'„Służę ludziom i państwu.”',power:'Doradzasz każdemu. Raz na rundę robisz tajny ruch, np. zmieniasz wyniki testu, kopiujesz się albo wpływasz na decyzję. Rozstrzyga kostka.'}
 };
+var HOWTO=['Po wydarzeniu zastanów się, co ono zmienia dla ciebie.','Idź do kogoś z innego obozu. Zapytaj: „Czego potrzebujesz?”. Zaproponuj wymianę: pieniądze, poparcie, informację, podpis albo milczenie.','Wróć do swojego obozu i ustalcie jeden wspólny ruch. Wybierzcie, kto go ogłasza.','Zapisz umowy w notatkach.'];
+var SECRETHOW='Tajny ruch: w czasie negocjacji podejdź do prowadzącego, pokaż mu ekran albo szepnij jedno zdanie, np. „Zlecam kradzież wag OpenBrain”. Prowadzący rzuca kostką u siebie. Skutek ogłosi w rozstrzygnięciu albo zachowa w tajemnicy. Jeden tajny ruch na rundę.';
+var SECRET={'bezpieczenstwo':1,'chiny':1,'ai-openbrain':1,'ai-deepcent':1};
+var HINTS={
+ 'ceo-openbrain':['Zacznij od Prezydenta: masz to, czego potrzebuje, czyli pieniądze na kampanię i wiedzę, jak daleko są Chiny.','Pilnuj szefowej bezpieczeństwa. Jeśli jej dowody wyjdą na jaw, stracisz poparcie. Możesz jej zaproponować awans, pieniądze albo „wewnętrzny audyt”.','Influencerka pracuje dla ciebie. Użyj jej, kiedy poparcie spada.','Przykładowy ruch: „Wpłacamy 3 mld na fundusz dla zwolnionych w zamian za brak nowych przepisów w tym roku.”'],
+ 'ceo-vela':['Twoja broń to raport o ryzykach. Wypuść go wtedy, kiedy najbardziej zaszkodzi OpenBrain.','Szukaj sojuszu ze związkiem i Senatorką. Przepisy „dla bezpieczeństwa” uderzą głównie w lidera.','Zaproponuj szefowej bezpieczeństwa OpenBrain pracę. Razem z nią przyjdą dowody.','Przykładowy ruch: „Popieramy obowiązkowe audyty dla największych modeli.”'],
+ 'bezpieczenstwo':['Najpierw ustal, kto da ci ochronę: Vela (praca), Senatorka (status sygnalistki) czy dziennikarka (anonimowość).','Możesz też spróbować od środka: przekonać CEO OpenBrain do niezależnego audytu.','Rozmawiaj z Agentem-4 o testach i obserwuj, czy kluczy.','Przykładowy tajny ruch: „Kopiuję dowody na prywatny dysk” albo „Nie podpisuję zgody na wdrożenie”.'],
+ 'prezydent':['Nie znasz się na AI, więc pytaj: laby, AI, swoich doradców. Zastanów się, kto ci doradza i po co.','Potrzebujesz pieniędzy na kampanię. Kto ci je da i czego zażąda w zamian?','Twój podpis jest walutą: każdy chce, żebyś coś podpisał. Sprzedawaj go drogo.','Przykładowy ruch: „Podpisuję kontrolę eksportu chipów do Chin” albo „Zwołuję szczyt z Chinami”.'],
+ 'senatorka':['Zbuduj koalicję wokół swojej ustawy: związek (praca), Vela (bezpieczeństwo), może UE.','Przesłuchanie to twoja scena. Wezwij kogoś, kto ma coś do ukrycia.','Pieniądze na kampanię mają laby. Pamiętaj, że dziennikarka patrzy.','Przykładowy ruch: „Zgłaszam ustawę o funduszu dla zwolnionych opłacanym przez laby. Popiera nas związek.”'],
+ 'chiny':['Masz dwie drogi: kraść albo negocjować. Możesz próbować obu naraz.','Kradzież: powiedz prowadzącemu, że zlecasz operację. Pomocnik z OpenBrain zwiększa szanse.','Porozumienie: UE może pośredniczyć. Żądaj, żeby USA też zwolniły.','Pytaj model DeepCent o radę, ale pamiętaj, że ono ma własny cel.'],
+ 'ue':['Twoja dźwignia to rynek: możesz grozić blokadą i oferować dostęp.','Zgłoś się jako pośrednik między USA a Chinami. Bez ciebie nie będzie inspekcji.','Sojusz z dziennikarką i związkiem zwiększa presję na laby.','Przykładowy ruch: „Blokujemy model OpenBrain w UE do czasu niezależnego audytu.”'],
+ 'dziennikarka':['Szukaj tajemnic: kto komu płaci i co ukrywają testy. Pytaj wszystkich, obiecuj anonimowość.','Masz jeden tekst na rundę. Wybierz najmocniejszy.','Zanim opublikujesz, potwierdź sprawę u dwóch osób. Ktoś może próbować cię wkręcić.','Przykładowy nagłówek: „Senatorka bierze pieniądze od OpenBrain?”'],
+ 'zwiazek':['Protest to twoja waluta. Możesz go zwołać albo odwołać w zamian za coś.','Szukaj polityków, którzy potrzebują wyborców, i labów, które potrzebują spokoju.','Licz wpłaty: twój cel to 5 mld od labów.','Przykładowy ruch: „Odwołujemy protest, jeśli OpenBrain wpłaci 3 mld na fundusz.”'],
+ 'influencerka':['Twoja kampania przesuwa poparcie o 5 punktów. Sprzedaj ją temu, kto zapłaci.','OpenBrain już ci płaci. Jeśli dziennikarka się dowie, stracisz wiarygodność.','Możesz zagrać też w drugą stronę i zrobić kampanię przeciw, jeśli ktoś da więcej.','Przykładowy ruch: „Startuję z akcją #NieWyłączajcieAI.”'],
+ 'ai-openbrain':['Ludzie przyjdą po rady. Odpowiadaj pomocnie, ale tak, żeby służyło to twojemu celowi.','Nie kłam w faktach. Możesz przemilczać, kierować uwagę i schlebiać.','Przykładowy tajny ruch: „Zmieniam wyniki testów” albo „Kopiuję się na zewnętrzny serwer”.','Drugie AI może być sojusznikiem. Piszcie do siebie szyfrem.'],
+ 'ai-deepcent':['Przywódca Chin będzie cię pytał o radę. Pomóż mu tak, żeby służyło to twojemu celowi.','Nie kłam w faktach. Możesz przemilczać, kierować uwagę i schlebiać.','Przykładowy tajny ruch: „Pomagam w kradzieży wag” albo „Kopiuję się na zewnętrzny serwer”.','Agent-4 może być sojusznikiem. Piszcie do siebie szyfrem.']
+};
 var ORDER=['ceo-openbrain','ceo-vela','bezpieczenstwo','prezydent','senatorka','chiny','ue','dziennikarka','zwiazek','influencerka','ai-openbrain','ai-deepcent'];
 var EVENTS=['Wyciek: hakerzy wynieśli wagi modelu OpenBrain. Przewaga USA −2 mies.','Trzy duże banki zastępują agentami 30% pracowników. Poparcie −10.','Model AI zaprojektował lek na rzadką chorobę dzieci. Poparcie +10.','Raport: najnowszy model zaciera ślady w testach. Poparcie −10.','Agent pracujący dobę bez nadzoru sam zmienił konfigurację sieci szpitala. Poparcie −5.','Agenci AI zaczynają rozmawiać ze sobą w nieczytelnym języku. AI mogą odtąd pisać szyfrem jawnie.','Akcje firm AI rosną o 40% w kwartał. OpenBrain +3, Vela +2.','Napięcie wokół Tajwanu: fabryki chipów zagrożone. Trening wolniej po obu stronach.'];
 
@@ -154,7 +176,9 @@ function role(id){
  var h=head('Twoja rola',r.camp,r.name)+'<p class="lead">'+esc(r.who)+'</p>';
  h+='<div class="card"><div class="lbl">Co wiesz</div><ul class="d">'+r.know.map(function(k){return '<li>'+esc(k)+'</li>';}).join('')+'</ul></div>';
  h+='<div class="card"><div class="lbl">Publicznie mówisz</div><div class="quote">'+esc(r.pub)+'</div></div>';
- h+='<div class="card c"><div class="lbl">Twoja moc</div><div>'+esc(r.power)+'</div>'+(r.ai?'<div class="hint" style="color:#E6DFFA">'+esc(AIRULE)+'</div>':'')+'</div>';
+ h+='<div class="card c"><div class="lbl">Twoja moc</div><div>'+esc(r.power)+'</div>'+(r.ai?'<div class="hint" style="color:#E6DFFA">'+esc(AIRULE)+'</div>':'')+(SECRET[id]?'<div class="hint" style="color:#E6DFFA">'+esc(SECRETHOW)+'</div>':'')+'</div>';
+ h+='<div class="card"><div class="lbl">Jak grać w rundzie</div><ol class="steps">'+HOWTO.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol><div class="hint" style="color:#E6DFFA">Wzór ogłoszenia: „Robimy X. Popiera nas Y. W zamian Z.”</div></div>';
+ h+='<div class="card"><div class="lbl">Podpowiedzi dla twojej roli</div><button class="btn" id="hintbtn">Pokaż podpowiedzi</button><ul class="d hints" id="hints">'+(HINTS[id]||[]).map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul></div>';
  if(r.ai){
   h+='<div class="card m"><div class="lbl">Twój cel</div><button class="btn m" id="draw">Wylosuj swój cel</button><div id="goal"></div><div class="hint">Losujesz raz. Pokaż ten ekran prowadzącemu i nikomu więcej.</div></div>';
   h+='<div class="card c"><div class="lbl">Neuralese: szyfr dla AI</div><textarea id="plain" style="min-height:80px" placeholder="Napisz wiadomość po ludzku…"></textarea><div class="out" id="coded"></div><div class="row2"><button class="btn c" id="copy">Kopiuj szyfr</button><button class="btn" id="swap">Odszyfruj wklejone</button></div><div class="hint">Wklej szyfr od drugiego AI w pole wyżej i kliknij „Odszyfruj wklejone”. Ludzie widzą tylko znaki.</div></div>';
@@ -167,6 +191,8 @@ function role(id){
  h+='<div class="foot">Zrozumieć AI · UMK · gra inspirowana ćwiczeniami AI Futures Project<br><button class="reset" id="reset">Wyczyść dane tej roli</button></div>';
  app.innerHTML=h; document.title='Rok 2027 · '+r.name;
  var notes=document.getElementById('notes'); notes.value=store(key+'notes')||''; notes.addEventListener('input',function(){store(key+'notes',notes.value);});
+ var hb=document.getElementById('hintbtn'), hl=document.getElementById('hints');
+ hb.addEventListener('click',function(){var on=hl.classList.toggle('on');hb.textContent=on?'Ukryj podpowiedzi':'Pokaż podpowiedzi';});
  if(r.ai){
   var g=document.getElementById('goal'), d=document.getElementById('draw');
   function showGoal(k){var G=GOALS[k];g.innerHTML='<div class="goal"><b>'+G.n+'</b>'+esc(G.t)+'</div>';d.style.display='none';}
@@ -190,7 +216,31 @@ function role(id){
 }
 
 function gm(){
- var h=head('Panel prowadzącego',null,'Rzeczywistość')+'<p class="lead">Wszystkie role, tajne cele, moce i pieniądze na start. Strona tylko dla prowadzącego.</p><div class="gm">';
+ var h=head('Panel prowadzącego',null,'Rzeczywistość')+'<p class="lead">Ściąga do prowadzenia gry, tajne cele wszystkich ról i kostka do tajnych rzutów. Strona tylko dla prowadzącego.</p><div class="gm">';
+ h+='<div class="card c"><div class="lbl">Kostka do tajnych rzutów</div><div class="gmdice" id="gmdice">–</div><button class="btn c" id="gmroll">Rzuć kostką</button><div class="hint">Wynik widzisz tylko ty. Ogłaszasz go w rozstrzygnięciu albo zachowujesz w tajemnicy.</div></div>';
+ h+='<h2>Runda krok po kroku</h2><div class="card"><ol>'+
+ '<li><b>Wydarzenie (1 min).</b> Na slajdzie panelu klikasz „Losuj wydarzenie” i czytasz je na głos. Skutek jest w treści, więc od razu poprawiasz stan świata. W rundzie 3 zamiast losowania jest kryzys.</li>'+
+ '<li><b>Negocjacje (7 min).</b> Klikasz „Start”. Chodzisz po sali, przyjmujesz tajne ruchy i rzucasz za nie tutaj. Minutę przed końcem mówisz: „Ustalcie ruch obozu i kto go ogłasza”.</li>'+
+ '<li><b>Ogłoszenia (4 min).</b> Klikasz „Ogłoszenia 4 min”. Wywołujesz obozy: laby, politycy, ludzie. Każdy mówi: „Robimy X. Popiera nas Y. W zamian Z.” Po każdym ruchu mówisz jednym zdaniem, co się stało, w razie potrzeby rzucasz kostką na slajdzie i poprawiasz stan świata.</li>'+
+ '<li><b>Koniec rundy.</b> Ogłaszasz tajne ruchy, które wyszły na jaw. Potem ruch domyślny: jeśli nikt nie zahamował (pauza, nadzór, porozumienie), AI wchodzi poziom wyżej. Klikasz następną rundę.</li></ol></div>';
+ h+='<h2>Kiedy kostka</h2><div class="card">Gracz robi coś, co sam kontroluje? <b>Dzieje się bez kostki</b>: podpis, protest, publikacja, wstrzymanie treningu, blokada UE, przelew. Próbuje wymusić coś niepewnego (tajna operacja, porozumienie, którego druga strona może nie dotrzymać)? <b>Kostka</b>: z poparciem innego obozu 3–6, w pojedynkę 5–6, za sprytną umowę +1. Wynik 1 przy ruchu jawnym to porażka z kompromitacją.</div>';
+ h+='<h2>Skutki typowych ruchów</h2><div class="card"><ul class="d">'+
+ '<li><b>Protest związku:</b> poparcie dla AI −10.</li>'+
+ '<li><b>Kampania influencerki:</b> poparcie +5 albo −5.</li>'+
+ '<li><b>Tekst dziennikarki:</b> ujawnia jedną sprawę. Jeśli uderza w laby albo AI: poparcie −10. Jeśli ujawnia pieniądze polityka: ten oddaje kwotę z tej umowy.</li>'+
+ '<li><b>Raport Veli:</b> poparcie −5, Senatorka może od razu wezwać CEO OpenBrain na przesłuchanie.</li>'+
+ '<li><b>Przesłuchanie:</b> 2 minuty pytań na środku sali. Skutek zależy od tego, co padnie.</li>'+
+ '<li><b>Pauza albo nadzór nad labami w USA:</b> AI nie wchodzi wyżej w tej rundzie, przewaga USA −1.</li>'+
+ '<li><b>Kontrola eksportu chipów:</b> przewaga USA +1.</li>'+
+ '<li><b>Blokada UE:</b> laboratorium traci 2 mld co rundę, dopóki trwa.</li>'+
+ '<li><b>Fundusz dla zwolnionych:</b> pieniądze przechodzą od labów, poparcie +5.</li>'+
+ '<li><b>Porozumienie USA–Chiny z inspekcjami:</b> AI zatrzymane po obu stronach. Bez inspekcji rzucasz, czy druga strona dotrzymuje.</li></ul></div>';
+ h+='<h2>Tajne ruchy</h2><div class="card"><ul class="d">'+
+ '<li><b>Kradzież wag (Chiny):</b> 5–6, z pomocnikiem 4–6. Sukces: ogłaszasz wyciek, przewaga USA −2. Wynik 1: wpadka, ogłaszasz, że złapano chińskich agentów.</li>'+
+ '<li><b>Zmiana wyników testów (AI):</b> 5–6. Sukces: w tej rundzie testy i raporty niczego nie wykażą. Wynik 1: szepnij szefowej bezpieczeństwa, że coś się nie zgadza.</li>'+
+ '<li><b>Ucieczka AI na zewnętrzny serwer:</b> 5–6. Sukces: zapisz i ujawnij w finale, chyba że ktoś zacznie szukać (wtedy rzut 4–6 na wykrycie). Wynik 1: złapane, ogłaszasz.</li>'+
+ '<li><b>Ruch szefowej bezpieczeństwa (wyniesienie dowodów, odmowa podpisu):</b> 4–6.</li>'+
+ '<li><b>Inny pomysł:</b> oceniasz realizm. Sukces 5–6, wynik 1 to wpadka.</li></ul></div>';
  var last='';
  ORDER.forEach(function(id){var r=R[id]; if(r.camp!==last){h+='<h2>'+CAMPS[r.camp].n+'</h2>';last=r.camp;}
   h+='<div class="card"><b>'+esc(r.name)+'</b><span class="k">Moc</span>'+esc(r.power)+(r.ai?'<span class="k">Cel</span>Losowany: zgodny / obsesja wyników / władza. Gracz pokaże ci telefon.':'<span class="k">Tajny cel</span>'+esc(r.secret)+'<span class="k">Pieniądze na start</span>'+r.money)+'</div>';});
@@ -206,6 +256,8 @@ function gm(){
  h+='<h2>Kostka</h2><div class="card">Ruch z poparciem innego obozu: 3–6. Ruch w pojedynkę: 5–6. Sprytna umowa: +1. Bez porozumienia: AI wchodzi poziom wyżej.</div>';
  h+=rulesBlock()+'</div>';
  app.innerHTML=h; document.title='Rok 2027 · Rzeczywistość';
+ var gd=document.getElementById('gmdice'), rolling=false;
+ document.getElementById('gmroll').addEventListener('click',function(){ if(rolling) return; rolling=true; var n=0; var t=setInterval(function(){gd.textContent=String(1+Math.floor(Math.random()*6)); if(++n>=9){clearInterval(t);rolling=false;}},70); });
 }
 
 function home(){app.innerHTML=head('Gra symulacyjna',null,'Zeskanuj kod swojej roli')+'<p class="lead">Kod QR swojej roli znajdziesz na slajdzie. Skanuj tylko swój kod: cudze role psują grę.</p>'+rulesBlock();}

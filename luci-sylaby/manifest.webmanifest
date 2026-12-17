@@ -1,0 +1,17 @@
+{
+  "name": "Luci i sylaby",
+  "short_name": "Luci i sylaby",
+  "description": "Gra do nauki czytania sylabami: ośmiornica Luci, bańki z sylabami i stworki z rafy.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#091a42",
+  "theme_color": "#0b2c63",
+  "icons": [
+    { "src": "ikona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "ikona-maskowalna-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

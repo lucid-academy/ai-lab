@@ -33,7 +33,7 @@ button{font-size:18px;color:inherit;background:none;border:0;cursor:pointer;padd
 .art,.hots{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:4px}
 .art{pointer-events:none}.wl,.hcv{will-change:transform}
 /* wycięty kafel podzielony na warstwy: cień rzuca tylko nieruchoma część */
-.tile.cut.sp{filter:none!important}.tile.cut.sp>.win:only-of-type{overflow:visible}.wsh{position:absolute;inset:0;filter:drop-shadow(0 5px 6px #3a281a66)}body.m .wsh{filter:drop-shadow(0 5px 7px #000a)}.tile.drag .wsh{filter:drop-shadow(0 12px 14px #3a281a73)}
+.tile.cut.sp.sp.sp{filter:none}.tile.cut.sp>.win:only-of-type{overflow:visible}.wsh{position:absolute;inset:0;filter:drop-shadow(0 5px 6px #3a281a66)}body.m .wsh{filter:drop-shadow(0 5px 7px #000a)}body.w .wsh{filter:drop-shadow(0 6px 8px #3a1a905c)}.tile.drag .wsh{filter:drop-shadow(0 12px 14px #3a281a73)}
 .hs{fill:transparent;stroke:transparent;stroke-width:3;cursor:zoom-in;transition:stroke .25s;outline:none}.hs.tap{cursor:pointer}
 @media(hover:hover){.hs:hover{stroke:#fff8}}
 .hs:focus-visible{stroke:#fff;stroke-dasharray:8 6}
@@ -1466,7 +1466,9 @@ let anQ='';const ROT={};
 const hub=(e,path)=>{let m=[1,0,0,1,0,0];for(const g of path){if(g.localName!=='g'||g.hasAttribute('clip-path'))return null;const t=g.transform.baseVal.consolidate();if(t){const q=t.matrix;m=[m[0]*q.a+m[2]*q.b,m[1]*q.a+m[3]*q.b,m[0]*q.c+m[2]*q.d,m[1]*q.c+m[3]*q.d,m[0]*q.e+m[2]*q.f+m[4],m[1]*q.e+m[3]*q.f+m[5]]}}
  if(Math.abs(m[0]-m[3])>1e-3||Math.abs(m[1]+m[2])>1e-3)return null;const o=(e.style.transformOrigin||'0 0').split(' ').map(parseFloat);return[m[0]*o[0]+m[2]*o[1]+m[4],m[1]*o[0]+m[3]*o[1]+m[5]]};
 function layers(w,cut){const L=lv();if(!anQ){const q=[...document.styleSheets].flatMap(s=>[...s.cssRules]).filter(r=>r.style&&r.style.animationName&&r.style.animationName!=='none');q.forEach(r=>{if(r.style.animationName==='sp')ROT[r.selectorText]=r.style.animation});anQ=q.map(r=>r.selectorText).join()+',[style*="animation"]'}
- const a=w.firstElementChild,live=new Set(a.querySelectorAll(anQ+(L.lq?','+L.lq:'')));if(!live.size)return;const g0=a.firstElementChild;
+ const a=w.firstElementChild,live=new Set(a.querySelectorAll(anQ+(L.lq?','+L.lq:'')));
+ /* cień nieruchomego kształtu maluje się raz, razem z nim: filtr na osobnej warstwie Safari liczy od nowa w każdej klatce */
+ if(!live.size){if(cut){const s=document.createElement('div');s.className='wsh';a.replaceWith(s);s.append(a)}return}const g0=a.firstElementChild;
  /* wycięty kształt, który cały się unosi: rusza się warstwa z gotowym już cieniem, a nie rysunek pod filtrem */
  if(cut&&live.size===1&&a.children.length===1&&live.has(g0)&&g0.matches('.bobb')){const d=document.createElement('div'),s=document.createElement('div');d.className='wl bobb';d.style.cssText='position:absolute;inset:0';s.className='wsh';g0.removeAttribute('class');a.replaceWith(d);d.append(s);s.append(a);return}
  const up=new Set(),ps=[];live.forEach(e=>{for(let q=e.parentNode;q!==a&&!up.has(q);q=q.parentNode)up.add(q)});
@@ -1481,7 +1483,7 @@ function layers(w,cut){const L=lv();if(!anQ){const q=[...document.styleSheets].f
   if(r.l>1&&h.h){s.setAttribute('viewBox','-50 -50 500 500');s.style.cssText=`left:-12.5%;top:-12.5%;width:125%;height:125%;border-radius:0;transform-origin:${h.h.map(v=>((v+50)/5).toFixed(3)+'%').join(' ')}`;if(h.r){s.style.animation=ROT[h.r];if(h.e.style.animationDuration)s.style.animationDuration=h.e.style.animationDuration;h.e.style.animation='none'}else{s.classList.add(...h.e.classList);h.e.removeAttribute('class')}}
   return s});
  /* cień wyciętego kształtu rzucają od spodu wszystkie części nieruchome naraz */
- if(cut){const N=W.filter((s,i)=>!R[i].l);if(N.length){const d=document.createElement('div');d.className='wsh wl';if(N.length>1)W.unshift(d);else W[W.indexOf(N[0])]=d;N.forEach(s=>{const c=N.length>1?s.cloneNode(true):s;c.classList.remove('wl');d.append(c)})}}
+ if(cut){const N=W.filter((s,i)=>!R[i].l);if(N.length){const o=document.createElement('div'),d=document.createElement('div');o.className='wl';o.style.cssText='position:absolute;inset:0';d.className='wsh';o.append(d);if(N.length>1)W.unshift(o);else W[W.indexOf(N[0])]=o;N.forEach(s=>{const c=N.length>1?s.cloneNode(true):s;c.classList.remove('wl');d.append(c)})}}
  a.replaceWith(...W)}
 /* obrót sterowany z programu: grupy w rysunku albo całej warstwy */
 const spun=(e,a)=>e.localName==='svg'?e.style.transform=`rotate(${a.toFixed(2)}deg)`:e.setAttribute('transform',`rotate(${a.toFixed(2)})`);
@@ -1782,7 +1784,7 @@ CH.push(
  {done:f=>f.at==='ap',adj:['a_peak','a_steps','v'],h:'Schody z tkaniny kończą się u góry. Nad nimi powinno coś być.'},
  {done:f=>f.jagT||f.jag,peel:'a_alt',h:'Na steli śpi jaguar i jego liczba jest zakryta. Drugi jaguar leży na ołtarzu na szczycie piramidy.'},
  {done:f=>f.jag,stack:['a_jag','a_sk2'],h:'Maska nie ma oczu, tylko dwa otwory. Nad polem kukurydzy świecą dwie jasne gwiazdy. Muszą być od siebie tak daleko jak oczy.'},
- {done:f=>f.quipu,tap:['a_stela',f=>{const q=f.q||[0,0,0];return [3,5,4].findIndex((n,i)=>n!==q[i])}],h:'Stela pyta o liczby. Policz na polu czerwone kwiaty i kolby kukurydzy, a jaguarowi na czoło świecą kropki. Kropka to jeden, kreska to pięć.'},
+ {done:f=>f.quipu,tap:['a_stela',f=>{const q=f.q||[0,0,0];return [3,5,4].findIndex((n,i)=>n!==q[i])}],h:'Stela pyta o liczby. Policz na polu czerwone kwiaty i kolby kukurydzy, a u jaguara kropki na czole. Kropka to jeden, kreska to pięć.'},
  {done:f=>f.fin,adj:['a_stela','a_peak','h'],h:'Pierzasty Wąż wychodzi poza prawą krawędź steli. Słońce nad piramidą stoi nieruchomo.'}]},
 {n:'Japonia',num:'IV',e:'j',bg:'#20426b',pj:1,kt:['#f4703a','#cf2a4c','#4e1260'],pw:['#ffe27a','#ffae5e','#f0607e','#c8542c','#d8662c'],sc:[0,1,5,7,8,12],base:220,t:[['j_shore',2]],f:{at:'j'},card:()=>storyCard(3),
  lock:{m:[1,2,3,1],mv:[[1,-1,0,0],[-1,1,-1,0],[0,-1,1,-1],[0,0,-1,1]],h:'Pierścienie zazębiają się jak koła: gdy jeden idzie w prawo, sąsiednie cofają się w lewo.'},
@@ -1875,7 +1877,7 @@ async function nest(a,b,y,over){const f=S.f,s=b.slot,r=sunR(over?a.view[3]:/^fr/
 /* wszystkie cztery razem: obracają się i rozlatują na cztery pola jako całe tarcze */
 async function suns(b){const f=S.f;await sleep(400);while(kOf(b)<2){await go(b,'f_g'+(kOf(b)+1),'in',hsOf(b.view)[0].r);busy=true;await sleep(150)}
  const g=nsG(),[x,y]=bp(b.slot,200,200),rs=[...'gnaj'].map((c,i,a)=>a.slice(0,i).reduce((r,q)=>r*SRAT[q],sunR('g',2)));g.setAttribute('transform',`translate(${x},${y})`);
- g.innerHTML=[...'gnaj'].map((c,i)=>`<g>${G(`scale(${(rs[i]/100).toFixed(4)})`,SUN[c]())}</g>`).join('')+`<g>${flame(0,14,1.1)}</g>`;const k=[...g.children];b.el.querySelector('.win').innerHTML=`<svg class="art" viewBox="0 0 400 400">${gateV('g',2)}</svg>`;b.el.querySelector('.out').remove();sfx('lit');anim(k[4],[{opacity:0},{opacity:1}],700);
+ g.innerHTML=[...'gnaj'].map((c,i)=>`<g>${G(`scale(${(rs[i]/100).toFixed(4)})`,SUN[c]())}</g>`).join('')+`<g>${flame(0,14,1.1)}</g>`;const k=[...g.children];b.el.classList.remove('sp');b.el.querySelector('.win').innerHTML=`<svg class="art" viewBox="0 0 400 400">${gateV('g',2)}</svg>`;b.el.querySelector('.out').remove();sfx('lit');anim(k[4],[{opacity:0},{opacity:1}],700);
  await Promise.all(k.slice(0,4).map((e,i)=>anim(e,[{transform:'rotate(0deg)'},{transform:`rotate(${i%2?-180:180}deg)`}],3400,'ease-in-out')));await sleep(250);
  f.four=1;S.t.filter(t=>t!==b).forEach(kill);const ts=[['a',0],['g',1],['j',2],['n',3]].map(([c,s])=>{const t=mk('e_'+c,s);t.el.style.opacity=0;return[c,s,t]});
  const bs=b.slot;await Promise.all([anim(b.el,[{opacity:1},{opacity:0}],900),anim(k[4],[{opacity:1},{opacity:0}],500)]);kill(b);g.remove();sfx('chime');
@@ -2603,7 +2605,7 @@ for(let n=0;n<5;n++)V['l_p'+n]={cut:1,name:n?`papier złożony ${n===1?'raz':n+'
 const tween=(ms,f)=>new Promise(r=>{const t0=performance.now(),g=n=>{const u=Math.min(Math.max(n-t0,0)/ms*FAST,1);f(u);u<1?requestAnimationFrame(g):r()};requestAnimationFrame(g)});
 /* składanie i rozkładanie: połowa papieru obraca się wokół zagięcia, potem kartka się przybliża */
 async function lFold(t,to){const n=+t.view.slice(-1),m=+to.slice(-1),b=Math.max(n,m),a=b-1,A=LA[b],sh=i=>lSheet(lCuts(S.f),b,'f'+i,Math.max(S.f.fd||0,a),'',lSec(i?A:0,i?2*A:A)),w=t.el.querySelector('.win'),mix=(p,q,u)=>p+(q-p)*u,ez=u=>u*u*(3-2*u);
- t.el.querySelectorAll('.hots,.b').forEach(e=>e.style.display='none');w.innerHTML=`<svg class="art" viewBox="0 0 400 400"><g>${sh(0)}<g>${sh(1)}</g></g></svg>`;
+ t.el.querySelectorAll('.hots,.b').forEach(e=>e.style.display='none');t.el.classList.remove('sp');w.innerHTML=`<svg class="art" viewBox="0 0 400 400"><g>${sh(0)}<g>${sh(1)}</g></g></svg>`;
  const g=w.querySelector('g'),fl=g.lastElementChild,sd=fl.querySelector('.sd'),view=u=>g.setAttribute('transform',lTr(mix(LR[a],LR[b],u),mix(lAn(a),lAn(b),u),mix(LC[a],LC[b],u))),flap=u=>{const s=Math.cos(Math.PI*u);fl.setAttribute('transform',`rotate(${A}) scale(${s.toFixed(4)},1) rotate(${-A})`);sd.setAttribute('opacity',(.34*(1-Math.abs(s))+(s<0?.1:0)).toFixed(3))};
  sfx('fold');if(m>n){view(0);await tween(460,u=>flap(ez(u)));await tween(300,u=>view(ez(u)))}else{flap(1);view(1);await tween(300,u=>view(1-ez(u)));await tween(460,u=>flap(1-ez(u)))}
  S.f.fd=Math.max(S.f.fd||0,m);t.view=to;paint(t)}

@@ -360,7 +360,7 @@ const fuji=(x,y,s)=>G(`translate(${x},${y}) scale(${s})`,P('M-120,0 C-60,-30 -36
 const bigWave=()=>P('M-10,400 V210 C30,120 120,80 196,112 C240,132 250,170 226,186 C236,164 214,146 188,150 C132,160 128,250 190,300 C250,340 330,320 410,346 V410Z',jI,`stroke="${jK}" stroke-width="3"`)
  +L('M10,380 C10,240 60,150 150,128 M40,390 C40,270 80,180 146,142 M76,396 C70,300 90,220 130,176 M116,398 C106,330 110,280 128,240 M160,398 C146,370 140,340 146,310 M220,398 C200,380 186,360 180,336 M290,398 C262,384 246,370 236,350','#8fb9cf',5)
  +P('M150,96 C190,88 246,112 254,150 L262,146 L258,164 L268,168 L254,178 L258,190 L244,188 L240,200 L230,188 L220,192 L226,180 C238,164 214,140 188,146 L176,138 L166,144 L160,132 L148,134 L146,122 L132,122 L138,110Z',jC,`stroke="${jK}" stroke-width="2"`)+rep(14,i=>C(236+(i*37%60),200+(i*23%46),2+i%3,jC));
-V.j_sea={name:'morze',out:'j_screen',draw:f=>R(0,0,400,400,'url(#jsky)')+ros('j',300,200,150,jV,.3)+cloudJ(210,40,.9,jC,.8)+cloudJ(20,30,.6,jC,.7)+fuji(300,286,.75)+seig(284,116,'#3a6a92','#a8c6c9')+bigWave()};
+V.j_sea={name:'morze',out:'j_screen',draw:f=>R(0,0,400,400,'url(#jsky)')+ros('j',300,200,150,jV,.3)+cloudJ(210,40,.9,jC,.8)+cloudJ(20,30,.6,jC,.7)+fuji(300,286,.75)+seig(284,116,'#3a6a92','#a8c6c9')+(f.fn?'':goldF(352,313,22))+bigWave(),hs:[{r:[304,266,94,94],to:f=>f.fn?'j_sg1':'j_sei1',n:'fale przy brzegu',if:f=>f.crow}]};
 const toriiArt=f=>P('M0,366 Q200,346 400,366 V400 H0Z','#8fa07a',`stroke="${jK}" stroke-width="3"`)+P('M150,400 L172,360 H228 L250,400Z','#d9cfb8',`stroke="${jK}" stroke-width="2"`)+L('M160,384 H240 M166,372 H234',jK,1.6)
  +P('M92,372 L102,110 H128 L122,372Z M308,372 L298,110 H272 L278,372Z',jV,`stroke="${jK}" stroke-width="3.5"`)+P('M94,372 l1.6,-26 h27 l-.6,26Z M306,372 l-1.6,-26 h-27 l.6,26Z',jK)
  +R(76,140,248,22,jV,`stroke="${jK}" stroke-width="3.5"`)+R(188,104,24,40,jK)+R(192,110,16,26,jG)+P('M36,62 Q200,96 364,62 L356,102 Q200,122 44,102Z',jV,`stroke="${jK}" stroke-width="3.5"`)+P('M28,54 Q200,88 372,54 L366,72 Q200,102 34,72Z',jK)
@@ -370,7 +370,7 @@ function lanternBody(){return P('M0,0 H400 V400 H0Z',jC)+ros('j',150,290,170,jV,
 V.j_torii={cut:1,name:'torii',draw:toriiArt,hs:[{r:[166,166,68,84],to:'j_lantern',n:'lampion'},{r:[314,276,76,96],to:'j_sakaki',n:'drzewko sakaki'}]};
 V.j_shore={name:'torii nad morzem',draw:f=>V.j_sea.draw(f)+toriiArt(f),hs:V.j_torii.hs,peel:{top:'j_torii',under:'j_sea',set:'open'}};
 const jout=f=>f.open?'j_torii':'j_shore';
-V.j_lantern={name:'lampion',out:jout,draw:f=>lanternBody()+R(0,0,400,400,'url(#paperglow)')+L('M0,290 Q60,276 130,292 T270,284 T400,296',jK,3)};
+V.j_lantern={name:'lampion',out:jout,left:f=>f.crow&&f.open?'j_lan2':null,right:f=>f.crow&&f.open?'j_lan2':null,draw:f=>lanternBody()+R(0,0,400,400,'url(#paperglow)')+L('M0,290 Q60,276 130,292 T270,284 T400,296',jK,3)};
 function sakTree(f){return P('M130,392 h140 l-14,-46 h-112Z','#8a5a3a',`stroke="${jK}" stroke-width="5"`)+L('M200,350 C190,300 214,240 200,120 M200,290 C150,270 90,250 70,190 M200,280 C250,262 310,250 330,190 M200,190 C170,160 130,150 116,100 M200,180 C230,150 270,150 284,100 M200,130 V50','#6b4527',12)
  +rep(90,i=>{const r=rng(i*11+5);r();const a=r()*6.28,d=96+r()*84;const x=200+Math.cos(a)*d,y=206+Math.sin(a)*d*.95;return y<340?G(`translate(${x},${y}) rotate(${r()*360})`,P('M0,-24 Q15,-6 0,20 Q-15,-6 0,-24Z',['#3f7f5a','#2f6a4c','#6aa676'][i%3],`stroke="${jK}" stroke-width="2"`)+L('M0,-18 V14','#1f4a36',1.5)):''})
  +(f.mirror?mirror(200,230,80):C(200,230,80,'#f1e6cd','opacity=".35"')+C(200,230,80,'none',`stroke="${jK}" stroke-width="5" stroke-dasharray="12 10"`))+L('M200,96 V150',jV,6)+rep(2,i=>P(`M${i?262:122},136 l14,0 l-6,16 l12,0 l-8,18 l10,0 l-16,30 l2,-20 l-10,0 l6,-18 l-10,0Z`,'#fff',`stroke="${jK}" stroke-width="2"`))}
@@ -397,11 +397,11 @@ const rope=(y)=>L(`M60,${y} Q200,${y+46} 340,${y}`,jK,24)+L(`M60,${y} Q200,${y+4
 const amat=()=>C(200,220,150,'url(#glow)')+ros('j',200,212,104,jV,.75,2)+rep(16,i=>G(`rotate(${i*22.5} 200 212)`,P('M196,140 L200,84 L204,140Z',jG)))+P('M150,330 Q160,240 184,220 H216 Q240,240 250,330Z',jC,`stroke="${jK}" stroke-width="3"`)+P('M184,220 L200,262 L216,220 L228,330 H172Z',jV,`stroke="${jK}" stroke-width="2.5"`)+P('M172,250 L128,300 L156,306 L180,276Z M228,250 L272,300 L244,306 L220,276Z',jC,`stroke="${jK}" stroke-width="3"`)+P('M176,204 Q170,166 200,164 Q230,166 224,204 L230,254 L216,226 H184 L170,254Z',jK)+EL(200,197,16,20,'#fff3df')+L('M191,195 h6 M203,195 h6',jK,2)+L('M197,207 h6',jV,3)+rep(5,i=>P(`M${182+i*9},168 l4,${-14-(i==2?8:0)} l4,14Z`,jG,`stroke="${jK}" stroke-width="1.5"`));
 V.j_cave={name:'grota Amaterasu',out:'j_screen',draw:f=>R(0,0,400,400,f.dawn?'url(#jdawn)':'url(#jnight)')+cloudJ(-30,24,.8,'#8fa3b8',.6)+cloudJ(300,30,.8,'#8fa3b8',.6)
  +P('M-10,400 V150 L30,120 L50,70 L110,52 L150,20 L220,30 L270,14 L320,60 L364,84 L380,130 L410,150 V400Z','#5f7a6c',`stroke="${jK}" stroke-width="4"`)+L('M30,120 L60,150 L50,200 M110,52 L120,86 L96,110 M270,14 L262,56 L300,84 M364,84 L340,120 L356,180 M150,20 L160,54 M20,240 L44,270 L36,330 M372,230 L352,270 L366,320','#2e4540',4)
- +P('M92,350 Q80,130 200,112 Q320,130 308,350Z',f.crow?'#ffe08a':'#10151f',`stroke="${jK}" stroke-width="5"`)
- +(f.dawn?amat()+G('translate(362,300)',C(0,0,56,'#8b93a0',`stroke="${jK}" stroke-width="5"`)):K(f.crow?'':'',G(f.crow?'translate(34,0)':'',P('M108,348 Q92,190 150,146 Q200,118 252,148 Q306,200 292,348 Q200,364 108,348Z','#8b93a0',`stroke="${jK}" stroke-width="5"`)+L('M140,190 Q170,160 210,166 M130,260 L160,280 L150,316 M250,190 L236,230 L262,262 M190,300 L230,320','#565e6d',4)+C(180,230,5,'#565e6d'))))
- +(f.crow&&!f.dawn?P('M128,160 L0,130 V280 L122,250Z','#ffe9a6','opacity=".75"')+L('M0,205 L120,205','#fff',6,'opacity=".8"'):'')
+ +P('M92,350 Q80,130 200,112 Q320,130 308,350Z',f.crack?'#ffe08a':'#10151f',`stroke="${jK}" stroke-width="5"`)
+ +(f.dawn?amat()+G('translate(362,300)',C(0,0,56,'#8b93a0',`stroke="${jK}" stroke-width="5"`)):K('',G(f.crack?'translate(34,0)':'',P('M108,348 Q92,190 150,146 Q200,118 252,148 Q306,200 292,348 Q200,364 108,348Z','#8b93a0',`stroke="${jK}" stroke-width="5"`)+L('M140,190 Q170,160 210,166 M130,260 L160,280 L150,316 M250,190 L236,230 L262,262 M190,300 L230,320','#565e6d',4)+C(180,230,5,'#565e6d'))))
+ +(f.crack&&!f.dawn?P('M128,160 L0,130 V280 L122,250Z','#ffe9a6','opacity=".75"')+L('M0,205 L120,205','#fff',6,'opacity=".8"'):'')
  +rope(116)+P('M-10,350 Q200,330 410,350 V400 H-10Z','#8fa07a',`stroke="${jK}" stroke-width="3"`)+P('M150,400 L176,346 H224 L250,400Z','#d9cfb8',`stroke="${jK}" stroke-width="2"`)
- +[24,376].map(x=>L(`M${x},366 V316`,jK,5)+R(x-10,290,20,28,'#e9a94a',`stroke="${jK}" stroke-width="3"`)).join('')+(f.at==='jc'?trav(72,372,1.05,f.lit):'')};
+ +[24,376].map(x=>L(`M${x},366 V316`,jK,5)+R(x-10,290,20,28,'#e9a94a',`stroke="${jK}" stroke-width="3"`)).join('')+(f.crow?[[292,392,.42,'#4a6f96',1],[322,398,.4,'#8a5a3a',0],[352,390,.42,'#3f7f5a',1],[266,400,.36,'#5a5f72',0]].map(([x,y,s,c,k],i)=>kami(x,y,s,c,k,f.dawn&&i%2===0)).join(''):'')+(f.at==='jc'?trav(72,372,1.05,f.lit):'')};
 V.j_screen={name:'parawan',draw:f=>R(0,0,400,400,'#caa468')+rep(10,i=>L(`M0,${i*44} H400`,'#b18a4f',2))+R(0,350,400,50,'#8aa07a')+L('M133,350 L100,400 M266,350 L300,400 M0,352 H400',jK,3)
  +P('M22,26 L200,14 V358 L22,370Z',jK)+P('M378,26 L200,14 V358 L378,370Z','#2a3348')+[['j_sea',30,30],['j_pond',208,30],['j_rooster',30,198],['j_cave',208,198]].map(([v,x,y])=>R(x-4,y-4,170,170,jG)+sub(v,x,y,162,f)).join('')+L('M200,14 V358',jK,4),
  hs:[['j_sea',30,30,'morze'],['j_pond',208,30,'staw'],['j_rooster',30,198,'kogut'],['j_cave',208,198,'grota']].map(([to,x,y,n])=>({r:[x,y,162,162],to,n}))};
@@ -435,7 +435,7 @@ const lg=(id,...st)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${s
 const rg=(id,...st)=>`<radialGradient id="${id}">${st.map(([o,c,a=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
 const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>`
  +lg('gsky',[0,'#6d4a78'],[.45,'#d9785a'],[1,'#f3b56a'])+lg('gdawn',[0,'#f7b24d'],[1,'#fbe0a0'])+lg('gnight',[0,'#141a3a'],[1,'#3d3f7c'])
- +lg('nsky',[0,'#101a38'],[.6,'#2a4a7c'],[1,'#4f7fa0'])+lg('ndawn',[0,'#4a5f9c'],[.5,'#e59a7a'],[1,'#fbd79a'])
+ +lg('fnor',[0,'#1b2452'],[.28,'#5b5290'],[.52,'#e0918c'],[.68,'#fbd096'],[1,'#fbe3b0'])+lg('nsky',[0,'#101a38'],[.6,'#2a4a7c'],[1,'#4f7fa0'])+lg('ndawn',[0,'#4a5f9c'],[.5,'#e59a7a'],[1,'#fbd79a'])
  +lg('anoc',[0,'#140d33'],[.55,'#3b2263'],[1,'#7a3568'])+lg('asky',[0,'#4a2c6c'],[.5,'#b04a6a'],[1,'#f0a050'])+lg('adawn',[0,'#f0a030'],[1,'#fbe3a0'])
  +lg('jsky',[0,'#7fa9b5'],[.5,'#dfe3cd'],[1,'#f3dcb8'])+lg('jnight',[0,'#13233f'],[1,'#3f6288'])+lg('jdawn',[0,'#86b0ba'],[.45,'#f4d9b0'],[1,'#e88a6a'])
  +rg('glow',[0,'#fff2b8',.95],[.4,'#ffcf5a',.5],[1,'#ffb030',0])+rg('moong',[0,'#fff8df',.8],[1,'#fff8df',0])+rg('cave',[0,'#ffb95a'],[.5,'#a85a2c'],[1,'#3a2217'])+rg('well',[0,'#5fc0d0'],[1,'#163b5c'])+rg('mir',[0,'#ffffff'],[1,'#9fc0c8'])+rg('paperglow',[0,'#ffe08a',.35],[1,'#a06a20',.28])
@@ -533,6 +533,30 @@ V.a_sk1={name:'nocne niebo',out:'a_terrace',draw:()=>skyA(0)+DEC.map(([x,y])=>st
 V.a_sk2={name:'dwie gwiazdy',out:'a_sk1',draw:()=>skyA(1),hs:[{r:[133.3,109.3,133.4,133.4],to:'a_sk3',n:'dwie gwiazdy z bliska',sq:1}]};
 V.a_sk3={name:'dwie gwiazdy z bliska',out:'a_sk2',draw:()=>skyA(2)};
 V.a_sk4={name:'ukośna para gwiazd',out:'a_sk1',draw:()=>R(0,0,400,400,'url(#anoc)')+SKW.slice(0,120).map(([x,y,r,c])=>{const u=(x-30)*400/130,v=(y-154)*400/130;return u<-9||v<-9||u>409||v>409?'':star(+u.toFixed(1),+v.toFixed(1),+(r*4.6).toFixed(1),c?'#fff':'#ffd98a')}).join('')+DEC.map(([x,y])=>star8(((x-30)*400/130).toFixed(1),((y-154)*400/130).toFixed(1),21)).join('')};
+/* ---------- Japonia: złota łuska fali, Uzume na obrotowym lampionie ---------- */
+/* widoczna część koła we wzorze seigaiha: rozstaw rzędów 0.6 promienia */
+const scal=(q=1)=>{const[X,Y]=q===1?[.918,-.397]:q>.5?[.565,-.300]:[.26,-.073];return[X,Y]};
+const fanP=(r,q=1)=>{const n=v=>(v*r).toFixed(1),[X,Y]=scal(q);return q===1?`M${n(-X)},${n(Y)} A${n(1)},${n(1)} 0 0 1 ${n(X)},${n(Y)} A${n(1)},${n(1)} 0 0 0 0,${n(.6)} A${n(1)},${n(1)} 0 0 0 ${n(-X)},${n(Y)}Z`:`M${n(-X)},${n(Y)} A${n(q)},${n(q)} 0 0 1 ${n(X)},${n(Y)} A${n(1)},${n(1)} 0 0 0 0,${n(.6)} A${n(1)},${n(1)} 0 0 0 ${n(-X)},${n(Y)}Z`};
+const goldF=(x,y,r,fan)=>G(`translate(${x},${y})`,P(fanP(r),jG,`stroke="${jK}" stroke-width="${Math.max(1.6,r*.05).toFixed(1)}" stroke-linejoin="round"`)+P(fanP(r*.93),'none',`stroke="#fff0c0" stroke-width="${(r*.03).toFixed(1)}"`)+P(fanP(r,.64),jV,`stroke="${jK}" stroke-width="${(r*.035).toFixed(1)}"`)+P(fanP(r,.27),jC,`stroke="${jK}" stroke-width="${(r*.03).toFixed(1)}"`)
+ +(fan?[-46,-30,-15,0,15,30,46].map(a=>L(`M0,${(r*.56).toFixed(1)} L${pm(r*.97,a).map(v=>v.toFixed(1)).join(',')}`,jK,r*.018,'opacity=".7"')).join(''):''));
+const SF=[250,150],SR=[0,50,86,140];
+const wavJ=(r,hole)=>{const[cx,cy]=SF,dy=r*.6;let o=R(0,0,400,400,'#2f5f8a');for(let j=-Math.ceil((cy+r)/dy);j*dy<400-cy+r;j++)for(let i=-Math.ceil((cx+r)/r/2)-1;i<=Math.ceil((400-cx+r)/r/2);i++){const x=cx+i*2*r+(j&1?r:0),y=cy+j*dy;if(x<-r||x>400+r)continue;const w=r*.075;o+=C(+x.toFixed(1),+y.toFixed(1),r,j&1?'#2f5f8a':'#376a96',`stroke="#a8c6c9" stroke-width="${w.toFixed(1)}"`)+C(+x.toFixed(1),+y.toFixed(1),r*.64,'none',`stroke="#a8c6c9" stroke-width="${w.toFixed(1)}"`)+C(+x.toFixed(1),+y.toFixed(1),r*.27,'none',`stroke="#a8c6c9" stroke-width="${w.toFixed(1)}"`)}
+ return o+(hole?G(`translate(${cx},${cy})`,P(fanP(r),'#14263f',`stroke="${jK}" stroke-width="3" stroke-linejoin="round"`)+L(`M${-r*.5},${-r*.25} q${r*.25},${-r*.12} ${r*.5},0 t${r*.5},0 M${-r*.3},${r*.02} q${r*.15},${-r*.08} ${r*.3},0 t${r*.3},0`,'#5e8db3',2.5)):goldF(cx,cy,r))};
+[1,2,3].forEach(k=>{const z=k<3?SR[k+1]/SR[k]:1,w=400/z,hs=k<3?[SF[0]-SF[0]/z,SF[1]-SF[1]/z,w,w]:null,nm=['','fale z bliska','fale bliżej','jedna łuska'][k];
+ V['j_sei'+k]={name:nm,out:k>1?'j_sei'+(k-1):'j_sea',draw:()=>wavJ(SR[k]),peel:{top:'j_fn'+k,under:'j_sg'+k,set:'fn'},hs:hs?[{r:hs,to:'j_sei'+(k+1),n:'złota łuska',sq:1}]:[]};
+ V['j_sg'+k]={name:nm,out:k>1?'j_sg'+(k-1):'j_sea',draw:()=>wavJ(SR[k],1),hs:hs?[{r:hs,to:'j_sg'+(k+1),n:'puste miejsce po łusce',sq:1}]:[]};
+ V['j_fn'+k]={cut:1,name:'złota łuska',draw:()=>goldF(...SF,SR[k])}});
+/* bóstwo na widowni: siedzi, ręce w górze i śmieje się */
+const kami=(x,y,s,c,k,up)=>G(`translate(${x},${y}) scale(${s})`,P('M-34,0 C-38,-34 -24,-56 0,-58 C24,-56 38,-34 34,0Z',c,`stroke="${jK}" stroke-width="3"`)+(up?L('M-22,-40 L-40,-74 M22,-40 L38,-76',c,11)+[-40,38].map((a,i)=>C(a,-78-i*2,6,'#f1e0c4',`stroke="${jK}" stroke-width="2"`)).join(''):P('M-24,-34 Q0,-12 24,-34 L20,-22 Q0,-2 -20,-22Z',jK,'opacity=".35"'))+C(0,-74,19,'#f1e0c4',`stroke="${jK}" stroke-width="3"`)+P('M-20,-76 C-20,-98 20,-98 20,-76 C12,-86 -12,-86 -20,-76Z',jK)+[[-22,1],[22,-1]].map(([a])=>EL(a,-72,6,10,jK)).join('')+C(0,-95,k%2?6:0,jK)+L('M-10,-76 q4,-5 8,0 M3,-76 q4,-5 8,0',jK,2.4)+P('M-8,-68 H9 Q8,-58 0,-58 Q-7,-58 -8,-68Z',jV));
+const uzume=fan=>P('M78,334 L96,284 H206 L224,334Z','#8a5a3a',`stroke="${jK}" stroke-width="4" stroke-linejoin="round"`)+EL(151,284,55,9,'#a8764c',`stroke="${jK}" stroke-width="4"`)+L('M88,308 Q151,322 214,308',jG,6)+rep(5,i=>L(`M${112+i*20},292 L${108+i*22},332`,'#5f3b20',2.4))
+ +L('M108,96 L82,34',jK,5)+[[82,34,-28],[86,46,-74],[90,56,30],[94,66,-64],[98,76,40],[80,38,16]].map(([x,y,a])=>G(`translate(${x},${y}) rotate(${a})`,P('M0,0 Q9,-14 0,-36 Q-9,-14 0,0Z','#3f7f5a',`stroke="${jK}" stroke-width="2"`))).join('')
+ +P('M132,142 C112,150 98,186 104,232 C96,226 84,238 88,252 C100,250 112,246 118,238 L142,170Z',jK)
+ +P('M150,176 C196,176 232,190 252,198 L250,212 C226,216 196,214 160,208Z M212,202 L198,262 C216,262 236,238 246,212Z',jV,`stroke="${jK}" stroke-width="3.5" stroke-linejoin="round"`)+P('M146,178 C122,158 108,130 102,104 L118,94 C128,122 144,146 168,162Z M106,120 L86,166 C104,176 128,164 138,152Z',jV,`stroke="${jK}" stroke-width="3.5" stroke-linejoin="round"`)
+ +P('M122,280 C108,256 118,224 134,206 H172 C194,222 206,256 186,280 C178,270 168,284 158,274 C148,286 136,270 122,280Z',jC,`stroke="${jK}" stroke-width="3.5" stroke-linejoin="round"`)+L('M150,214 C146,236 148,256 156,274 M166,214 C174,234 176,250 178,272',jV,3)+P('M134,208 C128,188 134,170 146,162 H162 C174,170 180,188 174,208Z',jV,`stroke="${jK}" stroke-width="3.5"`)+R(131,196,46,15,jG,`stroke="${jK}" stroke-width="3"`)+P('M144,164 L154,186 L164,164',jC,`stroke="${jK}" stroke-width="2.5"`)
+ +C(153,146,20,'#fff3df',`stroke="${jK}" stroke-width="3"`)+P('M133,150 C126,118 180,116 174,150 C170,134 160,132 153,134 C146,132 138,134 133,150Z',jK)+L('M144,146 q4,-5 8,0 M157,146 q4,-5 8,0',jK,2.4)+C(142,153,3.4,jP)+C(166,153,3.4,jP)+L('M149,156 q5,5 10,0',jV,3)+rep(5,i=>C(139+i*7,127-Math.sin((i+.5)/5*3.14)*5,3.4,i%2?jV:jP,`stroke="${jK}" stroke-width="1.4"`))
+ +C(251,205,7,'#fff3df',`stroke="${jK}" stroke-width="3"`)+C(108,97,7,'#fff3df',`stroke="${jK}" stroke-width="3"`)+(fan?G('translate(0,0)',goldF(...SF,SR[2],1)):G(`translate(${SF})`,P(fanP(SR[2]),'#f1e6cd','opacity=".45"')+P(fanP(SR[2]),'none',`stroke="${jK}" stroke-width="4.5" stroke-dasharray="12 10"`)))+C(251,206,6,'#fff3df',`stroke="${jK}" stroke-width="2.5"`);
+V.j_lan2={name:'druga strona lampionu',out:'j_torii',left:'j_lantern',right:'j_lantern',draw:f=>R(0,0,400,400,jC)+ros('j',200,190,190,jV,.24)+rep(9,i=>L(`M0,${20+i*46} Q200,${30+i*46} 400,${20+i*46}`,'#b9a77f',2.6,'opacity=".7"'))+(f.fan?rep(4,i=>L(`M${318+i*22},${150-i*6} Q${344+i*22},208 ${318+i*22},${262+i*6} M${56-i*20},${200-i*6} Q${36-i*20},240 ${56-i*20},${280+i*6}`,jV,4.5,`opacity="${.75-i*.12}"`)):'')
+ +P('M0,344 Q200,330 400,344 V400 H0Z',jI,`stroke="${jK}" stroke-width="3"`)+K(f.fan?'prance':'',uzume(f.fan))+[[34,398,.86,'#4a6f96',0],[92,404,.74,'#5a5f72',1],[256,404,.76,'#8a5a3a',1],[314,398,.9,'#3f7f5a',0],[372,406,.8,'#4a6f96',1]].map(([x,y,s,c,k],i)=>K(f.fan?(i%2?'bobb':'prance'):'',kami(x,y,s,c,k,f.fan&&i%2===0))).join('')+R(0,0,400,400,'url(#paperglow)')};
 /* ================= MANDALE ================= */
 const rot=(n,fn,o=0)=>rep(n,i=>`<g transform="rotate(${(i*360/n+o).toFixed(2)})">${fn(i)}</g>`);
 const petal=(r0,r1,w)=>{const m=r0+(r1-r0)*.55;return `M0,${-r0} C${-w},${-m} ${-w*.7},${-(r1-(r1-r0)*.12)} 0,${-r1} C${w*.7},${-(r1-(r1-r0)*.12)} ${w},${-m} 0,${-r0}Z`};
@@ -557,6 +581,58 @@ const mThread=(r1,r0)=>{let d='';const n=24;for(let i=0;i<=n;i++){const r=r1+(Ma
 const annulus=(a,b)=>`M${-a},0A${a},${a} 0 1 1 ${a},0A${a},${a} 0 1 1 ${-a},0Z`+(b?`M${-b},0A${b},${b} 0 1 0 ${b},0A${b},${b} 0 1 0 ${-b},0Z`:'');
 const mandala=k=>`<defs>${BANDS.map(([a,b],i)=>`<clipPath id="bn${i}"><path clip-rule="evenodd" d="${annulus(a,b)}"/></clipPath>`).join('')}</defs>${R(-406,-406,812,812,{g:gD,n:nI,a:aM,j:jS}[k])}${halo(k)}`
  +BANDS.map(([a,b],i)=>`<g class="ring" data-i="${i}" tabindex="0" role="button" aria-label="Obróć pierścień ${i+1} z 4, licząc od zewnątrz">${C(0,0,a,'transparent')}<g pointer-events="none" clip-path="url(#bn${i})">${DISC[k]()}${mThread(a,b)}</g><path class="edge" pointer-events="none" d="${annulus(a,b)}" fill="none" stroke="${MC[k][3]}" stroke-width="5"/></g>`).join('')+C(0,0,30,'#ffd15a',`stroke="${MC[k][3]}" stroke-width="5" class="hub"`);
+/* ================= FINAŁ, część pierwsza: w każdym świecie słońce stoi w bramie ================= */
+/* pierścienie pasują jeden w drugi tylko w dobranych przybliżeniach; jedno przybliżenie to 1.8 raza */
+const SQ=1.8,SRAT={g:.72,n:.68,a:.625},SKID={g:'n',n:'a',a:'j'},SUP={n:'g',a:'n',j:'a'},SFLG={n:'gn',a:'na',j:'aj'},SOFF={g:0,n:1,a:-1,j:-2};
+const SBASE=(()=>{const o={};let r=60.5;for(const x of 'gnaj'){o[x]=r*SQ**-SOFF[x];r*=SRAT[x]||1}return o})();
+const sunR=(x,k)=>SBASE[x]*SQ**k;
+/* słońca o promieniu 100; trzy pierwsze są pierścieniami z pustym środkiem */
+const SUN={
+ g:()=>ringN(40,i=>P('M-7.8,-87 Q-6.4,-94 0,-100 Q6.4,-94 7.8,-87Z',[gT,'#e3ab3f',gC,'#e3ab3f'][i%4],`stroke="${gB}" stroke-width="1.5" stroke-linejoin="round"`))+P(annulus(90,72),gB)+ringN(36,()=>P('M-5.4,-87 V-76.6 H4.4 V-84.6 H-1.6 V-80 H1.6','none',`stroke="${gT}" stroke-width="1.9"`))+C(0,0,73.4,'none','stroke="#e3ab3f" stroke-width="2.8"')+C(0,0,89.4,'none',`stroke="${gC}" stroke-width="1.3"`),
+ n:()=>P(annulus(100,68),nN)+C(0,0,98.4,'none',`stroke="${nY}" stroke-width="1.9"`)+ringN(28,i=>rune(i*5+2,0,-91,.5,nY,0,3.6))+C(0,0,76.4,'none',`stroke="${nI}" stroke-width="15"`)+C(0,0,84.4,'none',`stroke="${nY}" stroke-width="1.5"`)+ringN(14,()=>L('M-17.2,-76.4 C-9,-89 9,-64 17.2,-76.4',nT,5)+L('M-17.2,-76.4 C-9,-64 9,-89 17.2,-76.4',nG,3))+C(0,0,69,'none',`stroke="${nY}" stroke-width="2"`),
+ a:()=>P(annulus(100,62.5),aB)+ringN(28,i=>P('M-8.2,-86.4 V-90 H-4.8 V-93.4 H-2 V-97.4 H2 V-93.4 H4.8 V-90 H8.2 V-86.4Z',i%2?aO:aT))+C(0,0,75,'none',`stroke="${aO}" stroke-width="20"`)+ringN(16,i=>jade(0,-75.4,7.9,i%2?aT:aR))+ringN(16,()=>P('M-3,-66.4 L0,-72 L3,-66.4Z',aR),11.25)+C(0,0,64.2,'none',`stroke="${aB}" stroke-width="3.4"`)+C(0,0,64.2,'none',`stroke="${aR}" stroke-width="1.6"`),
+ j:()=>C(0,0,100,jI)+ringN(30,()=>C(0,-91,8.6,jI,`stroke="${jS}" stroke-width="1.5"`)+C(0,-91,4.2,'none',`stroke="${jS}" stroke-width="1.5"`))+C(0,0,82,jC,`stroke="${jK}" stroke-width="2"`)+ringN(16,i=>P('M0,-53 C-13,-62 -12,-79 0,-79 C12,-79 13,-62 0,-53Z',i%2?jV:jP,`stroke="${jK}" stroke-width="1.7"`))+C(0,0,51,jV,`stroke="${jK}" stroke-width="2"`)+ringN(24,i=>P('M-5,-37 Q0,-60 5,-37Z',i%2?jC:jG,`stroke="${jK}" stroke-width="1"`))+C(0,0,36,jG,`stroke="${jK}" stroke-width="2"`)+C(0,0,31,'url(#mir)',`stroke="${jK}" stroke-width="1.6"`)+P('M-19,10 L6,-24 L15,-22 L-14,20Z','#fff','opacity=".55"')};
+/* słońce x o promieniu r razem ze wszystkim, co już w nim siedzi */
+const sunA=(x,r,f)=>G(`scale(${(r/100).toFixed(4)})`,SUN[x]()+(SKID[x]&&f[SFLG[SKID[x]]]?sunA(SKID[x],100*SRAT[x],f):''));
+const cabin=(x,y,s,c)=>G(`translate(${x},${y}) scale(${s})`,R(-22,-26,44,26,c,`stroke="${nN}" stroke-width="3"`)+P('M-30,-24 L0,-50 L30,-24Z','#f4f8fb',`stroke="${nN}" stroke-width="3" stroke-linejoin="round"`)+R(-14,-19,10,10,'#ffd45e',`stroke="${nN}" stroke-width="2"`)+R(5,-19,10,10,'#ffd45e',`stroke="${nN}" stroke-width="2"`)+rep(5,i=>L(`M${-18+i*9},-7 V-1`,nN,1.4)));
+/* ktoś, kto wita słońce */
+const greet=(x,y,s,c,k)=>G(`translate(${x},${y}) scale(${s})`,L('M-6,-26 L-17,-46 M6,-26 L17,-46',c,6)+P('M-9,0 L-8,-24 Q0,-34 8,-24 L9,0Z',c,`stroke="${nN}" stroke-width="2"`)+C(0,-37,7,'#e9c39d',`stroke="${nN}" stroke-width="2"`)+P('M-8,-38 Q0,-54 8,-38Z',k,`stroke="${nN}" stroke-width="2"`));
+const glint2=(c,y0,n,w0,w1)=>rep(n,i=>{const w=w0+(w1-w0)*((i*7%5)/5+i/n*.5),y=y0+i*8;return L(`M${(200-w).toFixed(1)},${y} H${(200+w).toFixed(1)}`,c,3,`opacity="${(.85-i/n*.45).toFixed(2)}"`)});
+const GATE={
+ g:()=>R(0,0,400,400,'url(#gsky)')+rep(24,i=>G(`rotate(${i*15+7.5} 200 200)`,P('M198,200 L183,-130 H217 L202,200Z','#ffe2a0','opacity=".17"')))
+  +P('M0,296 V262 Q34,246 64,266 T130,296Z','#6a4160')+P('M400,296 V254 Q356,242 326,268 T262,296Z','#5c3a58')+R(0,292,400,70,'#4d3352')+rep(4,i=>L(rep(11,j=>`M${j*40-(i%2)*20},${304+i*15} q10,-7 20,0 q10,7 20,0 `),'#8a5a70',2))+glint2('#f7c27a',297,7,10,44)
+  +[[104,60,26,300],[270,60,26,300]].map(a=>column(...a)).join('')+[[20,40,52,324],[328,40,52,324]].map(a=>column(...a)).join('')
+  +R(-4,-4,408,34,gC,`stroke="${gB}" stroke-width="3"`)+meander(0,4,400,20,gB,2.4)+R(-4,30,408,11,gO,`stroke="${gB}" stroke-width="2.4"`)+rep(20,i=>R(4+i*20,32,8,7,gB))
+  +R(-4,356,408,48,'#ead2a2',`stroke="${gB}" stroke-width="3"`)+L('M0,372 H400 M60,356 V372 M140,356 V372 M260,356 V372 M340,356 V372 M20,372 V400 M100,372 V400 M200,372 V400 M300,372 V400 M380,372 V400','#c9a56e',2)+trav(236,364,.92,1),
+ n:()=>R(0,0,400,400,'url(#fnor)')+stars(63,46,'#fff',120)+G('translate(0,-46)',aurora(),'opacity=".55"')+C(200,206,150,'url(#glow)','opacity=".7"')
+  +P('M-10,262 L50,204 L104,232 L150,212 L200,242 L252,214 L300,234 L356,196 L410,240 V270 H-10Z','#a596c4')
+  +P('M-20,276 V96 L38,38 L72,92 L98,74 L138,164 L160,190 L188,276Z','#4a63a0',`stroke="${nN}" stroke-width="3" stroke-linejoin="round"`)+P('M38,38 L72,92 L98,74 L138,164 L160,190 L188,276 H118 L92,176 L62,140Z','#33497d')+P('M38,38 L6,70 L22,90 L36,74 L52,104 L62,84 L72,92Z M98,74 L84,104 L98,98 L106,120 L114,108Z','#f4f8fb')
+  +P('M420,276 V72 L356,24 L322,84 L296,66 L260,160 L238,188 L212,276Z','#425993',`stroke="${nN}" stroke-width="3" stroke-linejoin="round"`)+P('M356,24 L322,84 L296,66 L260,160 L238,188 L212,276 H290 L306,170 L338,132Z','#5a74b0')+P('M356,24 L330,68 L344,80 L356,66 L370,96 L384,74 L396,84 L404,58Z M296,66 L278,112 L290,104 L300,122 L310,98Z','#f4f8fb')
+  +R(0,272,400,80,'#355a92')+rep(4,i=>L(rep(11,j=>`M${j*40-(i%2)*20},${286+i*15} q10,-6 20,0 q10,6 20,0 `),'#7fa3cf',2,'opacity=".8"'))+glint2('#ffe0a0',277,8,6,30)
+  +P('M-10,348 Q70,322 176,344 T410,326 V410 H-10Z','#eef4f8',`stroke="${nN}" stroke-width="3"`)+L('M20,372 q40,-12 90,0 M220,366 q60,-14 120,-4 M90,392 q50,-8 100,0','#b9cbe0',3)
+  +cabin(52,362,1.05,'#b5432f')+cabin(108,372,.86,'#d79a3a')+cabin(346,360,1.1,'#b5432f')+cabin(292,368,.82,'#3f7f8c')+greet(176,374,.8,'#3f7f8c','#b5432f')+greet(204,380,.92,'#b5432f','#f4f8fb')+greet(234,375,.76,'#d79a3a','#24406b'),
+ a:()=>R(0,0,400,400,'url(#asky)')+rep(6,i=>R(0,i*24,400,3,'#fff','opacity=".07"'))+ros('a',200,200,250,aO,.3,2)
+  +P('M-10,330 V222 Q14,196 36,220 Q58,190 82,226 L96,330Z M410,330 V214 Q384,192 364,220 Q342,188 316,228 L304,330Z','#5a3566')
+  +R(0,318,400,90,'#7d9a3c')+rep(5,i=>L(`M0,${334+i*15} H400`,'#5f7d2c',3,'stroke-dasharray="14 9"'))
+  +P('M120,404 L158,352 H242 L280,404Z','#f0e6cc',`stroke="${aB}" stroke-width="3"`)+R(128,124,144,190,'url(#adawn)')+rep(16,i=>G(`rotate(${i*22.5} 200 200)`,P('M198,200 L188,60 H212 L202,200Z','#fff','opacity=".2"')))+R(128,286,144,30,'#8d5a86')
+  +stone(66,124,66,186,51)+stone(268,124,66,186,52)+stone(66,104,268,34,53)+R(52,92,296,18,aR,`stroke="${aB}" stroke-width="3.5"`)+rep(13,i=>jade(68+i*22,101,6.4))
+  +stone(132,42,136,50,54)+R(122,34,156,13,aR,`stroke="${aB}" stroke-width="3"`)+P('M150,34 V22 H164 V12 H236 V22 H250 V34Z','#c4a884',`stroke="${aB}" stroke-width="3" stroke-linejoin="round"`)+rep(3,i=>R(154+i*36,54,20,26,aB,'rx="3"'))
+  +[99,301].map(x=>C(x,168,20,aC,`stroke="${aB}" stroke-width="4"`)+jade(x,168,12)+P(`M${x-22},204 h44 v10 h-10 v10 h-24 v-10 h-10Z`,aT,`stroke="${aB}" stroke-width="3"`)).join('')
+  +R(128,138,8,176,aB)+R(264,138,8,176,aB)+R(128,134,144,8,aB)+R(34,310,332,14,aC,`stroke="${aB}" stroke-width="3"`)+stone(26,324,348,30,55)+R(150,310,100,46,aC,`stroke="${aB}" stroke-width="3"`)+rep(3,i=>L(`M150,${321+i*12} h100`,aB,2.4))
+  +agave(46,384,.9)+agave(352,388,1)+agave(92,398,.62)+agave(312,400,.6),
+ j:()=>R(0,0,400,400,'url(#jdawn)')+ros('j',200,200,230,jV,.26,2)+cloudJ(196,34,1,jC,.85)+cloudJ(-24,20,.8,jC,.75)+cloudJ(150,74,.55,jC,.6)+C(200,200,170,'url(#glow)','opacity=".8"')
+  +fuji(200,296,.4)+seig(292,116,'#3a6a92','#a8c6c9')+glint2('#ffe3a8',299,11,12,54)
+  +P('M-8,344 C-6,262 14,166 38,104 C54,66 88,62 104,96 C124,146 134,250 142,344Z','#4f5f59',`stroke="${jK}" stroke-width="4" stroke-linejoin="round"`)+P('M104,96 C124,146 134,250 142,344 H104 C108,250 104,160 84,104Z','#38453f')+L('M30,170 L52,190 L46,226 M66,120 L60,150 L78,176 M22,256 L44,274 M74,226 L64,262 L82,292','#2b3631',3.4)+rep(6,i=>EL(34+i*10,102+(i%3)*9-i*2,9,4,'#7f9a62'))
+  +P('M262,346 C264,276 274,196 292,146 C304,116 336,110 352,140 C378,196 398,276 404,346Z','#586962',`stroke="${jK}" stroke-width="4" stroke-linejoin="round"`)+P('M292,146 C274,196 264,276 262,346 H296 C292,276 298,206 312,150Z','#3f4d47')+L('M330,166 L322,200 L342,222 M362,250 L346,276 L352,306 M314,246 L324,272','#2b3631',3.4)
+  +L('M42,70 V44 M66,70 V44',jV,5)+L('M34,44 H74',jV,6)+L('M37,54 H71',jV,4)+L('M32,38 Q54,44 76,38',jK,5)
+  +L('M92,96 Q200,130 304,138',jK,15)+L('M92,96 Q200,130 304,138','#e6cf94',10)+rep(15,i=>{const t=(i+.5)/15,x=92+216*t-4*t*t,y=96+68*t-26*t*t;return L(`M${(x-4).toFixed(1)},${(y+5).toFixed(1)} l8,-10`,'#8a6d38',2.2)})
+  +[[84,86,96,118],[298,124,312,156]].map(([a,b,c,d])=>L(`M${a},${b} L${c},${d}`,jK,13)+L(`M${a},${b} L${c},${d}`,'#e6cf94',8)).join('')
+  +[[-6,338,70],[62,346,90],[250,344,80],[328,340,84]].map(([x,y,w])=>P(`M${x},${y} q${w*.12},-16 ${w*.25},-4 q${w*.12},-18 ${w*.27},-2 q${w*.13},-14 ${w*.25},2 q${w*.12},-10 ${w*.23},6 q-${w*.5},14 -${w},-2Z`,'#f4f1e4',`stroke="${jK}" stroke-width="2"`)).join('')};
+const gateV=(x,k,dark)=>G(`translate(200,200) scale(${(SQ**k).toFixed(3)}) translate(-200,-200)`,GATE[x]())+(dark?R(0,0,400,400,'#0a1030','opacity=".7"')+stars(80+k,40,'#fff',190)+C(200,200,sunR(x,k).toFixed(1),'#050816','opacity=".55"')+C(200,200,sunR(x,k).toFixed(1),'none','stroke="#fff" stroke-width="3" stroke-dasharray="7 9" opacity=".5"'):'');
+for(const x of 'gnaj')for(let k=0;k<3;k++){const r=sunR(x,k),w=400/SQ,c=200-w/2,nm={g:'słońce między kolumnami',n:'słońce między górami',a:'słońce w drzwiach świątyni',j:'słońce między skałami'}[x],
+ zo=p=>({out:k?p+x+(k-1):undefined,hs:k<2?[{r:[c,c,w,w],to:p+x+(k+1),n:nm,sq:1}]:[]});
+ V['f_'+x+k]={name:nm,draw:f=>gateV(x,k)+G('translate(200,200)',C(0,0,(r*1.45).toFixed(1),'url(#glow)')+sunA(x,r,f)),...zo('f_')};
+ if(x!=='g'){V['f_'+x+k].peel={top:'fr_'+x+k,under:'fd_'+x+k};V['fd_'+x+k]={name:'świat bez słońca',draw:()=>gateV(x,k,1),...zo('fd_')};V['fr_'+x+k]={cut:1,name:'zdjęte słońce',draw:f=>G('translate(200,200)',sunA(x,r,f))}}}
 /* ================= KODEKS: ch = rozdział, st = zagadka, po której notka się odsłania ================= */
 const NOTES=[
 {ch:0,st:0,v:'g_temple',t:'Grecka świątynia',m:'Świątynia była domem boga, a nie salą dla wiernych. W środku stał posąg bóstwa, natomiast ołtarz i ofiary znajdowały się zwykle na zewnątrz, przed wejściem. Trójkątny szczyt nad kolumnami (tympanon) wypełniano rzeźbionymi scenami z mitów.',g:'Labirynt na ścianie świątyni i palenisko w jej wnętrzu.'},
@@ -583,17 +659,17 @@ const NOTES=[
 {ch:3,st:0,v:'j_shore',t:'Torii',m:'Brama torii oznacza granicę: za nią zaczyna się przestrzeń kami, czyli bóstw sintoizmu. Kami mogą mieszkać w skale, drzewie, wodospadzie czy górze, dlatego torii stoją też w lesie albo w morzu.',x:'Fala w tle nawiązuje do drzeworytu Hokusaia „Wielka fala w Kanagawie” z około 1831 roku.'},
 {ch:3,st:1,v:'j_cave',t:'Dlaczego Amaterasu się ukryła',m:'Bogini słońca miała porywczego brata, boga burzy Susanoo. Zniszczył jej pola ryżowe, zbezcześcił pałac, a na koniec wrzucił przez dach tkalni odartego ze skóry konia. Zginęła wtedy jedna z tkaczek. Amaterasu zamknęła się w Niebiańskiej Grocie Skalnej i na świecie zapadła noc.',s:'„Kojiki” (712), „Nihon shoki” (720)'},
 {ch:3,st:2,v:'j_rooster',t:'Długo śpiewające ptaki',m:'Bogowie zebrali się na naradę i zaczęli od sprowadzenia „długo śpiewających ptaków z wiecznej krainy”, czyli kogutów. Ich pianie miało zapowiadać świt.',g:'Kogut oszukany lampionem, na którym namalowano słońce.',s:'„Kojiki”'},
-{ch:3,st:3,v:'j_pond',t:'Księżyc w wodzie',m:'Odbicia księżyca nie da się wyłowić. W buddyzmie zen to stały obraz: mistrz Dōgen porównywał oświecenie do księżyca, który mieści się cały nawet w kropli rosy, a woda od tego nie pęka. W sintoizmie księżyc ma własne bóstwo, Tsukuyomi, brata Amaterasu.',g:'Wyjęcie księżyca ze stawu i zrobienie z niego lustra.'},
-{ch:3,st:4,v:'j_sakaki',t:'Lustro na drzewie sakaki',m:'Bogowie wyrwali z ziemi drzewo sakaki i zawiesili na nim klejnoty, tkaniny oraz wielkie lustro. Według tradycji to Yata no Kagami, jedno z trzech regaliów cesarskich, obok miecza i klejnotu. Ma być przechowywane w świątyni w Ise i nie pokazuje się go publicznie.',s:'„Kojiki”'},
-{ch:3,st:5,v:'j_cave',f:{at:'jc',crow:1,dawn:1},t:'Taniec, śmiech i powrót światła',m:'Bogini Uzume zatańczyła na odwróconej balii tak nieprzyzwoicie, że osiem milionów bogów ryknęło śmiechem. Zaciekawiona Amaterasu uchyliła głaz i usłyszała, że znaleziono boginię wspanialszą od niej. Pokazano jej lustro. Gdy się wychyliła, siłacz Tajikarao wyciągnął ją na zewnątrz, a Futotama rozpiął za nią linę, żeby nie mogła wrócić.',x:'Taka lina ze słomy ryżowej, shimenawa, do dziś oznacza w Japonii miejsca święte.',g:'Lina wisi nad grotą od początku, a tańca Uzume nie ma.',s:'„Kojiki”'},
+{ch:3,st:5,v:'j_pond',t:'Księżyc w wodzie',m:'Odbicia księżyca nie da się wyłowić. W buddyzmie zen to stały obraz: mistrz Dōgen porównywał oświecenie do księżyca, który mieści się cały nawet w kropli rosy, a woda od tego nie pęka. W sintoizmie księżyc ma własne bóstwo, Tsukuyomi, brata Amaterasu.',g:'Wyjęcie księżyca ze stawu i zrobienie z niego lustra.'},
+{ch:3,st:6,v:'j_sakaki',t:'Lustro na drzewie sakaki',m:'Bogowie wyrwali z ziemi drzewo sakaki i zawiesili na nim klejnoty, tkaniny oraz wielkie lustro. Według tradycji to Yata no Kagami, jedno z trzech regaliów cesarskich, obok miecza i klejnotu. Ma być przechowywane w świątyni w Ise i nie pokazuje się go publicznie.',s:'„Kojiki”'},
+{ch:3,st:7,v:'j_cave',f:{at:'jc',crow:1,crack:1,dawn:1},t:'Taniec, śmiech i powrót światła',m:'Bogini Uzume zatańczyła na odwróconej balii tak nieprzyzwoicie, że osiem milionów bogów ryknęło śmiechem. Zaciekawiona Amaterasu uchyliła głaz i usłyszała, że znaleziono boginię wspanialszą od niej. Pokazano jej lustro. Gdy się wychyliła, siłacz Tajikarao wyciągnął ją na zewnątrz, a Futotama rozpiął za nią linę, żeby nie mogła wrócić.',x:'Taka lina ze słomy ryżowej, shimenawa, do dziś oznacza w Japonii miejsca święte.',g:'Lina wisi nad grotą od początku, a Uzume tańczy na papierowym lampionie.',s:'„Kojiki”'},
 
-{ch:4,st:0,v:'e_g',t:'Dlaczego słońce znika wszędzie',m:'Opowieści o utraconym słońcu powstały w bardzo wielu miejscach. Każdy widział zachody, zimę i zaćmienia, i każdy zależał od światła. Same podobieństwa nie dowodzą jednak, że mity mają wspólne źródło. Częściej podobne doświadczenie prowadzi do podobnych obrazów.',x:'Ciekawsze bywają różnice. U Greków zawinił młodzieniec bez umiaru, na Północy słońce jest zwierzyną, u Azteków trzeba je opłacić ofiarą, a w Japonii obrażoną boginię przywraca wspólny śmiech.',g:'Cztery tarcze, które składają się w jedno słońce, i czerwona nić biegnąca przez wszystkie światy.'}
+{ch:4,st:3,v:'e_g',t:'Dlaczego słońce znika wszędzie',m:'Opowieści o utraconym słońcu powstały w bardzo wielu miejscach. Każdy widział zachody, zimę i zaćmienia, i każdy zależał od światła. Same podobieństwa nie dowodzą jednak, że mity mają wspólne źródło. Częściej podobne doświadczenie prowadzi do podobnych obrazów.',x:'Ciekawsze bywają różnice. U Greków zawinił młodzieniec bez umiaru, na Północy słońce jest zwierzyną, u Azteków trzeba je opłacić ofiarą, a w Japonii obrażoną boginię przywraca wspólny śmiech.',g:'Cztery tarcze, które składają się w jedno słońce, i czerwona nić biegnąca przez wszystkie światy.'}
 ];
 NOTES.push(
 {ch:0,st:6,ros:'g',t:'Meander i rozeta',m:'Łamany, wijący się ornament zawdzięcza nazwę rzece Meander w Azji Mniejszej, znanej z licznych zakoli. Greccy garncarze pokrywali nim naczynia już w okresie geometrycznym, około 900–700 roku p.n.e., zanim zaczęli malować sceny z mitów.',x:'Rozetę, czyli kwiat wpisany w koło, można narysować samym cyrklem: wystarczy przesuwać go po okręgu bez zmiany rozwarcia.'},
 {ch:1,st:8,ros:'n',t:'Plecionka i słoneczna tarcza',m:'Sztuka epoki wikingów lubiła wstęgi i zwierzęta splecione tak ciasno, że trudno znaleźć początek. Późny styl tego rodzaju nosi nazwę od rzeźbionego kościoła w Urnes w Norwegii.',x:'Dużo starszy jest wóz słoneczny z Trundholm w Danii, z epoki brązu (ok. 1400 r. p.n.e.): koń ciągnie okrągłą tarczę, z jednej strony pokrytą złotem i kołami z ornamentów. Powstał ponad dwa tysiące lat przed spisaniem mitów o Sköllu.'},
 {ch:2,st:7,ros:'a',t:'Kamień Słońca',m:'Bazaltowa tarcza Azteków ma około 3,6 metra średnicy i waży ponad 20 ton. Odkopano ją w 1790 roku w centrum miasta Meksyk. Czyta się ją pierścieniami: w środku twarz i znak obecnej epoki, wokół cztery poprzednie Słońca, dalej dwadzieścia znaków dni, a na obrzeżu dwa ogniste węże.',x:'Często nazywa się ją kalendarzem, ale nie służyła do sprawdzania daty. To raczej obraz czasu i władzy słońca.',g:'Układ pierścieni w mandali tego rozdziału jest tylko inspirowany kamieniem, nie jest jego kopią.'},
-{ch:3,st:6,ros:'j',t:'Czym jest mandala',m:'Słowo pochodzi z sanskrytu i znaczy „krąg”. Mandala to obraz uporządkowanego świata, używany w hinduizmie i buddyzmie, między innymi w medytacji i rytuałach. Do Japonii mandale dotarły z buddyzmem ezoterycznym na początku IX wieku, gdy mnich Kūkai wrócił z Chin.',x:'Wzór nakładających się fal na brzegu tarczy to seigaiha, do dziś popularny na japońskich tkaninach i ceramice.',g:'W ścisłym sensie mandalami są tylko obrazy z tradycji hinduskiej i buddyjskiej. Tarcze grecką, nordycką i aztecką nazywam tak umownie, bo też są zbudowane wokół środka.'});
+{ch:3,st:8,ros:'j',t:'Czym jest mandala',m:'Słowo pochodzi z sanskrytu i znaczy „krąg”. Mandala to obraz uporządkowanego świata, używany w hinduizmie i buddyzmie, między innymi w medytacji i rytuałach. Do Japonii mandale dotarły z buddyzmem ezoterycznym na początku IX wieku, gdy mnich Kūkai wrócił z Chin.',x:'Wzór nakładających się fal na brzegu tarczy to seigaiha, do dziś popularny na japońskich tkaninach i ceramice.',g:'W ścisłym sensie mandalami są tylko obrazy z tradycji hinduskiej i buddyjskiej. Tarcze grecką, nordycką i aztecką nazywam tak umownie, bo też są zbudowane wokół środka.'});
 /* notki trybu mandali; numer notki to jej miejsce na liście, więc nowe dopisuję tylko na końcu */
 const fullPic=(k,z=.5)=>()=>`<g transform="translate(200,200) scale(${z})">${FULL[k]()}</g>`;
 const sunPic=()=>R(0,0,400,400,'#2c6b66')+G('translate(200,200)',rot(34,i=>P(petal(112,197,34),i%2?'#f6bd42':'#e5962a','stroke="#7a3f10" stroke-width="2"'))+C(0,0,130,'#2e190c')+Array.from({length:430},(_,i)=>{const a=i*137.508*Math.PI/180,r=6*Math.sqrt(i+.5);return C((r*Math.cos(a)).toFixed(1),(r*Math.sin(a)).toFixed(1),(2.3+i/430*2).toFixed(1),(i%34)%2?'#f0cf8a':'#a5652c')}).join(''));
@@ -623,8 +699,16 @@ NOTES.push(
 NOTES.push(
 {ch:2,st:4,v:'a_alt',f:{jag:1},t:'Cztery Jaguar',m:'Pierwsza z pięciu azteckich epok nazywała się Nahui Ocelotl, „Cztery Jaguar”. Słońcem był wtedy Tezcatlipoca, a na ziemi żyli olbrzymi. Po 676 latach Quetzalcoatl strącił go z nieba, a jaguary pożarły olbrzymów.',x:'Dzień w azteckim kalendarzu miał nazwę złożoną z liczby od 1 do 13 i jednego z dwudziestu znaków. Kropki na czole maski to właśnie liczba cztery.',g:'Maska, której oczami są gwiazdy.',s:'„Legenda o Słońcach”'}
 );
+NOTES.push(
+{ch:3,st:3,v:'j_sei2',f:{},t:'Seigaiha',m:'Koła zachodzące na siebie jak łuski oznaczają morze. Na starych chińskich mapach zaznaczano tak wodę. W Japonii najstarszy ślad tego wzoru jest na ubraniu glinianej figurki dziewczyny, haniwa, odkopanej w prefekturze Gunma.',x:'Później trafił na stroje dworskich tancerzy, na kalenice świątyń, a nawet na piasek w ogrodach, gdzie rysuje się go miotłą.',g:'Złota łuska, która pasuje do dłoni Uzume.'},
+{ch:3,st:4,v:'j_lan2',f:{fan:1},t:'Sōmatō, lampion w ruchu',m:'W epoce Edo letnie wieczory umilano sobie lampionami sōmatō. Pod papierową osłoną kręcił się drugi walec z wyciętymi postaciami, a ich cienie biegły dookoła.',x:'W „Kojiki” Uzume podwiązuje rękawy pnączem i tańczy z liśćmi bambusa sasa w dłoniach. Od jej występu wywodzi się kagurę, rytualny taniec z chramów sintoistycznych.',g:'Uzume na lampionie i wachlarz z łuski fali.',s:'„Kojiki”'},
+{ch:4,st:0,v:'f_g0',f:{},t:'Dokąd patrzy świątynia',m:'Wiele greckich świątyń zwrócono wejściem w stronę wschodu słońca. Na Sycylii dotyczy to 40 z 41 zbadanych budowli.',x:'Nie była to jednak żelazna reguła. Nowsze badania pokazują duże różnice, a świątynie Apollina ustawiano ku wschodowi rzadziej niż świątynie Zeusa czy Hery.',g:'Słońce, które wisi dokładnie między kolumnami.'},
+{ch:4,st:0,v:'f_n0',f:{},t:'Dzień Słońca w Tromsø',m:'W Tromsø na północy Norwegii słońce znika pod koniec listopada i wraca dopiero w połowie stycznia. 21 stycznia mieszkańcy świętują Soldagen, Dzień Słońca. Wypatrują pierwszych promieni i jedzą solboller, czyli słoneczne bułki.',x:'To dzisiejszy zwyczaj, a nie część mitu o Sköllu. Pokazuje jednak, jak łatwo na Północy zatęsknić za słońcem.'},
+{ch:4,st:1,v:'f_a0',f:{},t:'Słońce w drzwiach',m:'W Dzibilchaltún na Jukatanie, na końcu białej drogi Majów, stoi Świątynia Siedmiu Lalek. W dni równonocy wschodzące słońce świeci na wylot przez jej drzwi i co roku przychodzą to zobaczyć tłumy.',x:'Nie ma zgody, czy budowniczowie tego chcieli. Część badaczy uważa, że to przypadek. Nazwa pochodzi od glinianych figurek znalezionych w środku.',g:'Aztecki pierścień w świątyni Majów.'},
+{ch:4,st:2,v:'f_j0',f:{},t:'Skały małżeńskie',m:'W Futami w prefekturze Mie dwie skały w morzu łączy święta lina shimenawa. Większa to mąż, mniejsza to żona. Od maja do lipca słońce wschodzi między nimi, a przy dobrej pogodzie widać za nim górę Fudżi.',x:'Lina niszczeje od fal, więc trzy razy w roku zakłada się nową.'}
+);
 /* ================= SILNIK ================= */
-const $=s=>document.querySelector(s),GAP=12,UN=812,SV=3;
+const $=s=>document.querySelector(s),GAP=12,UN=812,SV=4;
 const FAST=/[?&]szybko/.test(location.search)?20:1;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms/FAST));
 const CH=[];
@@ -645,11 +729,14 @@ const has=v=>S.t.find(t=>t.view===v);
 const svg=(v,t)=>`<svg class="art" viewBox="0 0 400 400" aria-hidden="true">${V[v].draw(S.f,t)}</svg>`;
 const hsSvg=v=>`<svg class="hots" viewBox="0 0 400 400">${hsOf(v).map((h,i)=>`<rect class="hs${h.do||h.act?' tap':''}" data-i="${i}" x="${h.r[0]}" y="${h.r[1]}" width="${h.r[2]}" height="${h.r[3]}" rx="${h.sq?14:Math.min(h.r[2],h.r[3])/2}" tabindex="0" role="button" aria-label="${h.do||h.act?'Zmień':'Przybliż'}: ${h.n}"/>`).join('')}</svg>`;
 function mk(view,slot){const t={id:nid++,view,slot};const e=t.el=document.createElement('div');e.className='tile';e.tabIndex=0;board.insertBefore(e,ov);bind(t);S.t.push(t);paint(t);place(t);return t}
-function paint(t){const v=t.view,d=V[v];t.el.classList.toggle('cut',!!d.cut);t.el.classList.toggle('peel',!!peelOf(v));
+function paint(t){const v=t.view,d=V[v];t.sig=sigOf(v);t.el.classList.toggle('cut',!!d.cut);t.el.classList.toggle('peel',!!peelOf(v));
  t.el.setAttribute('role','group');t.el.setAttribute('aria-label','Kafel: '+d.name+'. Strzałki przesuwają, minus oddala.');
  t.el.innerHTML=`<div class="win">${svg(v,t)}</div>${hsSvg(v)}`+(outOf(v)?`<button class="b out${d.obl?' bl':''}" aria-label="Oddal"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7 10h6"/></svg></button>`:'')
  +(sideOf(v,'left')?'<button class="b lt" aria-label="W lewo"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>':'')+(sideOf(v,'right')?'<button class="b rt" aria-label="W prawo"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>':'')}
 const rr=()=>S.t.forEach(paint);
+/* przyciski i miejsca do stuknięcia zależą od stanu gry: gdy się zmienią, kafel trzeba odświeżyć */
+const sigOf=v=>[hsOf(v).map(h=>h.r+h.n),!!outOf(v),!!sideOf(v,'left'),!!sideOf(v,'right'),!!peelOf(v)].join('|');
+const fresher=()=>S.t.forEach(t=>{if(t.sig!==sigOf(t.view))paint(t)});
 function place(t){const s=t.over??t.slot??t.from??0;t.el.style.left=(s%2)*(400+GAP)/UN*100+'%';t.el.style.top=(s>>1)*(400+GAP)/UN*100+'%'}
 function kill(t){t.el.remove();S.t=S.t.filter(x=>x!==t)}
 const anim=(el,k,ms,e='cubic-bezier(.5,0,.2,1)')=>el.animate(k,{duration:ms/FAST,easing:e,fill:'both'}).finished.catch(()=>{});
@@ -694,7 +781,7 @@ async function settle(){save();if(busy||S.m||S.done)return;hintLvl=0;hintUI();co
  if(L.m&&S.f.fin&&!S.f.end)return finishM(null);unlink();relink();
  for(const r of L.rules){if(r.stack)continue;if(r.check){if(r.check())return fire(r,S.t[0],S.t[1]);continue}
   const a=has(r.a),b=has(r.b);if(a&&b&&(!r.if||r.if(S.f))&&beside(a,b,r.dir))return fire(r,a,b)}
- L.steps.forEach((s,i)=>{if(s.done(S.f))step(i)})}
+ fresher();L.steps.forEach((s,i)=>{if(s.done(S.f))step(i)})}
 const glint=e=>{e.classList.remove('show');void e.offsetWidth;e.classList.add('show');clearTimeout(e.gt);e.gt=setTimeout(()=>e.classList.remove('show'),1700)};
 function bind(t){const e=t.el;let d=null;
  e.addEventListener('pointerdown',ev=>{if(busy||ev.button||d)return;audioOn();const b=ev.target.closest('.b');if(b){return}
@@ -781,7 +868,7 @@ function noise(d,f0,f1,g){if(!ac)return;const b=ac.createBuffer(1,ac.sampleRate*
 const deg=(i,o=1)=>{const c=S?lv():CH[0],s=c.sc;return c.base*o*2**(s[((i%s.length)+s.length)%s.length]/12)};
 function tick(){clearTimeout(mt);if(ac&&!G0.mute&&!document.hidden){const i=Math.random()*8|0;note(deg(i,Math.random()<.3?2:1),0,2.8,.07);if(Math.random()<.35)note(deg(i+2),.22,2.6,.05);if(Math.random()<.25)note(deg(0,.5),0,4.5,.09,'sine')}mt=setTimeout(tick,1100+Math.random()*2200)}
 function sfx(k){if(!ac)return;({in:()=>noise(.45,300,1400,.12),out:()=>noise(.45,1400,300,.12),move:()=>{noise(.16,500,260,.22)},lift:()=>noise(.1,300,700,.12),ring:()=>noise(.4,180,320,.3),tick:()=>note(deg(2,2),0,.3,.12),thud:()=>{noise(.18,160,80,.5)},match:()=>[0,2,4].forEach((d,i)=>note(deg(d,2),i*.09,1.8,.12)),chime:()=>[0,2,4,5].forEach((d,i)=>note(deg(d,2),i*.13,2.2,.13,'sine')),lit:()=>{noise(.9,400,2200,.14);[0,2,4,5,7].forEach((d,i)=>note(deg(d,1),i*.12,3,.12))},
- gallop:()=>{for(let i=0;i<14;i++)setTimeout(()=>noise(.06,240,140,.35),i*190+(i%2)*60)},wind:()=>noise(2.6,240,700,.25),rumble:()=>noise(1.4,120,60,.6),howl:()=>{note(240,0,1.6,.12,'sawtooth',420);note(420,1.2,1.4,.09,'sawtooth',200)},drum:()=>{for(let i=0;i<8;i++)note(i%3?150:98,i*.22,.35,.3,'sine',i%3?90:55)},crow:()=>{[[520,.18,700],[700,.16,760],[760,.5,980],[980,.7,420]].reduce((t,[f,d,to])=>(note(f,t,d,.1,'sawtooth',to),t+d*.8),0)}}[k]||(()=>{}))()}
+ gallop:()=>{for(let i=0;i<14;i++)setTimeout(()=>noise(.06,240,140,.35),i*190+(i%2)*60)},wind:()=>noise(2.6,240,700,.25),rumble:()=>noise(1.4,120,60,.6),howl:()=>{note(240,0,1.6,.12,'sawtooth',420);note(420,1.2,1.4,.09,'sawtooth',200)},drum:()=>{for(let i=0;i<8;i++)note(i%3?150:98,i*.22,.35,.3,'sine',i%3?90:55)},laugh:()=>{for(let i=0;i<6;i++)note(i%2?392:466,i*.085,.09,.1,'triangle',i%2?300:380)},crow:()=>{[[520,.18,700],[700,.16,760],[760,.5,980],[980,.7,420]].reduce((t,[f,d,to])=>(note(f,t,d,.1,'sawtooth',to),t+d*.8),0)}}[k]||(()=>{}))()}
 /* ================= OPOWIEŚĆ ================= */
 /* składnik nici: znak pojawia się na styku kafli i chowa w pniu, gdzie siedzą Norny */
 async function giveN(k,s,x,y,to){const a=G('scale(1.7)',C(0,0,58,'url(#glow)')+med(k,1));sfx('chime');const g=await fly(a,[[s,x,y,.1],[s,x,y+.5,1]],600,{keep:1});await sleep(800);g.remove();sfx('out');await fly(a,[[s,x,y,1],[to,200,200,.1]],900,{fade:.12})}
@@ -845,19 +932,57 @@ CH.push(
  rules:[
  {st:1,stack:1,a:'j_torii',b:'j_cave',if:f=>f.at==='j',run:async(a,b)=>{const s=b.slot;S.f.at='';rr();await walk([[s,56,372,1.05],[s,200,386,1.05],[s,200,356,.85]],2000);S.f.at='jc';rr();await sleep(300)}},
  {st:2,a:'j_rooster',b:'j_lantern',dir:'h',if:f=>!f.crow,run:async(a,b)=>{await sleep(600);S.f.crow=1;sfx('crow');await fade(a);await sleep(900)}},
- {st:4,stack:1,eat:1,a:'j_moon',b:'j_sakaki',if:f=>!f.mirror,run:async(a,b)=>{S.f.mirror=1;await sleep(200);kill(a);await fade(b);sfx('chime')}},
- {st:5,a:'j_sakaki',b:'j_cave',dir:'h',if:f=>f.mirror&&f.crow&&f.at==='jc',run:async(a,b)=>{const g=await trace(a.slot,'M600,205 L200,226',"#fff3b8",16,900);sfx('chime');await anim(a.el,[{filter:'brightness(1)'},{filter:'brightness(1.6)'},{filter:'brightness(1)'}],900);g.remove();S.f.dawn=1;sfx('rumble');await fade(b);await sleep(600);await lit();await endChapter()}}],
+ {st:3,stack:1,eat:1,a:'j_fn2',b:'j_lan2',if:f=>!f.fan,run:async(a,b)=>{await sleep(250);S.f.fan=1;kill(a);await fade(b);sfx('drum');await sleep(1700)}},
+ {st:4,a:'j_lan2',b:'j_cave',dir:'h',if:f=>f.fan&&!f.crack&&f.at==='jc',run:async(a,b)=>{for(let i=0;i<3;i++){sfx('laugh');fly(L('M0,-70 Q34,0 0,70',jV,9)+L('M-18,-46 Q6,0 -18,46',jV,7),[[a.slot,300,200,.7],[a.slot,404,200,1],[b.slot,90,220,.9]],900,{fade:.25,lin:1});await sleep(520)}await sleep(500);S.f.crack=1;sfx('rumble');await fade(b);await sleep(700)}},
+ {st:6,stack:1,eat:1,a:'j_moon',b:'j_sakaki',if:f=>!f.mirror,run:async(a,b)=>{S.f.mirror=1;await sleep(200);kill(a);await fade(b);sfx('chime')}},
+ {st:7,a:'j_sakaki',b:'j_cave',dir:'h',if:f=>f.mirror&&f.crack&&f.at==='jc',run:async(a,b)=>{const g=await trace(a.slot,'M600,205 L200,226',"#fff3b8",16,900);sfx('chime');await anim(a.el,[{filter:'brightness(1)'},{filter:'brightness(1.6)'},{filter:'brightness(1)'}],900);g.remove();S.f.dawn=1;sfx('rumble');await fade(b);await sleep(600);await lit();await endChapter()}}],
  steps:[
  {done:f=>f.open,peel:'j_shore',h:'Brama stoi przed obrazem, a nie w nim. Odsuń ją.'},
  {done:f=>f.at==='jc',stack:['j_torii','j_cave'],h:'Morze to tylko jeden z obrazów na parawanie. Przez bramę można wejść do innego, na przykład do groty.'},
  {done:f=>f.crow,adj:['j_rooster','j_lantern','h'],h:'Kogut śpi, bo nie widzi wschodu słońca. Na lampionie przy bramie namalowano coś podobnego.'},
+ {done:f=>f.fan,plan:()=>{for(const k of [1,3])if(has('j_fn'+k)){const p=toPair('j_fn'+k,'j_sg'+k);return p&&{...p,x:'Ta łuska ma złą wielkość, odłóż ją na miejsce.'}}return has('j_fn2')?toPair('j_fn2','j_lan2'):toPeel('j_sei2')},h:'Bogowie się zebrali, a lampion zaczął się obracać. Na jego drugiej stronie tańczy Uzume, tylko w dłoni czegoś jej brakuje. Podobny kształt ma jedna złota łuska na morzu.'},
+ {done:f=>f.crack,adj:['j_lan2','j_cave','h'],h:'Bogowie na lampionie pękają ze śmiechu. Ten śmiech biegnie w prawo i powinna go usłyszeć nawet Amaterasu.'},
  {done:f=>f.moonTaken,peel:'j_pond',h:'Księżyc w stawie to odbicie. Tutaj da się je wyłowić.'},
  {done:f=>f.mirror,stack:['j_moon','j_sakaki'],h:'Na drzewku obok bramy jest puste, okrągłe miejsce.'},
  {done:f=>f.fin,adj:['j_sakaki','j_cave','h'],h:'Z groty bije smuga światła w lewo. Gdyby Amaterasu zobaczyła w niej własne odbicie...'}]},
-{n:'Cztery słońca',num:'V',e:'g',bg:'#e3ab3f',sc:[0,2,4,7,9,12],base:196,t:[['e_a',0],['e_g',1],['e_j',2],['e_n',3]],f:{},card:()=>storyCard(4),
- rules:[{st:0,check:()=>finaleOK(),run:async()=>finale()}],
- steps:[{done:f=>f.end,plan:()=>sunPlan(),h:'Każda tarcza ma cztery ćwiartki, plansza też. Czerwona nić musi przejść przez wszystkie światy bez przerwy.'}]}
+{n:'Cztery słońca',num:'V',e:'g',bg:'#e3ab3f',sc:[0,2,4,7,9,12],base:196,t:[['f_g0',0],['f_n0',1],['f_a0',2],['f_j0',3]],f:{},card:()=>storyCard(4),
+ rules:[...sunRules(),{st:3,check:()=>finaleOK(),run:async()=>finale()}],
+ steps:[
+ {done:f=>f.gn,plan:()=>nestPlan('n'),h:'Każdy świat ma swoją bramę i swoje słońce, ale trzy z nich są puste w środku. Greckie jest największe. To z Północy może w nim zamieszkać, jeśli będzie dokładnie tak duże jak otwór.'},
+ {done:f=>f.na,plan:()=>nestPlan('a'),h:'Słońce Północy też czeka, aż ktoś wypełni jego środek. Azteckie świeci w drzwiach świątyni. Zmieniaj powiększenie obu, aż będą pasować.'},
+ {done:f=>f.aj,plan:()=>nestPlan('j'),h:'Został ostatni pusty środek, w sam raz na lustro. Wisi między dwiema skałami na morzu.'},
+ {done:f=>f.end,plan:()=>sunPlan(),h:'Każda tarcza ma cztery ćwiartki, plansza też. Czerwona nić musi przejść przez wszystkie światy bez przerwy.'}]}
 );
+/* finał, część pierwsza: słońce y wchodzi w otwór słońca x, gdy oba są w pasujących powiększeniach.
+   Kolejność jest dowolna, więc y może trafić także do złożenia, w którym x już siedzi. */
+const topOf=x=>{while(x!=='g'&&S.f[SFLG[x]])x=SUP[x];return x},kOf=t=>+t.view.at(-1);
+function sunRules(){const o=[];for(const y of 'naj')for(let x=SUP[y];;x=SUP[x]){const ok=f=>!f[SFLG[y]]&&topOf(SUP[y])===x;
+ for(let i=0;i<3;i++){const j=i-SOFF[y]+SOFF[x];if(j<0||j>2)continue;const y1='fr_'+y+i,x1='fr_'+x+j;
+  o.push({stack:1,eat:1,mute:1,a:y1,b:v=>v===x1||v==='f_'+x+j,if:ok,run:(a,b)=>nest(a,b,y)});
+  if(x!=='g')o.push({stack:1,eat:1,mute:1,a:x1,b:v=>v===y1||v==='f_'+y+i,if:ok,run:(a,b)=>nest(a,b,y,1)})}
+ if(x==='g')break}return o}
+async function nest(a,b,y,over){const f=S.f,s=b.slot,r=sunR(over?a.view[3]:/^fr/.test(b.view)?b.view[3]:b.view[2],kOf(over?a:b));sfx('match');f[SFLG[y]]=1;
+ const dark=S.t.filter(t=>t.view.slice(0,4)==='fd_'+y);
+ if(over){dark.push(b);a.slot=s;await fade(a)}else{kill(a);await fade(b)}
+ fly(C(0,0,r.toFixed(1),'none','stroke="#fff3b0" stroke-width="9"'),[[s,200,200,.55],[s,200,200,1.12]],900,{fade:.6});sfx('chime');
+ await Promise.all(dark.map(t=>anim(t.el,[{opacity:1,scale:1},{opacity:0,scale:.82}],750)));dark.forEach(kill);
+ if(f.gn&&f.na&&f.aj)await suns(S.t.find(t=>t.view.slice(0,3)==='f_g'))}
+/* wszystkie cztery razem: obracają się i rozlatują na cztery pola jako całe tarcze */
+async function suns(b){const f=S.f;await sleep(400);while(kOf(b)<2){await go(b,'f_g'+(kOf(b)+1),'in',hsOf(b.view)[0].r);busy=true;await sleep(150)}
+ const g=nsG(),[x,y]=bp(b.slot,200,200),rs=[...'gnaj'].map((c,i,a)=>a.slice(0,i).reduce((r,q)=>r*SRAT[q],sunR('g',2)));g.setAttribute('transform',`translate(${x},${y})`);
+ g.innerHTML=[...'gnaj'].map((c,i)=>`<g>${G(`scale(${(rs[i]/100).toFixed(4)})`,SUN[c]())}</g>`).join('')+`<g>${flame(0,14,1.1)}</g>`;const k=[...g.children];b.el.querySelector('.art').innerHTML=gateV('g',2);b.el.querySelector('.out').remove();sfx('lit');anim(k[4],[{opacity:0},{opacity:1}],700);
+ await Promise.all(k.slice(0,4).map((e,i)=>anim(e,[{transform:'rotate(0deg)'},{transform:`rotate(${i%2?-180:180}deg)`}],3400,'ease-in-out')));await sleep(250);
+ f.four=1;S.t.filter(t=>t!==b).forEach(kill);const ts=[['a',0],['g',1],['j',2],['n',3]].map(([c,s])=>{const t=mk('e_'+c,s);t.el.style.opacity=0;return[c,s,t]});
+ const bs=b.slot;await Promise.all([anim(b.el,[{opacity:1},{opacity:0}],900),anim(k[4],[{opacity:1},{opacity:0}],500)]);kill(b);g.remove();sfx('chime');
+ const fl=await Promise.all(ts.map(([c,s])=>fly(SUN[c](),[[bs,200,200,rs['gnaj'.indexOf(c)]/100],[s,200,200,1.656,c==='g'||c==='j'?90:-90]],1300,{keep:1})));
+ await Promise.all(ts.map(([,,t])=>anim(t.el,[{opacity:0},{opacity:1}],800)));fl.forEach(e=>e.remove());ts.forEach(([,,t])=>{t.el.style.opacity='';t.el.getAnimations().forEach(a=>a.cancel())})}
+function nestPlan(y){const x=topOf(SUP[y]),d=SOFF[y]-SOFF[x],find=c=>S.t.find(t=>t.view.slice(0,-1)==='f_'+c||t.view.slice(0,-1)==='fr_'+c),A=find(y),B=find(x);if(!A||!B)return null;
+ const ring=t=>t.view[1]==='r',ka=kOf(A),kb=kOf(B),put=(slot,peel)=>({t:A,slot,peel}),back=(t,c)=>{const p=toPair(t.view,'fd_'+c+kOf(t));return p&&{...p,x:'To słońce ma złą wielkość. Odłóż je na miejsce.'}};
+ if(ring(A)&&ring(B))return ka-kb===d?put(B.slot):back(A,y);
+ if(ring(A)){const k=ka-d;return k<0||k>2?back(A,y):nav(B,'f_'+x+k)||put(B.slot)}
+ if(ring(B)){const k=kb+d;return k<0||k>2?back(B,x):nav(A,'f_'+y+k)||put(B.slot,1)}
+ const k=[0,1,2].filter(k=>k-d>=0&&k-d<=2).sort((p,q)=>Math.abs(p-ka)+Math.abs(p-d-kb)-Math.abs(q-ka)-Math.abs(q-d-kb))[0];
+ return nav(A,'f_'+y+k)||nav(B,'f_'+x+(k-d))||put(B.slot,1)}
 const CW=[0,1,3,2],ORD='gnaj';
 function finaleOK(){return !S.f.end&&S.t.length===4&&S.t.every(t=>t.view[0]==='e'&&t.view[3]===String(t.slot))&&(()=>{const o=CW.map(s=>ORD.indexOf(at(s).view[2]));return o.every((c,i)=>o[(i+1)%4]===(c+1)%4)})()}
 function sunPlan(){let best=null;for(let r=0;r<4;r++){const m={};CW.forEach((sl,i)=>m[ORD[(i+r)%4]]=sl);const c=S.t.filter(t=>m[t.view[2]]!==t.slot).length;if(!best||c<best.c)best={c,m}}
@@ -878,7 +1003,7 @@ async function bloom(){busy=true;const ch=S.ch,e=$('#mand');hintUI();await sleep
  sfx('lit');step(lv().steps.length);await sleep(3100);S.done=1;G0.open=Math.max(G0.open,ch+2);store.set('ogolne',G0);store.set('gra',{...fresh(ch+1),ver:SV,st:[]});await start(ch+1)}
 const ringSun=()=>rot(24,i=>P(petal(330,i%2?440:480,40),['#e3ab3f','#c8352b','#f5e6c4'][i%3],`stroke="${INK}" stroke-width="4"`));
 async function finale(){const g=nsG();sfx('chime');await sleep(700);g.innerHTML=`<g transform="translate(406,406)"><g class="sunS"><circle r="620" fill="url(#glow)"/>${ringSun()}<g class="spinslow">${quad()}</g></g></g>`;const s=g.querySelector('.sunS');await anim(s,[{opacity:0},{opacity:1}],1200);sfx('lit');S.f.end=1;
- S.t.forEach(t=>{t.view='z_'+t.view[2];paint(t)});await anim(s,[{scale:1},{scale:1.06},{scale:.5}],2600);sfx('chime');step(0);save();showEnd()}
+ S.t.forEach(t=>{t.view='z_'+t.view[2];paint(t)});await anim(s,[{scale:1},{scale:1.06},{scale:.5}],2600);sfx('chime');step(3);save();showEnd()}
 function showEnd(){busy=true;rr();if(!ov.querySelector('.sunS'))ov.innerHTML=`<g transform="translate(406,406)"><g class="sunS" style="scale:.5"><circle r="620" fill="url(#glow)"/>${ringSun()}<g class="spinslow">${quad()}</g></g></g>`;endBox('Słońce wróciło','')}
 const endBox=(h,p)=>{const e=$('#fin');e.querySelector('h2').textContent=h;e.querySelector('p').textContent=p;e.hidden=false};
 /* ================= MANDALE: wspólne ================= */

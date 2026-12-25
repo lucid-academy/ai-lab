@@ -48,6 +48,7 @@ button{font-size:18px;color:inherit;background:none;border:0;cursor:pointer;padd
 #toast{position:fixed;right:16px;bottom:16px;max-width:min(320px,calc(100vw - 32px));background:#2a211b;color:#f7eed8;border-radius:12px;padding:12px 18px;text-align:left;font-size:19px;line-height:1.25;z-index:30;opacity:0;pointer-events:none;transform:translateY(12px);transition:.35s}body.m #toast{background:#f1e8d6;color:#1c1a2e}body.m #toast small{color:#6d4a1a}
 #toast.on{opacity:1;pointer-events:auto;transform:none}#toast small{display:block;font:14px Georgia,serif;color:#e2c98f;margin-bottom:2px}
 #card{position:fixed;inset:0;z-index:40;display:grid;place-items:center;text-align:center;color:#fff6df;overflow:hidden}#card p{margin:20px 0 0;font-size:18px}#card h2{margin:0;font-size:46px;line-height:1.15}
+#pro{position:fixed;inset:0;z-index:39;background:#120e24;display:grid;place-items:center;overflow:hidden}#pro>svg{width:min(100vw,100dvh);height:min(100vw,100dvh);display:block;overflow:visible}#pro .sec{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));background:#120e24cc;color:#fff6df;border-color:#fff6df99;font-size:19px;padding:9px 20px}
 #card .big{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;translate:-50% -50%;opacity:.3;pointer-events:none}#card>div{position:relative}
 #menu{height:100dvh;overflow:auto;display:grid;place-items:center;padding:28px 20px}
 #menu>div{width:min(940px,100%);text-align:center}
@@ -705,7 +706,7 @@ NOTES.push(
 {ch:4,st:0,v:'f_g0',f:{},t:'Dokąd patrzy świątynia',m:'Wiele greckich świątyń zwrócono wejściem w stronę wschodu słońca. Na Sycylii dotyczy to 40 z 41 zbadanych budowli.',x:'Nie była to jednak żelazna reguła. Nowsze badania pokazują duże różnice, a świątynie Apollina ustawiano ku wschodowi rzadziej niż świątynie Zeusa czy Hery.',g:'Słońce, które wisi dokładnie między kolumnami.'},
 {ch:4,st:0,v:'f_n0',f:{},t:'Dzień Słońca w Tromsø',m:'W Tromsø na północy Norwegii słońce znika pod koniec listopada i wraca dopiero w połowie stycznia. 21 stycznia mieszkańcy świętują Soldagen, Dzień Słońca. Wypatrują pierwszych promieni i jedzą solboller, czyli słoneczne bułki.',x:'To dzisiejszy zwyczaj, a nie część mitu o Sköllu. Pokazuje jednak, jak łatwo na Północy zatęsknić za słońcem.'},
 {ch:4,st:1,v:'f_a0',f:{},t:'Słońce w drzwiach',m:'W Dzibilchaltún na Jukatanie, na końcu białej drogi Majów, stoi Świątynia Siedmiu Lalek. W dni równonocy wschodzące słońce świeci na wylot przez jej drzwi i co roku przychodzą to zobaczyć tłumy.',x:'Nie ma zgody, czy budowniczowie tego chcieli. Część badaczy uważa, że to przypadek. Nazwa pochodzi od glinianych figurek znalezionych w środku.',g:'Aztecki pierścień w świątyni Majów.'},
-{ch:4,st:2,v:'f_j0',f:{},t:'Skały małżeńskie',m:'W Futami w prefekturze Mie dwie skały w morzu łączy święta lina shimenawa. Większa to mąż, mniejsza to żona. Od maja do lipca słońce wschodzi między nimi, a przy dobrej pogodzie widać za nim górę Fudżi.',x:'Lina niszczeje od fal, więc trzy razy w roku zakłada się nową.'}
+{ch:4,st:2,v:'f_j0',f:{},t:'Skały małżeńskie',m:'W Futami w prefekturze Mie dwie skały w morzu łączy święta lina shimenawa. Większa to mąż, mniejsza to żona. Od maja do lipca słońce wschodzi między nimi, a przy dobrej pogodzie widać za nim górę Fudżi.',x:'Linę wymienia się trzy razy w roku, podczas osobnej uroczystości.'}
 );
 /* ================= SILNIK ================= */
 const $=s=>document.querySelector(s),GAP=12,UN=812,SV=4;
@@ -1006,6 +1007,23 @@ async function finale(){const g=nsG();sfx('chime');await sleep(700);g.innerHTML=
  S.t.forEach(t=>{t.view='z_'+t.view[2];paint(t)});await anim(s,[{scale:1},{scale:1.06},{scale:.5}],2600);sfx('chime');step(3);save();showEnd()}
 function showEnd(){busy=true;rr();if(!ov.querySelector('.sunS'))ov.innerHTML=`<g transform="translate(406,406)"><g class="sunS" style="scale:.5"><circle r="620" fill="url(#glow)"/>${ringSun()}<g class="spinslow">${quad()}</g></g></g>`;endBox('Słońce wróciło','')}
 const endBox=(h,p)=>{const e=$('#fin');e.querySelector('h2').textContent=h;e.querySelector('p').textContent=p;e.hidden=false};
+/* ================= WSTĘP BEZ SŁÓW: jedno słońce rozpada się na cztery, a światy po kolei gasną ================= */
+async function prolog(){if(FAST>1&&!/wstep/.test(location.search)||matchMedia('(prefers-reduced-motion:reduce)').matches)return null;
+ const Q={g:[0,0],n:[412,0],a:[0,412],j:[412,412]},O=[...'gnaj'],R0=O.map((c,i)=>O.slice(0,i).reduce((r,q)=>r*SRAT[q],330)),e=document.createElement('div');e.id='pro';
+ e.innerHTML=`<svg viewBox="0 0 812 812" aria-hidden="true">${O.map(c=>`<g class="pg" opacity="0"><svg x="${Q[c][0]}" y="${Q[c][1]}" width="400" height="400" viewBox="0 0 400 400">${GATE[c]()}<g class="pd" opacity="0">${R(0,0,400,400,'#0a1030','opacity=".8"')}${stars(90+Q[c][0]+Q[c][1],46,'#fff',220)}${c==='g'?trav(236,364,.92)+`<g class="pl">${C(260,341,74,'url(#glow)')+trav(236,364,.92,1)}</g>`:''}</g></svg></g>`).join('')}<circle class="pw" cx="406" cy="406" r="620" fill="url(#glow)"/>${O.map(c=>`<g class="ps"><g>${SUN[c]()}</g></g>`).join('')}</svg><button class="sec">Pomiń</button>`;
+ document.body.append(e);const q=s=>[...e.querySelectorAll(s)],gs=q('.pg'),ds=q('.pd'),ps=q('.ps'),w=q('.pw')[0],root=e.firstChild,T=(x,y,r,k=1)=>`translate(${x}px,${y}px) scale(${(r/100*k).toFixed(4)})`;let off=0;
+ ps.forEach((p,i)=>{p.style.transform=T(406,406,R0[i])});
+ const run=async()=>{const st=[
+  async()=>{sfx('lit');ps.forEach((p,i)=>anim(p.firstChild,[{transform:'rotate(0deg)'},{transform:`rotate(${i%2?-150:150}deg)`}],3300,'cubic-bezier(.3,0,.3,1)'));await anim(e,[{opacity:0},{opacity:1}],700);await sleep(2300)},
+  async()=>{sfx('rumble');await Promise.all([0,1,2,3].map(j=>anim(ps[j],[0,1,2,3,4,5].map(n=>({transform:T(406+(n%2?5:-5)*(n%5?1:0),406+(n%3-1)*3*(n%5?1:0),R0[j])})),520,'linear')))},
+  async()=>{sfx('wind');anim(w,[{opacity:1},{opacity:0}],900);gs.forEach((g,i)=>anim(g,[{opacity:0},{opacity:1}],1200));await Promise.all(ps.map((p,i)=>anim(p,[{transform:T(406,406,R0[i])},{transform:T(Q[O[i]][0]+200,Q[O[i]][1]+200,sunR(O[i],0))}],1500)));await sleep(900)},
+  ...[3,2,1,0].map((i,k)=>async()=>{note(deg(5-k*2,.5),0,1.8,.2,'sine');const[x,y]=Q[O[i]],r=sunR(O[i],0);anim(ds[i],[{opacity:0},{opacity:1}],800);await anim(ps[i],[{transform:T(x+200,y+200,r),opacity:1},{transform:T(x+200,y+200,r,1.12),opacity:1,offset:.25},{transform:T(x+200,y+200,r,.2),opacity:0}],850);await sleep(120)}),
+  async()=>{await sleep(450);sfx('in');root.style.transformOrigin='0 0';await anim(root,[{transform:'none'},{transform:'scale(2.03)'}],1200);await sleep(500)},
+  async()=>{sfx('out');await anim(q('.pl')[0],[1,.35,.85,.2,.5,0].map(opacity=>({opacity})),1000,'linear');await sleep(600)}];
+  for(const f of st){if(off)return;await f()}};
+ const stop=new Promise(r=>{const k=ev=>{if(ev.type==='keydown'&&ev.key==='Tab')return;removeEventListener('keydown',k);off=1;r()};e.onclick=k;addEventListener('keydown',k);e.end=()=>removeEventListener('keydown',k)});
+ e.querySelector('button').focus({preventScroll:true});await Promise.race([run(),stop]);e.end();return e}
+async function begin(){busy=true;const e=await prolog();start(0);if(e)setTimeout(()=>e.remove(),800)}
 /* ================= MANDALE: wspólne ================= */
 const pm=(r,a)=>[r*Math.sin(a*Math.PI/180),-r*Math.cos(a*Math.PI/180)];
 const on=(n,r,fn,o=0)=>rot(n,i=>`<g transform="translate(0,${-r})">${fn(i)}</g>`,o);
@@ -1529,7 +1547,7 @@ const mandArt=()=>{const M=MM(),n=M.length,all=G0.md.length>=n;return M.map((i,k
 const snd=()=>{const s=$('#sSnd'),h=$('#sHint');s.checked=!G0.mute;h.checked=!!G0.hints;document.body.classList.toggle('nohint',!G0.hints);$('#bHint').hidden=!G0.hints};
 function boot(){document.body.insertAdjacentHTML('afterbegin',DEFS);
 G0={...G0,...(store.get('ogolne')||{})};
-$('#go').onclick=()=>{audioOn();let g=saved('gra');if(g&&g.f.end)g=null;start(g?g.ch:0,g)};
+$('#go').onclick=()=>{audioOn();let g=saved('gra');if(g&&g.f.end)g=null;g?start(g.ch,g):begin()};
 $('#goM').onclick=()=>{audioOn();const g=saved('mandala'),M=MM();g&&!g.f.end?start(g.ch,g):start(M[0])};
 $('#chaps').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){audioOn();const g=saved('gra'),i=+b.dataset.i;start(i,g&&g.ch===i&&!g.f.end?g:null)}};
 $('#mands').onclick=e=>{const b=e.target.closest('[data-i]');if(b&&!b.hasAttribute('disabled')){audioOn();const g=saved('mandala'),i=+b.dataset.i;start(i,g&&g.ch===i&&!g.f.end?g:null)}};

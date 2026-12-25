@@ -1062,7 +1062,9 @@ async function pan(t,d){const to=sideOf(t.view,d<0?'left':'right');if(busy||!to)
 
 /* ---------- przesuwanie, zdejmowanie warstw, nakładanie ---------- */
 /* linie i światło między kaflami (.kl) znikają na czas ruchu i wracają, gdy kafle leżą */
-const unlink=()=>ov.querySelectorAll('.kl').forEach(e=>e.remove()),relink=()=>{if(S&&!S.m&&!S.done&&lv().settled){lv().settled();/* łączniki czekają, aż przesuwany kafel dojedzie na miejsce */if(S.t.some(t=>t.el.getAnimations().some(a=>/^(left|top)$/.test(a.transitionProperty)&&a.playState!=='finished')))ov.querySelectorAll('.kl').forEach(e=>e.classList.add('po'))}};
+const unlink=()=>ov.querySelectorAll('.kl').forEach(e=>e.remove()),relink=()=>{if(S&&!S.m&&!S.done&&lv().settled){lv().settled();/* łączniki czekają, aż przesuwany kafel dojedzie na miejsce */if(jada().length)ov.querySelectorAll('.kl').forEach(e=>e.classList.add('po'))}};
+/* kafle, które jeszcze suną na swoje pole; osiad czeka, aż staną */
+const jada=()=>S.t.flatMap(t=>t.el.getAnimations()).filter(a=>/^(left|top)$/.test(a.transitionProperty)&&a.playState!=='finished'),osiad=()=>{const j=jada();return j.length?Promise.race([Promise.all(j.map(a=>a.finished.catch(()=>{}))),sleep(420)]):null};
 function beginPeel(t){const p=peelOf(t.view);if(!p)return null;if(p.set)S.f[p.set]=1;const was=t.view;t.view=p.under;const n=mk(p.top,null);n.from=t.slot;n.src=t;n.was=was;n.set=p.set;place(n);paint(t);return n}
 function cancelPeel(n){if(n.set)delete S.f[n.set];n.src.view=n.was;const s=n.src;kill(n);paint(s)}
 /* co powstaje z położenia t na o: każdą zdjętą warstwę da się odłożyć, a niektóre elementy połączyć */
@@ -1080,8 +1082,8 @@ async function moveTile(t,s){if(busy)return;unlink();if(peelOf(t.view)){const n=
 /* krótkie drgnienie kafla: po nim nic nie może zostać, bo zatrzymana animacja nie pozwoliłaby go już przeciągnąć */
 const puls=(e,k,ms)=>e.animate(k,{duration:ms/FAST,easing:'ease-in-out'}).finished.catch(()=>{});
 const shake=t=>puls(t.el,[{translate:'0'},{translate:'-6px'},{translate:'6px'},{translate:'0'}],260);
-async function fire(r,a,b){busy=true;clearMarks();if(r.stack){a.over=b.slot;a.el.classList.add('top');place(a);sfx('move');await sleep(420)}else if(r.dir)seam(a.slot,b.slot);
- if(!r.mute)sfx('match');const q=S;await r.run(a,b);if(S!==q||S.done||S.m)return;
+async function fire(r,a,b){const q=S;busy=true;clearMarks();if(r.stack){a.over=b.slot;a.el.classList.add('top');place(a);sfx('move');await sleep(420)}else{await osiad();if(S!==q)return;if(r.dir)seam(a.slot,b.slot)}
+ if(!r.mute)sfx('match');await r.run(a,b);if(S!==q||S.done||S.m)return;
  if(r.stack&&S.t.includes(a)){a.over=undefined;place(a);await sleep(350);a.el.classList.remove('top')}
  busy=false;step(r.st);await settle()}
 function step(i){if(i==null||S.st.includes(i))return;S.st.push(i);unlock(S.ch,i);save()}
@@ -2419,7 +2421,7 @@ async function hOpen(a,b){const f=S.f,k=f.q,g=nsG(),[x,y]=bp(b.slot,200,200),d=h
  f.q=k+1;if(k===2){paint(b);const[u,w]=[b.slot,b.slot>1?-60:340];sfx('chime');fly(hBrd().replace(/<circle.*?<g class="bobb">/s,'<g>'),[[u,200,200,1],[u,240,120,1.5],[b.slot%2?0:1,b.slot%2?120:280,b.slot>1?-300:40,1.9],[b.slot%2?0:1,b.slot%2?-80:480,b.slot>1?-460:-120,2.2]],2600);return sleep(900)}
  const o=document.createElement('div');o.className='win';o.innerHTML=svg(b.view,b);b.view='h_b'+(k+2);paint(b);b.el.querySelector('.win').after(o);o.style.zIndex=2;const e=o.querySelector('.art');o.style.overflow='visible';const s=[...e.children].at(-1);e.style.overflow='visible';e.innerHTML='';e.append(s);sfx('ring');await anim(o,[{transform:'none',opacity:1},{transform:'rotate(120deg)',opacity:1,offset:.58},{transform:'rotate(150deg) scale(1.12)',opacity:1,offset:.76},{transform:'rotate(170deg) scale(1.7)',opacity:0}],2300,'ease-in-out');o.remove()}
 /* finał: ziarna wysypują się na całą planszę i przechodzą przez kolejne wzory */
-async function hShow(){const p=has('h_pl'),[cx,cy]=p?bp(p.slot,200,200):[406,406],c=document.createElement('canvas');c.id='sand';c.width=c.height=1000;board.append(c);const g=c.getContext('2d'),M=6000,X=new Float32Array(M),Y=new Float32Array(M),pal=['#f8dc8c','#ee9a4a','#e5715f','#e79ab0','#9ad8d2','#57b5b8','#f0d79a'],Q=[[6,14],[3,9],[5,15],[7,16]],T=8200;if(!hX)hInit(S.f.p);for(let i=0;i<M;i++){X[i]=hX[i%HN]/HR+(Math.random()-.5)*.03;Y[i]=hY[i%HN]/HR+(Math.random()-.5)*.03}let k=0,ki=0;
+async function hShow(){const p=has('h_pl'),[cx,cy]=p?bp(p.slot,200,200):[406,406],c=document.createElement('canvas');c.id='sand';c.width=c.height=1000;board.append(c);const g=c.getContext('2d'),M=6000,X=new Float32Array(M),Y=new Float32Array(M),pal=['#f8dc8c','#ee9a4a','#e5715f','#e79ab0','#9ad8d2','#57b5b8','#f0d79a'],Q=[[6,14],[3,9],[5,15],[7,16]],T=6900;if(!hX)hInit(S.f.p);for(let i=0;i<M;i++){X[i]=hX[i%HN]/HR+(Math.random()-.5)*.03;Y[i]=hY[i%HN]/HR+(Math.random()-.5)*.03}let k=0,ki=0;
  await tween(T,u=>{const t=u*T,z=Math.min(t/1500,1),e=z*z*(3-2*z),r=HR+(392-HR)*e,n=Math.min(Math.max((t-1300)/1700+1|0,0),3);if(n!==k){k=n;ki=.09;[0,2,4,7].forEach((d,i)=>note(deg(d+k,1),i*.1,2.6,.1,'sine'))}ki*=.94;hRel(X,Y,M,1,Q[k][0],Q[k][1],FAST>1?.4:.1,.018,ki);
   g.setTransform(1000/812,0,0,1000/812,0,0);g.clearRect(0,0,812,812);g.fillStyle=`rgba(31,24,56,${Math.min(e*1.04,1).toFixed(3)})`;g.fillRect(0,0,812,812);g.translate(cx+(406-cx)*e,cy+(406-cy)*e);g.lineWidth=5;g.strokeStyle=AH.g;g.beginPath();g.arc(0,0,r+6,0,7);g.stroke();for(let b=0;b<7;b++){g.fillStyle=e<.6?HC[b%3]:pal[b];for(let i=0;i<M;i++){const m=e<.6?i%7:Math.min(Math.hypot(X[i],Y[i])*7|0,6);if(m===b)g.fillRect(X[i]*r-1.2,Y[i]*r-1.2,2.5,2.5)}}});
  if(p)p.el.style.visibility='hidden';const F=finishM(null);await sleep(1500);await anim(c,[{opacity:1},{opacity:0}],1500);c.remove();await F}

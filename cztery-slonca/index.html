@@ -11,7 +11,7 @@ body.w{--paper:#f6f0ff;--ink:#1e1440;--line:#b9a6e8;--hov:#ffffff99;--slot:#8a6a
 html,body{margin:0;height:100%}
 body{background:var(--paper);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,button,#title{font-family:Forum,Georgia,serif;font-weight:400}
-button{font-size:18px;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button{font-size:18px;color:inherit;background:none;border:0;cursor:pointer;padding:0;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}body.m :focus-visible{outline-color:#ffd968}
 #game{height:100dvh;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:max(8px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom));gap:8px}
 #bar{width:min(100%,calc(100dvh - 130px));min-width:min(100%,340px);display:flex;align-items:center;gap:6px;min-height:44px}
@@ -96,7 +96,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#2a2
 #notes{outline:none;overflow:auto;padding:4px 24px 28px;flex:1}
 article{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid #e0d3b3}article:last-child{border:0}
 .pic svg{width:100%;display:block;border-radius:8px}button.pic{display:block;width:100%;align-self:start;cursor:zoom-in;border-radius:8px}.duz{grid-template-columns:1fr!important}.duz .pic{width:min(100%,520px);margin:0 auto;cursor:zoom-out}.duz .pic svg{width:100%!important;border-radius:14px}.lock .pic{aspect-ratio:2.4;background:#e9dec4;border-radius:8px;display:grid;place-items:center;font:44px Forum,serif;color:#8a7a5c}.lock{color:#6b5d47}
-article h3{margin:0 0 6px;font-size:26px;line-height:1.15}article p{margin:0 0 10px}.inv{background:#f0e3c2;border-radius:8px;padding:8px 12px;font-size:16px}.src{font-size:15px;color:#6b5d47}
+article h3{margin:0 0 6px;font-size:26px;line-height:1.15}article p{margin:0 0 10px}.inv{background:#f0e3c2;border-radius:8px;padding:8px 12px;font-size:16px}.src{font-size:15px;color:#6b5d47}.lnk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:#6b5d47}.lnk a{display:inline-flex;flex-wrap:wrap;column-gap:6px;align-items:center;min-height:38px;padding:6px 14px;border:1px solid #c6ae7c;border-radius:19px;background:#fdf7e6;color:#5a3510;text-decoration:none;line-height:1.25;touch-action:manipulation}.lnk i{font-style:normal;font-size:13px;color:#75654a}.lnk a:active{background:#ecd6a0}#notes>.src{margin:16px 0 0;line-height:1.4}.lnk a:hover{background:#f3e2b8;border-color:#a07d3c}
 .spin{animation:sp 5s linear infinite}.spin2>*{transform-box:fill-box;transform-origin:center}.spinslow{animation:sp 90s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .prance{animation:pr .9s ease-in-out infinite alternate}@keyframes pr{to{transform:translate(4px,-3px)}}
@@ -1161,11 +1161,281 @@ NOTES.push(
 {ch:24,st:2,pic:pe25('chm',()=>R(0,0,400,400,gv('#3a1ea8','#c22bd6','#ff7a4a'))+[[40,300,60],[150,350,80],[300,310,70],[380,220,50]].map(([x,y,r],i)=>L(pth(spi(x,y,r,r*.12,i*70,i*70+520,40)),'#ffd23e',7,'opacity=".75"')).join('')+G('translate(-30,14) scale(.86)',chm25(0))+G('translate(92,166) scale(.8)',chm25(1))),t:'Chmura w nazwie',m:'Słowo „ebru” najczęściej wywodzi się od perskiego abr, czyli „chmura”. Inna teoria wskazuje na perskie wyrażenie ab-ru, dosłownie „twarz wody”, czyli jej powierzchnia.',x:'W Iranie papier barwiony w ten sposób nazywa się abr o bad, „chmura i wiatr”.',g:'Chmura, która wypija wodę z wanienki i zmywa farbę z papieru.'},
 {ch:24,st:4,pic:pe25('kro',()=>mb25([...kn25(-90,-60,['#2b2be0',74],['#00c4c4',66],['#fff3d0',46],['#ff2f7d',52]),...kn25(96,-96,['#8a1ee0',70],['#ffb400',52],['#ff2f7d',32]),...kn25(30,92,['#00a86b',84],['#ffd23e',66],['#ff6a1f',62],['#8a1ee0',34]),...kn25(-150,140,['#ff6a1f',66],['#2b2be0',44]),...kn25(170,60,['#00c4c4',62],['#fff3d0',40],['#2b2be0',26])],A25.l)),t:'Dlaczego barwy się nie mieszają',m:'Żółć działa jak mydło: zmniejsza napięcie powierzchniowe, więc kropla rozlewa się w cienką plamę. Następna robi sobie miejsce i odsuwa to, co już pływa. Pierwsze barwy zostają na końcu ściśnięte w wąskie żyłki.',x:'Nawet gdy bardzo długo miesza się na wodzie niebieską z żółtą, nie powstanie zielona. Obie barwy leżą obok siebie w coraz cieńszych pasmach. Można to sprawdzić w pracowni „Maluj sam”, która jest w menu.'},
 {ch:24,st:5,pic:pe25('tar',()=>{const f=[...O25.k,...O25.f],a=ebRob(f,{n:1,L:[]},9),b=ebRob([{k:'g',a:Math.PI/2,z:30,s:22,o:0,l:4.6,h:230}],a,7);return`<svg x="0" y="0" width="400" height="196" viewBox="-200 -98 400 196">${R(-200,-200,400,400,A25.l)}${ebSvg(a,.5)}</svg><svg x="0" y="204" width="400" height="196" viewBox="-200 -98 400 196">${R(-200,-200,400,400,A25.l)}${ebSvg(b,.5)}</svg>`+R(0,196,400,8,A25.k)}),t:'Przypływ i grzebień',m:'Najprostszy wzór to battal: farba zostaje tak, jak spadła. To najstarsza znana odmiana i początek prawie wszystkich pozostałych. Kto przeciągnie przez nią szydło tam i z powrotem, dostanie gelgit. Po turecku to słowo znaczy „przypływ i odpływ”.',x:'Gdy przez gelgit przeciągnie się jeszcze grzebień z metalowymi zębami, powstaje taraklı, czyli wzór „grzebieniowy”. Na obrazku jest na dole.',g:'Fale z obrazu w roli szydła.'},
-{ch:24,st:6,pic:pe25('gni',()=>mb25([...O25.k,...[-1,0,1].flatMap(i=>[-1,0,1].map(j=>({k:'w',x:i*132,y:j*132,f:(i+j)%2?-6.2:6.2,l:31})))],A25.l,9,.5)+G('translate(306,322) scale(1.9)',P('M-14,-12 C-30,-16 -44,-26 -54,-38 L-60,-32 L-54,-28 C-46,-16 -34,-4 -18,0Z','none')+slo14(0))),t:'Gniazdo słowika',m:'Wzór ze spiral nazywa się bülbül yuvası, „gniazdo słowika”. Szydłem prowadzi się linię od zewnątrz do środka, a potem zaczyna następną spiralę tuż obok.',x:'Tak samo nazywa się ciastko z cienkiego ciasta zwiniętego w krążek, z pistacjami albo orzechami w środku.',g:'Jedna wielka spirala. Prawdziwe gniazda są małe i leżą w rzędach, jak na obrazku.'},
+{ch:24,st:6,pic:pe25('gni',()=>mb25([...O25.k,...[-1,0,1].flatMap(i=>[-1,0,1].map(j=>({k:'w',x:i*132,y:j*132,f:(i+j)%2?-6.2:6.2,l:31})))],A25.l,9,.5)+G('translate(306,322) scale(1.9)',P('M-14,-12 C-30,-16 -44,-26 -54,-38 L-60,-32 L-54,-28 C-46,-16 -34,-4 -18,0Z','none')+slo14(0))),t:'Gniazdo słowika',m:'Wzór ze spiral nazywa się bülbül yuvası, „gniazdo słowika”. Szydłem prowadzi się linię od zewnątrz do środka, a potem zaczyna następną spiralę tuż obok.',x:'Tak samo nazywa się ciastko z cienkiego ciasta zwiniętego w krążek, z pistacjami albo orzechami w środku.',g:'Jedna wielka spirala na całej wodzie. W prawdziwym ebru takie spirale są małe i leżą w rzędach, jak na obrazku.'},
 {ch:24,st:7,pic:pe25('ser',()=>{const o=[];[-1,0,1].forEach(j=>[-1,0,1].forEach(i=>{const x=i*132,y=j*132-14,C=[['#ff2f7d','#ffd23e','#8a1ee0'],['#ffb400','#ff2f7d','#fff3d0'],['#00c8c8','#fff3d0','#ff2f7d']][(i+j+4)%3];o.push(...kn25(x,y,[C[0],44],[C[1],32],[C[2],20],[A25.k,9]))}));o.push({k:'g',a:Math.PI/2,z:74,s:132,o:0,l:7,h:230});return mb25(o,'#1a0f5c',6,.3)}),t:'Kaznodzieja i serca',m:'W XVIII wieku Mehmed Efendi, kaznodzieja meczetu Hagia Sophia w Stambule, wkrapiał barwę w barwę, a potem ciągnął przez gotowe krążki cienkie szydło. Powstawały wiry, serca i gwiazdy. Ten rodzaj ebru do dziś nazywa się od jego zawodu: hatip, czyli „kaznodzieja”.',x:'Według tradycji zginął w 1773 roku w pożarze swojego domu, gdy ratował prace. Kwiaty na wodzie zaczął malować w XX wieku Necmeddin Okyay.',g:'Mandala na końcu powstaje tym samym sposobem, tylko w dwunastu powtórzeniach.'},
 {ch:24,st:7,pic:pe25('sum',()=>{const o=[];[[-70,-50,13],[96,70,11],[120,-130,7],[-130,140,7]].forEach(([x,y,n],q)=>{for(let i=0;i<n;i++)o.push({k:'k',x,y,r:26+(i*7+q*5)%9,c:i%2?'#f4ead6':['#141c3a','#23407a','#141c3a'][i%3]})});o.push({k:'w',x:-20,y:10,f:1.1,l:120},{k:'w',x:120,y:-60,f:-1.5,l:70},{k:'w',x:-120,y:90,f:-1.3,l:60},{k:'g',a:.5,z:38,l:40,o:20});return mb25(o,'#f4ead6',8,.35)}),t:'Tusz i oddech',m:'W Japonii podobna sztuka nazywa się suminagashi, „pływający tusz”. Krople tuszu puszcza się na wodę, jedną w środek drugiej, aż powstaną dziesiątki cienkich kręgów. Potem porusza się nimi oddechem albo wachlarzem.',x:'Najstarszy zachowany przykład pochodzi z XII wieku. Przez ponad 400 lat takim papierem posługiwał się tylko dwór cesarski i arystokracja.'},
 {ch:24,st:8,pic:pe25('ban',()=>R(0,0,400,400,gd('#0a8a7a','#0a4a6a'))+G('translate(200,200) rotate(-7)',R(-178,-104,366,220,'#000','opacity=".25"')+`<svg x="-184" y="-112" width="78" height="224" viewBox="-60 -172 120 344">${R(-200,-200,400,400,A25.l)}${wz25('kf',1.2)}</svg>`+R(-106,-112,290,224,'#f6ead0')+rep(9,i=>L(`M-96,${-96+i*4} H174 M-96,${64+i*4} H174`,'#b08a5a',1.2)).toString()+G('translate(38,-6)',rot(18,()=>EL(0,-30,12,30,'none','stroke="#8a4a3a" stroke-width="1.6"'))+C(0,0,24,'#f6ead0','stroke="#8a4a3a" stroke-width="2.4"'))+`<text x="38" y="5" text-anchor="middle" font-family="Forum,serif" font-size="32" fill="#5a1a2a">XX</text>`+[-70,146].map(x=>C(x,-6,15,'none','stroke="#8a4a3a" stroke-width="2.4"')+C(x,-6,9,'#c8503a')).join('')+R(-184,-112,368,224,'none','stroke="#3a1a2a" stroke-width="3"')+L('M-106,-112 V112','#3a1a2a',2))),t:'Każdy tylko raz',m:'Na wodę kładzie się papier i cały wzór przechodzi na niego za jednym razem. Dwóch takich samych odbitek nie da się zrobić.',x:'Próbowano tym walczyć z fałszerzami. W 1695 roku Bank Anglii wydał częściowo marmurkowane banknoty, ale szybko je podrobiono. Marmurkowany brzeg miał też banknot dwudziestodolarowy z 1775 roku, z pierwszej emisji zbuntowanych kolonii w Ameryce.',g:'Prawdziwa odbitka jest lustrzana. W grze wygląda tak jak na wodzie, żeby łatwiej było porównać wzory.'},
 {ch:24,st:8,pic:pe25('mat',()=>{const C5=['#ff2f7d','#ff6a1f','#ffb400','#a8e000','#00a86b','#00c4c4','#2b2be0','#8a1ee0','#c22bd6'],S9=C5.map((c,i)=>{const y=-207+i*46,p=[];for(let x=-230;x<=230;x+=6)p.push(x,y);for(let x=230;x>=-230;x-=6)p.push(x,y+46.4);return{c,p}});return R(0,0,400,400,A25.k)+G('translate(200,200)',ebSvg(ebRob([{k:'k',x:0,y:0,r:96,c:'#fff3d0'},{k:'k',x:0,y:0,r:40,c:A25.k}],{n:1,L:S9},6),.2)+rot(12,()=>P('M0,-128 L-7,-114 H7Z','#fff')+L('M0,-116 V-104','#fff',3.4)))}),t:'Matematyka kropli',m:'Kropla o promieniu r odsuwa każdy punkt farby od swojego środka. Punkt, który leżał w odległości d, trafia na odległość √(d² + r²). Dzięki temu plamy zmieniają kształt, ale żadna nie traci powierzchni.',x:'Wzory na kroplę, szydło i wir zebrali w 2012 roku w jednej pracy Shufang Lu, Aubrey Jaffer i trójka innych badaczy. Ta gra używa ich do liczenia farby w każdej klatce.',s:'Lu, Jaffer, Jin, Zhao, Mao, „Mathematical Marbling”, 2012'});
+/* ================= ODNOŚNIKI DO NOTEK =================
+   wiersze w kolejności NOTES; pl:/en: to hasła Wikipedii, reszta to adresy bez https://, po ^ własny podpis */
+const LNH=Object.fromEntries(`worldhistory.org=World History Encyclopedia
+colorado.edu=University of Colorado
+mesoweb.com=Mesoweb
+samnoblemuseum.ou.edu=Sam Noble Museum
+famsf.org=Fine Arts Museums of San Francisco
+tricycle.org=Tricycle
+lionsroar.com=Lion’s Roar
+d-museum.kokugakuin.ac.jp=Encyclopedia of Shinto
+kojiki.kokugakuin.ac.jp=Uniwersytet Kokugakuin
+timeanddate.com=Time and Date
+nationalgeographic.com=National Geographic
+en.natmus.dk=Muzeum Narodowe Danii
+sciencenews.org=Science News
+buddhistdoor.net=Buddhistdoor
+jewishvirtuallibrary.org=Jewish Virtual Library
+sahapedia.org=Sahapedia
+arxiv.org=arXiv
+friendsofnotredamedeparis.org=Friends of Notre-Dame de Paris
+physicsworld.com=Physics World
+scientificamerican.com=Scientific American
+earthsky.org=EarthSky
+salisbury.edu=Salisbury University
+asia-archive.si.edu=Smithsonian
+pantheon.org=Encyclopedia Mythica
+ebsco.com=EBSCO
+library.cfa.harvard.edu=Uniwersytet Harvarda
+projects.mcah.columbia.edu=JAANUS
+metmuseum.org=Metropolitan Museum of Art
+japanese-wiki-corpus.github.io=Japanese Wiki Corpus
+pmc.ncbi.nlm.nih.gov=PLOS ONE
+visittromso.no=Visit Tromsø
+nordnorge.com=Nordnorge
+japan-guide.com=Japan Guide
+japan.travel=Japan Travel
+culture.pl=Culture.pl
+dzieje.pl=Dzieje.pl
+usgs.gov=USGS
+collections.vam.ac.uk=Victoria and Albert Museum
+vam.ac.uk=Victoria and Albert Museum
+mathshistory.st-andrews.ac.uk=MacTutor
+pwg.gsfc.nasa.gov=NASA
+sciencefocus.com=BBC Science Focus
+linnean.org=Linnean Society
+uu.se=Uniwersytet w Uppsali
+whipplemuseum.cam.ac.uk=Whipple Museum
+publicdomainreview.org=Public Domain Review
+cordis.europa.eu=CORDIS
+homepage.uni-graz.at=Uniwersytet w Grazu
+reuge.com=Reuge
+hibberts.co.uk=Hibberts
+merriam-webster.com=Merriam-Webster
+wordhistories.net=Word Histories
+smithsonianmag.com=Smithsonian Magazine
+german-way.com=The German Way
+national-geographic.pl=National Geographic Polska
+whc.unesco.org=UNESCO
+ich.unesco.org=UNESCO
+iranicaonline.org=Encyclopaedia Iranica
+smarthistory.org=Smarthistory
+collections.lacma.org=LACMA
+cris.tau.ac.il=Uniwersytet w Tel Awiwie
+cooperhewitt.org=Cooper Hewitt
+creativereview.co.uk=Creative Review
+theoi.com=Theoi
+vanderkrogt.net=Elementymology
+futurity.org=Futurity
+norse-mythology.org=Norse Mythology
+mythopedia.com=Mythopedia
+cameo.mfa.org=Museum of Fine Arts, Boston
+lex.dk=Lex.dk
+clevelandart.org=Cleveland Museum of Art
+exhibits.tulane.edu=Tulane University
+expo.mcmaster.ca=McMaster University
+newworldencyclopedia.org=New World Encyclopedia
+litcharts.com=LitCharts
+eurekalert.org=EurekAlert
+audubon.org=Audubon
+blogs.uoregon.edu=University of Oregon
+aaeportal.com=A&amp;AePortal
+blogs.loc.gov=Biblioteka Kongresu
+multepal.spanitalport.virginia.edu=University of Virginia
+explainthatstuff.com=Explain that Stuff
+en.animalbook.jp=Animalbook
+keio.ac.jp=Uniwersytet Keiō
+royalsociety.org=Royal Society
+blogs.egu.eu=European Geosciences Union
+phys.org=Phys.org
+przekroj.org=Przekrój
+the-scientist.com=The Scientist
+whipplelib.hps.cam.ac.uk=Whipple Library
+annex.exploratorium.edu=Exploratorium
+heritagedaily.com=HeritageDaily
+archive.archaeology.org=Archaeology Magazine
+collection.sciencemuseumgroup.org.uk=Science Museum
+animations.physics.unsw.edu.au=UNSW Sydney
+exhibits.lib.lehigh.edu=Lehigh University
+artsandculture.google.com=British Museum
+mymodernmet.com=My Modern Met
+atlasobscura.com=Atlas Obscura
+kcl.ac.uk=King’s College London
+runkartan.se=Runkartan
+ngv.vic.gov.au=National Gallery of Victoria
+languagehat.com=Language Hat
+sciencebuddies.org=Science Buddies
+lesartsturcs.com=Les Arts Turcs
+acikders.ankara.edu.tr=Uniwersytet w Ankarze
+muslimheritage.com=Muslim Heritage
+daily.jstor.org=JSTOR Daily
+spectrum.ieee.org=IEEE Spectrum`.split('\n').map(s=>s.split('=')));
+const LNJ={'dzieje.pl':'','culture.pl':'','national-geographic.pl':'','cordis.europa.eu':'','lex.dk':'duń.','acikders.ankara.edu.tr':'tur.'};
+const LNK=`pl:Świątynia_grecka
+pl:Nić_Ariadny|pl:Labirynt
+pl:Minotaur_(mitologia)^Minotaur|pl:Dedal
+pl:Helios_(mitologia)^Helios|www.colorado.edu/classics/2018/06/14/black-figure-vase-painting|www.worldhistory.org/francois_vase/
+pl:Faeton_(syn_Heliosa)^Faeton
+pl:Prometeusz_(mitologia)^Prometeusz
+en:Runestone|pl:Skidblandir^Skidbladnir
+pl:Mitologia_nordycka|en:Yggdrasil|www.worldhistory.org/article/1305/norse-cosmology/
+pl:Mimir|en:Mímisbrunnr
+en:Norns|www.worldhistory.org/article/1674/viking-prophecy-the-poem-voluspa-of-the-poetic-edd/
+pl:Løding^Fenrir|en:Sól_(Germanic_mythology)^Sól
+en:Sól_(Germanic_mythology)^Sól|pressbooks.ccconline.org/ppschum1015/?p=333^Snorri o Ragnaröku
+pl:Ixbalanque_i_Hunahpu|pl:Ullamaliztli|mesoweb.com/features/twins/twins_text.html
+pl:Mitologia_majańska|cwi.pressbooks.pub/americanliterature/chapter/the-popul-vuh-2/^„Popol Vuh”, fragmenty
+pl:Quetzalcoatl|pl:El_Castillo_(Chichén_Itzá)^Zamek w Chichén Itzá
+en:Ixchel|samnoblemuseum.ou.edu/collections-and-research/ethnology/mayan-textiles/weaving-technology/backstrap-looms|www.famsf.org/stories/backstrap-loom-weaving
+pl:Cyfry_Majów
+pl:Kamień_Słońca|pl:Nanautzin|en:Five_Suns
+pl:Shintō|pl:Wielka_fala_w_Kanagawie
+pl:Mitologia_japońska|gutenberg.org/files/46038/46038-h/46038-h.htm^W. G. Aston, „Shinto”
+gutenberg.org/files/46038/46038-h/46038-h.htm^W. G. Aston, „Shinto”
+tricycle.org/magazine/genjokoan/|www.lionsroar.com/the-genjo-koan/
+pl:Ośmiogranne_zwierciadło|pl:Japońskie_regalia_cesarskie
+en:Ame-no-Uzume|d-museum.kokugakuin.ac.jp/eos/detail/?id=9422
+www.timeanddate.com/eclipse/solar-eclipse-myths.html|www.nationalgeographic.com/science/article/131101-solar-eclipse-myth-legend-space-science
+pl:Meander_(ornament)^Meander
+pl:Wózek_z_Trundholm|en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-bronze-age/the-sun-chariot/
+pl:Kamień_Słońca|pl:Kalendarz_aztecki
+pl:Mandala_(symbol)^Mandala|en:Mandala_of_the_Two_Realms
+pl:Liczby_Fibonacciego^Ciąg Fibonacciego|en:Golden_angle|www.sciencenews.org/article/mathematical-lives-plants
+en:Mandala_of_the_Two_Realms|www.buddhistdoor.net/?p=19236
+pl:Gwiazda_Dawida|en:Hexagram|jewishvirtuallibrary.org/the-star-of-david
+pl:Jantra_(religie_Wschodu)^Jantra|pl:Śri_jantra
+en:Kolam|www.sahapedia.org/significance-of-kolam-tamil-culture|arxiv.org/pdf/2603.02343
+pl:Rozeta_(architektura)^Rozeta|pl:Katedra_w_Chartres|friendsofnotredamedeparis.org/cathedral/artifacts/rose-windows
+pl:Kalejdoskop|physicsworld.com/a/meet-the-kaleidoholics/
+pl:Mechanizm_z_Antykithiry|www.scientificamerican.com/article/decoding-an-ancient-computer/|dlib.nyu.edu/awdl/isaw/isaw-papers/4/^Freeth i Jones, ISAW Papers
+earthsky.org/astronomy-essentials/five-petals-of-venus/|www.nationalgeographic.com/history/article/maya-calendar-dresden-codex-venus-tables-archaeology-science
+en:Indra's_net|tricycle.org/?p=4745|en:Droste_effect
+salisbury.edu/academic-offices/liberal-arts/cultural-affairs/monks-residency/creation-mandala.aspx|asia-archive.si.edu/exhibition/mandala-image-gallery|en:Sand_mandala
+pl:Níðhöggr|en:Ratatoskr
+pl:Løding^Fenrir|en:Gleipnir|www.voluspa.org/gylfaginning31-40.htm^„Gylfaginning”, rozdz. 31–40
+en:Mead_of_poetry|pantheon.org/articles/m/mead_of_poetry.html
+en:Five_Suns|www.ebsco.com/research-starters/social-sciences-and-humanities/tezcatlipoca-deity|library.cfa.harvard.edu/mexica-asterisms
+projects.mcah.columbia.edu/jaanus/record/seigaiha
+www.metmuseum.org/art/collection/search/835821|japanese-wiki-corpus.github.io/culture/Somato%20(a%20kind%20of%20a%20garden%20lantern).html|en:Kagura
+pmc.ncbi.nlm.nih.gov/articles/PMC2775669|arxiv.org/pdf/1511.02497
+www.visittromso.no/inspiration/month-to-month-in-tromso|nordnorge.com/en/artikkel/the-sun-returns-to-northern-norway-in-january/
+en:Dzibilchaltun
+japan-guide.com/e/e4303.html|www.japan.travel/en/spot/2249/|en:Meoto_Iwa
+culture.pl/pl/artykul/kurpiowskie-lowickie-kaszubskie-i-architektoniczne-krotki-przewodnik-po-wycinankach
+dzieje.pl/kultura-i-sztuka/najstarsze-polskie-pisanki-znaleziono-na-opolskim-ostrowku
+pl:Tęcza|www.usgs.gov/media/images/if-there-no-landscape-interfere-rainbows-are-actually-circular
+en:Spirograph|collections.vam.ac.uk/item/O1243825/spirograph-spirograph-denys-fisher|mathshistory.st-andrews.ac.uk/Curves/Epitrochoid
+pwg.gsfc.nasa.gov/stargaze/Sundial.htm|www.sciencefocus.com/science/why-do-clocks-go-clockwise
+www.linnean.org/news/2013/03/04/march-2013-linnaeus-floral-clock|uu.se/en/linnaeus-garden/our-plants-and-attractions/our-plants/linnaeuss-floral-clock
+rpo.library.utoronto.ca/poems/garden^Marvell, „The Garden”|en:The_Garden_(poem)
+pl:Figury_Chladniego|www.whipplemuseum.cam.ac.uk/explore-whipple-collections/acoustics/ernst-chladni-physicist-musician-and-musical-instrument-maker|publicdomainreview.org/collections/chladni-figures-1787/
+cordis.europa.eu/article/id/34808-crickets-sing-their-virtue/pl|homepage.uni-graz.at/en/thorin.jonsson/cricket-sound-production/
+en:Singing_bird_box|www.reuge.com/en/factory/nos-savoirs-faire/mouvements-a-oiseaux-chanteurs
+www.hibberts.co.uk/weights-sizes-and-frequencies/
+pl:Nić_Ariadny|www.merriam-webster.com/word-of-the-day/clew-2017-11-02|wordhistories.net/2017/05/15/clue/
+en:Yggdrasil|en:Hvergelmir|en:Urðarbrunnr
+pl:Święta_cenote|www.metmuseum.org/en/perspectives/golden-kingdoms-sacred-cenote-chichen-itza|www.smithsonianmag.com/smart-news/largest-underwater-cave-system-discovered-mexico-180967880/
+en:Tide_jewels|www.worldhistory.org/Ryujin
+en:Red_thread_of_fate|en:Yue_Lao|en:Tsuru_no_Ongaeshi
+fgh.perseids.org/read/greekLit/tlg0007/tlg001/perseus-eng3/21.1-21.2^Plutarch, „Tezeusz” 21|www.societies.ncl.ac.uk/pgfnewcastle/files/2021/09/Ben-Cassell.pdf^Ben Cassell, artykuł
+en:Carousel|www.smithsonianmag.com/smart-news/dizzy-history-carousels-begins-knights-180964100/
+en:Phenakistoscope|publicdomainreview.org/collections/phenakistoscopes-1833/
+en:The_Horse_in_Motion|www.smithsonianmag.com/smithsonian-institution/how-19th-century-photographer-first-gif-galloping-horse-180970990/
+en:Árvakr_and_Alsviðr|pantheon.org/articles/a/arvakr_and_alsvidr.html
+en:Christmas_pyramid|german-way.com/history-and-culture/holidays-and-celebrations/christmas/german-christmas-pyramid-weihnachtspyramide
+pl:Świat_(ozdoba)|dzieje.pl/node/27400|www.national-geographic.pl/nauka/potega-oplatka/
+en:Non-reversing_mirror|patents.google.com/patent/US370623A/en^Patent Hookera
+pl:Ogród_perski|whc.unesco.org/en/decisions/?id_decision=4297
+dzieje.pl/node/76880|en:Paradise_garden
+whc.unesco.org/en/list/1506
+iranicaonline.org/articles/bolbol-nightingale|worldhistory.org/Persian_Rose-and-Nightingale_Paintings
+pl:Kobierzec_ardabilski|www.vam.ac.uk/articles/the-ardabil-carpet|www.iranicaonline.org/articles/carpets-iv/
+pl:Dywan_perski|www.metmuseum.org/en/perspectives/eternal-springtime-wagner-garden-carpet
+pl:Dywan_Baharestan|www.iranicaonline.org/?p=6506
+en:Magic_carpet|cris.tau.ac.il/en/publications/the-origin-of-the-flying-carpet-from-the-arabian-nights-and-the-e/
+www.worldhistory.org/article/1811/persian-miniature-painting/|smarthistory.org/?p=16969
+www.metmuseum.org/en/essays/takht-i-sulayman-and-tile-work-in-the-ilkhanid-period|collections.lacma.org/object/74364
+pl:Witraż|www.vam.ac.uk/articles/stained-glass-an-introduction
+www.cooperhewitt.org/2018/05/28/29795/|www.creativereview.co.uk/carnovskys-rgb-wallpaper-new-work/
+pl:Argos_(syn_Agenora)^Argos|www.uvm.edu/~hag/ovid/garth/garthb1p13.html^Owidiusz, „Metamorfozy” I
+pl:Iris_(córka_Taumasa)^Iris|www.worldhistory.org/Iris/
+www.theoi.com/Khthonios/PotamosStyx.html
+cts.perseids.org/read/greekLit/tlg0020/tlg001/perseus-eng2/770-805^Hezjod, „Teogonia”
+pl:Iris_(córka_Taumasa)^Iris|www.vanderkrogt.net/elements/element.php?sym=Ir
+pl:Synteza_addytywna|pl:Barwy_podstawowe
+www.scientificamerican.com/article/fact-fiction-glass-liquid/|www.futurity.org/westminster-abbey-glass-1637732/
+pl:Bifrost^Bifröst|norse-mythology.org/cosmology/bifrost/
+en:Surtr|mythopedia.com/topics/muspelheim/
+cameo.mfa.org/wiki/Flash_glass|agris.fao.org/search/en/providers/122535/records/65de59710f3e94b9e5ce05bb^Badanie czerwonych szyb
+en:Gjallarhorn|lex.dk/horn_-_i_nordisk_mytologi
+germanicmythology.com/PoeticEdda/Voluspa27.html^„Völuspá” 27, przekłady|en:Heimdall
+pl:Hajmdal|www.worldhistory.org/Heimdall/
+en:Rígsþula|sites.pitt.edu/%7Edash/rig.html^„Rígsþula”, tekst
+en:Nine_Mothers_of_Heimdallr
+open.maricopa.edu/worldmythologyvolume1godsandcreation/chapter/gylfaginning-the-fooling-of-gylfe-from-the-prose-edda-by-snorri-sturluson/^„Gylfaginning”, tekst|en:Urðarbrunnr
+pressbooks.ccconline.org/ppschum1015/?p=333^Snorri o Ragnaröku|pl:Bifrost^Bifröst
+www.metmuseum.org/art/collection/search/478999|www.clevelandart.org/print/art/1977.89
+exhibits.tulane.edu/?p=3786|expo.mcmaster.ca/s/3el3-013/item/883
+pl:Kwezal_herbowy|www.nationalgeographic.com/animals/birds/facts/resplendent-quetzal
+en:Tecun_Uman|newworldencyclopedia.org/entry/Tecún_Umán
+en:Vucub_Caquix|www.litcharts.com/lit/popol-vuh/part-two
+pmc.ncbi.nlm.nih.gov/articles/PMC6104955|www.eurekalert.org/news-releases/655218
+audubon.org/field-guide/bird/jabiru|en:Jabiru
+blogs.uoregon.edu/mesoinstitute/about/curriculum-unit-development/stem/ethnobotany/maizecorn
+pl:Camalotz|en:Camazotz
+en:Chac_Chel|aaeportal.com/images/30907/dresden-codex-p-74
+blogs.loc.gov/kluge/2019/01/the-oldest-idea-in-the-world/|multepal.spanitalport.virginia.edu/node/747
+en:Mesoamerican_world_tree
+en:Ame-no-ukihashi|gutenberg.org/files/46038/46038-h/46038-h.htm^W. G. Aston, „Shinto”
+pl:Onogoro-jima|en:Ame-no-Nuboko
+kojiki.kokugakuin.ac.jp/wp-content/uploads/2025/03/01-Studies-on-the-Kojiki-Chapter-1-Heaven-and-Earth-First-Become-Active.pdf
+pl:Onogoro-jima|kojiki.kokugakuin.ac.jp/wp-content/uploads/2025/03/03-Studies-on-the-Kojiki-Chapter-3-Consolidation-of-the-Land.pdf
+en:Barrier-grid_animation_and_stereography|www.explainthatstuff.com/lenticularprinting.html
+pl:Izanami_i_Izanagi|kojiki.kokugakuin.ac.jp/wp-content/uploads/2025/03/04-Studies-on-the-Kojiki-Chapter-4-The-Union-of-the-Two-Deities.pdf
+pl:Izanami_i_Izanagi|www.worldhistory.org/Izanami_and_Izanagi
+pl:Izanami_i_Izanagi|d-museum.kokugakuin.ac.jp/eos/detail/?id=9405
+en:Ashihara_no_Nakatsukuni|d-museum.kokugakuin.ac.jp/eos/detail/?id=8738
+pl:Shichi-fukujin|en:Ebisu_(mythology)^Ebisu
+en.animalbook.jp/animalia/wagtail/|en.wikisource.org/wiki/Nihongi/Book_I^„Nihongi”, księga I
+en:Kuniumi|kojiki.kokugakuin.ac.jp/wp-content/uploads/2025/03/05-Studies-on-the-Kojiki-Chapter-5-Giving-Birth-to-the-Land.pdf
+www.keio.ac.jp/en/about/public-relations/stainedglass-1995-2010/261/
+en:Sunstone_(medieval)^Sunstone|royalsociety.org/news/2011/mysteries-of-the-viking-sunstone/
+blogs.egu.eu/geolog/2011/11/02/iceland-spar-or-how-vikings-used-sunstones-to-navigate/|phys.org/news/2011-11-viking-sunstone-myth.html
+pl:Perseusz_(syn_Zeusa)^Perseusz|public.archive.wsu.edu/hughesc/public_html/apollodorus_perseus.html^Apollodoros o Perseuszu
+www.iranicaonline.org/articles/crystal-rock-bolur-bolur-e-kuhi/|przekroj.org/en/world-people/splendor-and-magic
+pl:Meduza_(gorgona)^Meduza|fgh.perseids.org/read/latinLit/phi0959/phi006/perseus-eng3/4.706^Owidiusz, „Metamorfozy” IV
+pl:Rozszczepienie_światła|www.the-scientist.com/newtons-color-theory-ca-1665-31931|www.whipplelib.hps.cam.ac.uk/node/216
+pl:Quetzalcoatl|annex.exploratorium.edu/ancientobs/chichen/HTML/castillo.html
+www.heritagedaily.com/2026/04/temporal-patterns-in-light-and-shadow-at-el-castillo-implications-for-maya-archaeoastronomy/157941|archive.archaeology.org/9607/abstracts/chichen.html
+mythopedia.com/topics/tezcatlipoca/|worldhistory.org/Tezcatlipoca
+pl:Egida|en:Gorgons
+www.smithsonianmag.com/smart-news/magic-mirror-used-by-queen-elizabeth-is-court-astrologer-has-aztec-origins-180978830/|cambridge.org/core/services/aop-cambridge-core/content/view/S0003598X21001320^Badanie lustra, „Antiquity”
+www.scientificamerican.com/article/the-japanese-magic-mirror/|collection.sciencemuseumgroup.org.uk/objects/co4307/japanese-magic-mirror
+animations.physics.unsw.edu.au/jw/light/Newtons-prisms.htm|exhibits.lib.lehigh.edu/exhibits/show/royalsociety/rd/newton
+en:Lycurgus_Cup|artsandculture.google.com/story/mwWBqnUNwgBpLQ
+mymodernmet.com/nasir-al-mulk-mosque/|atlasobscura.com/places/nasir-al-mulk-mosque
+www.kcl.ac.uk/news/scientific-analysis-reveals-the-true-colours-of-the-parthenon-sculptures|www.smithsonianmag.com/smart-news/new-research-reveals-the-vibrant-paint-that-once-decorated-the-parthenon-marbles-180983058/
+runkartan.se/english/rune-stone-so206-l1983-8466-overselo-148-2-in-strangnas-sodermanland.html|en:Runestone
+archive.archaeology.org/0909/maya_copan/|phys.org/news120313101.html
+pl:Parawan_japoński|www.ngv.vic.gov.au/essay/unfolding-japanese-screens/|www.metmuseum.org/en/essays/interiors-imagined-folding-screens-garments-and-clothing-stands
+pl:Ebru|ich.unesco.org/en/RL/ebru-turkish-art-of-marbling-00644
+pl:Ebru|languagehat.com/cloud-and-wind/
+www.sciencebuddies.org/stem-activities/paper-marbling|www.scientificamerican.com/article/make-marbled-cards-using-science/
+www.lesartsturcs.com/?p=73|acikders.ankara.edu.tr/mod/resource/view.php?id=128489
+www.lesartsturcs.com/?p=73|en:Bülbül_yuvası
+en:Hatip_Mehmed_Efendi|muslimheritage.com/ebru-the-art-of-paper-marbling/
+en:Paper_marbling|www.metmuseum.org/perspectives/playing-with-paper
+daily.jstor.org/marbled-money/|spectrum.ieee.org/ben-franklin-colonial-currency
+people.csail.mit.edu/jaffer/Marbling/Dropping-Paint^Aubrey Jaffer|arxiv.org/pdf/1702.02106^Aubrey Jaffer, arXiv`.split('\n');
+const lnkF=k=>(LNK[k]||'').split('|').filter(Boolean).map(s=>{const[a,p]=s.split('^'),w=/^(pl|en):(.*)/.exec(a),h=a.split('/')[0].replace(/^www\./,''),j=w?(w[1]==='en'?'ang.':''):LNJ[h]??'ang.';
+ return `<a href="https://${(w?w[1]+'.wikipedia.org/wiki/'+w[2]:a).replace(/[^\x00-\x7f]/g,encodeURIComponent)}" target="_blank" rel="noopener noreferrer">${p||(w?w[2].replace(/_/g,' '):LNH[h])}${w||j?` <i>${[w&&'Wikipedia',j].filter(Boolean).join(', ')}</i>`:''}</a>`}).join('');
 /* ================= SILNIK ================= */
 const $=s=>document.querySelector(s),GAP=12,UN=812,SV=4;
 const FAST=/[?&]szybko/.test(location.search)?20:1;
@@ -1331,7 +1601,10 @@ function toPair(va,vb,dir){let A,B;for(const a of pick(va))for(const b of pick(v
 function plan(){if(S.m)return lockPlan();const s=lv().steps.find(s=>!s.done(S.f));if(!s)return null;const o={h:val(s.h,S.f)};
  const r=s.plan?s.plan():s.peel?toPeel(s.peel):s.tap?tapAt(s.tap[0],s.tap[1](S.f)):s.adj?toPair(...s.adj):toPair(...s.stack);return r?{...o,...r}:{...o,err:1}}
 let hintLvl=0;const hintBox=$('#hint');
-function hintUI(txt){hintBox.textContent=G0.hints&&txt||'';$('#bHint span').textContent=hintLvl?'Pokaż ruch':'Podpowiedź'}
+/* „i”, „w”, „z” nie zostają same na końcu wiersza */
+const nbs=s=>s&&s.replace(/(^|[\s(„])((?:[aiouwz] )+)/gi,(m,a,b)=>a+b.replace(/ /g,'\u00a0'));
+const nbT=e=>{const w=document.createTreeWalker(e,4);for(let n;n=w.nextNode();){const t=nbs(n.data);if(t!==n.data)n.data=t}};
+function hintUI(txt){hintBox.textContent=nbs(G0.hints&&txt||'');$('#bHint span').textContent=hintLvl?'Pokaż ruch':'Podpowiedź'}
 const clearMarks=()=>document.querySelectorAll('.mark').forEach(m=>m.remove());
 function mark(x,y,w,h,rd){const m=document.createElement('div');m.className='mark';Object.assign(m.style,{left:x/UN*100+'%',top:y/UN*100+'%',width:w/UN*100+'%',height:h/UN*100+'%'});if(rd)m.style.borderRadius='999px';board.append(m);setTimeout(()=>m.remove(),3200);return m}
 function hint(){if(busy||!S)return;audioOn();const p=plan();if(!p)return;clearMarks();if(p.ring!=null){if(!hintLvl){hintLvl=1;return hintUI(p.h)}const r=$(`.ring[data-i="${p.ring}"]`);r.classList.add('hl');setTimeout(()=>r.classList.remove('hl'),1500);return hintUI('Obróć podświetlony pierścień.')}
@@ -1360,7 +1633,7 @@ const savedL=ch=>{const g=store.get('p'+ch),q=saved(sk(ch));return q&&q.ch===ch&
 const goNext=(k,ch,nx)=>{store.set('p'+ch,null);const g=savedL(nx);store.set(k,g||{...fresh(nx),ver:SV,st:[]});return g};
 /* tło karty tytułowej: trzy barwy od środka ku brzegom */
 const cardT=l=>{const[a,b,c]=l.kt||(l.pw?l.pw:[ton(l.bg,.05,1.08,16),l.bg,ton(l.bg,-.15,1.04,-32)]);return`radial-gradient(circle at 50% 42%,${a},${b} 48vmax,${c} 88vmax)`};
-async function start(ch,st){const c=$('#card'),l=CH[ch];S=null;busy=true;document.querySelectorAll('dialog[open]').forEach(d=>d.close());c.style.background=cardT(l);c.innerHTML=l.card();c.hidden=false;$('#menu').hidden=true;$('#game').hidden=false;
+async function start(ch,st){const c=$('#card'),l=CH[ch];S=null;busy=true;document.querySelectorAll('dialog[open]').forEach(d=>d.close());c.style.background=cardT(l);c.innerHTML=l.card();nbT(c);c.hidden=false;$('#menu').hidden=true;$('#game').hidden=false;
  await anim(c,[{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)'}],700);load(st||fresh(ch));busy=true;await sleep(st?700:1700);await anim(c,[{opacity:1},{opacity:0}],500);c.hidden=true;c.getAnimations().forEach(a=>a.cancel());busy=false;settle()}
 
 /* ================= DŹWIĘK ================= */
@@ -1637,7 +1910,7 @@ const ringSun=()=>rot(24,i=>P(petal(330,i%2?440:480,40),[gv('#fff3a8','#ffbe3a',
 async function finale(){const g=nsG();sfx('chime');await sleep(700);g.innerHTML=`<g transform="translate(406,406)"><g class="sunS"><circle r="620" fill="url(#glow)"/>${ringSun()}<g class="spinslow">${quad()}</g></g></g>`;const s=g.querySelector('.sunS');await anim(s,[{opacity:0},{opacity:1}],1200);sfx('lit');S.f.end=1;
  S.t.forEach(t=>{t.view='z_'+t.view[2];paint(t)});await anim(s,[{scale:1},{scale:1.06},{scale:.5}],2600);sfx('chime');step(8);save();showEnd()}
 function showEnd(){busy=true;rr();if(!ov.querySelector('.sunS'))ov.innerHTML=`<g transform="translate(406,406)"><g class="sunS" style="scale:.5"><circle r="620" fill="url(#glow)"/>${ringSun()}<g class="spinslow">${quad()}</g></g></g>`;endBox('Słońce wróciło','','nis')}
-const endBox=(h,p,c='')=>{const e=$('#fin');e.className=c;e.querySelector('h2').textContent=h;e.querySelector('p').textContent=p;$('#fBook').textContent=S&&S.ch>4?'Galeria':'Otwórz kodeks';e.hidden=false};
+const endBox=(h,p,c='')=>{const e=$('#fin');e.className=c;e.querySelector('h2').textContent=nbs(h);e.querySelector('p').textContent=nbs(p);$('#fBook').textContent=S&&S.ch>4?'Galeria':'Otwórz kodeks';e.hidden=false};
 /* ================= WSTĘP BEZ SŁÓW: jedno słońce rozpada się na cztery, a światy po kolei gasną ================= */
 async function prolog(){if(FAST>1&&!/wstep/.test(location.search)||matchMedia('(prefers-reduced-motion:reduce)').matches)return null;
  const Q={g:[0,0],n:[412,0],a:[0,412],j:[412,412]},O=[...'gnaj'],R0=O.map((c,i)=>O.slice(0,i).reduce((r,q)=>r*SRAT[q],330)),e=document.createElement('div');e.id='pro';
@@ -4817,11 +5090,15 @@ ebN.Z=(o,g)=>{const C=prKop(o),N=prKro(o,C,1),q=o.r*o.r/N,R=ebK(0,0,o.r).map(v=>
 /* farby z obejrzanego wzoru: najżywsze i najbardziej różne od siebie, a do tego jego najjaśniejsza barwa i najciemniejsza na wodę */
 /* farby czterech mitologii są od początku, a każda ukończona mandala i każde okno dodaje swoje */
 const prL=()=>[0,1,2,3,...GL()];
-const FID=new Map(),prF=i=>{if(FID.size!==FDEF.size)FDEF.forEach(([id,m])=>FID.set(id,m));const s=i<4?mandala(CH[i].e):FULL[i-4](),f=shf(hue(i)),W={},dod=(m,w)=>(m.match(/#[0-9a-f]{6}\b/gi)||[]).forEach(c=>{c=f(c).slice(0,7).toLowerCase();W[c]=(W[c]||0)+w}),U={};dod(s.replace(/url\([^)]*\)/g,''),1);(s.match(/url\(#f_\w+/g)||[]).forEach(u=>U[u.slice(5)]=(U[u.slice(5)]||0)+1);for(const id in U)FID.has(id)&&dod(FID.get(id),U[id]/3);
- const Q=Object.entries(W).map(([c,w])=>{const o=hx2(c);return{c,w:Math.log(2+w),o,v:[o[0]*1.1,o[1]*Math.cos(o[2]),o[1]*Math.sin(o[2])]}}),dis=(a,b)=>Math.hypot(...a.v.map((x,i)=>x-b.v[i])),Z=Q.filter(q=>q.o[0]>.43&&q.o[0]<.93&&q.o[1]>.095),A=[];
+/* brąz, musztarda i ciemna zieleń, ładne w małym szczególe, na wodzie wyglądają brudno: dostają jaśniejszy, pełny kolor */
+const zyw=c=>{const[L,C,H]=hx2(c),h=(H*180/Math.PI+360)%360,j=L<.43||C<.095?0:h>=30&&h<62?.66:h>=62&&h<108?.84:h>=108&&h<158?.7:h>=350||h<30?.55:0;return L<j?ok2([L+(j-L)*.9,Math.min(.3,C*1.3),j===.7?H+(152-h)*.6*Math.PI/180:H]):c};
+const FID=new Map(),prF=i=>{const s=i<4?mandala(CH[i].e):FULL[i-4](),f=shf(hue(i)),W={},dod=(m,w)=>(m.match(/#[0-9a-f]{6}\b/gi)||[]).forEach(c=>{c=zyw(f(c).slice(0,7).toLowerCase());W[c]=(W[c]||0)+w}),U={};if(FID.size!==FDEF.size)FDEF.forEach(([id,m])=>FID.set(id,m));dod(s.replace(/url\([^)]*\)/g,''),1);(s.match(/url\(#f_\w+/g)||[]).forEach(u=>U[u.slice(5)]=(U[u.slice(5)]||0)+1);for(const id in U)FID.has(id)&&dod(FID.get(id),U[id]/3);
+ const Q=Object.entries(W).map(([c,w])=>{const o=hx2(c);return{c,w:Math.log(2+w),o,v:[o[0]*1.1,o[1]*Math.cos(o[2]),o[1]*Math.sin(o[2])]}}),dis=(a,b)=>Math.hypot(...a.v.map((x,i)=>x-b.v[i])),dis2=(a,b)=>Math.hypot((a[0]-b[0])*1.1,a[1]*Math.cos(a[2])-b[1]*Math.cos(b[2]),a[1]*Math.sin(a[2])-b[1]*Math.sin(b[2])),Z=Q.filter(q=>q.o[0]>.43&&q.o[0]<.93&&q.o[1]>.106),A=[];
  while(A.length<7&&Z.length){let m=0,b=null;Z.forEach(q=>{const d=A.length?Math.min(...A.map(a=>dis(a,q))):q.o[1]*2,x=d*q.w**.35*(.5+q.o[1]*2);if(x>m&&(d>.07||A.length<4)&&!A.includes(q)){m=x;b=q}});if(!b)break;A.push(b)}
- /* zawsze siedem: gdy wzór ma mniej wyraźnych barw, dochodzą ich jaśniejsze i ciemniejsze odcienie */
- for(let i=0,N=A.length||A.push({c:'#ff2e7e',o:hx2('#ff2e7e')});A.length<7;i++){const q=A[i%N],c=ton(q.c,(i<N?1:-1)*(q.o[0]>.68?-1:1)*(.13+.05*(i/N|0)));A.push({c,o:hx2(c)})}
+ /* gdy wszystkie są z jednej strony koła barw, dochodzi jedna z przeciwnej, żeby pozostałe miały od czego się odbić */
+ const sr=Math.atan2(...['sin','cos'].map(f=>A.reduce((s,q)=>s+Math[f](q.o[2]),0)));if(A.length&&A.every(q=>Math.cos(q.o[2]-sr)>-.2)){if(A.length>6)A.pop();const c=ok2([.66,.2,sr+Math.PI]);A.push({c,o:hx2(c)})}
+ /* zawsze siedem: gdy wzór ma mniej wyraźnych barw, dochodzą sąsiednie z koła barw */
+ for(let i=0,N=A.length||A.push({c:'#ff2e7e',o:hx2('#ff2e7e')});A.length<7;i++){const q=A[i%N],c=zyw(ton(q.c,q.o[0]>.72?-.04:.04,1.15,(i<N?1:-1)*(26+9*(i/N|0))));if(i>40||A.every(a=>dis2(a.o,hx2(c))>.075))A.push({c,o:hx2(c)})}
  const j=Q.filter(q=>q.o[0]>.93).sort((a,b)=>b.w-a.w)[0],c=Q.filter(q=>q.o[0]<.36&&q.o[0]>.14&&q.o[1]>.05).sort((a,b)=>b.w*b.o[1]-a.w*a.o[1])[0],w=c?c.c:'#1a0f5c';
  return{P:[...A.sort((a,b)=>a.o[2]-b.o[2]).map(q=>q.c),j?j.c:'#fff6df'],w:hx2(w)[0]>.31?ton(w,.29-hx2(w)[0]):w}};
 /* losowa mandala: tło z wianków, pierścienie, wianek kropel w kroplach i pociągnięcia, od których robią się serca i płatki */
@@ -4927,7 +5204,7 @@ function prBoot(){const v=$('#pk'),d=$('#pra');let id=null;
  d.addEventListener('close',()=>{prKon();id=null;$('#gal').style.visibility='';$(PR.z).focus()});addEventListener('resize',()=>d.open&&prWym());addEventListener('pagehide',()=>d.open&&prKon())}
 /* ================= KODEKS ================= */
 const key=n=>NOTES.indexOf(n);let toastT;
-function unlock(ch,st){const nw=NOTES.filter(n=>n.ch===ch&&n.st===st&&!G0.notes.includes(key(n)));if(!nw.length)return;nw.forEach(n=>G0.notes.push(key(n)));badge();save();const b=$('#toast');b.innerHTML=`<small>${nw.length>1?'Nowe notki w kodeksie':'Nowa notka w kodeksie'}</small>${nw.map(n=>n.t).join(', ')}`;b.dataset.k=key(nw[0]);b.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>b.classList.remove('on'),7000)}
+function unlock(ch,st){const nw=NOTES.filter(n=>n.ch===ch&&n.st===st&&!G0.notes.includes(key(n)));if(!nw.length)return;nw.forEach(n=>G0.notes.push(key(n)));badge();save();const b=$('#toast');b.innerHTML=`<small>${nw.length>1?'Nowe notki w kodeksie':'Nowa notka w kodeksie'}</small>${nbs(nw.map(n=>n.t).join(', '))}`;b.dataset.k=key(nw[0]);b.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>b.classList.remove('on'),7000)}
 const badge=()=>{const n=G0.notes.filter(k=>!G0.seen.includes(k)).length;document.querySelectorAll('.cnt').forEach(e=>{e.textContent=n;e.hidden=!n})};
 const nOrd=n=>n.ch<5?n.ch:5+mPos(n.ch);/* opowieść, mandale (5–18 i 24), witraże (19–23) */
 const TABS=['Grecja','Północ','Mezoameryka','Japonia','Finał','Mandale','Witraże'],tabOf=n=>CH[n.ch].w?6:Math.min(n.ch,5);
@@ -4936,7 +5213,7 @@ function codex(k){const d=$('#codex');if(k!=null)tab=tabOf(NOTES[k]);else if(S)t
 const noteF={g_temple:{at:'g'},n_fjord:{at:'n'},a_terrace:{at:'a'},j_shore:{at:'j'},g_court:{fire:1},g_sky:{gone:1},a_peak:{tied:1},n_norns:{i1:1,i2:1,i3:1}};
 const notePic=n=>n.pic?n.pic():n.ros?`<g transform="translate(200,200) scale(.55)">${R(-364,-364,728,728,EBG[n.ros][0])}${DISC[n.ros]()}</g>`:V[n.v].draw(n.f||{crow:0,q:[3,5,4],jag:1,wheel:1,mirror:1,...noteF[n.v]},{});
 function drawCodex(){$('#tabs').innerHTML=TABS.map((c,i)=>`<button role="tab" aria-selected="${i===tab}" data-i="${i}">${c}${NOTES.some((n,k)=>tabOf(n)===i&&G0.notes.includes(k)&&!G0.seen.includes(k))?'<i></i>':''}</button>`).join('');
- const keep=S;S=S||{f:{},t:[]};$('#notes').innerHTML=NOTES.map((n,k)=>[n,k]).filter(([n])=>tabOf(n)===tab).sort(([a,i],[b,j])=>nOrd(a)-nOrd(b)||a.st-b.st||i-j).map(([n,k])=>G0.notes.includes(k)?`<article id="n${k}"><button class="pic" aria-label="Powiększ obrazek" aria-expanded="false"><svg viewBox="0 0 400 400" aria-hidden="true">${notePic(n)}</svg></button><div><h3>${n.t}</h3><p>${n.m}</p>${n.x?`<p>${n.x}</p>`:''}${n.g?`<p class="inv"><b>Dopowiedziane w grze:</b> ${n.g}</p>`:''}${n.s?`<p class="src">Źródło: ${n.s}</p>`:''}</div></article>`:`<article class="lock"><div class="pic"><span>?</span></div><div><h3>Notka jeszcze zakryta</h3><p>${n.ch>4?`Odsłoni się w ${CH[n.ch].w?'witrażu':'mandali'} ${CH[n.ch].num}: ${CH[n.ch].n}.`:'Odsłoni się po rozwiązaniu zagadki w tym rozdziale.'}</p></div></article>`).join('');S=keep;
+ const keep=S;S=S||{f:{},t:[]};$('#notes').innerHTML=(NOTES.some((n,k)=>tabOf(n)===tab&&G0.notes.includes(k))?'<p class="src">Przyciski pod notkami otwierają strony w internecie. Dopisek „ang.” znaczy, że strona jest po angielsku.</p>':'')+NOTES.map((n,k)=>[n,k]).filter(([n])=>tabOf(n)===tab).sort(([a,i],[b,j])=>nOrd(a)-nOrd(b)||a.st-b.st||i-j).map(([n,k])=>G0.notes.includes(k)?`<article id="n${k}"><button class="pic" aria-label="Powiększ obrazek" aria-expanded="false"><svg viewBox="0 0 400 400" aria-hidden="true">${notePic(n)}</svg></button><div><h3>${n.t}</h3><p>${n.m}</p>${n.x?`<p>${n.x}</p>`:''}${n.g?`<p class="inv"><b>Dopowiedziane w grze:</b> ${n.g}</p>`:''}${n.s?`<p class="src">Źródło: ${n.s}</p>`:''}${lnkF(k)?`<div class="lnk"><span>Więcej:</span>${lnkF(k)}</div>`:''}</div></article>`:`<article class="lock"><div class="pic"><span>?</span></div><div><h3>Notka jeszcze zakryta</h3><p>${n.ch>4?`Odsłoni się w ${CH[n.ch].w?'witrażu':'mandali'} ${CH[n.ch].num}: ${CH[n.ch].n}.`:'Odsłoni się po rozwiązaniu zagadki w tym rozdziale.'}</p></div></article>`).join('');S=keep;
  NOTES.forEach((n,k)=>{if(tabOf(n)===tab&&G0.notes.includes(k)&&!G0.seen.includes(k))G0.seen.push(k)});badge();store.set('ogolne',G0)}
 
 /* ================= MENU I USTAWIENIA ================= */
@@ -4954,7 +5231,7 @@ const mandArt=()=>{const M=MM(),n=M.length,dn=c=>G0.md.includes(c-4),all=M.every
 const mName=e=>{const M=e.currentTarget,b=e.target.closest&&e.target.closest('[data-i]'),s=M.querySelector('.nm');if(s)s.textContent=b&&e.type!=='pointerout'&&e.type!=='focusout'?CH[b.dataset.i].num+'. '+CH[b.dataset.i].n:''};
 let rsT;const rsOff=()=>{clearTimeout(rsT);const b=$('#sReset');b.textContent='Zacznij ten poziom od nowa';b.classList.remove('pyt')};
 const snd=()=>{const s=$('#sSnd'),h=$('#sHint'),m=$('#sMus');s.checked=!G0.mute;m.checked=!G0.nomus;m.disabled=!!G0.mute;h.checked=!!G0.hints;document.body.classList.toggle('nohint',!G0.hints);$('#bHint').hidden=!G0.hints};
-function boot(){document.body.insertAdjacentHTML('afterbegin',DEFS.replace('</defs>',SZT+KL19+KL21+KL22+ZL22+KL23+'</defs>')+farby());
+function boot(){document.querySelectorAll('main,dialog').forEach(nbT);NOTES.forEach(n=>['t','m','x','g','s'].forEach(f=>{if(n[f])n[f]=nbs(n[f])}));document.body.insertAdjacentHTML('afterbegin',DEFS.replace('</defs>',SZT+KL19+KL21+KL22+ZL22+KL23+'</defs>')+farby());
 /* Chrome gubi zapisy strony otwartej z dysku, jeśli sięgnie ona do pamięci w pierwszych 1–2 ms (sprawdzone); 12 ms daje zapas */
 for(const t=performance.now();performance.now()-t<12;);
 G0={...G0,...(store.get('ogolne')||{})};

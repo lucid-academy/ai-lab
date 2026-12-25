@@ -1369,13 +1369,18 @@ V.q_tub={name:'rurka kalejdoskopu',out:'q_gar',draw:f=>R(0,0,400,400,A5.b)+rep(9
 /* szkło: mosiężna obręcz ze strzałką i koralikiem w środku */
 const lens5=r=>C(0,0,158,'none',sk1(A5.d,22))+C(0,0,158,'none',sk1(A5.b2,17))+C(0,0,158,'none','stroke="#fff4c9" stroke-width="2.4" opacity=".8"')+rot(12,()=>C(0,-158,3.6,A5.b),15)+C(0,0,149.500,'none',sk1(A5.b,3))+`<g class="arr" transform="rotate(${r*90})">${P('M-15,-172 H15 L0,-139Z',A5.p,k5(3))}${C(0,-163,4,A5.w)}</g>`;
 V.q_lens={cut:1,name:'szkło kalejdoskopu',draw:f=>mid(C(0,0,150,'#dff6f3','opacity=".26"')+P('M-104,-88 A138,138 0 0 1 -26,-134 L-34,-116 A120,120 0 0 0 -90,-78Z','#fff','opacity=".7"')+lens5(f.r||0)+beadArt(10))};
+/* do powielenia idą tylko kształty, które widać w klinie (a przy obrocie: na drodze do następnej ćwiartki); wynik zostaje w pamięci */
+const CU5=new Map();
+function cut5(v,r,s,turn){const id=[v,r,s,!!turn].join();if(CU5.has(id))return CU5.get(id);const[a,b]=secs[s],xs=[],ys=[];for(let q=r*90-16;q<=r*90+16+(turn?90:0);q+=4)[a,b].forEach(m=>{const[x,y]=pm(m,q);xs.push(200+x);ys.push(200+y)});
+ const M=14,x0=Math.min(...xs)-M,x1=Math.max(...xs)+M,y0=Math.min(...ys)-M,y1=Math.max(...ys)+M,g=document.createElementNS('http://www.w3.org/2000/svg','svg'),no=[];g.setAttribute('viewBox','0 0 400 400');g.style.cssText='position:fixed;left:-900px;top:0;width:400px;height:400px;visibility:hidden';g.innerHTML=V[v].draw(S.f,{});document.body.append(g);
+ const o=g.getBoundingClientRect(),go=n=>{for(const c of n.children){const z=c.getBoundingClientRect(),x=z.left-o.left,y=z.top-o.top;if(x>x1||y>y1||x+z.width<x0||y+z.height<y0)no.push(c);else go(c)}};go(g);no.forEach(c=>c.remove());const h=g.innerHTML.replace(/ class="[^"]*"/g,'');g.remove();CU5.set(id,h);return h}
 /* obraz spod strzałki odbity w dwunastu klinach */
 let kid5=0;
-const secs={A:[100,151],B:[58,100],C:[0,58],all:[0,151]},kale=(v,r,s='all')=>{const id='kq'+(++kid5);return `<defs><g id="${id}"><g class="kr" transform="rotate(${-r*90})"><g transform="translate(-200,-200)">${V[v].draw(S.f,{}).replace(/ class="[^"]*"/g,'')}</g></g></g>${Object.entries(secs).map(([k,[a,b]])=>`<clipPath id="kw${k}"><path d="${pie(-15.3,15.3,a||.1,b)}"/></clipPath>`).join('')}</defs>`+rep(12,i=>`<g transform="rotate(${i*30}) scale(${i%2?-1:1},1)"><use href="#${id}" clip-path="url(#kw${s})"/></g>`)};
+const secs={A:[100,151],B:[58,100],C:[0,58],all:[0,151]},kale=(v,r,s='all',turn)=>{const id='kq'+(++kid5);return `<defs><g id="${id}"><g class="kr" transform="rotate(${-r*90})"><g transform="translate(-200,-200)">${cut5(v,r,s,turn)}</g></g></g>${Object.entries(secs).map(([k,[a,b]])=>`<clipPath id="kw${k}"><path d="${pie(-15.3,15.3,a||.1,b)}"/></clipPath>`).join('')}</defs>`+rep(12,i=>`<g transform="rotate(${i*30}) scale(${i%2?-1:1},1)"><use href="#${id}" clip-path="url(#kw${s})"/></g>`)};
 const K5=[{v:'q_pea',r:0,s:'A'},{v:'q_gar',r:1,s:'B'},{v:'q_pnd',r:2,s:'C'}],K5D={q_gar:1,q_pea:1,q_eye:1,q_flw:1,q_but:1,q_pnd:1,q_koi:1};
 const kOut=v=>v&&K5D[v]?'k_'+v:undefined;
 Object.keys(K5D).forEach(v=>V['k_'+v]={still:v,name:'szkło, a pod nim '+V[v].name,out:kOut(V[v].out),left:kOut(V[v].left),right:kOut(V[v].right),peel:{top:'q_lens',under:v},
- draw:f=>V[v].draw(f,{})+R(0,0,400,400,A5.d,'opacity=".34"')+P('M0,186 H44 V214 H0Z M356,186 H400 V214 H356Z','#fff0b0','opacity=".75"')+mid(kale(v,f.r||0)+lens5(f.r||0)+beadArt(9)),
+ draw:f=>V[v].draw(f,{})+R(0,0,400,400,A5.d,'opacity=".34"')+P('M0,186 H44 V214 H0Z M356,186 H400 V214 H356Z','#fff0b0','opacity=".75"')+mid(kale(v,f.r||0,'all',1)+lens5(f.r||0)+beadArt(9)),
  hs:[{r:[70,70,260,260],n:'obróć szkło',act:turn5}]});
 /* obrót: strzałka idzie o ćwierć koła, wzór przelewa się jak w prawdziwym kalejdoskopie */
 async function turn5(t){unlink();const a=S.f.r||0,k=t.el.querySelector('.kr'),w=t.el.querySelector('.arr');sfx('ring');await new Promise(res=>{const t0=performance.now(),ms=700/FAST,f=n=>{const u=Math.min((n-t0)/ms,1),e=(a+u*u*(3-2*u))*90;k.setAttribute('transform',`rotate(${-e})`);w.setAttribute('transform',`rotate(${e})`);u<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});S.f.r=(a+1)%4;S.t.forEach(x=>V[x.view].still&&paint(x))}

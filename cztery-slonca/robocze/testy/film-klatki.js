@@ -1,0 +1,9 @@
+// node film-klatki.js <pc|tel|poz> t1 t2 ... : klatki intra w podanych sekundach na jednym obrazku -> wyniki/film_<okno>.png (0 = brama)
+const {chromium,GRA,wyn,PRZ,arkusz}=require('./wspolne.js');(async()=>{const [,,w='pc',...T]=process.argv;const b=await chromium.launch();const tel=w==='tel';
+const p=await b.newPage({viewport:tel?{width:390,height:844}:w==='poz'?{width:844,height:390}:{width:1200,height:800},deviceScaleFactor:1});p.on('pageerror',e=>console.log('ERR',e.message,(e.stack||'').split('\n').slice(1,3).join('|')));p.on('console',m=>m.type()=='error'&&console.log('ERR konsola',m.text()));
+await p.goto(GRA+'?szybko');const t0=Date.now();await p.evaluate(async()=>{intro();const g=performance.now();await IN.go;IN.ms=performance.now()-g;const f=requestAnimationFrame;window.requestAnimationFrame=()=>0;await new Promise(r=>setTimeout(r,60));document.querySelector('#int').classList.add('gra','jest')});
+/* zegar filmu przestawiam ręcznie, więc napis bramy nie ma kiedy zgasnąć: na zrzutach go chowam */await p.addStyleTag({content:'#int.gra .ig span,#int.gra .jez{visibility:hidden}'});
+console.log('ladowanie ms',await p.evaluate(()=>Math.round(IN.ms)),'bitmap',await p.evaluate(()=>Object.keys(IN.b).length),'Mpx',await p.evaluate(()=>(Object.values(IN.b).reduce((s,c)=>s+c.width*c.height,0)/1e6).toFixed(1)));
+const L=[];for(const t of T){const ms=await p.evaluate(t=>{const a=performance.now();if(!t)document.querySelector('#int').classList.remove('gra');else document.querySelector('#int').classList.add('gra');inKl(t,t);return performance.now()-a},+t);await p.waitForTimeout(t==0?500:30);const f=wyn(`kl_${PRZ}${w}_${t}.png`);await p.screenshot({path:f});L.push([t,f,Math.round(ms)])}
+console.log('klatki ms',L.map(l=>l[0]+':'+l[2]).join(' '));await b.close();
+arkusz(`film_${PRZ}${w}.png`,tel?8:4,tel?240:560,L.map(l=>l[1]))})()

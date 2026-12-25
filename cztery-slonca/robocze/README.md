@@ -1,0 +1,109 @@
+# Cztery Słońca: pliki robocze
+
+Gra to jeden plik: `cztery-slonca/index.html`. W tym folderze leżą części, z których się ją składa, i testy, które sprawdzają, czy nic się nie zepsuło. Do samego grania ten folder nie jest potrzebny.
+
+**Pliku `index.html` nie poprawia się ręcznie**, bo następne złożenie gry skasuje takie zmiany. Poprawia się części w folderze `czesci`, a potem składa grę od nowa.
+
+## Zmiana w grze krok po kroku
+
+1. Popraw plik w folderze `czesci`.
+2. Złóż grę (z folderu `robocze`):
+
+   ```bash
+   node build.js
+   ```
+
+3. Uruchom testy:
+
+   ```bash
+   node testy/wszystko.js
+   ```
+
+Potrzebny jest Node (wersja 22 albo nowsza). Testy używają też biblioteki Playwright z przeglądarką Chromium, a sklejanie zrzutów ekranu Pythona z biblioteką Pillow. W sesjach Claude Code w chmurze wszystko to już jest.
+
+Grę można złożyć na próbę do innego pliku i sprawdzić tylko jego: `node build.js proba.html`, a potem `PLIK=proba.html node testy/wszystko.js`.
+
+## Co jest w którym pliku
+
+| Pliki w `czesci` | Zawartość |
+|---|---|
+| `head.html` | strona: wygląd (style), przyciski, okna, menu |
+| `ikona.svg`, `ikona_q.png` | ikonka gry |
+| `art1`–`art5`, `mand`, `farby` | obrazki opowieści, wspólne pomocniki rysunkowe, wzory mandal, przejścia kolorów |
+| `core` | silnik: kafle, przesuwanie, przybliżanie, podpowiedzi, trudność, zapis gry, dźwięki |
+| `story` | pięć rozdziałów opowieści (poziomy 0–4) i wstęp bez słów |
+| `mm`, `m1`–`m15`, `ebru` | mandale (poziomy 5–18 i 24) i farby na wodzie |
+| `w0`–`w6` | witraże (poziomy 19–23) i ich zakończenie |
+| `gal`, `prac` | galeria wzorów i pracownia malowania na wodzie |
+| `intro`, `samo`, `wybor` | film na początku, samouczek, plansza trybów i trudności |
+| `music` | muzyka liczona na żywo |
+| `ui` | kodeks, menu, ustawienia, start gry |
+| `notes`, `mnotes`, `wnotes`, `barwy`, `enotes` | notki o mitologii po polsku |
+| `ennot` | te same notki po angielsku |
+| `zrodla` | odnośniki pod notkami |
+| `en`, `jez` | słownik polsko-angielski i przełączanie języka |
+
+W folderze `font` jest krój pisma Forum (licencja OFL, tekst w pliku `LICENSE`).
+
+## Jak zbudowany jest poziom
+
+Plansza ma cztery pola: 0 i 1 u góry, 2 i 3 na dole. Na polach leżą kafle, a każdy kafel pokazuje jeden obrazek.
+
+**Obrazek** to wpis `V.nazwa`:
+
+- `draw(f)` oddaje rysunek SVG w układzie 400 × 400; `f` to stan poziomu (co już się wydarzyło),
+- `hs` to miejsca do stuknięcia: `r` prostokąt, `to` obrazek po przybliżeniu albo `do` / `act` zmiana stanu, `n` nazwa,
+- `out` obrazek po oddaleniu, `left` i `right` po przewinięciu w bok,
+- `peel` warstwa, którą da się zdjąć i odłożyć: `top` zdejmowana, `under` to, co zostaje,
+- `cut` obrazek wycięty w kształt, bez tła.
+
+**Poziom** to wpis w `CH`:
+
+- `t` kafle na początku, `f` stan na początku,
+- `rules` co się dzieje, gdy obrazek `a` leży obok `b` (`dir:'h'` w poziomie, `dir:'v'` w pionie) albo na nim (`stack:1`); `run` to animacja i zmiana stanu,
+- `steps` kolejne cele: `done` kiedy krok jest zrobiony, `h` tekst podpowiedzi, a `adj`, `stack`, `peel`, `tap` albo `plan` mówi, jak do niego dojść.
+
+Z `steps` korzystają podpowiedzi, samouczek i test `solver.js`. Kto zmienia zagadkę, musi poprawić też jej kroki, inaczej podpowiedzi będą kłamać. Solver to wyłapie.
+
+## Teksty i dwa języki
+
+Napisy w kodzie są po polsku, a gra pokazuje je po angielsku dzięki słownikowi `en.js` (`"polski napis":"english text"`). Zmiana polskiego napisu wymaga więc zmiany tego samego napisu w słowniku. Braki w menu i oknach zatrzymują składanie gry, a pozostałe wykrywa `testy/tlumaczenia.js`.
+
+Nowa notka to trzy wpisy, każdy na samym końcu swojej listy: polski w `enotes.js`, angielski w `ennot.js`, odnośniki w `zrodla.js` (lista `LNK`). Angielskie odpowiedniki polskich haseł Wikipedii są w `PLEN` w `en.js`. Pola notki: `t` tytuł, `m` mit, `x` ciekawostka, `g` co jest wymysłem gry, `s` źródło.
+
+## Testy
+
+`node testy/wszystko.js` uruchamia wszystko po cztery naraz (około 6 minut na komputerze z 4 rdzeniami). Można podać same grupy, na przykład `node testy/wszystko.js podstawa solver`. Zrzuty ekranu i pełne wyniki trafiają do folderu `wyniki`, którego git nie zapisuje.
+
+| Grupa | Co sprawdza |
+|---|---|
+| `podstawa` | czy gra wstaje, droga nowego gracza, zapisy (także ze starej wersji), trudność, tłumaczenia, odnośniki, czy podpowiedzi się mieszczą |
+| `solver` | czy każdy poziom da się przejść prawdziwymi kliknięciami, także na telefonie i po polsku |
+| `stany` | świecenie ramek na łatwym poziomie i migotanie w zwykłych poziomach; potrzebuje wcześniejszej grupy `solver` |
+| `obrazki` | zrzuty menu, okien i kart w czterech rozmiarach ekranu i czy nic nie wystaje |
+| `chaos` | losowe klikanie, odświeżanie strony i pomijanie intra w losowych chwilach |
+| `film` | długość i płynność intra, błyski, wersja bez animacji, głośność muzyki |
+
+Testy działają też pojedynczo. Pierwszy wiersz każdego pliku mówi, jak go uruchomić. Osobno, poza zestawem, są:
+
+- `film-klatki.js` klatki intra z podanych sekund na jednym obrazku,
+- `notki.js` wyszukiwanie w notkach,
+- `publiczna.js` sprawdzenie gry pod publicznym adresem.
+
+Te same testy da się uruchomić w Firefoksie (`FF=1`, ścieżka do programu w zmiennej `FIREFOX`) i w WebKicie, czyli silniku Safari (`WK=1`, pakiety `webkit2gtk-driver xvfb imagemagick`).
+
+Gry nie sprawdzano na prawdziwym telefonie ani w prawdziwym Safari.
+
+## Pułapki
+
+- Wszystkie części to jeden wspólny skrypt. Nazwa użyta na najwyższym poziomie w jednym pliku nie może się powtórzyć w innym. `build.js` wtedy się zatrzyma i ją pokaże.
+- Nowe poziomy i notki dopisuje się tylko na końcu, bo zapisy graczy pamiętają ich numery. Kolejność mandal i witraży w menu ustala lista `MORD` / `WORD` w `mm.js`.
+- Jeśli zmiana poziomu sprawia, że stare zapisy przestają pasować, trzeba podnieść `SV` w `core.js`. Rozpoczęte poziomy zaczną się wtedy od początku, a ukończone zostaną.
+- Intro ma być powolne i bez błysków. Granica z normy WCAG 2.3.1 to najwyżej 25% okna 341 × 256 pikseli z więcej niż trzema błyskami na sekundę. Po każdej zmianie filmu trzeba uruchomić `film-blyski.js`.
+- Przed pierwszym rozdziałem jest kilkunastosekundowy wstęp z przyciskiem pomijania. Testy bez `?szybko` w adresie muszą go kliknąć.
+- Dopiski do adresu dla testów: `?menu` otwiera od razu menu zamiast intra, a `?szybko` robi to samo i jeszcze przyspiesza animacje 20 razy.
+- W jednym programie może działać naraz tylko jedna przeglądarka WebKit, bo dwie wchodzą sobie w drogę.
+
+## Znany drobiazg
+
+Przy włączonym w systemie ograniczeniu ruchu zorza na obrazku z planszy trybów nadal powoli faluje. Wystarczy dopisać `.aur` do reguły `prefers-reduced-motion` w `head.html`.

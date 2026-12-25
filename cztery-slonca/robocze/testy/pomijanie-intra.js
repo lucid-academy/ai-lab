@@ -1,0 +1,9 @@
+// node pomijanie-intra.js <ziarno> <ile> [okno] : pomijanie intra w losowej chwili; DO=milisekundy skraca zakres
+const {otworz,GRA}=require('./wspolne.js');(async()=>{const [,,z='1',N='4',w='pc']=process.argv;let r=+z*7919+5;const rnd=n=>{r=(r*1103515245+12345)&0x7fffffff;return r/0x7fffffff*n};const T0=Date.now();const{b,p,E}=await otworz(w);let bl=0;
+for(let n=0;n<+N;n++){await p.goto(GRA);await p.evaluate(()=>{localStorage.clear()});await p.reload();await p.cz(()=>window.gotowe);
+ const rodz=rnd(1),ms=rodz<.2?rnd(900):rodz<.35?rnd(1200):rnd(+(process.env.DO||69000));let op;
+ if(rodz<.2){op='na bramie +'+(ms|0);await p.waitForTimeout(ms)}else{await p.cz(()=>document.querySelector('#int .ig')?.getBoundingClientRect().width>40,null,15000);await p.evaluate(()=>document.querySelector('#int .ig').click());op='w filmie +'+(ms|0);
+  /* zegar strony przeskakuje do wylosowanej chwili, zeby nie czekac minuty na kazda probe */if(ms>4000){await p.waitForTimeout(900);await p.evaluate(o=>{const f=performance.now.bind(performance);performance.now=()=>f()+o},ms-2600);await p.waitForTimeout(500);if(rnd(1)<.5){await p.setViewportSize({width:700+rnd(500)|0,height:500+rnd(300)|0});op+=' ze zmiana okna'}await p.waitForTimeout(900)}else await p.waitForTimeout(ms)}
+ const kl=rnd(1)<.4;if(kl)await p.keyboard.press('Escape');else await p.evaluate(()=>document.querySelector('#int .sec').click());op+=kl?' Esc':' przycisk';
+ const ok=await p.cz(()=>S&&S.ch==='sam'&&!document.querySelector('#int')&&!busy&&document.querySelector('#card').hidden&&G0.pw===1&&!IN.e&&!IN.mu&&!Object.keys(IN.b).length,null,9000);if(!ok){bl++;op+=' '+JSON.stringify(await p.evaluate(()=>[S&&S.ch,!!document.querySelector('#int'),busy,G0.pw,!!IN.e,IN.mu]))}console.log(ok?'ok  ':'BLAD',op)}
+if(p.flush)await p.flush();E.forEach(e=>console.log(e));console.log('bledy',bl+E.length,((Date.now()-T0)/1000|0)+'s');await b.close()})()

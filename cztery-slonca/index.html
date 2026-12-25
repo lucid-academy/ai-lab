@@ -29,7 +29,9 @@ button{font-size:18px;color:inherit;background:none;border:0;cursor:pointer;padd
 .tile.top{z-index:6}
 .win{position:absolute;inset:0;overflow:hidden;border-radius:4px;will-change:transform}
 .art,.hots{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:4px}
-.art{pointer-events:none}
+.art{pointer-events:none}.wl,.hcv{will-change:transform}
+/* wycięty kafel podzielony na warstwy: cień rzuca tylko nieruchoma część */
+.tile.cut.sp{filter:none!important}.tile.cut.sp>.win:only-of-type{overflow:visible}.wsh{position:absolute;inset:0;filter:drop-shadow(0 5px 6px #3a281a66)}body.m .wsh{filter:drop-shadow(0 5px 7px #000a)}.tile.drag .wsh{filter:drop-shadow(0 12px 14px #3a281a73)}
 .hs{fill:transparent;stroke:transparent;stroke-width:3;cursor:zoom-in;transition:stroke .25s;outline:none}.hs.tap{cursor:pointer}
 @media(hover:hover){.hs:hover{stroke:#fff8}}
 .hs:focus-visible{stroke:#fff;stroke-dasharray:8 6}
@@ -98,7 +100,7 @@ article h3{margin:0 0 6px;font-size:26px;line-height:1.15}article p{margin:0 0 1
 @media(max-height:520px) and (orientation:landscape){#game{grid-template:1fr/auto auto minmax(0,1fr);align-items:center;justify-content:start;gap:14px;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))}#bar{width:auto;min-width:0;flex-direction:column;justify-content:center;gap:4px}#title{margin:0 0 4px;font-size:17px;line-height:1.15;white-space:normal;text-align:center;max-width:104px}#bHint span{display:none}#wrap{width:calc(100dvh - 16px)}#hint{max-width:none;min-height:0;text-align:left;place-items:center start}#toast{bottom:12px}}
 @media(max-aspect-ratio:3/4){#toast{bottom:auto;top:calc(56px + env(safe-area-inset-top));right:12px;max-width:min(320px,calc(100vw - 24px));transform:translateY(-12px)}}
 @media(min-aspect-ratio:3/4) and (max-aspect-ratio:4/3) and (min-height:521px){#toast{bottom:auto;top:5px;right:auto;left:max(12px,calc((100vw - 100dvh + 130px)/2));min-width:200px;max-width:calc(min(100vw - 24px,100dvh - 130px) - 300px);padding:6px 14px 7px;font-size:16px;line-height:1.2;transform:translateY(-12px)}#toast small{font-size:12.5px;margin:0}}
-@media(prefers-reduced-motion:reduce){.art *,.spinslow,.mark,.show.peel{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.art,.art *,.spinslow,.mark,.show.peel{animation:none!important}}
 .zti{opacity:0;transition:opacity .7s,fill .7s}.zjg{opacity:0;transition:opacity .7s}#board[data-z="0"] .zti{fill:#f08a86;opacity:.17}#board[data-z="2"] .zti{fill:#d8581f;opacity:.24}#board[data-z="3"] .zti{opacity:.56}#board[data-z="3"] .zjg{opacity:1}.zb2{display:none}#board[data-z="3"] .zb1{display:none}#board[data-z="3"] .zb2{display:block}
 .stb{animation:sp .8s steps(12) infinite}.wir{animation:sp .55s linear infinite}.wir2{animation:sp .9s linear infinite}.wsl{animation:sp 26s linear infinite}.snw{animation:snw 15s steps(180) infinite}@keyframes snw{to{transform:translateY(400px)}}
 .fl14{animation:f14 1.5s linear infinite}@keyframes f14{to{transform:translateY(-32px)}}
@@ -903,7 +905,7 @@ NOTES.push(
 {ch:4,st:7,v:'f_j0',f:{},t:'Skały małżeńskie',m:'W Futami w prefekturze Mie dwie skały w morzu łączy święta lina shimenawa. Większa to mąż, mniejsza to żona. Od maja do lipca słońce wschodzi między nimi, a przy dobrej pogodzie widać za nim górę Fudżi.',x:'Linę wymienia się trzy razy w roku, podczas osobnej uroczystości.'}
 );
 NOTES.push(
-{ch:13,st:4,pic:()=>R(0,0,400,400,'#f1e6cc')+G('translate(200,200) scale(1.92)',lSheet([['tR',2],['tS',3],['tL',4]],0,'nt',4,'#1f5a3f')),t:'Wycinanka',m:'Wycinankami z kolorowego papieru zdobiono wiejskie izby w Polsce od połowy XIX wieku. Kurpiowskie są zwykle jednobarwne, a ich najbardziej znane formy to gwiazda i leluja, podobna do drzewka. W Łowickiem nakleja się na siebie wiele warstw papieru w różnych kolorach.',x:'Kartkę składa się wzdłuż jednej albo kilku osi. Każde złożenie na pół podwaja liczbę warstw: 2, 4, 8, 16. Dlatego jedno cięcie daje tyle samo jednakowych otworów, a wzór wychodzi symetryczny. Twórczynie ludowe wycinały nożycami do strzyżenia owiec.'},
+{ch:13,st:4,pic:()=>R(0,0,400,400,'#f1e6cc')+G('translate(200,200) scale(1.92)',lSheet([['tR',2],['tS',3],['tL',4]],0,'nt',4,'','','#1f5a3f')),t:'Wycinanka',m:'Wycinankami z kolorowego papieru zdobiono wiejskie izby w Polsce od połowy XIX wieku. Kurpiowskie są zwykle jednobarwne, a ich najbardziej znane formy to gwiazda i leluja, podobna do drzewka. W Łowickiem nakleja się na siebie wiele warstw papieru w różnych kolorach.',x:'Kartkę składa się wzdłuż jednej albo kilku osi. Każde złożenie na pół podwaja liczbę warstw: 2, 4, 8, 16. Dlatego jedno cięcie daje tyle samo jednakowych otworów, a wzór wychodzi symetryczny. Twórczynie ludowe wycinały nożycami do strzyżenia owiec.'},
 {ch:13,st:1,v:'l_pis',t:'Pisanka',m:'Najstarsze pisanki znalezione w Polsce pochodzą z Ostrówka w Opolu, z grodu, który istniał od końca X do XIII wieku. Nie są to prawdziwe jajka, tylko ich naśladownictwa z gliny i wapienia.',x:'Przynajmniej jedną z nich ozdobiono metodą batikową, znaną do dziś: wzór rysuje się woskiem, a potem zanurza jajko w barwniku. Tam, gdzie jest wosk, kolor nie chwyta.'});
 NOTES.push(
 {ch:14,st:0,v:'c_T',f:{},t:'Tęcza jest kołem',m:'Łuk tęczy to część pełnego okręgu. Jego środek leży dokładnie naprzeciw słońca, a czerwony brzeg widać pod kątem około 42 stopni od tego punktu. Z ziemi dolną część zasłania horyzont, z samolotu można czasem zobaczyć cały okrąg.',x:'Im wyżej stoi słońce, tym niżej schodzi tęcza. Gdy słońce jest wyżej niż 42 stopnie nad horyzontem, cała tęcza kryje się pod nim, dlatego w letnie południe się jej nie widuje.'},
@@ -962,11 +964,36 @@ const has=v=>S.t.find(t=>t.view===v);
 /* ---------- kafle ---------- */
 const svg=(v,t)=>`<svg class="art" viewBox="0 0 400 400" aria-hidden="true">${V[v].draw(S.f,t)}</svg>`;
 const hsSvg=v=>`<svg class="hots" viewBox="0 0 400 400">${hsOf(v).map((h,i)=>`<rect class="hs${h.do||h.act||h.tap?' tap':''}" data-i="${i}" x="${h.r[0]}" y="${h.r[1]}" width="${h.r[2]}" height="${h.r[3]}" rx="${h.sq?14:Math.min(h.r[2],h.r[3])/2}" tabindex="0" role="button" aria-label="${h.do||h.act||h.tap?'Zmień':'Przybliż'}: ${h.n}"/>`).join('')}</svg>`;
+/* Safari przy najmniejszym ruchu maluje od nowa cały rysunek, więc ruchome części kafla dostają tam własne warstwy: rysunek jest cięty tam,
+   gdzie ruch się zaczyna i kończy, a grupy, przez które przechodzi cięcie, powtarzają się w obu częściach */
+const WKT=/AppleWebKit/.test(navigator.userAgent)&&!/Chrom|Android/.test(navigator.userAgent)||/[?&]warstwy/.test(location.search);
+let anQ='';const ROT={};
+/* środek obrotu elementu w układzie kafla, gdy cały element da się obracać razem z warstwą: po drodze tylko grupy, bez odbić */
+const hub=(e,path)=>{let m=[1,0,0,1,0,0];for(const g of path){if(g.localName!=='g'||g.hasAttribute('clip-path'))return null;const t=g.transform.baseVal.consolidate();if(t){const q=t.matrix;m=[m[0]*q.a+m[2]*q.b,m[1]*q.a+m[3]*q.b,m[0]*q.c+m[2]*q.d,m[1]*q.c+m[3]*q.d,m[0]*q.e+m[2]*q.f+m[4],m[1]*q.e+m[3]*q.f+m[5]]}}
+ if(Math.abs(m[0]-m[3])>1e-3||Math.abs(m[1]+m[2])>1e-3)return null;const o=(e.style.transformOrigin||'0 0').split(' ').map(parseFloat);return[m[0]*o[0]+m[2]*o[1]+m[4],m[1]*o[0]+m[3]*o[1]+m[5]]};
+function layers(w,cut){const L=lv();if(!anQ){const q=[...document.styleSheets].flatMap(s=>[...s.cssRules]).filter(r=>r.style&&r.style.animationName&&r.style.animationName!=='none');q.forEach(r=>{if(r.style.animationName==='sp')ROT[r.selectorText]=r.style.animation});anQ=q.map(r=>r.selectorText).join()+',[style*="animation"]'}
+ const a=w.firstElementChild,live=new Set(a.querySelectorAll(anQ+(L.lq?','+L.lq:'')));if(!live.size)return;const up=new Set(),ps=[];live.forEach(e=>{for(let q=e.parentNode;q!==a&&!up.has(q);q=q.parentNode)up.add(q)});
+ const go=(e,path)=>{const m=up.has(e),n=e.querySelectorAll('*').length+1;if(m&&!live.has(e)&&/^(g|svg)$/.test(e.localName)&&!['class','id','opacity','filter','mask','style'].some(k=>e.hasAttribute(k)))return[...e.children].forEach(c=>go(c,[...path,e]));
+  const q={e,path,n,l:m||live.has(e)?1:0};if(live.has(e)&&!m&&n>19){const r=Object.keys(ROT).find(k=>e.matches(k)),j=!r&&L.lr&&e.matches(L.lr),h=(r||j)&&hub(e,path);if(h){q.h=h;q.r=r;q.l=2+ps.length}}ps.push(q)};[...a.children].forEach(e=>go(e,[]));
+ let R=[];const mrg=()=>{const o=[];R.forEach(r=>{const q=o.at(-1);if(q&&q.l===r.l){q.p.push(...r.p);q.n+=r.n}else o.push(r)});R=o};R=ps.map(q=>({l:q.l,n:q.n,p:[q]}));mrg();
+ /* lekkie kawałki między ruchomymi zostają razem z nimi, a warstw jest najwyżej siedem */
+ R.forEach((r,i)=>{if(!r.l&&r.n<24&&i)r.l=1});mrg();while(R.length>7){const q=R.filter((r,i)=>!r.l&&i).sort((x,y)=>x.n-y.n)[0];if(!q)break;q.l=1;mrg()}
+ if(R.length<2&&R[0].l<2||R.reduce((s,r)=>s+(r.l===1?0:r.n),0)<40)return;
+ const W=R.map(r=>{const s=a.cloneNode(false),h=r.p[0];s.classList.add('wl');let was=[],cl=[];r.p.forEach(({e,path})=>{let i=0;while(i<path.length&&was[i]===path[i])i++;was=path;cl.length=i;for(;i<path.length;i++){const c=path[i].cloneNode(false);(cl[i-1]||s).append(c);cl[i]=c}(cl.at(-1)||s).append(e)});
+  /* ciężki element, który tylko się kręci, stoi w miejscu na swojej warstwie, a obraca się cała warstwa */
+  if(r.l>1&&h.h){s.setAttribute('viewBox','-50 -50 500 500');s.style.cssText=`left:-12.5%;top:-12.5%;width:125%;height:125%;border-radius:0;transform-origin:${h.h.map(v=>((v+50)/5).toFixed(3)+'%').join(' ')}`;if(h.r){s.style.animation=ROT[h.r];if(h.e.style.animationDuration)s.style.animationDuration=h.e.style.animationDuration;h.e.style.animation='none'}else{s.classList.add(...h.e.classList);h.e.removeAttribute('class')}}
+  return s});
+ /* cień wyciętego kształtu rzucają od spodu wszystkie części nieruchome naraz */
+ if(cut){const N=W.filter((s,i)=>!R[i].l);if(N.length){const d=document.createElement('div');d.className='wsh wl';if(N.length>1)W.unshift(d);else W[W.indexOf(N[0])]=d;N.forEach(s=>{const c=N.length>1?s.cloneNode(true):s;c.classList.remove('wl');d.append(c)})}}
+ a.replaceWith(...W)}
+/* obrót sterowany z programu: grupy w rysunku albo całej warstwy */
+const spun=(e,a)=>e.localName==='svg'?e.style.transform=`rotate(${a.toFixed(2)}deg)`:e.setAttribute('transform',`rotate(${a.toFixed(2)})`);
 function mk(view,slot){const t={id:nid++,view,slot};const e=t.el=document.createElement('div');e.className='tile';e.tabIndex=0;board.insertBefore(e,ov);bind(t);S.t.push(t);paint(t);place(t);return t}
 function paint(t){const v=t.view,d=V[v];t.sig=sigOf(v);t.el.classList.toggle('cut',!!d.cut);t.el.classList.toggle('peel',!!peelOf(v));
  t.el.setAttribute('role','group');t.el.setAttribute('aria-label','Kafel: '+d.name+'. Strzałki przesuwają, minus oddala.');
- t.el.innerHTML=`<div class="win">${svg(v,t)}</div>${hsSvg(v)}`+(outOf(v)?`<button class="b out${d.obl?' bl':''}" aria-label="Oddal"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7 10h6"/></svg></button>`:'')
- +(sideOf(v,'left')?'<button class="b lt" aria-label="W lewo"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>':'')+(sideOf(v,'right')?'<button class="b rt" aria-label="W prawo"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>':'')}
+ const h=`<div class="win">${svg(v,t)}</div>${hsSvg(v)}`+(outOf(v)?`<button class="b out${d.obl?' bl':''}" aria-label="Oddal"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7 10h6"/></svg></button>`:'')
+ +(sideOf(v,'left')?'<button class="b lt" aria-label="W lewo"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>':'')+(sideOf(v,'right')?'<button class="b rt" aria-label="W prawo"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>':'');
+ if(!WKT)t.el.innerHTML=h;else{const q=document.createElement('template');q.innerHTML=h;layers(q.content.firstChild,d.cut);t.el.classList.toggle('sp',!!q.content.querySelector('.wsh'));t.el.replaceChildren(q.content)}}
 const rr=()=>S.t.forEach(paint);
 /* przyciski i miejsca do stuknięcia zależą od stanu gry: gdy się zmienią, kafel trzeba odświeżyć */
 const sigOf=v=>[hsOf(v).map(h=>h.r+h.n),!!outOf(v),!!sideOf(v,'left'),!!sideOf(v,'right'),!!peelOf(v)].join('|');
@@ -1329,7 +1356,7 @@ async function nest(a,b,y,over){const f=S.f,s=b.slot,r=sunR(over?a.view[3]:/^fr/
 /* wszystkie cztery razem: obracają się i rozlatują na cztery pola jako całe tarcze */
 async function suns(b){const f=S.f;await sleep(400);while(kOf(b)<2){await go(b,'f_g'+(kOf(b)+1),'in',hsOf(b.view)[0].r);busy=true;await sleep(150)}
  const g=nsG(),[x,y]=bp(b.slot,200,200),rs=[...'gnaj'].map((c,i,a)=>a.slice(0,i).reduce((r,q)=>r*SRAT[q],sunR('g',2)));g.setAttribute('transform',`translate(${x},${y})`);
- g.innerHTML=[...'gnaj'].map((c,i)=>`<g>${G(`scale(${(rs[i]/100).toFixed(4)})`,SUN[c]())}</g>`).join('')+`<g>${flame(0,14,1.1)}</g>`;const k=[...g.children];b.el.querySelector('.art').innerHTML=gateV('g',2);b.el.querySelector('.out').remove();sfx('lit');anim(k[4],[{opacity:0},{opacity:1}],700);
+ g.innerHTML=[...'gnaj'].map((c,i)=>`<g>${G(`scale(${(rs[i]/100).toFixed(4)})`,SUN[c]())}</g>`).join('')+`<g>${flame(0,14,1.1)}</g>`;const k=[...g.children];b.el.querySelector('.win').innerHTML=`<svg class="art" viewBox="0 0 400 400">${gateV('g',2)}</svg>`;b.el.querySelector('.out').remove();sfx('lit');anim(k[4],[{opacity:0},{opacity:1}],700);
  await Promise.all(k.slice(0,4).map((e,i)=>anim(e,[{transform:'rotate(0deg)'},{transform:`rotate(${i%2?-180:180}deg)`}],3400,'ease-in-out')));await sleep(250);
  f.four=1;S.t.filter(t=>t!==b).forEach(kill);const ts=[['a',0],['g',1],['j',2],['n',3]].map(([c,s])=>{const t=mk('e_'+c,s);t.el.style.opacity=0;return[c,s,t]});
  const bs=b.slot;await Promise.all([anim(b.el,[{opacity:1},{opacity:0}],900),anim(k[4],[{opacity:1},{opacity:0}],500)]);kill(b);g.remove();sfx('chime');
@@ -1731,7 +1758,7 @@ function link6(){const was=N6.jam;N6=net6();jt6=0;if(N6.jam&&!was)sfx('thud');S.
  N6.on.forEach(b=>{const a=b.from;if(!a)return;const s0=Math.min(a.t.slot,b.t.slot),h=s0+1===Math.max(a.t.slot,b.t.slot),[X,Y]=bp(Math.max(a.t.slot,b.t.slot),0,0),g=nsG(),id='gp'+s0+(h?'h':'v');g.setAttribute('class','kl');
   g.innerHTML=`<clipPath id="${id}">${h?`<rect x="${X-GAP-1}" y="${Y+148}" width="${GAP+2}" height="104"/>`:`<rect x="${X+148}" y="${Y-GAP-1}" width="104" height="${GAP+2}"/>`}</clipPath><g clip-path="url(#${id})">${[a,b].map((x,i)=>{const[u,w]=bp(x.t.slot,200,200);return G(`translate(${u},${w})`,`<g data-g="${N6.on.indexOf(x)}">${P(cog(24,196,215),rim6[x.t.view][0],k6(3))}</g>`)}).join('')}</g>`});
  turn6()}
-const turn6=()=>{N6.on.forEach((x,i)=>{const a=x.s*th6+(x.q%2?7.5:0);x.t.el.querySelectorAll('.gr').forEach(e=>e.setAttribute('transform',`rotate(${a.toFixed(2)})`));x.t.el.querySelectorAll('.ptr').forEach(e=>e.setAttribute('transform',`rotate(${(x.s*th6*.8).toFixed(2)})`));ov.querySelectorAll(`[data-g="${i}"]`).forEach(e=>e.setAttribute('transform',`rotate(${a.toFixed(2)})`))})};
+const turn6=()=>{N6.on.forEach((x,i)=>{const a=x.s*th6+(x.q%2?7.5:0);x.t.el.querySelectorAll('.gr').forEach(e=>spun(e,a));x.t.el.querySelectorAll('.ptr').forEach(e=>spun(e,x.s*th6*.8));ov.querySelectorAll(`[data-g="${i}"]`).forEach(e=>e.setAttribute('transform',`rotate(${a.toFixed(2)})`))})};
 function live6(dt,last){if(busy&&!spin6||!N6.on.length)return;if(N6.jam&&!spin6){jt6+=dt;const u=jt6%1.3;th6+=u<.18?dt*14:u<.4?-dt*11.4545:0}else th6+=dt*(spin6||14);if(last)turn6()}
 const D6=()=>S.t.find(t=>route(t.view,'w_mill')),C6=()=>S.t.find(t=>t!==D6()&&(t.view==='w_box'||route(t.view,'w_open')));
 const chest6=v=>{const t=C6();return t&&(nav(t,v)||{t})};
@@ -1744,10 +1771,10 @@ FULL[6]=ln=>`<rect x="-406" y="-406" width="812" height="812" fill="${ln?'none':
  +K('hal',C(0,0,286,A6.n,k6(4))+rot(12,i=>P(pie(-15,15,226,280),i%2?A6.g:A6.w,k6(3))+G('translate(0,-253) scale(1.5)',L(ZOD[i%6].map((p,j)=>(j?'L':'M')+p).join(''),i%2?A6.w:A6.g,2)+ZOD[i%6].map(([x,y])=>C(x,y,2.8,i%2?A6.w:A6.r)).join(''))))
  +K('hal',P(cog(36,202,218),A6.b,k6(4))+C(0,0,194,A6.g,k6(3))+rot(16,i=>P(petal(112,190,44),i%2?A6.b2:A6.g3,k6(3)))+rot(16,i=>G('translate(0,-164)',G(`rotate(${-i*22.5})`,phase(i%8,12))),11.25))
  +K('hal',P(cog(24,108,120),A6.r,k6(4))+C(0,0,102,A6.p,k6(3))+rot(12,()=>P(petal(38,98,34),A6.b2,k6(3))+L('M0,-52 V-80',A6.r,3)))+K('hal',P(cog(12,42,52),A6.g2,k6(3))+C(0,0,34,A6.b2,k6(3))+rot(6,()=>P(petal(4,32,14),A6.w,k6(2))))+C(0,0,10,A6.r,k6(2))+C(0,0,60,'url(#glow)');
-CH.push({n:'Koła zębate',m:1,num:'6',e:'g',bg:'#2c6a62',sc:[0,3,5,7,8,10,12],base:155.6,t:[['w_mill',0],['w_box',3]],f:{},card:()=>mandCard(10),settled:link6,live:live6,
+CH.push({n:'Koła zębate',m:1,num:'6',e:'g',bg:'#2c6a62',sc:[0,3,5,7,8,10,12],base:155.6,t:[['w_mill',0],['w_box',3]],f:{},card:()=>mandCard(10),settled:link6,live:live6,lq:'.gr,.ptr,.arr6',lr:'.gr,.ptr',
  rules:[
  {st:0,check:()=>!S.f.open&&N6.good('w_box'),run:async()=>{const b=has('w_box');spin6=60;sfx('ring');await sleep(700);sfx('ring');await sleep(700);sfx('thud');S.f.open=1;await go(b,'w_open','fade');sfx('chime');busy=true;await sleep(200);spin6=0}},
- {st:3,check:()=>S.f.open&&N6.good('w_S')&&N6.good('w_M'),run:async()=>{spin6=40;sfx('lit');for(let i=0;i<5;i++)setTimeout(()=>sfx('ring'),i*520/FAST);await sleep(2600);spin6=70;S.f.fin=1;const D=D6(),Z=N6.on.find(x=>x.t.view==='w_S'),W=Z.from,el=D.el.querySelector('.art');paint(D);turn6();
+ {st:3,check:()=>S.f.open&&N6.good('w_S')&&N6.good('w_M'),run:async()=>{spin6=40;sfx('lit');for(let i=0;i<5;i++)setTimeout(()=>sfx('ring'),i*520/FAST);await sleep(2600);spin6=70;S.f.fin=1;const D=D6(),Z=N6.on.find(x=>x.t.view==='w_S'),W=Z.from;paint(D);turn6();
   const seg=[[D.slot,W.t===D?lin(200,200,404,200,10):[[200,200],W.t.slot>D.slot?[200,404]:[200,-4]]]];if(W.t!==D){const a0=W.t.slot>D.slot?0:180;let a1=90;if(W.s>0)while(a1<=a0)a1+=360;else while(a1>=a0)a1-=360;seg.push([W.t.slot,spi(200,200,200,200,a0,a1,60)])}seg.push([Z.t.slot,lin(-2,200,200,200,8)]);
   const g=await roll(seg,3600,{keep:1,r:13,w:6,trail:'#ffe08a'});spin6=30;await finishM(Z.t.slot);spin6=0;g.remove()}}],
  steps:[
@@ -1782,7 +1809,7 @@ const t7=q=>S.t.find(t=>q7(t.view)===q),home7=q=>{const t=t7(q);return t&&t.slot
 let stop7=0;
 function live7(dt,last){const f=S.f;if(f.fin||f.bq==null)return;const T=[1.8,2.4,3.1][f.bi]||2,ok=f.on&&!busy;if(FAST>1)dt*=.3;
  if(ok){f.bu+=dt/T;if(f.bu>=1){const n=(f.bq+1)%4,t=t7(n);if(home7(n)&&home7(f.bq)&&f.bi>=0&&open7(n,z7(t.view),f.bi)){f.bq=n;f.bu-=1;stop7=0;note(deg([4,2,0][f.bi],2),0,.5,.05,'sine')}else{f.bu=1;if(!stop7){stop7=1;sfx('tick')}}}}
- if(!last)return;const t=t7(f.bq),svg=t&&t.el.querySelector('.win>.art');if(!svg)return;let b=svg.querySelector('.b7');if(!b){board.querySelectorAll('.b7').forEach(e=>e.closest('.win')===svg.parentNode&&e.remove());b=document.createElementNS('http://www.w3.org/2000/svg','g');b.setAttribute('class','b7');b.innerHTML=beadArt(12);svg.append(b)}
+ if(!last)return;const t=t7(f.bq),svg=t&&t.el.querySelector('.win').lastElementChild;if(!svg)return;let b=svg.querySelector('.b7');if(!b){board.querySelectorAll('.b7').forEach(e=>e.closest('.win')===svg.parentNode&&e.remove());b=document.createElementNS('http://www.w3.org/2000/svg','g');b.setAttribute('class','b7');b.innerHTML=beadArt(12);svg.append(b)}
  S.t.forEach(x=>x!==t&&x.el.querySelectorAll('.b7').forEach(e=>e.remove()));const[x,y]=pm(r7(Math.max(f.bi,-1)),f.bq*90-90+Math.min(f.bu,1)*90*.985+.7),[cx,cy]=C7[f.bq];b.setAttribute('transform',`translate(${(cx+x).toFixed(1)},${(cy+y).toFixed(1)}) scale(${f.bu>=1?1+.12*Math.sin(performance.now()/160):[.8,1,1.15][f.bi]||.7})`)}
 /* oddalenie kafla z koralikiem przenosi go na ciaśniejszą orbitę, przybliżenie na szerszą */
 function zoom7(t,d){const f=S.f;if(!f.on||q7(t.view)!==f.bq)return true;if(d<0&&f.bi===2)return false;f.bi-=d;return true}
@@ -1981,9 +2008,10 @@ const lSec=(a,b)=>{if(b-a>=360)return 'M-130,-130 H130 V130 H-130Z';const q=t=>p
 /* wszystkie kopie wycięcia zrobionego przy złożeniu k */
 const lCop=(s,k,c)=>{const p=G(lTi(k),SHP[s].d(c));return k?rep(2**(k-1),i=>G(`rotate(${2*i*LA[k]})`,p+G('scale(-1,1)',p))):p};
 const lCuts=f=>['tR','tS','tL'].filter(s=>f['c'+s]).map(s=>[s,f['c'+s]-1]);
-/* rozłożona kartka; wycięcia zrobione płycej niż n są tylko w części warstw, więc nie prześwitują */
-const lSheet=(cuts,n,id,fd=0,col=AL.r)=>`<mask id="lm${id}" maskUnits="userSpaceOnUse" x="-130" y="-130" width="260" height="260"><rect x="-130" y="-130" width="260" height="260" fill="#fff"/>${cuts.filter(c=>c[1]>=n).map(([s,k])=>lCop(s,k,'#000')).join('')}</mask><g mask="url(#lm${id})">${P(lScal,col,sk1(AL.r3,1.4))}${rot(32,i=>C(0,-97.4,1.1,AL.w,'opacity=".75"'))}${fd?rot(2**fd,()=>L('M0,0 V-95',AL.r3,.8,'opacity=".5"')+L('M.7,0 V-95','#fff',.5,'opacity=".22"')):''}${cuts.filter(c=>c[1]<n).map(([s,k])=>lCop(s,k,AL.r3)).join('')}<path class="sd" d="${lScal}" fill="#000" opacity="0"/></g>`;
-const lPap=(f,n,id)=>G(lT(n),`<clipPath id="lk${id}"><path d="${lSec(0,LA[n])}"/></clipPath><g clip-path="url(#lk${id})">${lSheet(lCuts(f),n,id,Math.max(f.fd||0,n))}</g>`+(n?[0,LA[n]].map(a=>G(`rotate(${a})`,L('M0,-2 V-97',AL.r3,1.6))).join(''):''));
+/* rozłożona kartka; wycięcia zrobione płycej niż n są tylko w części warstw, więc nie prześwitują.
+   Maska jest na zewnątrz wycinka i w układzie kafla (T), bo Safari strzępi brzegi obróconej maski, a przycięcie nad maską gubi */
+const lSheet=(cuts,n,id,fd=0,T='',cl='',col=AL.r)=>{const t=s=>T?G(T,s):s,bx=T?'x="-20" y="-20" width="440" height="440"':'x="-130" y="-130" width="260" height="260"';return `<mask id="lm${id}" maskUnits="userSpaceOnUse" ${bx}><rect ${bx} fill="#fff"/>${t(cuts.filter(c=>c[1]>=n).map(([s,k])=>lCop(s,k,'#000')).join(''))}</mask>${cl?`<clipPath id="lk${id}"><path${T?` transform="${T}"`:''} d="${cl}"/></clipPath>`:''}<g mask="url(#lm${id})"><g${cl?` clip-path="url(#lk${id})"`:''}>`+t(`${P(lScal,col,sk1(AL.r3,1.4))}${rot(32,i=>C(0,-97.4,1.1,AL.w,'opacity=".75"'))}${fd?rot(2**fd,()=>L('M0,0 V-95',AL.r3,.8,'opacity=".5"')+L('M.7,0 V-95','#fff',.5,'opacity=".22"')):''}${cuts.filter(c=>c[1]<n).map(([s,k])=>lCop(s,k,AL.r3)).join('')}<path class="sd" d="${lScal}" fill="#000" opacity="0"/>`)+'</g></g>'};
+const lPap=(f,n,id)=>lSheet(lCuts(f),n,id,Math.max(f.fd||0,n),lT(n),n?lSec(0,LA[n]):'')+(n?G(lT(n),[0,LA[n]].map(a=>G(`rotate(${a})`,L('M0,-2 V-97',AL.r3,1.6))).join('')):'');
 /* ślad na ścianie: tam, gdzie był papier, ściana została jasna */
 const LGO=[['tR',2],['tS',3],['tL',4]],lOk=f=>LGO.every(([s,k])=>f['c'+s]===k+1);
 const lMark=()=>P(lScal,'#fbf4e4',sk1('#c7ae7c',.8))+LGO.map(([s,k])=>lCop(s,k,AL.w3)).join('')+C(0,0,2.6,AL.b2)+C(-.7,-.8,.9,AL.b3);
@@ -2030,8 +2058,8 @@ for(let n=0;n<5;n++)V['l_p'+n]={cut:1,name:n?`papier złożony ${n===1?'raz':n+'
  hs:f=>[...(n<4?[{r:LFR[n],to:'l_p'+(n+1),n:'połowa papieru, do złożenia',sq:1,tap:1}]:[]),...lBad(f).filter(c=>c[1]>=n).flatMap(([s,k])=>lSpots(s,k,n).map(r=>({r,s,n:'wycięcie',do:g=>{delete g[s];delete g['c'+s];return 'move'}})))]};
 const tween=(ms,f)=>new Promise(r=>{const t0=performance.now(),g=n=>{const u=Math.min(Math.max(n-t0,0)/ms*FAST,1);f(u);u<1?requestAnimationFrame(g):r()};requestAnimationFrame(g)});
 /* składanie i rozkładanie: połowa papieru obraca się wokół zagięcia, potem kartka się przybliża */
-async function lFold(t,to){const n=+t.view.slice(-1),m=+to.slice(-1),b=Math.max(n,m),a=b-1,A=LA[b],sh=i=>lSheet(lCuts(S.f),b,'f'+i,Math.max(S.f.fd||0,a)),w=t.el.querySelector('.win'),mix=(p,q,u)=>p+(q-p)*u,ez=u=>u*u*(3-2*u);
- t.el.querySelectorAll('.hots,.b').forEach(e=>e.style.display='none');w.innerHTML=`<svg class="art" viewBox="0 0 400 400"><g><clipPath id="lfa"><path d="${lSec(0,A)}"/></clipPath><clipPath id="lfb"><path d="${lSec(A,2*A)}"/></clipPath><g clip-path="url(#lfa)">${sh(1)}</g><g><g clip-path="url(#lfb)">${sh(2)}</g></g></g></svg>`;
+async function lFold(t,to){const n=+t.view.slice(-1),m=+to.slice(-1),b=Math.max(n,m),a=b-1,A=LA[b],sh=i=>lSheet(lCuts(S.f),b,'f'+i,Math.max(S.f.fd||0,a),'',lSec(i?A:0,i?2*A:A)),w=t.el.querySelector('.win'),mix=(p,q,u)=>p+(q-p)*u,ez=u=>u*u*(3-2*u);
+ t.el.querySelectorAll('.hots,.b').forEach(e=>e.style.display='none');w.innerHTML=`<svg class="art" viewBox="0 0 400 400"><g>${sh(0)}<g>${sh(1)}</g></g></svg>`;
  const g=w.querySelector('g'),fl=g.lastElementChild,sd=fl.querySelector('.sd'),view=u=>g.setAttribute('transform',lTr(mix(LR[a],LR[b],u),mix(lAn(a),lAn(b),u),mix(LC[a],LC[b],u))),flap=u=>{const s=Math.cos(Math.PI*u);fl.setAttribute('transform',`rotate(${A}) scale(${s.toFixed(4)},1) rotate(${-A})`);sd.setAttribute('opacity',(.34*(1-Math.abs(s))+(s<0?.1:0)).toFixed(3))};
  sfx('fold');if(m>n){view(0);await tween(460,u=>flap(ez(u)));await tween(300,u=>view(ez(u)))}else{flap(1);view(1);await tween(300,u=>view(1-ez(u)));await tween(460,u=>flap(1-ez(u)))}
  S.f.fd=Math.max(S.f.fd||0,m);t.view=to;paint(t)}
@@ -2236,7 +2264,7 @@ FULL[11]=ln=>`<rect x="-406" y="-406" width="812" height="812" fill="${ln?'none'
  +K('hal',rot(24,i=>{const h=(i+12)%24,c=h<4||h>19?'#37437f':h<7?'#f2a7a4':h<17?'#a6dff0':'#f39a52';return P(petal(300,396,38),c,kC(3))+P(petal(318,372,18),i%3?AZ.s:AZ.y,kC(2))+(i%3?'':C(0,-300,9,AZ.r,kC(2)))})+rot(24,()=>C(0,-376,7,AZ.y,kC(2)),7.5))
  +K('hal',C(0,0,300,AZ.s,sk1(AZ.d,5))+C(0,0,290,AZ.w)+C(0,0,276,AZ.s,sk1(AZ.d,3))+rep(8,k=>G(`rotate(${zAt(k)})`,P(zSec(146,270,20,21.3),AZ.h,sk1(AZ.d,3))+P(zSec(156,260,15.6,18.6),ZB[k])+[-1,1].map(s=>rep(4,i=>zLeaf(168+i*24,s*(10+i*2),22,i%2?AZ.h1:'#6db36a'))).join('')+G(`translate(0,-212) scale(${k===6?54:49})`,ZK[k]()))))
  +K('hal',C(0,0,140,'#1d5a4a',sk1(AZ.y,5))+rot(16,i=>P(petal(64,134,17),i%2?AZ.y:AZ.o,sk1(AZ.d,2.6))+C(0,-126,i%2?0:5,AZ.s))+C(0,0,72,AZ.w,sk1(AZ.d,4))+C(0,0,60,'none',sk1(AZ.w1,2)))+G('translate(0,4)',zBoat(1.15));
-CH[15]={n:'Zegar kwiatowy',m:1,e:'n',bg:'#17402f',sc:[0,2,4,7,9,11,14],base:164.8,t:[['z_og',0],['z_st',1],['z_dom',2]],f:{k:0},card:()=>mandCard(15),init:()=>{zOv=null},live:liveZ,settled:zNear,
+CH[15]={n:'Zegar kwiatowy',m:1,e:'n',bg:'#17402f',sc:[0,2,4,7,9,11,14],base:164.8,t:[['z_og',0],['z_st',1],['z_dom',2]],f:{k:0},card:()=>mandCard(15),init:()=>{zOv=null},live:liveZ,lq:'.zsh,.zli,.zbee',settled:zNear,
  rules:[
  {st:0,a:'z_st1',b:'z_dz',dir:'h',if:f=>!f.g,run:async(a,b)=>{S.f.go=1;paint(a);sfx('in');const[ax,ay]=bp(a.slot,0,0),[x,y]=bp(b.slot,200,200),p=(r,q)=>pm(r,q).map((v,i)=>(v+[x,y][i]).toFixed(1)).join(','),d=`M${ax+133.300},${ay+186.7} Q${ax+160},${ay+199} ${ax+210},${ay+199} L${x-187},${y-1} A183,183 0 0 0 ${p(183,247.5)} L${p(44,247.5)} L${x},${y+2}`,g=await slide(zBoat(.92),d,4600,{ease:1,keep:1});S.f.g=1;delete S.f.go;paint(b);g.remove();sfx('lit');await anim(a.el,[{opacity:1},{opacity:0}],700);kill(a)}},
  {mute:1,check:zHit,run:zOpen},
@@ -2337,7 +2365,7 @@ const hOk=k=>f=>f.q===k&&!!f.p&&f.p[0]===hTun[k][0]&&f.p[1]===hTun[k][1];
 /* piasek wpada w rowki i wieko się odkręca */
 async function hOpen(a,b){const f=S.f,k=f.q,g=nsG(),[x,y]=bp(b.slot,200,200),d=hFig(...hTun[k]);for(let i=0;i<14;i++){hRel(hX,hY,HN,HR,...hTun[k],.4,0,0);hDraw(hCan(a),hX,hY,HN);await sleep(16)}g.setAttribute('transform',`translate(${x},${y})`);g.innerHTML=L(d,AH.g1,8,'opacity=".55"')+L(d,'#fff',2.6);sfx('lit');await anim(g,[{opacity:0},{opacity:1}],900);await sleep(700);a.over=undefined;place(a);await Promise.all([sleep(380),anim(g,[{opacity:1},{opacity:0}],900)]);g.remove();a.el.classList.remove('top');
  f.q=k+1;if(k===2){paint(b);const[u,w]=[b.slot,b.slot>1?-60:340];sfx('chime');fly(hBrd().replace(/<circle.*?<g class="bobb">/s,'<g>'),[[u,200,200,1],[u,240,120,1.5],[b.slot%2?0:1,b.slot%2?120:280,b.slot>1?-300:40,1.9],[b.slot%2?0:1,b.slot%2?-80:480,b.slot>1?-460:-120,2.2]],2600);return sleep(900)}
- const o=b.el.querySelector('.win').cloneNode(true);b.view='h_b'+(k+2);paint(b);b.el.querySelector('.win').after(o);o.style.zIndex=2;const e=o.querySelector('.art');o.style.overflow='visible';const s=[...e.children].at(-1);e.style.overflow='visible';e.innerHTML='';e.append(s);sfx('ring');await anim(o,[{transform:'none',opacity:1},{transform:'rotate(120deg)',opacity:1,offset:.58},{transform:'rotate(150deg) scale(1.12)',opacity:1,offset:.76},{transform:'rotate(170deg) scale(1.7)',opacity:0}],2300,'ease-in-out');o.remove()}
+ const o=document.createElement('div');o.className='win';o.innerHTML=svg(b.view,b);b.view='h_b'+(k+2);paint(b);b.el.querySelector('.win').after(o);o.style.zIndex=2;const e=o.querySelector('.art');o.style.overflow='visible';const s=[...e.children].at(-1);e.style.overflow='visible';e.innerHTML='';e.append(s);sfx('ring');await anim(o,[{transform:'none',opacity:1},{transform:'rotate(120deg)',opacity:1,offset:.58},{transform:'rotate(150deg) scale(1.12)',opacity:1,offset:.76},{transform:'rotate(170deg) scale(1.7)',opacity:0}],2300,'ease-in-out');o.remove()}
 /* finał: ziarna wysypują się na całą planszę i przechodzą przez kolejne wzory */
 async function hShow(){const p=has('h_pl'),[cx,cy]=p?bp(p.slot,200,200):[406,406],c=document.createElement('canvas');c.id='sand';c.width=c.height=1000;board.append(c);const g=c.getContext('2d'),M=6000,X=new Float32Array(M),Y=new Float32Array(M),pal=['#f8dc8c','#ee9a4a','#e5715f','#e79ab0','#9ad8d2','#57b5b8','#f0d79a'],Q=[[6,14],[3,9],[5,15],[7,16]],T=8200;if(!hX)hInit(S.f.p);for(let i=0;i<M;i++){X[i]=hX[i%HN]/HR+(Math.random()-.5)*.03;Y[i]=hY[i%HN]/HR+(Math.random()-.5)*.03}let k=0,ki=0;
  await tween(T,u=>{const t=u*T,z=Math.min(t/1500,1),e=z*z*(3-2*z),r=HR+(392-HR)*e,n=Math.min(Math.max((t-1300)/1700+1|0,0),3);if(n!==k){k=n;ki=.09;[0,2,4,7].forEach((d,i)=>note(deg(d+k,1),i*.1,2.6,.1,'sine'))}ki*=.94;hRel(X,Y,M,1,Q[k][0],Q[k][1],FAST>1?.4:.1,.018,ki);
@@ -2558,7 +2586,7 @@ V.p_dom={name:'chata z widokiem na wzgórze',hs:HI13,peel:{top:'p_izb',under:'p_
 const jin13=(n,st=170)=>{for(let i=0;i<n;i++)setTimeout(()=>[3136,3951,5274].forEach((q,j)=>note(q*(1+(i%2)*.06),j*.012,.16,.022,'sine')),i*st/FAST)};
 /* koń z najwyższego miejsca biegnie dalej prosto, po ścieżce za szwem; pozostałe galopują w miejscu */
 async function gon13(a,b){const F=Array.from({length:12},(_,i)=>kon13(i/12)),r=a.el.querySelector('.stb'),[ax,ay]=bp(a.slot,0,0),[bx,by]=bp(b.slot,0,0),g=nsG(),t0=performance.now();let last=-1;
- r.classList.remove('stb');r.style.animation='none';r.innerHTML=dis13(0)+rot(12,i=>i?G('translate(0,-95) scale(.6)','<g class="kf"></g>'):'');const H=[...r.querySelectorAll('.kf')];sfx('gallop');jin13(12,210);
+ r.classList.remove('stb');r.style.animation='none';r.closest('.art').style.animation='none';r.innerHTML=dis13(0)+rot(12,i=>i?G('translate(0,-95) scale(.6)','<g class="kf"></g>'):'');const H=[...r.querySelectorAll('.kf')];sfx('gallop');jin13(12,210);
  await tween(2700,u=>{const t=((performance.now()-t0)*FAST/67|0),e=u<.75?u*1.12:.84+(1-(1-(u-.75)*4)**2)*.16,X=200+e*(12+200+214),h=X-ax*0,k=.6+.22*Math.min(Math.max((X-260)/160,0),1),y=X<=406?105:by13(RW13,X-412)+2,q=X<=412?0:Math.atan2(by13(RW13,X-412+18)-by13(RW13,X-412-18),36)*180/Math.PI;
   if(t!==last){last=t;H.forEach((el,j)=>el.innerHTML=F[(12-(j+1)+t)%12]);g.innerHTML=F[t%12]}
   g.setAttribute('transform',`translate(${f1(ax+X)},${f1(ay+y)}) rotate(${f1(q)}) scale(${k.toFixed(3)})`)});

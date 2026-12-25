@@ -126,11 +126,13 @@ article h3{margin:0 0 6px;font-size:26px;line-height:1.15}article p{margin:0 0 1
 .fli14{animation:l14 .13s ease-in-out infinite alternate;transform-origin:0 -14px}@keyframes l14{to{transform:scaleY(-.55)}}.zw14{position:absolute;inset:0;overflow:hidden;z-index:9;pointer-events:none}.zw14>svg{position:absolute;left:0;top:0;width:200%;height:200%;overflow:visible;transform-origin:0 0}
 .fd14{animation:d14 1.3s linear infinite}@keyframes d14{to{stroke-dashoffset:-46}}.fw14{animation:w14 1s linear infinite}@keyframes w14{to{transform:translateY(92px)}}
 .hrp circle{opacity:.2;animation:hrp 2.7s ease-out infinite}@keyframes hrp{0%{opacity:.12}18%{opacity:.62}60%,100%{opacity:.12}}.hw>g{opacity:.5;animation:hw 1.35s ease-out infinite}@keyframes hw{0%{opacity:.1}30%{opacity:1}100%{opacity:.1}}
-</style></head><body>
+</style>
+<noscript><style>.modes,.row,.how{display:none!important}</style></noscript></head><body>
 <main id="menu"><div>
 <h1>Cztery Słońca</h1>
 <p>Gra obrazkowa na czterech polach. Obrazy przesuwasz, przybliżasz, nakładasz na siebie i łączysz krawędziami.</p>
 <p id="nos" hidden>W tym podglądzie gra nie zapisze postępów. Otwórz plik w przeglądarce, żeby móc do niej wracać.</p>
+<noscript><p style="color:#ffd98a">Ten podgląd pokazuje tylko tekst i nie uruchomi gry. Otwórz plik w przeglądarce, na przykład w Chrome, Safari albo Firefoksie.</p></noscript>
 <div class="modes">
 <section><h2>Opowieść</h2><p>W mitach Grecji, Północy, Majów i Azteków oraz Japonii zgasło słońce. Przeprowadź wędrowca przez te cztery światy.</p><div id="chaps"></div><button id="go" class="cta">Zacznij</button></section>
 <section><h2>Mandale</h2><p>Bez fabuły, same wzory. Każda mandala to inny pomysł na zagadkę, od najłatwiejszej do najtrudniejszej.</p><div id="mands"></div><button id="goM" class="cta">Zacznij</button></section>
@@ -5266,5 +5268,7 @@ $('#sHint').onchange=e=>{G0.hints=e.target.checked?1:0;hintLvl=0;hintUI();clearM
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=+b.dataset.i;drawCodex();$('#notes').scrollTop=0}};
 document.querySelectorAll('.cx').forEach(b=>b.onclick=()=>b.closest('dialog').close());document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d&&d.id!=='gal'&&d.id!=='pra')d.close()});
 snd();menu()}
-boot();
-</script></body></html>
+boot();window.gotowe=1;
+</script>
+<script>/* gdyby przeglądarka była za stara: prosty komunikat zamiast martwych przycisków */
+if(!window.gotowe||![].at||!document.createElement('dialog').showModal){var n=document.getElementById('nos'),q=document.querySelectorAll('.modes,.row,.how'),i;n.hidden=false;n.innerHTML='Gra się nie uruchomiła. Zaktualizuj przeglądarkę albo otwórz plik w innej, nowszej.';for(i=0;i<q.length;i++)q[i].style.display='none'}</script></body></html>

@@ -434,7 +434,8 @@ const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="tru
  +lg('asky',[0,'#4a2c6c'],[.5,'#b04a6a'],[1,'#f0a050'])+lg('adawn',[0,'#f0a030'],[1,'#fbe3a0'])
  +lg('jsky',[0,'#7fa9b5'],[.5,'#dfe3cd'],[1,'#f3dcb8'])+lg('jnight',[0,'#13233f'],[1,'#3f6288'])+lg('jdawn',[0,'#86b0ba'],[.45,'#f4d9b0'],[1,'#e88a6a'])
  +rg('glow',[0,'#fff2b8',.95],[.4,'#ffcf5a',.5],[1,'#ffb030',0])+rg('moong',[0,'#fff8df',.8],[1,'#fff8df',0])+rg('cave',[0,'#ffb95a'],[.5,'#a85a2c'],[1,'#3a2217'])+rg('well',[0,'#5fc0d0'],[1,'#163b5c'])+rg('mir',[0,'#ffffff'],[1,'#9fc0c8'])+rg('paperglow',[0,'#ffe08a',.35],[1,'#a06a20',.28])
- +`<pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0,2H4M4,6H8" stroke="#000" stroke-width="2.4"/><path d="M0,6H4M4,2H8" stroke="#fff" stroke-width="2.4"/></pattern></defs></svg>`;
+ +`<pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0,2H4M4,6H8" stroke="#000" stroke-width="2.4"/><path d="M0,6H4M4,2H8" stroke="#fff" stroke-width="2.4"/></pattern>`
+ +`<filter id="brt" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%"><feComponentTransfer>${['R','G','B'].map(c=>`<feFunc${c} type="linear" slope="1.42"/>`).join('')}</feComponentTransfer></filter><filter id="gray" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%"><feColorMatrix values=".22 .26 .08 0 0  .14 .4 .1 0 .02  .12 .3 .22 0 .05  0 0 0 1 0"/></filter></defs></svg>`;
 /* ================= MANDALE ================= */
 const rot=(n,fn,o=0)=>rep(n,i=>`<g transform="rotate(${(i*360/n+o).toFixed(2)})">${fn(i)}</g>`);
 const petal=(r0,r1,w)=>{const m=r0+(r1-r0)*.55;return `M0,${-r0} C${-w},${-m} ${-w*.7},${-(r1-(r1-r0)*.12)} 0,${-r1} C${w*.7},${-(r1-(r1-r0)*.12)} ${w},${-m} 0,${-r0}Z`};
@@ -526,7 +527,7 @@ const rr=()=>S.t.forEach(paint);
 function place(t){const s=t.over??t.slot??t.from??0;t.el.style.left=(s%2)*(400+GAP)/UN*100+'%';t.el.style.top=(s>>1)*(400+GAP)/UN*100+'%'}
 function kill(t){t.el.remove();S.t=S.t.filter(x=>x!==t)}
 const anim=(el,k,ms,e='cubic-bezier(.5,0,.2,1)')=>el.animate(k,{duration:ms/FAST,easing:e,fill:'both'}).finished.catch(()=>{});
-async function go(t,to,kind,r){busy=true;const old=t.el.querySelector('.win'),w=t.el.clientWidth/400;const o=old.cloneNode(true);t.view=to;paint(t);const n=t.el.querySelector('.win');
+async function go(t,to,kind,r){busy=true;unlink();const old=t.el.querySelector('.win'),w=t.el.clientWidth/400;const o=old.cloneNode(true);t.view=to;paint(t);const n=t.el.querySelector('.win');
  n.after(o);const k=r?400/Math.max(r[2],r[3]):1;const big=r&&`matrix(${k},0,0,${k},${(-r[0]-r[2]/2)*k*w+200*w},${(-r[1]-r[3]/2)*k*w+200*w})`,small=r&&`matrix(${1/k},0,0,${1/k},${(r[0]+r[2]/2-200/k)*w},${(r[1]+r[3]/2-200/k)*w})`;
  o.style.transformOrigin=n.style.transformOrigin='0 0';
  if(kind==='in'){sfx('in');n.style.zIndex=2;await Promise.all([anim(o,[{transform:'none'},{transform:big}],560),anim(n,[{transform:small,opacity:0},{opacity:1,offset:.6},{transform:'none',opacity:1}],560)])}
@@ -535,15 +536,17 @@ async function go(t,to,kind,r){busy=true;const old=t.el.querySelector('.win'),w=
  else {o.style.zIndex=2;await anim(o,[{opacity:1},{opacity:0}],700)}
  o.remove();n.style.zIndex='';n.getAnimations().forEach(a=>a.cancel());busy=false}
 async function zoomIn(t,h){if(busy)return;if(h.act){busy=true;await h.act(t);busy=false;return settle()}if(h.do){if(h.anim){busy=true;sfx(h.snd||'tick');await h.anim(t);busy=false}const r=h.do(S.f,t);sfx(r);rr();if(r==='match'){busy=true;await sleep(700);busy=false}return settle()}await go(t,val(h.to,S.f),'in',h.r);settle()}
-async function zoomOut(t){const o=outOf(t.view);if(busy||!o)return;const w=t.view,h=hsOf(o).find(h=>h.to&&val(h.to,S.f)===w||h.to&&V[w].left&&(sideOf(w,'left')===val(h.to,S.f)||sideOf(w,'right')===val(h.to,S.f)));await go(t,o,'out',h&&h.r);settle()}
-async function pan(t,d){const to=sideOf(t.view,d<0?'left':'right');if(busy||!to)return;await go(t,to,d<0?'l':'r');settle()}
+async function zoomOut(t){const o=outOf(t.view);if(busy||!o)return;const w=t.view,h=hsOf(o).find(h=>h.to&&val(h.to,S.f)===w||h.to&&V[w].left&&(sideOf(w,'left')===val(h.to,S.f)||sideOf(w,'right')===val(h.to,S.f)));await go(t,o,V[w].still?'fade':'out',h&&h.r);settle()}
+async function pan(t,d){const to=sideOf(t.view,d<0?'left':'right');if(busy||!to)return;await go(t,to,V[t.view].still?'fade':d<0?'l':'r');settle()}
 
 /* ---------- przesuwanie, zdejmowanie warstw, nakładanie ---------- */
+/* linie i światło między kaflami (.kl) znikają na czas ruchu i wracają, gdy kafle leżą */
+const unlink=()=>ov.querySelectorAll('.kl').forEach(e=>e.remove()),relink=()=>{if(S&&!S.m&&!S.done&&lv().settled)lv().settled()};
 function beginPeel(t){const p=peelOf(t.view);if(!p)return null;if(p.set)S.f[p.set]=1;const was=t.view;t.view=p.under;const n=mk(p.top,null);n.from=t.slot;n.src=t;n.was=was;n.set=p.set;place(n);paint(t);return n}
 function cancelPeel(n){if(n.set)delete S.f[n.set];n.src.view=n.was;const s=n.src;kill(n);paint(s)}
 /* co powstaje z położenia t na o: każdą zdjętą warstwę da się odłożyć, a niektóre elementy połączyć */
 function joinOf(t,o){for(const k in V){const p=V[k].peel,q=V[k].joins;if(q&&q.some(([a,b])=>a===t.view&&b===o.view))return k;if(p&&p.top===t.view&&p.under===o.view&&p.join!==0){const g={...S.f};if(p.set)delete g[p.set];if(!p.if||p.if(g))return k}}return null}
-async function join(t,o,k){busy=true;clearMarks();t.over=o.slot;t.el.classList.add('top');place(t);sfx('move');await sleep(320);const p=V[k].peel||{};if(p.set)delete S.f[p.set];kill(t);o.view=k;rr();sfx('tick');if(p.joined)await p.joined(o);busy=false;await settle()}
+async function join(t,o,k){busy=true;clearMarks();unlink();t.over=o.slot;t.el.classList.add('top');place(t);sfx('move');await sleep(320);const p=V[k].peel||{};if(p.set)delete S.f[p.set];kill(t);o.view=k;rr();sfx('tick');if(p.joined)await p.joined(o);busy=false;await settle()}
 async function drop(t,s){const o=at(s);
  if(o===t)return false;
  if(!o){t.slot=s;t.src=null;place(t);sfx('move');settle();return true}
@@ -552,7 +555,7 @@ async function drop(t,s){const o=at(s);
  const k=joinOf(t,o);if(k){t.src=null;await join(t,o,k);return true}
  if(t.slot==null)return false;
  o.slot=t.slot;t.slot=s;place(t);place(o);sfx('move');settle();return true}
-async function moveTile(t,s){if(busy)return;if(peelOf(t.view)){const n=beginPeel(t);if(!n)return shake(t);void n.el.offsetWidth;if(s===t.slot||!await drop(n,s)){cancelPeel(n);shake(t)}else if(S&&S.t.includes(n))n.el.focus()}else await drop(t,s)}
+async function moveTile(t,s){if(busy)return;unlink();if(peelOf(t.view)){const n=beginPeel(t);if(!n)return shake(t);void n.el.offsetWidth;if(s===t.slot||!await drop(n,s)){cancelPeel(n);shake(t);relink()}else if(S&&S.t.includes(n))n.el.focus()}else await drop(t,s)}
 const shake=t=>anim(t.el,[{translate:'0'},{translate:'-6px'},{translate:'6px'},{translate:'0'}],260);
 async function fire(r,a,b){busy=true;clearMarks();if(r.stack){a.over=b.slot;a.el.classList.add('top');place(a);sfx('move');await sleep(420)}else if(r.dir)seam(a.slot,b.slot);
  if(!r.mute)sfx('match');const q=S;await r.run(a,b);if(S!==q||S.done||S.m)return;
@@ -560,7 +563,7 @@ async function fire(r,a,b){busy=true;clearMarks();if(r.stack){a.over=b.slot;a.el
  busy=false;step(r.st);await settle()}
 function step(i){if(i==null||S.st.includes(i))return;S.st.push(i);unlock(S.ch,i);save()}
 const beside=(a,b,dir)=>dir==='h'?a.slot!=null&&a.slot%2===0&&b.slot===a.slot+1:a.slot!=null&&a.slot<2&&b.slot===a.slot+2;
-async function settle(){save();if(busy||S.m||S.done)return;hintLvl=0;hintUI();const L=lv();if(L.settled)L.settled();
+async function settle(){save();if(busy||S.m||S.done)return;hintLvl=0;hintUI();const L=lv();unlink();relink();
  for(const r of L.rules){if(r.stack)continue;if(r.check){if(r.check())return fire(r,S.t[0],S.t[1]);continue}
   const a=has(r.a),b=has(r.b);if(a&&b&&(!r.if||r.if(S.f))&&beside(a,b,r.dir))return fire(r,a,b)}
  L.steps.forEach((s,i)=>{if(s.done(S.f))step(i)})}
@@ -569,14 +572,14 @@ function bind(t){const e=t.el;let d=null;
  e.addEventListener('pointerdown',ev=>{if(busy||ev.button||d)return;audioOn();const b=ev.target.closest('.b');if(b){return}
   d={x:ev.clientX,y:ev.clientY,hs:ev.target.closest('.hs'),id:ev.pointerId,t,mv:0};
   const mv=v=>{if(!d||v.pointerId!==d.id)return;const dx=v.clientX-d.x,dy=v.clientY-d.y;
-    if(!d.mv&&Math.hypot(dx,dy)>8){if(busy)return end(v,1);d.mv=1;if(peelOf(t.view)){const n=beginPeel(t);if(!n){shake(t);d.mv=0;return end(v,1)}d.t=n;d.peel=1}clearMarks();d.t.el.classList.add('drag');busy=true;sfx('lift')}
+    if(!d.mv&&Math.hypot(dx,dy)>8){if(busy)return end(v,1);d.mv=1;if(peelOf(t.view)){const n=beginPeel(t);if(!n){shake(t);d.mv=0;return end(v,1)}d.t=n;d.peel=1}clearMarks();unlink();d.t.el.classList.add('drag');busy=true;sfx('lift')}
     if(d.mv)d.t.el.style.translate=`${dx}px ${dy}px`};
   const end=(v,cancel)=>{if(!d||v.pointerId!==d.id)return;removeEventListener('pointermove',mv);removeEventListener('pointerup',end);removeEventListener('pointercancel',cx);const q=d;d=null;
     if(!q.mv){if(cancel===1)return;if(q.hs){const h=hsOf(t.view)[+q.hs.dataset.i];if(h)zoomIn(t,h)}else if(G0.hints)glint(e);return}
     busy=false;const el=q.t.el,B=board.getBoundingClientRect(),r=el.getBoundingClientRect(),cx0=(r.left+r.width/2-B.left)/B.width,cy0=(r.top+r.height/2-B.top)/B.height;
     const out=cx0<-.1||cx0>1.1||cy0<-.1||cy0>1.1||cancel===1;const s=(cx0>.5?1:0)+(cy0>.5?2:0);
     el.style.left=(r.left-B.left)/B.width*100+'%';el.style.top=(r.top-B.top)/B.height*100+'%';el.style.translate='';void el.offsetWidth;el.classList.remove('drag');
-    const back=()=>{q.t.slot==null?(place(q.t),setTimeout(()=>{if(q.t.slot==null&&S.t.includes(q.t)){cancelPeel(q.t);busy=false}},300/FAST),busy=true):place(q.t)};
+    const back=()=>{q.t.slot==null?(place(q.t),setTimeout(()=>{if(q.t.slot==null&&S.t.includes(q.t)){cancelPeel(q.t);busy=false;relink()}},300/FAST),busy=true):(place(q.t),relink())};
     if(out||(q.peel&&s===q.t.from))return back();
     drop(q.t,s).then(ok=>{if(!ok)back()})};
   const cx=v=>end(v,1);
@@ -896,7 +899,7 @@ const G4N=['żółte szkiełko w płatki','niebieskie szkiełko z kwadratami','c
 const shp={p8:()=>[rot(8,()=>`<path d="${petal(22,122,40)}"/>`),C(0,0,22,'inherit')],k8:()=>[`<path d="M-86,-86H86V86H-86Z"/>`,`<path transform="rotate(45)" d="M-86,-86H86V86H-86Z"/>`],p6:()=>[rot(6,()=>`<path d="${petal(0,124,62)}"/>`)],t6:()=>[`<path d="${tri(122)}"/>`,`<path d="${tri(122,-1)}"/>`],z12:()=>[rot(12,()=>`<path d="M-17,-58 L0,-122 L17,-58Z"/>`),`<circle r="56"/>`,rot(6,()=>`<path d="${petal(8,54,20)}"/>`)]};
 const shpF=(k,f,o='')=>`<g fill="${f}" stroke="none" ${o}>${shp[k]().join('')}</g>`,shpL=(k,c,w,o='')=>`<g fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${o}>${shp[k]().join('').replace(/fill="inherit"/g,'fill="none"')}</g>`;
 const glass=i=>{const{c,s}=G4[i];return C(0,0,126,c[0])+shpF(s,c[1])+shpL(s,LD,5)+C(0,0,126,'none',sk1(LD,8))+P('M-84,-74 A112,112 0 0 1 -10,-111 L-14,-98 A98,98 0 0 0 -75,-64Z','#fff','opacity=".6"')};
-const glasses=a=>`<g style="isolation:isolate${a.length>1?";filter:brightness(1.38) saturate(1.08)":""}">${a.map((i,k)=>k?`<g style="mix-blend-mode:multiply">${glass(i)}</g>`:glass(i)).join('')}</g>`;
+const glasses=a=>`<g style="isolation:isolate" ${a.length>1?'filter="url(#brt)"':''}>${a.map((i,k)=>k?`<g style="mix-blend-mode:multiply">${glass(i)}</g>`:glass(i)).join('')}</g>`;
 const M4T=[[4],[0,1],[2,3]],M4C=[A4.Y,A4.g,A4.v];
 const stone4=(seed,c=[A4.s3,'#4d455e','#3d374b'])=>{const r=rng(seed);let o='';for(let j=0;j<9;j++){let x=-((j%2)*30)-r()*16;while(x<400){const w=52+r()*30;o+=R(x.toFixed(1),j*46,w.toFixed(1),46,c[r()*3|0],sk1(A4.b,2.4));x+=w}}return o};
 const medIn=(k,f)=>f['m'+k]?glasses(M4T[k]):C(0,0,128,'#141a33')+[[-40,-50],[52,-20],[-10,60],[70,58],[-76,24]].map(([x,y])=>star(x,y,8,'#8f9ad0')).join('')+M4T[k].map(i=>shpL(G4[i].s,'#a9a0b8',3,'stroke-dasharray="9 6"')).join('');
@@ -939,6 +942,170 @@ CH.push({n:'Rozeta',m:1,num:'4',e:'g',bg:'#443d54',sc:[0,2,3,5,7,8,10,12],base:1
  {done:f=>f.m1,plan:()=>plan4(1),h:'W prawym medalionie nakładają się dwa wzory. Zielonego szkiełka nie ma, ale można je złożyć z dwóch innych.'},
  {done:f=>f.m2,plan:()=>plan4(2),h:'Lewy medalion ma kamienie w kolorze fioletu, a w liniach widać sześć płatków i gwiazdę.'},
  {done:f=>f.fin,adj:['r_win','r_floor','v'],h:'Okno świeci, a posadzka jest ciemna. Światło pada z góry na dół.'}]});
+/* ================= MANDALA 5: Kalejdoskop ================= */
+const A5={n:'#0b3a44',t:'#0f5f66',t2:'#1b8288',t3:'#54bdb3',p:'#ef5f8a',p2:'#ffa9c0',o:'#ff9f43',y:'#ffd46b',l:'#b7d957',g:'#5e9a3c',w:'#fff3dc',d:'#08262c',b:'#b9762f',b2:'#eabf6e',v:'#3b3f9e',q:'#ffe2bd',q2:'#f3c593'};
+const k5=(w=2)=>sk1(A5.d,w);
+/* oko z pawiego pióra, środek w (0,0), wysokość ok. 200 */
+const eye5=()=>EL(0,0,80,100,A5.l,k5(5))+EL(0,6,64,80,A5.o,k5(4))+EL(0,12,50,60,A5.y)+EL(0,16,42,49,A5.t3,k5(4))+P('M0,-8 C16,-32 40,-14 33,14 C28,38 10,50 0,56 C-10,50 -28,38 -33,14 C-40,-14 -16,-32 0,-8Z',A5.v,k5(4))+C(-12,8,6,'#8f93e0');
+/* motyl widziany z góry, głową do góry, rozpiętość 100 */
+const fly5=(a=A5.p,b=A5.o,c=A5.y)=>[1,-1].map(s=>G(`scale(${s},1)`,P('M2,-6 C12,-44 52,-52 52,-22 C52,-2 24,8 2,2Z',a,k5(3))+P('M2,3 C22,4 44,14 36,34 C28,50 8,32 2,12Z',b,k5(3))+P('M9,-9 C16,-32 42,-39 43,-22 C43,-9 24,0 9,-2Z',c)+C(35,-24,5.5,A5.v)+C(25,25,5,A5.w,k5(2))+C(44,-32,2.4,A5.w)+C(48,-19,2.4,A5.w)+L('M2,-22 Q6,-38 14,-42',A5.d,2.4)+C(14,-42,2.4,A5.d))).join('')+EL(0,0,4.6,20,A5.d)+C(0,-20,5.4,A5.d);
+/* karp koi z góry, głową do góry, długość 100 */
+const koi5=(a=A5.o,b=A5.w)=>P('M-11,-14 C-34,-14 -36,6 -28,12 C-22,4 -14,2 -9,2Z M11,-14 C34,-14 36,6 28,12 C22,4 14,2 9,2Z',A5.p2,k5(2.4))+P('M0,22 C-6,34 -26,38 -20,52 C-10,48 -4,42 0,38 C4,42 10,48 20,52 C26,38 6,34 0,22Z',A5.p2,k5(2.4))+P('M0,-50 C16,-48 18,-24 15,-6 C12,14 6,26 0,34 C-6,26 -12,14 -15,-6 C-18,-24 -16,-48 0,-50Z',b,k5(3))+P('M0,-44 C10,-42 12,-30 8,-24 C2,-18 -4,-18 -8,-24 C-12,-30 -10,-42 0,-44Z M10,-14 C4,-8 -6,-6 -12,-10 C-13,2 -6,12 2,12 C8,8 12,-4 10,-14Z M0,18 C4,20 4,24 0,30 C-5,26 -5,20 0,18Z',a)+C(-8,-38,2.6,A5.d)+C(8,-38,2.6,A5.d);
+const pad5=(x,y,r,a,c=A5.g)=>G(`translate(${x},${y}) rotate(${a})`,P(`M0,0 L${(r*.32).toFixed(1)},${(-r*.95).toFixed(1)} A${r},${r} 0 1 1 ${(-r*.32).toFixed(1)},${(-r*.95).toFixed(1)}Z`,c,k5(2.4))+rep(7,i=>{const[X,Y]=pm(r*.86,45+i*45);return L(`M0,0 L${X.toFixed(1)},${Y.toFixed(1)}`,A5.l,1.6)}));
+const lot5=k=>rot(12,()=>P(petal(12*k,54*k,16*k),A5.p,k5(2)),15)+rot(12,()=>P(petal(8*k,46*k,15*k),A5.p2,k5(1.8)))+rot(8,()=>P(petal(4*k,28*k,11*k),A5.w,k5(1.6)))+C(0,0,10*k,A5.y,k5(1.6));
+const dah5=(x,y,k,a,b,c)=>G(`translate(${x},${y}) scale(${k})`,rot(16,()=>P(petal(20,72,20),a,k5(2.4)))+rot(16,()=>P(petal(14,52,16),b,k5(2)),11.25)+rot(10,()=>P(petal(6,32,12),c,k5(1.6)))+C(0,0,10,A5.y,k5(2)));
+const leaf5=(x,y,a,k,c=A5.g)=>G(`translate(${x},${y}) rotate(${a}) scale(${k})`,P('M0,0 C-30,-24 -28,-74 0,-104 C28,-74 30,-24 0,0Z',c,k5(3))+L('M0,-4 V-88 M0,-30 L-13,-46 M0,-30 L13,-46 M0,-54 L-12,-70 M0,-54 L12,-70',A5.l,2.4));
+const ripple=(x,y,rs,c=A5.t2)=>rs.map(r=>C(x,y,r,'none',sk1(c,2.4))).join('');
+/* ściana ogrodu z dachówkami */
+const wall5=(y,h,k=1)=>R(0,y,400,h,A5.q)+rep(Math.ceil(400/(40*k))+1,i=>rep(Math.ceil(h/(34*k)),j=>L(`M${(i*40-(j%2)*20)*k},${y+(j+1)*34*k} q${10*k},${-12*k} ${20*k},0 t${20*k},0`,A5.q2,2.4*k))).replace(/$/,'');
+const roof5=(y,k=1)=>R(0,y,400,16*k,A5.t2,k5(2.4))+rep(Math.ceil(400/(20*k)),i=>P(`M${i*20*k},${y+13*k} a${10*k},${12*k} 0 0 0 ${20*k},0Z`,i%2?A5.t:A5.t3,k5(2)))+R(0,y-7*k,400,8*k,A5.n);
+/* ogon pawia: k = skala, środek ogona w (0,0) */
+const fan5=()=>rep(13,i=>{const a=(i-6)*15;return G(`rotate(${a})`,P(petal(40,236,50),i%2?A5.t:A5.t2,k5(2.4))+L('M0,-60 V-180',A5.l,2.4)+rep(6,j=>L(`M0,${-84-j*14} l-15,-11 M0,${-84-j*14} l15,-11`,A5.t3,2)))})+rep(13,i=>G(`rotate(${(i-6)*15}) translate(0,-210) scale(.25)`,eye5()))+rep(12,i=>G(`rotate(${(i-5.5)*15})`,P(petal(30,166,36),i%2?A5.t2:A5.t,k5(2.2))+G('translate(0,-140) scale(.19)',eye5())))+rep(11,i=>G(`rotate(${(i-5)*16})`,P(petal(20,112,26),A5.g,k5(2))+G('translate(0,-92) scale(.13)',eye5())));
+const pea5=()=>fan5()+P('M-52,120 C-50,60 -30,20 -17,-20 C-12,-44 -10,-62 0,-78 C10,-62 12,-44 17,-20 C30,20 50,60 52,120Z',A5.v,k5(3))+rep(4,j=>rep(3+j,i=>L(`M${(i-(2+j)/2)*15-6},${18+j*22} q6,9 12,0`,'#8f93e0',2.4)))+rep(5,i=>L(`M${(i-2)*2.4},-92 L${(i-2)*9},${-116+Math.abs(i-2)*4}`,A5.d,2)+C((i-2)*9,-117+Math.abs(i-2)*4,3.8,A5.y,k5(1.4)))+EL(0,-82,14,16,A5.v,k5(2.6))+C(-7,-84,3.4,A5.w)+C(7,-84,3.4,A5.w)+C(-7,-84,1.7,A5.d)+C(7,-84,1.7,A5.d)+P('M-4,-78 L0,-66 L4,-78Z',A5.o,k5(1.6));
+const tube5=()=>G('rotate(-24)',R(-54,-15,92,30,A5.t2,`rx="4" ${k5(2.4)}`)+rep(4,i=>R(-44+i*21,-15,8,30,i%2?A5.p:A5.y,k5(1.2)))+R(34,-20,14,40,A5.b2,`rx="3" ${k5(2.4)}`)+EL(48,0,7,20,A5.b,k5(2.4))+EL(48,0,4,14,A5.w));
+/* ---- widoki ogrodu ---- */
+V.q_gar={name:'ogród',draw:f=>R(0,0,400,400,A5.t)+ripple(200,96,[78,100,122,146,172,200])+C(200,96,56,A5.w,k5(3))+rot(16,i=>P(petal(18,52,13),i%2?A5.y:A5.q2)).replace(/^/,'<g transform="translate(200,96)">')+'</g>'
+ +[[62,52],[330,40],[366,86],[26,92]].map(([x,y])=>P(`M${x-26},${y} q6,-14 18,-9 q10,-12 20,0 q14,-3 14,9Z`,A5.p2,k5(2))).join('')
+ +wall5(166,104,.8)+roof5(150,.9)+C(200,210,43,A5.d)+C(200,210,41,A5.b2,k5(2))+rot(12,i=>P(petal(6,36,15),i%2?A5.t2:A5.t,k5(1.2))).replace(/^/,'<g transform="translate(200,210)">')+'</g>'
+ +R(0,262,400,138,A5.g)+rep(7,j=>rep(12,i=>L(`M${i*36-(j%2)*18},${282+j*20} l4,-8 l4,8`,A5.l,1.8)))
+ +leaf5(20,268,-12,.8)+leaf5(168,268,14,.6)+G('translate(92,232) scale(.36)',pea5())
+ +leaf5(300,276,-26,.75)+leaf5(332,276,6,.9)+leaf5(366,276,28,.75)+dah5(312,216,.36,A5.p,A5.p2,A5.w)+dah5(360,232,.36,A5.o,A5.y,A5.p)+dah5(334,256,.3,A5.w,A5.p2,A5.p)
+ +G('translate(279,200) rotate(90) scale(.36)',fly5())
+ +EL(168,342,112,40,A5.d)+EL(168,340,108,37,A5.t2,sk1(A5.q2,5))+EL(168,340,70,22,'none',sk1(A5.t3,1.8))+EL(168,340,40,12,'none',sk1(A5.t3,1.8))+G('translate(116,332) scale(.34,.2)',pad5(0,0,60,20))+G('translate(224,348) scale(.34,.2)',pad5(0,0,54,200))+G('translate(118,330) scale(.3,.24)',lot5(1.2))+G('translate(168,344) rotate(180) scale(.24,.16)',koi5())
+ +P('M302,352 h84 l8,10 h-100Z',A5.b,k5(2.4))+R(306,362,8,30,A5.b,k5(2))+R(374,362,8,30,A5.b,k5(2))+G('translate(346,338) scale(.62)',tube5()),
+ hs:[{r:[32,150,120,120],to:'q_pea',n:'paw'},{r:[262,176,130,96],to:'q_flw',n:'kwiaty',sq:1},{r:[56,300,224,82],to:'q_pnd',n:'staw'},{r:[296,310,96,62],to:'q_tub',n:'rurka na ławce'}]};
+V.q_pea={name:'paw',out:'q_gar',right:'q_pnd',draw:f=>wall5(0,400,1.6)+R(0,340,400,60,A5.g)+G('translate(200,285)',pea5()),hs:[{r:[164,42,72,66],to:'q_eye',n:'oczko na piórze'}]};
+V.q_eye={name:'pawie pióro',out:'q_pea',draw:f=>R(0,0,400,400,A5.t)+rep(17,i=>L(`M200,${430-i*24} C${150-i*3},${380-i*24} ${60-i*4},${330-i*24} -20,${330-i*26} M200,${430-i*24} C${250+i*3},${380-i*24} ${340+i*4},${330-i*24} 420,${330-i*26}`,i%2?A5.t3:A5.l,5))+L('M200,400 V300',A5.y,7)+G('translate(200,196) scale(1.62)',eye5())};
+V.q_flw={name:'kwiaty',out:'q_gar',left:'q_pnd',draw:f=>wall5(0,400,1.8)+R(0,330,400,70,A5.g)+leaf5(60,400,-24,2)+leaf5(210,410,4,2.2)+leaf5(350,400,26,2)+leaf5(130,410,-10,1.6)+leaf5(290,410,14,1.700)+L('M96,236 V400 M300,196 V400 M196,330 V400',A5.d,11)+L('M96,236 V400 M300,196 V400 M196,330 V400',A5.g,7)+dah5(92,240,1.24,A5.o,A5.y,A5.p)+dah5(312,190,1.3,A5.p,A5.p2,A5.w)+dah5(196,318,1.02,A5.w,A5.p2,A5.p)+G('translate(164,110) rotate(64) scale(1.3)',fly5()),hs:[{r:[98,44,136,132],to:'q_but',n:'motyl'}]};
+V.q_but={name:'motyl',out:'q_flw',draw:f=>wall5(0,400,3)+dah5(20,392,2.4,A5.p,A5.p2,A5.w)+dah5(392,20,2.1,A5.o,A5.y,A5.p)+G('translate(200,200) rotate(64) scale(3.3)',fly5())};
+V.q_pnd={name:'staw',out:'q_gar',left:'q_pea',right:'q_flw',draw:f=>R(0,0,400,400,A5.t2)+ripple(200,200,[70,112,154,196,240,280],A5.t3)+ripple(200,234,[36],A5.t3)+pad5(76,300,58,30)+pad5(330,318,64,200)+pad5(322,84,54,120)+pad5(96,96,44,250,'#4a8a3a')+G('translate(98,92)',lot5(1.05))+G('translate(318,206) rotate(-30) scale(.95)',koi5(A5.p,A5.w))+G('translate(200,96) rotate(74) scale(1.05)',koi5(A5.w,A5.o))+G('translate(200,234) rotate(180) scale(.46)',koi5())+[[30,30],[372,190],[20,206],[190,376],[262,366]].map(([x,y])=>C(x,y,5,A5.w,'opacity=".7"')).join(''),hs:[{r:[166,202,68,66],to:'q_koi',n:'karp'}]};
+V.q_koi={name:'karp z bliska',out:'q_pnd',draw:f=>R(0,0,400,400,A5.t2)+ripple(200,200,[60,110,160,210,260],A5.t3)+G('translate(200,204) rotate(180) scale(3.1)',koi5())+pad5(40,40,86,140)+pad5(376,372,80,300)};
+/* rurka od przodu: pod szkłem widać dwa lusterka */
+V.q_tub={name:'rurka kalejdoskopu',out:'q_gar',draw:f=>R(0,0,400,400,A5.b)+rep(9,i=>R(0,i*46,400,3,'#96591f')+L(`M${(i*131)%280},${i*46+22} q50,10 110,0`,'#a5672a',3))+C(214,222,186,'#0005')+C(200,200,184,A5.t2,k5(5))+rot(24,i=>P(pie(-7.5,7.5,160,183),[A5.p,A5.y,A5.t3][i%3],k5(2))).replace(/^/,'<g transform="translate(200,200)">')+'</g>'+C(200,200,160,A5.d)+(f.lens?mid(P('M0,0 L-40,-150 A155,155 0 0 1 40,-150Z','#cfeef0',k5(3))+P('M0,0 L-40,-150 L-52,-146 L-6,6Z','#7fb9bd',k5(2))+P('M0,0 L40,-150 L52,-146 L6,6Z','#7fb9bd',k5(2))+L('M-18,-120 L-4,-60 M4,-130 L8,-90','#fff',4)+C(0,0,9,A5.b2,k5(2))):mid(rot(12,i=>P(petal(16,140,40),i%2?A5.t:A5.t2,k5(2)))+lens5(0))),peel:{top:'q_lens',under:'q_tub',set:'lens',if:f=>!f.lens}};
+/* szkło: mosiężna obręcz ze strzałką i koralikiem w środku */
+const lens5=r=>C(0,0,158,'none',sk1(A5.d,22))+C(0,0,158,'none',sk1(A5.b2,17))+C(0,0,158,'none','stroke="#fff4c9" stroke-width="2.4" opacity=".8"')+rot(12,()=>C(0,-158,3.6,A5.b),15)+C(0,0,149.500,'none',sk1(A5.b,3))+`<g class="arr" transform="rotate(${r*90})">${P('M-15,-172 H15 L0,-139Z',A5.p,k5(3))}${C(0,-163,4,A5.w)}</g>`;
+V.q_lens={cut:1,name:'szkło kalejdoskopu',draw:f=>mid(C(0,0,150,'#dff6f3','opacity=".26"')+P('M-104,-88 A138,138 0 0 1 -26,-134 L-34,-116 A120,120 0 0 0 -90,-78Z','#fff','opacity=".7"')+lens5(f.r||0)+beadArt(10))};
+/* obraz spod strzałki odbity w dwunastu klinach */
+let kid5=0;
+const secs={A:[100,151],B:[58,100],C:[0,58],all:[0,151]},kale=(v,r,s='all')=>{const id='kq'+(++kid5);return `<defs><g id="${id}"><g class="kr" transform="rotate(${-r*90})"><g transform="translate(-200,-200)">${V[v].draw(S.f,{}).replace(/ class="[^"]*"/g,'')}</g></g></g>${Object.entries(secs).map(([k,[a,b]])=>`<clipPath id="kw${k}"><path d="${pie(-15.3,15.3,a||.1,b)}"/></clipPath>`).join('')}</defs>`+rep(12,i=>`<g transform="rotate(${i*30}) scale(${i%2?-1:1},1)"><use href="#${id}" clip-path="url(#kw${s})"/></g>`)};
+const K5=[{v:'q_pea',r:0,s:'A'},{v:'q_gar',r:1,s:'B'},{v:'q_pnd',r:2,s:'C'}],K5D={q_gar:1,q_pea:1,q_eye:1,q_flw:1,q_but:1,q_pnd:1,q_koi:1};
+const kOut=v=>v&&K5D[v]?'k_'+v:undefined;
+Object.keys(K5D).forEach(v=>V['k_'+v]={still:v,name:'szkło, a pod nim '+V[v].name,out:kOut(V[v].out),left:kOut(V[v].left),right:kOut(V[v].right),peel:{top:'q_lens',under:v},
+ draw:f=>V[v].draw(f,{})+R(0,0,400,400,A5.d,'opacity=".34"')+P('M0,186 H44 V214 H0Z M356,186 H400 V214 H356Z','#fff0b0','opacity=".75"')+mid(kale(v,f.r||0)+lens5(f.r||0)+beadArt(9)),
+ hs:[{r:[70,70,260,260],n:'obróć szkło',act:turn5}]});
+/* obrót: strzałka idzie o ćwierć koła, wzór przelewa się jak w prawdziwym kalejdoskopie */
+async function turn5(t){unlink();const a=S.f.r||0,k=t.el.querySelector('.kr'),w=t.el.querySelector('.arr');sfx('ring');await new Promise(res=>{const t0=performance.now(),ms=700/FAST,f=n=>{const u=Math.min((n-t0)/ms,1),e=(a+u*u*(3-2*u))*90;k.setAttribute('transform',`rotate(${-e})`);w.setAttribute('transform',`rotate(${e})`);u<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});S.f.r=(a+1)%4;S.t.forEach(x=>V[x.view].still&&paint(x))}
+/* drzwi: trzy pasy reliefu, każdy powstał z innego obrazu */
+const ring5=(i,on)=>`<g ${on?'':'filter="url(#gray)"'}>${kale(K5[i].v,K5[i].r,K5[i].s)}</g>`,all5=f=>f.k0&&f.k1&&f.k2;
+V.q_door={name:'okrągłe drzwi',draw:f=>R(0,0,400,400,A5.q)+rep(6,j=>rep(6,i=>G(`translate(${i*80-(j%2)*40+20},${j*80})`,C(0,0,34,'none',sk1(A5.q2,4))+rot(4,()=>P(petal(4,30,12),A5.q2)))))+roof5(-6,1.300)+mid(C(0,0,187,A5.d)+C(0,0,183,A5.t2)+rot(24,i=>P(pie(-7.5,7.5,158,182),i%2?A5.t:A5.t2,k5(2))+C(0,-170,6,i%2?A5.o:A5.p,k5(1.6))))+[0,1].map(q=>G(`rotate(${q*180} 200 200)`,P('M-4,186 H46 V214 H-4Z',A5.d)+P('M0,192 H46 V208 H0Z',all5(f)?A5.y:A5.t3)+P('M34,180 L56,200 L34,220 L22,200Z',A5.y,k5(3))+P('M34,186 L48,200 L34,200Z','#fff'))).join('')
+ +mid(C(0,0,152,A5.d)+[0,1,2].map(i=>ring5(i,f['k'+i])).join('')+[150,100,58].map(r=>C(0,0,r,'none',sk1(A5.d,8))+C(0,0,r,'none',sk1(A5.b2,4))).join('')+C(0,0,14,A5.d,sk1(A5.b2,3.4))+(all5(f)?C(0,0,30,'url(#glow)','class="puls"'):'')+(all5(f)?C(0,0,150,'none',`stroke="#fff4c9" stroke-width="5" stroke-dasharray="6 10" class="puls"`):''))};
+const lensT=()=>S.t.find(t=>t.view==='q_lens'||V[t.view].still),near5=()=>{const k=S.t.find(t=>V[t.view].still),d=has('q_door');return k&&d&&k.slot!=null&&(beside(k,d,'h')||beside(d,k,'h'))?[k,d]:null};
+/* światło przechodzi przez szkło i rzuca wzór na sąsiednie drzwi */
+const cast5=()=>{const n=near5();if(!n||all5(S.f))return;const[k,d]=n,g=nsG(),[x,y]=bp(d.slot,200,200),l=Math.min(k.slot,d.slot),[X]=bp(l+1,0,0);g.setAttribute('class','kl');g.innerHTML=R(X-GAP,y-14,GAP,28,'#fff0b0','opacity=".9"')+`<g transform="translate(${x},${y})" opacity=".62">${K5.map((q,i)=>S.f['k'+i]?'':kale(k.view.slice(2),S.f.r||0,q.s)).join('')}</g>`;anim(g,[{opacity:0},{opacity:1}],420)};
+function plan5(i){const T=K5[i],k='k_'+T.v,t=lensT();if(!t)return toPeel('q_tub');
+ if(t.view==='q_lens'){const g=S.t.find(x=>x!==t&&route(x.view,T.v));return nav(g,T.v)||{t,slot:g.slot}}
+ const p=route(t.view,k);if(p&&p.length)return{t,e:p[0]};if(!p)return free().length?{t,slot:free()[0],peel:1,x:'Pod tym obrazem nie ma już czego szukać.'}:null;
+ if((S.f.r||0)!==T.r)return{t,e:{k:'in',h:hsOf(t.view)[0]},x:'Strzałka na obręczy ma wskazywać inną stronę.'};return{t:has('q_door'),slot:t.slot^1}}
+FULL[5]=ln=>`<rect x="-406" y="-406" width="812" height="812" fill="${ln?'none':A5.t}"/>`+K('hal',rot(24,i=>P(petal(250,560,86),i%2?A5.t2:A5.n,k5(4))+rep(5,j=>L(`M0,${-300-j*16} l-22,-16 M0,${-300-j*16} l22,-16`,A5.t3,3))))+K('hal',rot(24,i=>G(`translate(0,${i%2?-374:-342}) scale(.42)`,eye5())))
+ +K('hal',C(0,0,292,A5.w,k5(5))+C(0,0,280,A5.q)+rot(24,()=>P('M-18,-290 L0,-262 L18,-290Z',A5.o,k5(3)))+rot(12,i=>G('translate(0,-214) scale(1.12)',i%2?fly5(A5.o,A5.p,A5.y):fly5())))
+ +K('hal',C(0,0,160,A5.t2,k5(5))+C(0,0,150,'none',sk1(A5.t3,3))+rot(12,()=>G('translate(0,-104) scale(.86)',koi5()))+rot(12,()=>C(0,-140,5,A5.y),15))+K('hal',C(0,0,58,A5.t,k5(4))+lot5(1.02))+C(0,0,50,'url(#glow)');
+CH.push({n:'Kalejdoskop',m:1,num:'5',e:'g',bg:'#0f5f66',sc:[0,2,4,6,7,9,11,12],base:185,t:[['q_door',1],['q_gar',2]],f:{},card:()=>mandCard(9),settled:cast5,
+ rules:[...K5.map((T,i)=>({st:i+1,check:()=>{const n=near5();return n&&!S.f['k'+i]&&n[0].view==='k_'+T.v&&(S.f.r||0)===T.r},run:async()=>{const[,d]=near5();await sleep(700);S.f['k'+i]=1;sfx('chime');await fade(d);await sleep(250)}})),
+ {st:4,stack:1,eat:1,a:'q_lens',b:'q_door',if:all5,run:async(a,b)=>{await sleep(300);await finishM(b.slot)}}],
+ steps:[
+ {done:f=>f.lens,peel:'q_tub',h:'Na ławce w ogrodzie leży mosiężna rurka. Zajrzyj w nią i zdejmij szkło.'},
+ {done:f=>f.k0,plan:()=>plan5(0),h:'Szkło powiela dwanaście razy to, co leży pod strzałką, i rzuca wzór na drzwi obok. W zewnętrznym pasie drzwi jest dwanaście oczek.'},
+ {done:f=>f.k1,plan:()=>plan5(1),h:'Środkowy pas to dwanaście małych motyli. Liczy się nie tylko obraz, ale i to, jak daleko od środka szkła leży motyl.'},
+ {done:f=>f.k2,plan:()=>plan5(2),h:'W najmniejszym kole pływa dwanaście karpi głowami na zewnątrz.'},
+ {done:f=>f.fin,plan:()=>{const t=lensT();return t.view==='q_lens'?{t,slot:has('q_door').slot}:free().length?{t,slot:free()[0],peel:1}:null},h:'Drzwi mają już wszystkie kolory. W środku brakuje im światła, które siedzi w szkle.'}]});
+/* ================= MANDALA 6: Koła zębate ================= */
+const A6={p:'#efdfb8',p2:'#dcc28b',p3:'#c7a566',b:'#b9813f',b2:'#e4b86f',b3:'#7a4f26',g:'#2c6a62',g2:'#4f9b8c',g3:'#a6d3bf',d:'#2a1c10',w:'#fff7e0',r:'#c4512d',r2:'#e88a5c',n:'#17332f',s:'#e4e9e2',u:'#3b8ba3',u2:'#7fc1cb'};
+const k6=(w=2)=>sk1(A6.d,w);
+/* wieniec zębaty: n zębów, stopa r0, wierzchołek r1; ząb na godzinie dwunastej */
+const cog=(n,r0,r1)=>{const p=360/n;let d='';for(let i=0;i<n;i++)[[r0,-.3],[r1,-.17],[r1,.17],[r0,.3]].forEach(([r,a],j)=>{const[x,y]=pm(r,(i+a)*p);d+=(i||j?'L':'M')+x.toFixed(1)+','+y.toFixed(1)});return d+'Z'};
+const arrow6=(r,a0,a1,c,w=9)=>{const[x0,y0]=pm(r,a0),[x1,y1]=pm(r,a1),cw=a1>a0;return L(`M${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 ${Math.abs(a1-a0)>180?1:0} ${cw?1:0} ${x1.toFixed(1)},${y1.toFixed(1)}`,A6.d,w+5)+L(`M${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 ${Math.abs(a1-a0)>180?1:0} ${cw?1:0} ${x1.toFixed(1)},${y1.toFixed(1)}`,c,w)+G(`translate(${x1.toFixed(1)},${y1.toFixed(1)}) rotate(${a1+(cw?90:-90)})`,P('M-15,9 L0,-20 L15,9Z',c,k6(3)))};
+const big6=(c,h)=>P(cog(24,196,215),c,k6(3))+C(0,0,186,h,k6(2.4));
+/* rozeta z wieka: kwiat z cyrkla, który okazuje się kołem zębatym */
+const rose6=()=>big6(A6.b,A6.b2)+dots(48,178,3,A6.b3)+C(0,0,168,A6.g,k6(3))+rot(24,i=>P(petal(70,166,30),i%2?A6.b2:A6.g3,k6(2.2)))+rot(12,()=>P(petal(30,122,40),A6.p,k6(2.4))+L('M0,-46 V-98',A6.r,2.6))+rot(12,()=>C(0,-141,6,A6.r,k6(1.8)))+C(0,0,46,A6.g,k6(3))+rot(8,()=>P(petal(8,42,16),A6.b2,k6(2)))+C(0,0,11,A6.p,k6(2.4));
+/* koło młyńskie: przód obraca się w prawo, tył w lewo */
+const mill6=()=>big6('#9a6a3c','#7a5230')+rot(24,()=>R(-3,-184,6,34,'#5e3c20'),7.5)+C(0,0,150,A6.p2,k6(3))+C(0,0,138,A6.g,k6(2.4))+rot(12,i=>P('M-19,-134 A136,136 0 0 1 19,-134 L12,-70 A72,72 0 0 0 -12,-70Z',i%2?A6.u:A6.u2,k6(2.2)))+rot(8,()=>R(-9,-140,18,120,A6.b2,k6(2.6))+C(0,-128,3.4,A6.b3)+C(0,-84,3.4,A6.b3))+C(0,0,54,A6.b,k6(3))+rot(12,()=>P(petal(14,50,14),A6.p,k6(1.8)))+C(0,0,22,A6.b3,k6(2.6));
+const wat6=(d,k=1)=>L(d,A6.u,22*k)+L(d,A6.u2,11*k)+L(d,A6.w,2.4*k);
+const wheelV=(f,back)=>R(0,0,400,400,back?'#8a6a48':A6.p2)+(back?rep(10,j=>rep(6,i=>R(i*80-(j%2)*40,j*42,78,40,j%2?'#93714d':'#836341','rx="3"'))):rep(8,j=>L(`M0,${j*56+10} q50,-22 100,0 t100,0 t100,0 t100,0`,A6.p3,3)))
+ +G(back?'translate(400,0) scale(-1,1)':'',R(-10,-6,150,30,A6.b3,k6(3))+wat6('M-10,2 H150')+wat6('M362,40 q34,60 34,160 M384,250 v160',.8)+rep(5,i=>C(300+i*22,392-((i*17)%20),5+i%3*3,A6.u2,k6(1.6))))+(back?R(170,0,60,400,A6.b3,k6(3))+R(0,176,400,48,A6.b3,k6(3)):'')
+ +mid(`<g class="gr">${mill6()}</g>`+(f.fin?'':beadArt(12)));
+V.w_whl={name:'koło młyńskie',out:'w_mill',right:'w_whb',draw:f=>wheelV(f,0)};
+V.w_whb={name:'koło młyńskie z drugiej strony',out:'w_mill',left:'w_whl',draw:f=>wheelV(f,1)};
+const oliv6=(x,y,k)=>G(`translate(${x},${y}) scale(${k})`,P('M-6,0 C-2,-16 -8,-26 -4,-40 H6 C4,-26 10,-14 8,0Z',A6.b3,k6(2))+C(-16,-46,18,A6.g,k6(2.4))+C(18,-48,19,A6.g,k6(2.4))+C(0,-64,24,A6.g2,k6(2.4))+[[-18,-48],[4,-66],[20,-50],[-6,-56],[10,-78]].map(([a,b])=>C(a,b,3,A6.g3)).join(''));
+V.w_mill={name:'młyn wodny',draw:f=>R(0,0,400,400,A6.p)+G('translate(96,84)',rot(24,i=>L(`M0,-46 V-${i%2?400:78}`,A6.p2,i%2?3:6))+C(0,0,38,A6.r2,k6(3))+rot(12,()=>P(petal(8,34,12),A6.b2,k6(1.6))))+P('M0,250 C60,190 120,196 180,226 C250,180 330,176 400,214 V400 H0Z',A6.p2,k6(2.6))+P('M0,290 C80,250 180,262 400,256 V400 H0Z',A6.g2,k6(2.6))
+ +R(-6,128,206,22,A6.b2,k6(2.6))+rep(4,i=>P(`M${i*48},300 V176 a19,19 0 0 1 38,0 V300Z`,A6.p,k6(2.4))+R(i*48-10,150,10,150,A6.b2,k6(2))+L(`M${i*48-8},196 h6 M${i*48-8},238 h6 M${i*48-8},276 h6`,A6.b3,1.8))+wat6('M-10,132 H206',.6)
+ +P('M288,300 V150 H400 V300Z',A6.w,k6(3))+P('M276,154 L344,96 L412,154Z',A6.r,k6(3))+rep(5,i=>L(`M${290+i*26},150 q8,-8 18,0`,A6.d,2))+R(338,206,34,94,A6.b3,k6(2.6))+C(356,176,11,A6.g,k6(2.4))
+ +G('translate(248,232)',C(0,0,75,A6.d)+`<g class="spin" style="animation-duration:15s">${G('scale(.345)',mill6())}</g>`+C(0,0,16,'url(#glow)')+C(0,0,4,A6.w))+wat6('M206,132 C270,120 322,170 322,240 V320',.6)
+ +P('M0,318 C100,300 220,330 400,308 V400 H0Z',A6.u,k6(2.6))+rep(4,j=>rep(7,i=>L(`M${i*64-(j%2)*32},${336+j*18} q9,-8 18,0 t18,0`,A6.u2,2.6)))+oliv6(40,320,.9)+oliv6(376,322,.7),
+ hs:[{r:[168,152,160,160],to:'w_whl',n:'koło młyńskie'}]};
+/* deska skrzyni z wycięciem, w którym po lewej widać zęby */
+const slotR='M0,96 C52,124 60,166 60,200 C60,234 52,276 0,304Z',back6=(c,c2)=>R(0,0,400,400,A6.n)+mid(`<g class="gr">${P(cog(24,196,215),c,k6(3))+C(0,0,186,c2,k6(2.4))+rot(24,()=>C(0,-178,4,A6.d),7.5)}</g>`)+'',front6=(c)=>`<path d="M0,0H400V400H0V304C52,276 60,234 60,200 C60,166 52,124 0,96Z" fill="${c}" ${k6(4)}/>`;
+const corner6=fn=>[[52,52],[348,52],[348,348],[52,348]].map(([x,y],i)=>G(`translate(${x},${y}) rotate(${i*90})`,fn(i))).join('');
+V.w_box={name:'zamknięta skrzynia',draw:f=>back6(A6.b,A6.b3)+front6('#a06c3d')+rep(5,i=>L(`M${i<1?64:0},${80*i+(i?0:4)} H400`,'#7d5029',3)).replace('M64,4 H400','')+rep(10,i=>L(`M${70+(i*83)%260},${20+i*38} q30,8 60,0`,'#8d5d33',2.6))+R(330,0,38,400,A6.b2,k6(3))+R(76,0,38,96,A6.b2,k6(3))+R(76,304,38,96,A6.b2,k6(3))+rep(9,i=>C(349,20+i*45,6,A6.b,k6(2)))+[20,60,340,380].map(y=>C(95,y,6,A6.b,k6(2))).join('')
+ +mid(C(4,6,132,'#0004')+C(0,0,130,A6.b,k6(4))+rot(24,i=>P(pie(-7.5,7.5,104,127),i%2?A6.b2:A6.g2,k6(2)))+C(0,0,103,A6.g,k6(3))+`<g class="ptr">${rot(8,i=>P(petal(28,98,36),i%2?A6.g2:A6.p,k6(2.6)))}${C(0,0,38,A6.b2,k6(3))}${P('M-9,-6 A13,13 0 1 1 9,-6 L14,24 H-14Z',A6.d)}</g>`+`<g class="arr6">${arrow6(116,-64,64,A6.w,10)}</g>`)};
+const holeR=(r)=>C(0,0,r,A6.n,k6(3))+rot(12,()=>P(petal(r*.16,r*.92,r*.24),'none',sk1(A6.g,2.4)))+C(0,0,r*.9,'none',`stroke="${A6.g}" stroke-width="2.4" stroke-dasharray="7 7"`);
+const g6gone=f=>f.g2||f.g3,wood6=(k=1)=>R(0,0,400,400,'#a06c3d')+rep(6,i=>L(`M0,${i*80*k} H400`,'#7d5029',3)+L(`M${(i*97)%240},${i*80*k+34} q50,10 110,0`,'#8d5d33',2.6));
+/* otwarta skrzynia */
+V.w_open={name:'otwarta skrzynia',draw:f=>R(0,0,400,400,A6.p)+rep(9,j=>L(`M0,${j*48+20} q50,-18 100,0 t100,0 t100,0 t100,0`,A6.p2,3))+P('M40,176 L64,14 H336 L360,176Z','#a06c3d',k6(4))+P('M62,162 L80,30 H320 L338,162Z','#8d5d33',k6(2.6))+C(200,96,60,A6.b2,k6(2.6))+G('translate(200,96)',g6gone(f)?holeR(50):G('scale(.25)',rose6()))+[[92,48],[308,48],[78,144],[322,144]].map(([x,y])=>G(`translate(${x},${y})`,rot(6,()=>P(petal(2,17,8),A6.b2,k6(1.4))))).join('')
+ +P('M22,176 H378 V372 H22Z','#a06c3d',k6(4))+R(36,188,328,150,A6.n,k6(3))+R(22,344,356,30,A6.b2,k6(3))+rep(12,i=>C(40+i*29,359,5,A6.b,k6(1.8)))+R(10,372,380,18,A6.b3,k6(3))
+ +`<svg x="124" y="186" width="152" height="152" viewBox="0 0 400 400">${f.pl?plateM(f):plateS(f)}</svg>`+R(124,186,152,152,'none',k6(3))+[[70,226],[330,226],[70,300],[330,300]].map(([x,y],i)=>G(`translate(${x},${y}) scale(.15)`,P(cog(12,196,232),i%2?A6.g2:A6.b,k6(9))+C(0,0,90,A6.n)+rot(4,()=>R(-14,-190,28,180,i%2?A6.g2:A6.b)))).join(''),
+ hs:[{r:[136,32,128,128],to:'w_lid',n:'rozeta na wieku'},{r:[116,180,168,164],to:f=>f.pl?'w_M':'w_pl',n:'mechanizm w skrzyni',sq:1}].map(h=>({...h,to:h.to}))};
+V.w_lid={name:'wieko z rozetą',out:'w_open',draw:f=>wood6()+corner6(()=>rot(8,()=>P(petal(4,40,16),A6.b2,k6(2)))+C(0,0,9,A6.g,k6(2)))+mid(C(0,0,136,A6.b2,k6(4))+dots(24,127,4,A6.b3)+(g6gone(f)?holeR(114):G('scale(.53)',rose6()))),hs:[{r:[86,86,228,228],to:'w_ros',n:'rozeta'}],peel:{top:'w_g2',under:'w_lid',set:'g2',if:f=>!g6gone(f)}};
+V.w_ros={name:'rozeta z bliska',out:'w_lid',draw:f=>R(0,0,400,400,A6.b2)+corner6(()=>C(0,0,18,A6.b,k6(3))+L('M-8,-8 L8,8',A6.d,4))+mid(g6gone(f)?holeR(214):rose6()),peel:{top:'w_g3',under:'w_ros',set:'g3',if:f=>!g6gone(f)}};
+V.w_g2={cut:1,name:'mała rozeta',draw:()=>mid(G('scale(.53)',rose6()))};
+V.w_g3={cut:1,name:'rozeta z zębami',draw:()=>mid(`<g class="gr">${rose6()}</g>`)};
+/* tarcza słońca (przód) i tarcza księżyca (tył) */
+const ZOD=[[[-9,6],[0,-8],[9,6]],[[-8,-6],[8,-6],[0,8]],[[-7,-8],[-7,8],[7,-8],[7,8]],[[-9,0],[0,-7],[9,0],[0,7]],[[-8,8],[0,-9],[8,2]],[[-9,-4],[-2,6],[4,-6],[9,5]]];
+const plateS=f=>back6(A6.b,A6.b3)+front6(A6.p)+corner6(()=>rot(12,i=>P(petal(6,42,13),i%2?A6.r2:A6.b2,k6(1.8)))+C(0,0,8,A6.r,k6(2)))+R(66,10,324,380,'none',`stroke="${A6.b}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"`)
+ +mid(C(0,0,139,A6.b,k6(4))+rot(12,i=>P(pie(-15,15,98,134),i%2?A6.g2:A6.w,k6(2.2))+G('translate(0,-116)',L(ZOD[i%6].map((p,j)=>(j?'L':'M')+p).join(''),i%2?A6.w:A6.g,2)+ZOD[i%6].map(([x,y])=>C(x,y,2.6,i%2?A6.w:A6.r)).join('')))+rot(60,()=>L('M0,-91 V-97',A6.d,1.6))+C(0,0,90,A6.b2,k6(3))+rot(24,i=>P(petal(30,84,14),i%2?A6.r:A6.r2,k6(1.8)))+`<g class="arr6">${arrow6(74,-150,-30,A6.w,8)}</g>`+C(0,0,38,A6.w,k6(3))
+ +`<g class="ptr">${P('M-7,0 L-4,-104 H4 L7,0Z',A6.d)}${rot(8,()=>P('M-5,-13 L0,-24 L5,-13Z',A6.b2,k6(1.4))).replace(/^/,'<g transform="translate(0,-116)">')+C(0,0,14,A6.b2,k6(2.6))+'</g>'}</g>`+C(0,0,17,A6.b,k6(3))+C(0,0,6,A6.d));
+const phase=(q,r)=>C(0,0,r,A6.n,k6(2))+(q===0?'':q===4?C(0,0,r-1,A6.s):P(`M0,${-r+1} A${r-1},${r-1} 0 0 ${q<4?1:0} 0,${r-1} A${Math.abs(Math.cos(q*Math.PI/4))*(r-1)+.01},${r-1} 0 0 ${(q<4)===(q<2)?0:1} 0,${-r+1}Z`,A6.s));
+const plateM=f=>back6(A6.g2,A6.g)+front6(A6.g)+corner6(()=>rot(8,()=>P(petal(6,40,14),A6.g2,k6(1.8)))+phase(2,11))+R(66,10,324,380,'none',`stroke="${A6.g3}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"`)
+ +mid(C(0,0,139,A6.n,k6(4))+rot(8,i=>G('translate(0,-114) scale(1.1)',G(`rotate(${-i*45})`,phase(i,16))))+rot(8,()=>C(0,-114,3,A6.g3),22.5)+C(0,0,90,A6.g2,k6(3))+L(pth(spi(0,0,84,46,0,-1080,200)),A6.n,3)+rot(48,()=>L('M0,-84 V-46',A6.n,1.1))+`<g class="arr6">${arrow6(66,150,30,A6.w,8)}</g>`+C(0,0,38,A6.g3,k6(3))
+ +`<g class="ptr">${P('M-7,0 L-4,-104 H4 L7,0Z',A6.d)}${C(0,-114,15,A6.s,k6(2.6))}${P('M0,-129 A15,15 0 0 0 0,-99Z',A6.d)}</g>`+C(0,0,17,A6.b,k6(3))+C(0,0,6,A6.d));
+V.w_pl={name:'tarcza słońca w skrzyni',out:'w_open',draw:plateS,peel:{top:'w_S',under:'w_M',set:'pl',join:0}};
+V.w_S={name:'tarcza słońca',draw:plateS};
+V.w_M={name:'tarcza księżyca',out:'w_open',draw:plateM};
+/* przekładnia: kto styka się z kim, w którą stronę się kręci (1 = zgodnie z zegarem) */
+const G6={w_whl:{s:1,p:'lrtb'},w_whb:{s:-1,p:'lrtb'},w_g3:{p:'lrtb'},w_box:{n:1,p:'l'},w_S:{n:1,p:'l'},w_pl:{n:1,p:'l'},w_M:{n:-1,p:'l'}};
+let N6={on:[],jam:0},th6=0,spin6=0,jt6=0;
+const nb6=s=>[s%2?[s-1,'l','r']:[s+1,'r','l'],s>1?[s-2,'t','b']:[s+2,'b','t']];
+function net6(){const on=[],D=S.t.find(t=>G6[t.view]&&G6[t.view].s&&t.slot!=null);if(D){on.push({t:D,s:G6[D.view].s,q:0});for(let i=0;i<on.length;i++){const a=on[i];for(const[s,o,e]of nb6(a.t.slot)){const b=at(s);if(b&&G6[b.view]&&!on.some(x=>x.t===b)&&G6[a.t.view].p.includes(o)&&G6[b.view].p.includes(e))on.push({t:b,s:-a.s,q:a.q+1,from:a})}}}
+ on.forEach(x=>x.bad=G6[x.t.view].n&&G6[x.t.view].n!==x.s);return{on,jam:on.some(x=>x.bad),good:v=>on.some(x=>x.t.view===v&&!x.bad)}}
+const rim6={w_whl:['#9a6a3c'],w_whb:['#9a6a3c'],w_g3:[A6.b],w_box:[A6.b],w_S:[A6.b],w_pl:[A6.b],w_M:[A6.g2]};
+/* zęby zazębiają się także w szczelinie między kaflami */
+function link6(){const was=N6.jam;N6=net6();jt6=0;if(N6.jam&&!was)sfx('thud');S.t.forEach(t=>t.el.querySelectorAll('.arr6').forEach(e=>{const x=N6.on.find(x=>x.t===t);e.style.filter='';e.setAttribute('class','arr6'+(x&&x.bad?' puls':''));e.querySelectorAll('path').forEach((p,i)=>{if(i%3&&x)p.setAttribute(i%3===1?'stroke':'fill',x.bad?A6.r:'#ffe08a')})}));
+ N6.on.forEach(b=>{const a=b.from;if(!a)return;const s0=Math.min(a.t.slot,b.t.slot),h=s0+1===Math.max(a.t.slot,b.t.slot),[X,Y]=bp(Math.max(a.t.slot,b.t.slot),0,0),g=nsG(),id='gp'+s0+(h?'h':'v');g.setAttribute('class','kl');
+  g.innerHTML=`<clipPath id="${id}">${h?`<rect x="${X-GAP-1}" y="${Y+148}" width="${GAP+2}" height="104"/>`:`<rect x="${X+148}" y="${Y-GAP-1}" width="104" height="${GAP+2}"/>`}</clipPath><g clip-path="url(#${id})">${[a,b].map((x,i)=>{const[u,w]=bp(x.t.slot,200,200);return G(`translate(${u},${w})`,`<g data-g="${N6.on.indexOf(x)}">${P(cog(24,196,215),rim6[x.t.view][0],k6(3))}</g>`)}).join('')}</g>`});
+ turn6()}
+const turn6=()=>{N6.on.forEach((x,i)=>{const a=x.s*th6+(x.q%2?7.5:0);x.t.el.querySelectorAll('.gr').forEach(e=>e.setAttribute('transform',`rotate(${a.toFixed(2)})`));x.t.el.querySelectorAll('.ptr').forEach(e=>e.setAttribute('transform',`rotate(${(x.s*th6*.8).toFixed(2)})`));ov.querySelectorAll(`[data-g="${i}"]`).forEach(e=>e.setAttribute('transform',`rotate(${a.toFixed(2)})`))})};
+function live6(dt,last){if(busy&&!spin6||!N6.on.length)return;if(N6.jam&&!spin6){jt6+=dt;const u=jt6%1.3;th6+=u<.18?dt*14:u<.4?-dt*11.4545:0}else th6+=dt*(spin6||14);if(last)turn6()}
+const D6=()=>S.t.find(t=>route(t.view,'w_mill')),C6=()=>S.t.find(t=>t!==D6()&&(t.view==='w_box'||route(t.view,'w_open')));
+const chest6=v=>{const t=C6();return t&&(nav(t,v)||{t})};
+const peel6=v=>{const p=chest6(v);return p&&p.e?p:p&&free().length?{t:p.t,slot:free()[0],peel:1}:null};
+function plan6(){if(has('w_g2')){const c=chest6('w_lid');return c.e?c:{t:has('w_g2'),slot:c.t.slot,x:'Ta rozeta jest za mała, nie sięga do sąsiednich pól.'}}
+ const c=chest6('w_M');if(c.e)return c;const D=D6(),v=D.view==='w_whb'?'w_whb':'w_whl',n=nav(D,v);if(n)return n;const M=c.t,Z=has('w_S'),W=has('w_g3');let best;
+ for(const r of [0,2]){const m=v==='w_whl'?[[D,r],[M,r+1],[W,2-r],[Z,3-r]]:[[D,r],[Z,r+1],[W,2-r],[M,3-r]];const k=m.filter(([t,s])=>t.slot!==s);if(!best||k.length<best.length)best=k}
+ return{t:best[0][0],slot:best[0][1]}}
+FULL[6]=ln=>`<rect x="-406" y="-406" width="812" height="812" fill="${ln?'none':A6.p}"/>`+(ln?'':rot(48,i=>L('M0,-300 V-600',A6.p2,i%2?3:9)))+K('hal',P(cog(48,372,396),A6.b,k6(5))+C(0,0,360,A6.b2,k6(4))+rot(24,i=>P(petal(284,356,40),i%2?A6.g2:A6.r2,k6(3)))+dots(24,346,5,A6.b3,7.5))
+ +K('hal',C(0,0,286,A6.n,k6(4))+rot(12,i=>P(pie(-15,15,226,280),i%2?A6.g:A6.w,k6(3))+G('translate(0,-253) scale(1.5)',L(ZOD[i%6].map((p,j)=>(j?'L':'M')+p).join(''),i%2?A6.w:A6.g,2)+ZOD[i%6].map(([x,y])=>C(x,y,2.8,i%2?A6.w:A6.r)).join(''))))
+ +K('hal',P(cog(36,202,218),A6.b,k6(4))+C(0,0,194,A6.g,k6(3))+rot(16,i=>P(petal(112,190,44),i%2?A6.b2:A6.g3,k6(3)))+rot(16,i=>G('translate(0,-164)',G(`rotate(${-i*22.5})`,phase(i%8,12))),11.25))
+ +K('hal',P(cog(24,108,120),A6.r,k6(4))+C(0,0,102,A6.p,k6(3))+rot(12,()=>P(petal(38,98,34),A6.b2,k6(3))+L('M0,-52 V-80',A6.r,3)))+K('hal',P(cog(12,42,52),A6.g2,k6(3))+C(0,0,34,A6.b2,k6(3))+rot(6,()=>P(petal(4,32,14),A6.w,k6(2))))+C(0,0,10,A6.r,k6(2))+C(0,0,60,'url(#glow)');
+CH.push({n:'Koła zębate',m:1,num:'6',e:'g',bg:'#2c6a62',sc:[0,3,5,7,8,10,12],base:155.6,t:[['w_mill',0],['w_box',3]],f:{},card:()=>mandCard(10),settled:link6,live:live6,
+ rules:[
+ {st:0,check:()=>!S.f.open&&N6.good('w_box'),run:async()=>{const b=has('w_box');spin6=60;sfx('ring');await sleep(700);sfx('ring');await sleep(700);sfx('thud');S.f.open=1;await go(b,'w_open','fade');sfx('chime');busy=true;await sleep(200);spin6=0}},
+ {st:3,check:()=>S.f.open&&N6.good('w_S')&&N6.good('w_M'),run:async()=>{spin6=40;sfx('lit');for(let i=0;i<5;i++)setTimeout(()=>sfx('ring'),i*520/FAST);await sleep(2600);spin6=70;S.f.fin=1;const D=D6(),Z=N6.on.find(x=>x.t.view==='w_S'),W=Z.from,el=D.el.querySelector('.art');paint(D);turn6();
+  const seg=[[D.slot,W.t===D?lin(200,200,404,200,10):[[200,200],W.t.slot>D.slot?[200,404]:[200,-4]]]];if(W.t!==D){const a0=W.t.slot>D.slot?0:180;let a1=90;if(W.s>0)while(a1<=a0)a1+=360;else while(a1>=a0)a1-=360;seg.push([W.t.slot,spi(200,200,200,200,a0,a1,60)])}seg.push([Z.t.slot,lin(-2,200,200,200,8)]);
+  const g=await roll(seg,3600,{keep:1,r:13,w:6,trail:'#ffe08a'});spin6=30;await finishM(Z.t.slot);spin6=0;g.remove()}}],
+ steps:[
+ {done:f=>f.open,plan:()=>toPair('w_whb','w_box','h'),h:'Z lewego boku skrzyni wystają zęby. Koło młyńskie też je ma, a strzałka na zamku pokazuje, w którą stronę trzeba go obrócić.'},
+ {done:f=>f.g3,plan:()=>has('w_g2')?plan6():peel6('w_ros'),h:'Rozeta na wieku ma zęby. Zdejmij ją w takiej wielkości, żeby sięgała do sąsiednich pól.'},
+ {done:f=>f.pl,plan:()=>peel6('w_pl'),h:'Mechanizm w skrzyni ma dwie tarcze, jedna leży na drugiej.'},
+ {done:f=>f.fin,plan:plan6,h:'Słońce ma iść w prawo, a księżyc w lewo. Każde następne koło kręci się odwrotnie niż poprzednie.'}]});
 /* ================= KODEKS ================= */
 const key=n=>NOTES.indexOf(n);let toastT;
 function unlock(ch,st){const nw=NOTES.filter(n=>n.ch===ch&&n.st===st&&!G0.notes.includes(key(n)));if(!nw.length)return;nw.forEach(n=>G0.notes.push(key(n)));badge();save();const b=$('#toast');b.innerHTML=`<small>${nw.length>1?'Nowe notki w kodeksie':'Nowa notka w kodeksie'}</small>${nw.map(n=>n.t).join(', ')}`;b.dataset.k=key(nw[0]);b.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>b.classList.remove('on'),7000)}

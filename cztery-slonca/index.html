@@ -1092,7 +1092,7 @@ async function fire(r,a,b){const q=S;busy=true;clearMarks();if(r.stack){a.over=b
  busy=false;step(r.st);await settle()}
 function step(i){if(i==null||S.st.includes(i))return;S.st.push(i);unlock(S.ch,i);save()}
 const beside=(a,b,dir)=>dir==='h'?a.slot!=null&&a.slot%2===0&&b.slot===a.slot+1:a.slot!=null&&a.slot<2&&b.slot===a.slot+2;
-async function settle(){save();if(busy||S.m||S.done)return;hintLvl=0;hintUI();const L=lv();
+async function settle(){save();/* gra zamknięta tuż po ułożeniu pierścieni: dokończ rozdział */if(S.m&&!busy&&!S.done&&lockOK(S.m))return bloom();if(busy||S.m||S.done)return;hintLvl=0;hintUI();const L=lv();
  /* gra zamknięta w trakcie zakończenia mandali: dokończ je */
  if(L.m&&S.f.fin&&!S.f.end)return finishM(null);unlink();relink();
  for(const r of L.rules){if(r.stack)continue;if(r.check){if(r.check())return fire(r,S.t[0],S.t[1]);continue}
@@ -1171,7 +1171,7 @@ let liveOn=0;
 function frame(){if(liveOn)return;liveOn=1;let last=performance.now();const f=now=>{if(!S||!lv().live||S.done){liveOn=0;return}const dt=Math.min(now-last,50);last=now;if(!document.hidden&&!$('#game').hidden)for(let i=0;i<FAST;i++)lv().live(dt/1000,i===FAST-1);requestAnimationFrame(f)};requestAnimationFrame(f)}
 const slotArt=k=>`<svg viewBox="0 0 400 400" aria-hidden="true">${ros(k,200,200,172,'var(--slot)',.38,1.6)}${ros(k,200,200,70,'var(--slot)',.3,1.6)}</svg>`;
 function load(st){S={ch:st.ch,f:copy(st.f),t:[],st:[...(st.st||[])]};const c=lv();$('#mand')?.remove();$('#sand')?.remove();board.querySelectorAll('.slot').forEach(e=>e.innerHTML=slotArt(c.e));board.querySelectorAll('.tile,.mark').forEach(e=>e.remove());ov.innerHTML='';$('#fin').hidden=true;document.body.classList.toggle('m',!!c.m);
- st.t.forEach(([v,s])=>mk(v,s));$('#title').textContent=c.num+'. '+c.n;hintLvl=0;hintUI();busy=false;if(c.init)c.init(st);if(c.live)frame();S.f.end&&!c.m?showEnd():st.m?showMand(st.m):settle()}
+ st.t.forEach(([v,s])=>mk(v,s));$('#title').textContent=c.num+'. '+c.n;hintLvl=0;hintUI();busy=false;if(c.init)c.init(st);if(c.live)frame();/* zagadki rusza dopiero start(), gdy zniknie karta tytułowa */S.f.end&&!c.m?showEnd():st.m?showMand(st.m):relink()}
 const fresh=ch=>({ch,f:copy(CH[ch].f),t:copy(CH[ch].t)});
 /* zapis z innej wersji gry albo uszkodzony: ten sam poziom od początku */
 const okS=g=>{try{return g.ver===SV&&Array.isArray(g.st)&&g.t.length>0&&g.t.every(([v,s])=>V[v]&&s>=0&&s<4)}catch(e){return false}};
@@ -1440,10 +1440,10 @@ const ringT=()=>document.querySelectorAll('#mand .ring').forEach((g,i)=>g.style.
 function showMand(m){S.m=[...m];clearMarks();hintLvl=0;hintUI(lv().lock.h);const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.id='mand';e.setAttribute('viewBox','-406 -406 812 812');e.innerHTML=mandala(lv().e);board.append(e);ringT();
  const tap=g=>{if(busy||!g)return;audioOn();const i=+g.dataset.i;lv().lock.mv[i].forEach((d,j)=>S.m[j]+=d);ringT();sfx('ring');note(deg(i*2),0,1.8,.14);save();if(lockOK(S.m))bloom()};
  e.addEventListener('click',v=>tap(v.target.closest('.ring')));e.addEventListener('keydown',v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();tap(v.target.closest('.ring'))}})}
-async function bloom(){busy=true;const ch=S.ch,e=$('#mand');hintUI();await sleep(650);sfx('match');
+async function bloom(){busy=true;const q=S,ch=S.ch,e=$('#mand');hintUI();await sleep(650);sfx('match');
  e.querySelectorAll('.hal').forEach((h,i)=>anim(h,[{transform:'none'},{transform:`rotate(${i%2?-30:30}deg) scale(1.12)`},{transform:`rotate(${i%2?-60:60}deg)`}],3000,'ease-in-out'));
  const g=document.createElementNS(e.namespaceURI,'circle');g.setAttribute('r',400);g.setAttribute('fill','url(#glow)');g.style.pointerEvents='none';e.append(g);anim(g,[{opacity:0,transform:'scale(.1)'},{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.5)'}],2400);
- sfx('lit');step(lv().steps.length);await sleep(3100);S.done=1;G0.open=Math.max(G0.open,ch+2);store.set('ogolne',G0);const ng=goNext('gra',ch,ch+1);await start(ch+1,ng)}
+ sfx('lit');step(lv().steps.length);await sleep(3100);if(S!==q)return;S.done=1;G0.open=Math.max(G0.open,ch+2);store.set('ogolne',G0);const ng=goNext('gra',ch,ch+1);await start(ch+1,ng)}
 const ringSun=()=>rot(24,i=>P(petal(330,i%2?440:480,40),['#e3ab3f','#c8352b','#f5e6c4'][i%3],`stroke="${INK}" stroke-width="4"`));
 async function finale(){const g=nsG();sfx('chime');await sleep(700);g.innerHTML=`<g transform="translate(406,406)"><g class="sunS"><circle r="620" fill="url(#glow)"/>${ringSun()}<g class="spinslow">${quad()}</g></g></g>`;const s=g.querySelector('.sunS');await anim(s,[{opacity:0},{opacity:1}],1200);sfx('lit');S.f.end=1;
  S.t.forEach(t=>{t.view='z_'+t.view[2];paint(t)});await anim(s,[{scale:1},{scale:1.06},{scale:.5}],2600);sfx('chime');step(8);save();showEnd()}
@@ -1486,13 +1486,13 @@ const MORD=[5,6,7,13,8,14,9,15,10,18,17,16,11,12],MM=()=>MORD.filter(i=>CH[i]),m
 const mOpen=p=>!p||MM().slice(p-1).some(c=>G0.md.includes(c-4));
 const mandCard=i=>{const k=i-5;return `<svg class="big" viewBox="-406 -406 812 812" aria-hidden="true"><g class="spinslow">${FULL[k+1](1)}</g></svg><div><svg class="rmk" viewBox="-406 -406 812 812" width="190" height="190" aria-hidden="true">${FULL[k+1]()}</svg><p>Mandala ${mPos(i)+1} z ${MM().length}</p><h2>${CH[i].n}</h2></div>`};
 /* poziom ukończony: z kafla (albo z całej planszy) wyrasta pełna mandala, potem kamera wpada w jej środek */
-async function finishM(slot){busy=true;const ch=S.ch,k=ch-4,q=S;clearMarks();S.f.fin=1;step(lv().steps.length-1);await sleep(500);
+async function finishM(slot){busy=true;const ch=S.ch,k=ch-4,q=S;if(q.kon)return;q.kon=1;clearMarks();S.f.fin=1;step(lv().steps.length-1);await sleep(500);
  const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.id='mand';e.setAttribute('viewBox','-406 -406 812 812');e.innerHTML=FULL[k]();board.append(e);
  const[x,y]=slot==null||slot<0?[0,0]:bp(slot,200,200),d=slot==null?'scale(.96)':slot<0?'none':`translate(${(x-406)/UN*100}%,${(y-406)/UN*100}%) scale(.493)`;sfx('lit');
  await anim(e,[{opacity:0,transform:d},{opacity:1,transform:d,offset:.35},{opacity:1,transform:'none'}],1900);
  e.querySelectorAll('.hal').forEach((h,i)=>anim(h,[{transform:'none'},{transform:`rotate(${i%2?-45:45}deg)`}],3600,'ease-in-out'));
  const g=document.createElementNS(e.namespaceURI,'circle');g.setAttribute('r',400);g.setAttribute('fill','url(#glow)');e.append(g);sfx('match');anim(g,[{opacity:0,transform:'scale(.05)'},{opacity:.9,transform:'scale(.7)'},{opacity:0,transform:'scale(1.4)'}],2600);
- if(!G0.md.includes(k))G0.md.push(k);const nx=MM()[mPos(ch)+1];store.set('ogolne',G0);await sleep(3300);
+ if(!G0.md.includes(k))G0.md.push(k);const nx=MM()[mPos(ch)+1];store.set('ogolne',G0);await sleep(3300);if(S!==q)return;
  if(nx==null){S.f.end=1;save();return typeof sandEnd==='function'?sandEnd(e):menu()}
  S.done=1;const ng=goNext('mandala',ch,nx);sfx('in');await Promise.all([anim(e,[{transform:'none',opacity:1},{transform:'scale(7)',opacity:1}],1100,'cubic-bezier(.6,0,.9,.4)'),sleep(650).then(()=>{if(S===q)return start(nx,ng)})])}
 /* ================= MANDALA 1: Nasiono ================= */
@@ -3024,6 +3024,8 @@ const mandArt=()=>{const M=MM(),n=M.length,dn=c=>G0.md.includes(c-4),all=M.every
 const mName=e=>{const b=e.target.closest&&e.target.closest('#mands [data-i]'),s=$('#mands .nm');if(s)s.textContent=b&&e.type!=='pointerout'&&e.type!=='focusout'?CH[b.dataset.i].num+'. '+CH[b.dataset.i].n:''};
 const snd=()=>{const s=$('#sSnd'),h=$('#sHint'),m=$('#sMus');s.checked=!G0.mute;m.checked=!G0.nomus;m.disabled=!!G0.mute;h.checked=!!G0.hints;document.body.classList.toggle('nohint',!G0.hints);$('#bHint').hidden=!G0.hints};
 function boot(){document.body.insertAdjacentHTML('afterbegin',DEFS);
+/* Chrome gubi zapisy strony otwartej z dysku, jeśli sięgnie ona do pamięci w pierwszych 1–2 ms (sprawdzone); 12 ms daje zapas */
+for(const t=performance.now();performance.now()-t<12;);
 G0={...G0,...(store.get('ogolne')||{})};
 $('#go').onclick=()=>{audioOn();let g=saved('gra');if(g&&g.f.end)g=null;g?start(g.ch,g):begin()};
 $('#goM').onclick=()=>{audioOn();const g=saved('mandala'),i=nextM()??MM()[0];g&&!g.f.end?start(g.ch,g):start(i,savedL(i))};

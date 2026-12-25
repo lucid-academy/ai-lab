@@ -102,7 +102,7 @@ article h3{margin:0 0 6px;font-size:26px;line-height:1.15}article p{margin:0 0 1
 .zti{opacity:0;transition:opacity .7s,fill .7s}.zjg{opacity:0;transition:opacity .7s}#board[data-z="0"] .zti{fill:#f08a86;opacity:.17}#board[data-z="2"] .zti{fill:#d8581f;opacity:.24}#board[data-z="3"] .zti{opacity:.56}#board[data-z="3"] .zjg{opacity:1}.zb2{display:none}#board[data-z="3"] .zb1{display:none}#board[data-z="3"] .zb2{display:block}
 .stb{animation:sp .8s steps(12) infinite}.wir{animation:sp .55s linear infinite}.wir2{animation:sp .9s linear infinite}.wsl{animation:sp 26s linear infinite}.snw{animation:snw 15s steps(180) infinite}@keyframes snw{to{transform:translateY(400px)}}
 .fl14{animation:f14 1.5s linear infinite}@keyframes f14{to{transform:translateY(-32px)}}
-.fli14{animation:l14 .13s ease-in-out infinite alternate;transform-origin:0 -14px}@keyframes l14{to{transform:scaleY(-.55)}}.zw14{position:absolute;inset:0;overflow:hidden;z-index:9;pointer-events:none}.zw14>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform-origin:0 0}
+.fli14{animation:l14 .13s ease-in-out infinite alternate;transform-origin:0 -14px}@keyframes l14{to{transform:scaleY(-.55)}}.zw14{position:absolute;inset:0;overflow:hidden;z-index:9;pointer-events:none}.zw14>svg{position:absolute;left:0;top:0;width:200%;height:200%;overflow:visible;transform-origin:0 0}
 .fd14{animation:d14 1.3s linear infinite}@keyframes d14{to{stroke-dashoffset:-46}}.fw14{animation:w14 1s linear infinite}@keyframes w14{to{transform:translateY(92px)}}
 .hrp circle{opacity:.2;animation:hrp 2.7s ease-out infinite}@keyframes hrp{0%{opacity:.12}18%{opacity:.62}60%,100%{opacity:.12}}.hw>g{opacity:.5;animation:hw 1.35s ease-out infinite}@keyframes hw{0%{opacity:.1}30%{opacity:1}100%{opacity:.1}}
 </style></head><body>
@@ -1398,7 +1398,7 @@ const groove=(d,c1,c2,w=9)=>L(d,c1,w+5)+L(d,c2,w);
 const roll=(segs,ms,o={})=>slide(beadArt(o.r||15),segs.map(([s,p],i)=>{const q=pth(p,s);return i?q.replace('M','L'):q}).join(''),ms,{trail:o.trail||'#ffd968',w:o.w||7,...o});
 const FULL={};
 /* kolejność mandal od najłatwiejszej; numer rozdziału jest stały, więc zapisy i notki nie zależą od kolejności */
-const MORD=[5,6,7,13,8,14,9,15,10,17,16,18,11,12],MM=()=>MORD.filter(i=>CH[i]),mPos=ch=>MM().indexOf(ch);
+const MORD=[5,6,7,13,8,14,9,15,10,18,17,16,11,12],MM=()=>MORD.filter(i=>CH[i]),mPos=ch=>MM().indexOf(ch);
 const mOpen=p=>!p||MM().slice(p-1).some(c=>G0.md.includes(c-4));
 const mandCard=i=>{const k=i-5;return `<svg class="big" viewBox="-406 -406 812 812" aria-hidden="true"><g class="spinslow">${FULL[k+1](1)}</g></svg><div><svg viewBox="-406 -406 812 812" width="190" height="190" aria-hidden="true">${FULL[k+1]()}</svg><p>Mandala ${mPos(i)+1} z ${MM().length}</p><h2>${CH[i].n}</h2></div>`};
 /* poziom ukończony: z kafla (albo z całej planszy) wyrasta pełna mandala, potem kamera wpada w jej środek */
@@ -2860,9 +2860,9 @@ async function spi14(){const f=S.f,t=has('b_g2'),[X,Y]=bp(t.slot,189,110);f.sn=1
 async function dyw14z(){const f=S.f;sfx('chime');await Promise.all(DP14.map(d=>slide(beadArt(11),d,2300,{trail:'#ffd968',w:5,ease:1})));sfx('lit');
  const h=nsG();h.innerHTML=G('translate(406,406)',C(0,0,260,'url(#glow)')+beadArt(20));await anim(h,[{opacity:0},{opacity:1}],700);
  const q=document.createElement('div');q.className='zw14';const D='<svg viewBox="0 0 812 812" aria-hidden="true">';q.innerHTML=`${D}${NS14(0,412,400,400,'0 0 400 400',V.b_po.draw(f).replace(/ class="[^"]*"/g,''))}</svg>`;const e=q.firstElementChild;board.append(q);
- const k=812/200,tr=(k,x,y)=>`matrix(${k},0,0,${k},${-x*k/UN*board.clientWidth},${-y*k/UN*board.clientWidth})`,big=tr(k,100,598);e.style.transform=big;await anim(q,[{opacity:0},{opacity:1}],1300);h.remove();unlink();
+ const k=812/200,/* rysunek ma podwójny rozmiar, żeby Safari nie rozmywało go w czasie oddalania */tr=(k,x,y)=>`matrix(${k/2},0,0,${k/2},${-x*k/UN*board.clientWidth},${-y*k/UN*board.clientWidth})`,big=tr(k,100,598);e.style.transform=big;await anim(q,[{opacity:0},{opacity:1}],1300);h.remove();unlink();
  f.dy=1;const T=at(2);S.t.filter(t=>t!==T).forEach(kill);T.view='b_po';paint(T);await sleep(500);sfx('out');noise(2.6,900,200,.12);
- await anim(e,[{transform:big},{transform:'none'}],3000,'cubic-bezier(.6,0,.25,1)');q.remove()}
+ await anim(e,[{transform:big},{transform:'matrix(.5,0,0,.5,0,0)'}],3000,'cubic-bezier(.6,0,.25,1)');q.remove()}
 /* dywan ożywa, okrąża planszę i wraca z gwiazdą */
 async function lot14(a,b){const f=S.f,s=b.slot,g=nsG(),c=q=>bp(q,200,200),O=[0,1,3,2],i=O.indexOf(s),[X,Y]=bp(s,200,286),[U,W]=bp(s,296,110),P5=[[X,Y,100],[...c(O[(i+1)%4]),104],[...c(O[(i+2)%4]),84],[...c(O[(i+3)%4]),66],[U,W+20,30]];
  const cr=(p,q,r,z,t)=>.5*(2*q+(r-p)*t+(2*p-5*q+4*r-z)*t*t+(3*q-p-3*r+z)*t**3),at4=u=>{const n=P5.length-1,x=Math.min(u*n,n-1e-6),j=x|0,t=x-j,G4=d=>P5[Math.max(0,Math.min(n,d))];return[0,1,2].map(m=>cr(G4(j-1)[m],G4(j)[m],G4(j+1)[m],G4(j+2)[m],t))};
@@ -2931,7 +2931,7 @@ function menu(){S=null;document.body.classList.remove('m');$('#menu').hidden=fal
  $('#chaps').innerHTML=chapArt();$('#mands').innerHTML=mandArt();badge()}
 const chapArt=()=>[0,1,2,3,4].map(i=>{const c=CH[i],o=i<G0.open;return `<button class="c${i}" data-i="${i}" ${o?'':'disabled'} aria-label="${c.n}${o?'':' (zablokowany)'}">${i<4?emblem(c.e,'100%'):`<svg viewBox="-370 -370 740 740" width="100%" height="100%">${quad()}</svg>`}<span>${i===4?'Finał':c.n}</span></button>`}).join('');
 /* mandale w pierścieniu; kwiat w środku dostaje płatek za każdą ukończoną */
-const PETC=['#e8806a','#a92a55','#c2502f','#c9302c','#3a63b8','#e07f2c','#1b8388','#5b9a3a','#d59a42','#6fa8d6','#8a5a34','#df7c97','#3b3f86','#a24fb0'];
+const PETC=['#e8806a','#a92a55','#c2502f','#c9302c','#3a63b8','#e07f2c','#1b8388','#5b9a3a','#d59a42','#df7c97','#6fa8d6','#8a5a34','#3b3f86','#a24fb0'];
 const mandArt=()=>{const M=MM(),n=M.length,dn=c=>G0.md.includes(c-4),all=M.every(dn),w=Math.min(19,198/n);return M.map((i,p)=>{const o=mOpen(p),[x,y]=pm(41,p*360/n),N=CH[i].n;return `<button data-i="${i}" style="left:${(50+x).toFixed(2)}%;top:${(50+y).toFixed(2)}%;width:${w.toFixed(1)}%" ${o?'':'disabled'} aria-label="${p+1}. ${N}${dn(i)?' (ukończona)':o?'':' (zablokowana)'}"><svg viewBox="-406 -406 812 812" aria-hidden="true">${o?FULL[i-4]():`<rect x="-406" y="-406" width="812" height="812" fill="#dccfaf"/>`+C(0,0,398,'none','stroke="#8d7850" stroke-width="6" opacity=".6"')+ros(['g','n','a','j'][p%4],0,0,370,'#8d7850',.7,5)}</svg></button>`}).join('')
  +`<svg class="flo" viewBox="-110 -110 220 220" aria-hidden="true">${rot(n,p=>{const d=dn(M[p]);return P(petal(26,106,34),d?PETC[p]:'none',`stroke="${d?INK:'#8d7850'}" stroke-width="${d?2.2:1.7}" stroke-linejoin="round"`)+(d?P(petal(40,94,15),'#fff','opacity=".28"'):'')})}${C(0,0,22,all?'#ffd968':'#e9dec4',`stroke="${all?INK:'#8d7850'}" stroke-width="2.2"`)}${all?rot(8,()=>P('M-4,-13 L0,-20 L4,-13Z','#c98a1e'))+C(0,0,9,'#fff3c4',`stroke="#c98a1e" stroke-width="2"`):''}</svg><span class="nm"></span>`};
 /* nazwa mandali pod kursorem albo z klawiatury */

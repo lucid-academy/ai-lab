@@ -40,7 +40,7 @@ button{font-size:18px;color:inherit;background:none;border:0;cursor:pointer;padd
 .b{position:absolute;width:max(38px,11.5%);aspect-ratio:1;border-radius:50%;background:#fbf4e2e6;display:grid;place-items:center;box-shadow:0 1px 4px #0005;z-index:3}
 .b::after{content:"";position:absolute;inset:-4px;border-radius:50%}
 .b svg{width:56%;fill:none;stroke:#2a211b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.b:hover{background:#fff}.out{top:2.5%;right:2.5%}.lt{left:2%;top:44%}.rt{right:2%;top:44%}
+.b:hover{background:#fff}.out{top:2.5%;right:2.5%}.out.bl{top:auto;right:auto;bottom:2.5%;left:2.5%}.lt{left:2%;top:44%}.rt{right:2%;top:44%}
 #ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:7;overflow:hidden}
 .mark{position:absolute;border:4px solid var(--gold);box-shadow:0 0 0 2px #2a211b,inset 0 0 0 2px #2a211b;border-radius:14px;z-index:9;pointer-events:none;animation:pul 1.1s infinite alternate}
 @keyframes pul{to{opacity:.35}}
@@ -63,11 +63,11 @@ h1{font-size:clamp(44px,9vw,80px);line-height:1;margin:0 0 12px}
 #chaps button:disabled{cursor:default}#chaps button:disabled svg{opacity:.22;filter:grayscale(1)}#chaps button:disabled span{color:#6b5d47}
 .how{border-top:1px solid var(--line);padding-top:16px;text-align:left}.how summary{font:22px Forum,Georgia,serif;cursor:pointer;text-align:center;list-style:none;padding:4px}.how summary::after{content:" +"}.how[open] summary::after{content:" −"}.how>div{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;font-size:15px;line-height:1.4;margin-top:12px}.how b{display:block;font:20px Forum,Georgia,serif}
 .slot svg{width:100%;height:100%;display:block}#mand{position:absolute;inset:0;width:100%;height:100%;z-index:10;border-radius:6px;touch-action:manipulation}
-#sand{position:absolute;inset:0;width:100%;height:100%;z-index:11}
+#sand,#dro{position:absolute;inset:0;width:100%;height:100%;z-index:11}#sand{border-radius:6px}#dro{overflow:hidden;z-index:9;border-radius:4px}#dro svg{position:absolute;inset:0;width:100%;height:100%}
 .ring{cursor:pointer;transition:transform .5s cubic-bezier(.4,0,.2,1.15);outline:none}.ring .edge{transition:stroke .2s}
 @media(hover:hover){.ring:hover .edge{stroke:#fff}}.ring:focus-visible .edge,.ring.hl .edge{stroke:#fff;stroke-width:10}
 .hub{pointer-events:none}
-#fin{position:absolute;left:50%;bottom:3%;translate:-50% 0;z-index:12;background:#fbf4e2f2;color:#2a211b;border-radius:16px;padding:14px 24px 18px;text-align:center;width:max-content;max-width:94%}#fin h2{margin:0 0 8px;font-size:38px;line-height:1.1}#fin .cta,#fin .sec{font-size:19px;padding:9px 18px}#fin .sec{border-color:#2a211b}#fin .sec:hover{background:#dccfaf}
+#fin{position:absolute;left:50%;bottom:3%;translate:-50% 0;z-index:12;background:#fbf4e2f2;color:#2a211b;border-radius:16px;padding:14px 24px 18px;text-align:center;width:max-content;max-width:94%}#fin h2{margin:0 0 8px;font-size:38px;line-height:1.1}#fin p{margin:0 auto 12px;font-size:16px;line-height:1.4;max-width:26em}#fin p:empty{display:none}#fin .cta,#fin .sec{font-size:19px;padding:9px 18px}#fin .sec{border-color:#2a211b}#fin .sec:hover{background:#dccfaf}
 dialog{border:0;padding:0;background:#fbf4e2;color:#2a211b;width:min(860px,calc(100vw - 20px));height:min(860px,calc(100dvh - 20px));border-radius:16px;max-width:none;max-height:none;overflow:hidden;color-scheme:light;--line:#b9a988}
 dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#2a211b99}
 .dh{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 4px 24px}.dh h2{margin:0;font-size:34px}.dh button{width:44px;height:44px;font-size:30px;line-height:1}
@@ -110,7 +110,7 @@ article h3{margin:0 0 6px;font-size:26px;line-height:1.15}article p{margin:0 0 1
 <button id="bMenu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 <div id="wrap"><div id="board"><div class="slot" style="left:0;top:0"></div><div class="slot" style="right:0;top:0"></div><div class="slot" style="left:0;bottom:0"></div><div class="slot" style="right:0;bottom:0"></div>
 <svg id="ov" viewBox="0 0 812 812" aria-hidden="true"></svg>
-<div id="fin" hidden><h2>Słońce wróciło</h2><div class="row"><button id="fBook" class="cta">Otwórz kodeks</button><button id="fMenu" class="sec">Menu</button></div></div></div></div>
+<div id="fin" hidden><h2></h2><p></p><div class="row"><button id="fBook" class="cta">Otwórz kodeks</button><button id="fMenu" class="sec">Menu</button></div></div></div></div>
 <div id="hint" role="status"></div>
 </main>
 <div id="card" hidden></div><button id="toast"></button>
@@ -521,7 +521,7 @@ const hsSvg=v=>`<svg class="hots" viewBox="0 0 400 400">${hsOf(v).map((h,i)=>`<r
 function mk(view,slot){const t={id:nid++,view,slot};const e=t.el=document.createElement('div');e.className='tile';e.tabIndex=0;board.insertBefore(e,ov);bind(t);S.t.push(t);paint(t);place(t);return t}
 function paint(t){const v=t.view,d=V[v];t.el.classList.toggle('cut',!!d.cut);t.el.classList.toggle('peel',!!peelOf(v));
  t.el.setAttribute('role','group');t.el.setAttribute('aria-label','Kafel: '+d.name+'. Strzałki przesuwają, minus oddala.');
- t.el.innerHTML=`<div class="win">${svg(v,t)}</div>${hsSvg(v)}`+(outOf(v)?'<button class="b out" aria-label="Oddal"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7 10h6"/></svg></button>':'')
+ t.el.innerHTML=`<div class="win">${svg(v,t)}</div>${hsSvg(v)}`+(outOf(v)?`<button class="b out${d.obl?' bl':''}" aria-label="Oddal"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7 10h6"/></svg></button>`:'')
  +(sideOf(v,'left')?'<button class="b lt" aria-label="W lewo"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>':'')+(sideOf(v,'right')?'<button class="b rt" aria-label="W prawo"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>':'')}
 const rr=()=>S.t.forEach(paint);
 function place(t){const s=t.over??t.slot??t.from??0;t.el.style.left=(s%2)*(400+GAP)/UN*100+'%';t.el.style.top=(s>>1)*(400+GAP)/UN*100+'%'}
@@ -535,8 +535,8 @@ async function go(t,to,kind,r){busy=true;unlink();const old=t.el.querySelector('
  else if(kind==='l'||kind==='r'){sfx('move');const s=kind==='r'?1:-1;await Promise.all([anim(o,[{transform:'none'},{transform:`translateX(${-s*100}%)`}],480),anim(n,[{transform:`translateX(${s*100}%)`},{transform:'none'}],480)])}
  else {o.style.zIndex=2;await anim(o,[{opacity:1},{opacity:0}],700)}
  o.remove();n.style.zIndex='';n.getAnimations().forEach(a=>a.cancel());busy=false}
-async function zoomIn(t,h){if(busy)return;if(h.act){busy=true;await h.act(t);busy=false;return settle()}if(h.do){if(h.anim){busy=true;sfx(h.snd||'tick');await h.anim(t);busy=false}const r=h.do(S.f,t);sfx(r);rr();if(r==='match'){busy=true;await sleep(700);busy=false}return settle()}await go(t,val(h.to,S.f),'in',h.r);settle()}
-async function zoomOut(t){const o=outOf(t.view);if(busy||!o)return;const w=t.view,h=hsOf(o).find(h=>h.to&&val(h.to,S.f)===w||h.to&&V[w].left&&(sideOf(w,'left')===val(h.to,S.f)||sideOf(w,'right')===val(h.to,S.f)));await go(t,o,V[w].still?'fade':'out',h&&h.r);settle()}
+async function zoomIn(t,h){if(busy)return;if(h.act){busy=true;await h.act(t);busy=false;return settle()}if(h.do){if(h.anim){busy=true;sfx(h.snd||'tick');await h.anim(t);busy=false}const r=h.do(S.f,t);sfx(r);rr();if(r==='match'){busy=true;await sleep(700);busy=false}return settle()}if(lv().zoom&&!lv().zoom(t,-1))return shake(t);await go(t,val(h.to,S.f),'in',h.r);settle()}
+async function zoomOut(t){const o=outOf(t.view);if(busy||!o)return;if(lv().zoom&&!lv().zoom(t,1))return shake(t);const w=t.view,h=hsOf(o).find(h=>h.to&&val(h.to,S.f)===w||h.to&&V[w].left&&(sideOf(w,'left')===val(h.to,S.f)||sideOf(w,'right')===val(h.to,S.f)));await go(t,o,V[w].still?'fade':'out',h&&h.r);settle()}
 async function pan(t,d){const to=sideOf(t.view,d<0?'left':'right');if(busy||!to)return;await go(t,to,V[t.view].still?'fade':d<0?'l':'r');settle()}
 
 /* ---------- przesuwanie, zdejmowanie warstw, nakładanie ---------- */
@@ -550,7 +550,7 @@ async function join(t,o,k){busy=true;clearMarks();unlink();t.over=o.slot;t.el.cl
 async function drop(t,s){const o=at(s);
  if(o===t)return false;
  if(!o){t.slot=s;t.src=null;place(t);sfx('move');settle();return true}
- const r=lv().rules.find(r=>r.stack&&r.a===t.view&&(typeof r.b==='function'?r.b(o.view,S.f):r.b===o.view)&&(!r.if||r.if(S.f)));
+ const r=lv().rules.find(r=>r.stack&&(typeof r.a==='function'?r.a(t.view):r.a===t.view)&&(typeof r.b==='function'?r.b(o.view,S.f):r.b===o.view)&&(!r.if||r.if(S.f,t,o)));
  if(r){if(t.slot==null){const q=free()[0];if(q==null&&!r.eat)return false;t.slot=q??null;t.src=null}await fire(r,t,o);return true}
  const k=joinOf(t,o);if(k){t.src=null;await join(t,o,k);return true}
  if(t.slot==null)return false;
@@ -629,7 +629,7 @@ function hint(){if(busy||!S)return;audioOn();const p=plan();if(!p)return;clearMa
  if(!hintLvl){hintLvl=1;hintUI(p.h);const [x,y]=bp(p.t?p.t.slot:0,0,0);if(p.t)mark(x,y,400,400);return}
  if(p.err)return hintUI(p.h);const [x,y]=bp(p.t.slot,0,0);let extra='';
  if(p.wait){mark(x,y,400,400);return hintUI(p.wait)}
- if(p.e){const e=p.e;if(e.k==='in'){mark(x+e.h.r[0],y+e.h.r[1],e.h.r[2],e.h.r[3],!e.h.sq);extra=e.h.do||e.h.act?'Stuknij tutaj.':'Przybliż to miejsce.'}else if(e.k==='out'){mark(x+338,y+8,54,54,1);extra='Oddal ten kafel.'}else{mark(x+(e.k==='l'?6:340),y+172,54,56,1);extra='Przewiń ten kafel w bok.'}}
+ if(p.e){const e=p.e;if(e.k==='in'){mark(x+e.h.r[0],y+e.h.r[1],e.h.r[2],e.h.r[3],!e.h.sq);extra=e.h.do||e.h.act?'Stuknij tutaj.':'Przybliż to miejsce.'}else if(e.k==='out'){V[p.t.view].obl?mark(x+8,y+338,54,54,1):mark(x+338,y+8,54,54,1);extra='Oddal ten kafel.'}else{mark(x+(e.k==='l'?6:340),y+172,54,56,1);extra='Przewiń ten kafel w bok.'}}
  else{const [u,w]=bp(p.slot,0,0);const m=mark(x,y,400,400);mark(u,w,400,400);const z=board.clientWidth/UN;m.animate([{translate:'0 0'},{translate:`${(u-x)*z}px ${(w-y)*z}px`}],{duration:1300,iterations:2,easing:'ease-in-out'});extra=p.peel?at(p.slot)?'Przeciągnij wierzchnią warstwę na drugi kafel.':'Przeciągnij wierzchnią warstwę na wolne pole.':at(p.slot)?'Przeciągnij ten kafel na drugi.':'Przeciągnij ten kafel we wskazane miejsce.'}
  hintUI((p.x?p.x+' ':'')+extra)}
 
@@ -740,7 +740,8 @@ async function bloom(){busy=true;const ch=S.ch,e=$('#mand');hintUI();await sleep
 const ringSun=()=>rot(24,i=>P(petal(330,i%2?440:480,40),['#e3ab3f','#c8352b','#f5e6c4'][i%3],`stroke="${INK}" stroke-width="4"`));
 async function finale(){const g=nsG();sfx('chime');await sleep(700);g.innerHTML=`<g transform="translate(406,406)"><g class="sunS"><circle r="620" fill="url(#glow)"/>${ringSun()}<g class="spinslow">${quad()}</g></g></g>`;const s=g.querySelector('.sunS');await anim(s,[{opacity:0},{opacity:1}],1200);sfx('lit');S.f.end=1;
  S.t.forEach(t=>{t.view='z_'+t.view[2];paint(t)});await anim(s,[{scale:1},{scale:1.06},{scale:.5}],2600);sfx('chime');step(0);save();showEnd()}
-function showEnd(){busy=true;rr();if(!ov.querySelector('.sunS'))ov.innerHTML=`<g transform="translate(406,406)"><g class="sunS" style="scale:.5"><circle r="620" fill="url(#glow)"/>${ringSun()}<g class="spinslow">${quad()}</g></g></g>`;$('#fin').hidden=false}
+function showEnd(){busy=true;rr();if(!ov.querySelector('.sunS'))ov.innerHTML=`<g transform="translate(406,406)"><g class="sunS" style="scale:.5"><circle r="620" fill="url(#glow)"/>${ringSun()}<g class="spinslow">${quad()}</g></g></g>`;endBox('Słońce wróciło','')}
+const endBox=(h,p)=>{const e=$('#fin');e.querySelector('h2').textContent=h;e.querySelector('p').textContent=p;e.hidden=false};
 /* ================= MANDALE: wspólne ================= */
 const pm=(r,a)=>[r*Math.sin(a*Math.PI/180),-r*Math.cos(a*Math.PI/180)];
 const on=(n,r,fn,o=0)=>rot(n,i=>`<g transform="translate(0,${-r})">${fn(i)}</g>`,o);
@@ -1106,6 +1107,138 @@ CH.push({n:'Koła zębate',m:1,num:'6',e:'g',bg:'#2c6a62',sc:[0,3,5,7,8,10,12],b
  {done:f=>f.g3,plan:()=>has('w_g2')?plan6():peel6('w_ros'),h:'Rozeta na wieku ma zęby. Zdejmij ją w takiej wielkości, żeby sięgała do sąsiednich pól.'},
  {done:f=>f.pl,plan:()=>peel6('w_pl'),h:'Mechanizm w skrzyni ma dwie tarcze, jedna leży na drugiej.'},
  {done:f=>f.fin,plan:plan6,h:'Słońce ma iść w prawo, a księżyc w lewo. Każde następne koło kręci się odwrotnie niż poprzednie.'}]});
+/* ================= MANDALA 7: Orbity ================= */
+const A7={d:'#070a1d',n:'#0f1330',f:['#1d1b4f','#0f1534','#2d1c52','#11274e'],r:'#e78fb3',r2:'#b8527f',g:'#f4cf73',o:'#e8964a',i:'#a8d8f0',i2:'#4f86b8',v:'#8a7bd0',w:'#fff6dd',c:'#5f659a'};
+const k7=(w=2)=>sk1(A7.d,w);
+/* ćwiartki q=0..3 idą zgodnie z zegarem od lewej górnej; O7[q][a]: czy orbita a jest w tej ćwiartce otwarta */
+const O7=['00101','11001','10100','00011'].map(s=>[...s].map(Number)),H7=[0,1,3,2],C7=[[406,406],[-6,406],[-6,-6],[406,-6]];
+const r7=i=>90*2**i,q7=v=>v[0]==='o'&&v[1]==='_'?+v[2]:-1,z7=v=>+v[3],open7=(q,z,i)=>O7[q][i+z];
+/* tylko te elementy pierścienia, które mieszczą się w ćwiartce */
+const qrot=(q,n,fn,o=0,m=20)=>rep(n,i=>{const a=(((i+o)*360/n)%360+360)%360,x=((a-(q*90-90))%360+360)%360;return x<90+m||x>360-m?`<g transform="rotate(${a.toFixed(2)})">${fn(i)}</g>`:''});
+const arc7=(r,q,a=0,b=90)=>{const[x,y]=pm(r,q*90-90+a),[u,w]=pm(r,q*90-90+b);return `M${x.toFixed(1)},${y.toFixed(1)} A${r},${r} 0 0 1 ${u.toFixed(1)},${w.toFixed(1)}`};
+const phase7=(k,r)=>C(0,0,r,A7.i2,k7(Math.max(1.6,r*.09)))+(k===0?C(0,0,r*.86,A7.n):k===4?C(0,0,r*.92,A7.w):C(0,0,r*.92,A7.n)+P(`M0,${-r*.92} A${r*.92},${r*.92} 0 0 ${k<4?1:0} 0,${r*.92} A${(Math.abs(Math.cos(k*Math.PI/4))*r*.92+.01).toFixed(2)},${r*.92} 0 0 ${(k<4)===(k<2)?0:1} 0,${-r*.92}Z`,A7.w));
+const band7=(a,q,r)=>[
+ ()=>qrot(q,16,()=>P(petal(r*1.13,r*1.9,r*.36),A7.r2,k7(Math.max(1.4,r*.018)))+P(petal(r*1.22,r*1.74,r*.2),A7.r)+L(`M0,${-r*1.26} V${-r*1.58}`,A7.w,Math.max(1.2,r*.014)))+qrot(q,16,()=>C(0,-r*1.72,r*.055,A7.g,k7(1.4)),.5),
+ ()=>qrot(q,16,i=>G(`translate(0,${-r*1.5})`,G(`rotate(${-i*22.5})`,phase7([0,1,2,3,4,5,6,7][i%8],r*.2))))+qrot(q,16,()=>G(`translate(0,${-r*1.5})`,star(0,0,r*.09,A7.g)),.5),
+ ()=>qrot(q,24,i=>P(`M${-r*.13},${-r*1.18} L0,${-r*(i%2?1.72:1.9)} L${r*.13},${-r*1.18}Z`,i%2?A7.o:A7.g,k7(Math.max(1.3,r*.016))))+qrot(q,48,()=>C(0,-r*1.12,r*.028,A7.w)),
+ ()=>qrot(q,20,()=>C(0,-r*1.5,r*.34,'none',sk1(A7.v,Math.max(1.6,r*.028))))+qrot(q,20,i=>C(0,-r*1.5,r*.11,i%2?A7.r:A7.i,k7(Math.max(1.2,r*.014)))+C(0,-r*1.84,r*.035,A7.g))][((a%4)+4)%4]();
+const core7=()=>C(0,0,58,A7.d)+rot(16,i=>P(petal(24,56,14),i%2?A7.o:A7.g,k7(1.6)))+C(0,0,30,A7.g,k7(2.4))+rot(8,()=>P(petal(5,27,11),A7.w,k7(1.4)))+C(0,0,8,A7.o,k7(1.6));
+const chev7=(r,q,a,w)=>{const[x,y]=pm(r,q*90-90+a);return G(`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${q*90+a})`,L(`M${-w},${w} L0,0 L${-w},${-w}`,'#7d4a12',Math.max(2,w*.45)))};
+const track7=(i,q,on)=>{const r=r7(i),w=[7,9,11][i],d=arc7(r,q);return on?L(d,A7.d,w+6)+L(d,A7.g,w)+L(d,A7.w,w*.28)+[22,45,68].map(a=>chev7(r,q,a,w*.72)).join('')
+ :L(d,A7.d,w+3)+L(arc7(r,q,4,86),A7.c,2.6,'stroke-dasharray="2 10"')+(([x,y])=>G(`translate(${x.toFixed(1)},${y.toFixed(1)})`,C(0,0,11+i*5,A7.d,sk1(A7.r2,3))+C(0,0,5+i*2.500,'none',sk1(A7.c,1.6))))(pm(r,q*90-45))};
+for(let q=0;q<4;q++)for(let z=0;z<3;z++)V[`o_${q}${z}`]={name:'ćwiartka nieba',obl:q===3,out:z<2?`o_${q}${z+1}`:undefined,
+ hs:z?[{r:[C7[q][0]>0?200:0,C7[q][1]>0?200:0,200,200],to:`o_${q}${z-1}`,n:'okolice słońca',sq:1}]:[],
+ draw:f=>R(0,0,400,400,A7.n)+G(`translate(${C7[q]})`,[2,1,0,-1].map(i=>{const r=r7(i),a=i+z;return C(0,0,r*2,A7.f[((a%4)+4)%4])+band7(a,q,r)}).join('')+[2,1,0].map(i=>track7(i,q,open7(q,z,i))).join('')+core7())};
+/* koralik: ćwiartka bq, orbita bi (2 zewnętrzna, 0 najciaśniejsza), droga w ćwiartce bu 0..1 */
+const t7=q=>S.t.find(t=>q7(t.view)===q),home7=q=>{const t=t7(q);return t&&t.slot===H7[q]},all7=()=>[0,1,2,3].every(home7);
+let stop7=0;
+function live7(dt,last){const f=S.f;if(f.fin||f.bq==null)return;const T=[1.8,2.4,3.1][f.bi]||2,ok=f.on&&!busy;if(FAST>1)dt*=.3;
+ if(ok){f.bu+=dt/T;if(f.bu>=1){const n=(f.bq+1)%4,t=t7(n);if(home7(n)&&home7(f.bq)&&f.bi>=0&&open7(n,z7(t.view),f.bi)){f.bq=n;f.bu-=1;stop7=0;note(deg([4,2,0][f.bi],2),0,.5,.05,'sine')}else{f.bu=1;if(!stop7){stop7=1;sfx('tick')}}}}
+ if(!last)return;const t=t7(f.bq),svg=t&&t.el.querySelector('.win>.art');if(!svg)return;let b=svg.querySelector('.b7');if(!b){board.querySelectorAll('.b7').forEach(e=>e.closest('.win')===svg.parentNode&&e.remove());b=document.createElementNS('http://www.w3.org/2000/svg','g');b.setAttribute('class','b7');b.innerHTML=beadArt(12);svg.append(b)}
+ S.t.forEach(x=>x!==t&&x.el.querySelectorAll('.b7').forEach(e=>e.remove()));const[x,y]=pm(r7(Math.max(f.bi,-1)),f.bq*90-90+Math.min(f.bu,1)*90*.985+.7),[cx,cy]=C7[f.bq];b.setAttribute('transform',`translate(${(cx+x).toFixed(1)},${(cy+y).toFixed(1)}) scale(${f.bu>=1?1+.12*Math.sin(performance.now()/160):[.8,1,1.15][f.bi]||.7})`)}
+/* oddalenie kafla z koralikiem przenosi go na ciaśniejszą orbitę, przybliżenie na szerszą */
+function zoom7(t,d){const f=S.f;if(!f.on||q7(t.view)!==f.bq)return true;if(d<0&&f.bi===2)return false;f.bi-=d;return true}
+const link7=()=>{if(!S.f.on)return;for(let q=0;q<4;q++){const n=(q+1)%4;if(!home7(q)||!home7(n))continue;for(let i=0;i<3;i++){if(!open7(q,z7(t7(q).view),i))continue;const on=open7(n,z7(t7(n).view),i),r=r7(i),g=nsG(),w=[7,9,11][i];g.setAttribute('class','kl');g.setAttribute('transform',`translate(406,406) rotate(${q*90}) translate(0,${-r})`);g.innerHTML=on?L('M-7,0 H7',A7.g,w)+L('M-7,0 H7',A7.w,w*.28):`<rect x="-3.500" y="${-w*1.7}" width="7" height="${w*3.4}" rx="3" fill="${A7.r}" ${k7(1.6)}/>`}}};
+/* najkrótsza droga do środka: najpierw liczy się liczba przybliżeń i oddaleń, potem czekanie */
+function plan7(){for(let q=0;q<4;q++)if(!home7(q))return{t:t7(q),slot:H7[q]};const f=S.f,Z=[0,1,2,3].map(q=>z7(t7(q).view)),key=(z,q,i)=>z.join('')+q+i,s0=[Z,f.bq,f.bi,null],seen=new Set();let L=[s0];
+ while(L.length){const nx=[],st=[...L];while(st.length){const[z,q,i,m]=st.pop(),k=key(z,q,i);if(seen.has(k))continue;seen.add(k);const n=(q+1)%4;if(open7(n,z[n],i))st.push([z,n,i,m||{adv:n}]);
+   for(let t=0;t<4;t++)for(const d of [1,-1]){const y=z[t]+d;if(y<0||y>2)continue;const j=t===q?i-d:i;if(j>2)continue;const mv=m||{t,d};if(j<0)return out7(mv);const Y=[...z];Y[t]=y;nx.push([Y,q,j,mv])}}L=nx}
+ return null}
+const out7=m=>{if(m.adv!=null)return{t:t7(m.adv),wait:'Poczekaj, aż koralik wejdzie na ten kafel.'};const t=t7(m.t);return{t,e:m.d>0?{k:'out'}:{k:'in',h:hsOf(t.view)[0]},x:m.t===S.f.bq?'Zrób to, póki koralik jest na tym kaflu.':''}};
+/* droga Wenus widziana z Ziemi: 8 lat, 13 okrążeń, pięć pętli */
+const venus=(s,n=640)=>{let d='';for(let i=0;i<=n;i++){const t=i/n*16*Math.PI,u=t*13/8,x=.723*Math.sin(u)-Math.sin(t),y=-.723*Math.cos(u)+Math.cos(t);d+=(i?'L':'M')+(x*s).toFixed(1)+','+(y*s).toFixed(1)}return d+'Z'};
+FULL[7]=ln=>`<rect x="-406" y="-406" width="812" height="812" fill="${ln?'none':A7.n}"/>`+(ln?'':[[-350,-352],[352,-340],[338,356],[-346,344],[-300,-380],[384,-290],[-386,300],[290,386]].map(([x,y])=>star(x,y,11,A7.w)).join(''))
+ +K('hal',rot(24,i=>P(`M-34,-302 L0,${i%2?-352:-396} L34,-302Z`,i%2?A7.o:A7.g,k7(4))))+K('hal',C(0,0,312,A7.f[1],sk1(A7.g,6))+rot(16,i=>G('translate(0,-272)',G(`rotate(${-i*22.5})`,phase7(i%8,25))))+rot(16,()=>G('translate(0,-272)',star(0,0,11,A7.g)),11.25))
+ +K('hal',C(0,0,236,A7.f[2],sk1(A7.g,5))+rot(20,i=>P(petal(186,234,26),i%2?A7.r:A7.i,k7(3))))+K('hal',C(0,0,190,A7.d,sk1(A7.g,5))+L(venus(103),A7.r2,8)+L(venus(103),A7.r,3.4)+rot(5,()=>C(0,-28.500,5.5,A7.w)+C(0,-177,6,A7.g)))+C(0,0,20,A7.i2,sk1(A7.w,3))+P('M-12,-8 q8,-8 14,0 q-2,8 -10,8Z M4,6 q8,-2 8,6 q-6,4 -8,-6Z',A7.i)+C(0,0,46,'url(#glow)');
+CH.push({n:'Orbity',m:1,num:'7',e:'g',bg:'#0f1330',sc:[0,2,4,6,8,10,12],base:138.6,t:[['o_12',0],['o_30',1],['o_02',2],['o_20',3]],f:{bq:0,bi:2,bu:.45},card:()=>mandCard(11),settled:link7,live:live7,zoom:zoom7,
+ rules:[{st:0,check:()=>!S.f.on&&all7(),run:async()=>{sfx('lit');S.f.on=1;await sleep(900)}},
+ {st:1,check:()=>S.f.on&&S.f.bi<0,run:async()=>{S.f.fin=1;board.querySelectorAll('.b7').forEach(e=>e.remove());const[x,y]=pm(45,S.f.bq*90-90+S.f.bu*90),g=await slide(beadArt(11),spi(406,406,45,0,S.f.bq*90-90+S.f.bu*90,S.f.bq*90+S.f.bu*90+270,60).map(([a,b],i)=>(i?'L':'M')+a.toFixed(1)+','+b.toFixed(1)).join(''),1700,{keep:1,k0:.9,k1:1.7});await finishM(null);g.remove()}}],
+ steps:[
+ {done:f=>f.on,plan:()=>plan7home(),h:'Cztery ćwiartki tego samego nieba. Ułóż je tak, żeby słońce znalazło się w środku planszy.'},
+ {done:f=>f.fin,plan:plan7,h:'Koralik krąży po otwartych orbitach i czeka, gdy droga się urywa. Każde oddalenie zmniejsza obraz razem z tym, co na nim jest.'}]});
+const plan7home=()=>{for(let q=0;q<4;q++)if(!home7(q))return{t:t7(q),slot:H7[q]};return null};
+/* ================= MANDALA 8: Sieć Indry ================= */
+const A8={n:'#1a0f36',v:'#2c1a5c',v2:'#53349a',l:'#c4b0ff',c:'#66d9e8',c2:'#2b87ad',m:'#e86ab6',m2:'#94307c',g:'#f6cf6b',w:'#ffffff',d:'#0c0620',p:'#eaf6ff'};
+const k8=(w=2)=>sk1(A8.d,w);
+const pearl=(x,y,r,c=A8.p)=>C(x.toFixed(1),y.toFixed(1),r.toFixed(1),c,k8(Math.max(.7,r*.2)))+C((x-r*.3).toFixed(1),(y-r*.35).toFixed(1),(r*.3).toFixed(1),A8.w);
+/* mały klejnot: ośmiokąt z fasetami */
+const jew=(r,a,b,c)=>P(cog8(r),a,k8(Math.max(1,r*.09)))+rot(8,i=>P(`M0,0 L${(-r*.3827).toFixed(1)},${(-r*.9239).toFixed(1)} L${(r*.3827).toFixed(1)},${(-r*.9239).toFixed(1)}Z`,i%2?b:a,'opacity=".85"'))+P(cog8(r*.55),c,`stroke="#fff" stroke-width="${Math.max(.6,r*.05)}" stroke-opacity=".6"`)+C(-r*.2,-r*.24,r*.12,A8.w);
+const cog8=r=>'M'+[0,1,2,3,4,5,6,7].map(i=>pm(r,i*45+22.5).map(x=>x.toFixed(1)).join(',')).join('L')+'Z';
+const JC=[[A8.c,'#a8eef6',A8.c2],[A8.m,'#ffaedb',A8.m2],[A8.g,'#fff0b8','#c98a2e'],[A8.l,'#ece4ff',A8.v2]];
+const dusk=(cx,cy,k)=>R(0,0,400,400,A8.n)+['#20123f','#2c1a5c','#40226f','#5e2a80','#87388a','#b84f8e','#e2788f'].map((c,i)=>C(cx,cy,(430-i*62)*k,c)).join('');
+/* oczka sieci: nitki lekko obwisłe, w węzłach klejnociki */
+const mesh8=(dx,dy,ox,oy,w,r,skip=()=>0)=>{let a='',b='';for(let j=-1;j<Math.ceil(400/dy)+2;j++)for(let i=-1;i<Math.ceil(400/dx)+2;i++){const x=ox+i*dx+(j&1?dx/2:0),y=oy+j*dy;a+=[-1,1].map(s=>`M${x.toFixed(1)},${y.toFixed(1)} Q${(x+s*dx*.2).toFixed(1)},${(y+dy*.62).toFixed(1)} ${(x+s*dx/2).toFixed(1)},${(y+dy).toFixed(1)} `).join('');if(!skip(x,y))b+=r>9?G(`translate(${x.toFixed(1)},${y.toFixed(1)})`,jew(r,...JC[((i*3+j)%4+4)%4])):pearl(x,y,r,JC[((i*3+j)%4+4)%4][0])}return L(a,'#b9a6ff',w,'opacity=".75"')+b};
+const cord8=(y,r,s)=>L(`M-4,${y} H404`,A8.d,r*.9)+L(`M-4,${y} H404`,A8.g,r*.5)+rep(Math.round(400/s),i=>pearl((i+.5)*s,y,r));
+/* mandala z naszyjnikiem z pereł na okręgu r=150 */
+const man8=()=>R(-200,-200,400,400,A8.v)+rot(24,i=>L('M0,-196 V-290',A8.v2,3))+rot(24,i=>P(petal(160,205,20),i%2?A8.m:A8.c2,k8(1.4))+P(petal(166,196,10),i%2?'#ffaedb':A8.c))+C(0,0,160,A8.n,k8(2))+C(0,0,158,'none',sk1(A8.g,1.4))+C(0,0,142,A8.v2,k8(1.6))+C(0,0,140,'none',sk1(A8.g,1.2))
+ +rot(12,i=>G('translate(0,-114)',jew(20,...JC[i%3])))+rot(12,()=>pearl(0,-128,3.4,A8.g)+pearl(0,-98,2.6),15)+C(0,0,90,A8.n,k8(1.6))+rot(12,i=>P(petal(28,88,30),i%2?A8.m2:A8.c2,k8(1.4))+P(petal(36,78,16),i%2?A8.m:A8.c))+rot(12,()=>P(petal(20,52,15),A8.l,k8(1.2)),15)+C(0,0,26,A8.g,k8(1.6))+G('',jew(19,...JC[3]))
+ +C(0,0,150,'none',sk1(A8.d,3.6))+C(0,0,150,'none',sk1(A8.g,2))+rot(48,()=>pearl(0,-150,4),3.75);
+/* nitka przy klejnocie: wchodzi z prawej na wysokości 300, zwija się i dochodzi do odbicia */
+const T8={x:84,y:78,k:.3},bez=(a,b,c,d,n)=>Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t;return[0,1].map(j=>u*u*u*a[j]+3*u*u*t*b[j]+3*u*t*t*c[j]+t*t*t*d[j])});
+const tail8=[...bez([404,300],[372,356],[318,386],[232,386],40),...bez([232,386],[104,386],[24,318],[21,216],50).slice(1),...bez([21,216],[20,150],[40,110],[84,108],30).slice(1)];
+const tailP=(()=>{const o=[];let s=0,nx=14;const T=tail8.reduce((a,p,i)=>i?a+Math.hypot(p[0]-tail8[i-1][0],p[1]-tail8[i-1][1]):0,0);for(let i=1;i<tail8.length;i++){const[a,b]=[tail8[i-1],tail8[i]],l=Math.hypot(b[0]-a[0],b[1]-a[1]);while(nx<=s+l){const u=(nx-s)/l,k=.3**(nx/T);o.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,8*k]);nx+=40*k}s+=l}return o})();
+const tailArt=()=>L(pth(tail8),A8.d,4.6)+L(pth(tail8),A8.g,2.6)+tailP.map(([x,y,r])=>pearl(x,y,r)).join('');
+/* klejnot, w którego tafli widać całą planszę; d = ile razy odbicie odbija się samo w sobie */
+const quad8=(a,b,c,d,f,o=1)=>P(`M${a}L${b}L${c}L${d}Z`,f,`opacity="${o}" ${k8(1.6)}`);
+function gem8(d){const a=84,b=78,s=243.6,p=[[a,b],[a+s,b],[a+s,b+s],[a,b+s]],x0=54,y0=48,x1=357.6,y1=351.6,c=38;
+ return P(`M${x0+c},${y0} H${x1-c} L${x1},${y0+c} V${y1-c} L${x1-c},${y1} H${x0+c} L${x0},${y1-c} V${y0+c}Z`,A8.c2,k8(6))
+ +quad8(p[0],p[1],[x1-c,y0],[x0+c,y0],'#c8f3fb')+quad8(p[1],p[2],[x1,y1-c],[x1,y0+c],'#5fc3dc')+quad8(p[2],p[3],[x0+c,y1],[x1-c,y1],'#2f86b0')+quad8(p[3],p[0],[x0,y0+c],[x0,y1-c],'#8fe0ee')
+ +[[p[0],[x0+c,y0],[x0,y0+c],'#ffd0ea'],[p[1],[x1,y0+c],[x1-c,y0],'#e99ad0'],[p[2],[x1-c,y1],[x1,y1-c],'#7a3f9c'],[p[3],[x0,y1-c],[x0+c,y1],'#a86ac4']].map(([q,r,t,f])=>P(`M${q}L${r}L${t}Z`,f,k8(1.6))).join('')
+ +(d>=0?`<svg x="${a}" y="${b}" width="${s}" height="${s}" viewBox="0 0 812 812">${mini(d)}</svg>`:R(a,b,s,s,A8.v)+G(`translate(${a+s/2},${b+s/2})`,rot(8,i=>P(petal(10,110,40),i%2?A8.m:A8.c,k8(3)))+C(0,0,20,A8.g,k8(3))))
+ +R(a,b,s,s,'none',k8(3))+P(`M${a},${b+s*.36} L${a+s*.36},${b} H${a+s*.5} L${a},${b+s*.5}Z M${a},${b+s*.58} L${a+s*.58},${b} H${a+s*.62} L${a},${b+s*.62}Z`,'#fff','opacity=".13"')+star(x0+c-6,y0+22,13,A8.w)+star(x1-24,y1-c-4,9,A8.w)}
+const mini=d=>R(0,0,812,812,'#120c26')+[0,1,2,3].map(k=>{const t=S.t.find(t=>t.slot===k),v=t&&t.view;return `<svg x="${k%2*412}" y="${(k>>1)*412}" width="400" height="400" viewBox="0 0 400 400">${!t?R(0,0,400,400,'#1d1738')+ros('g',200,200,160,'#8b83c0',.45,2.4):v==='i_gem'?R(0,0,400,400,'#1d1738')+tailArt()+gem8(d-1):v==='i_knt'?knot8(S.f)+(S.f.gem?'':tailArt()+gem8(d-1)):V[v].draw(S.f,t)}</svg>`}).join('');
+const knot8=f=>dusk(200,520,2.4)+L('M-20,-20 L120,110 M420,-20 L280,110 M-20,420 L120,290 M420,420 L280,290',A8.d,9)+L('M-20,-20 L120,110 M420,-20 L280,110 M-20,420 L120,290 M420,420 L280,290','#b9a6ff',5)+[[30,30],[370,30],[30,370],[370,370]].map(([x,y],i)=>G(`translate(${x},${y})`,jew(17,...JC[i]))).join('')+(f.gem?C(206,200,122,'none',sk1(A8.d,15))+C(206,200,122,'none',sk1(A8.g,10))+C(206,200,122,'none','stroke="#fff6d0" stroke-width="2"')+[45,135,225,315].map(a=>G(`translate(206,200) rotate(${a}) translate(0,-122)`,P('M-12,-12 H12 L7,22 H-7Z',A8.g,k8(3)))).join('')+rot(12,()=>P(petal(12,84,24),'none',sk1('#8d6fd6',2))).replace(/^/,'<g transform="translate(206,200)" opacity=".7">')+'</g>':'');
+V.i_net={name:'sieć z klejnotami',draw:f=>dusk(200,430,1)+mesh8(50,40,0,0,1.3,3.6,(x,y)=>Math.hypot(x-200,y-200)<50)+cord8(80,2.4,12)+cord8(320,2.4,12)+(f.fin?'':bead(66,80,5))+(f.gem?C(200,200,37,A8.n)+C(200,200,37,'none',sk1(A8.d,5))+C(200,200,37,'none',sk1(A8.g,3)):C(200,200,56,'url(#glow)','opacity=".5"')+G('translate(200,200) scale(.3) translate(-206,-200)',gem8(-1))),
+ hs:[{r:[142,142,116,116],to:'i_knt',n:'duży klejnot'},{r:[60,50,120,60],to:'i_crd',n:'górna nitka pereł'},{r:[220,290,120,60],to:'i_cr2',n:'dolna nitka pereł'}]};
+V.i_knt={name:'klejnot w węźle sieci',out:'i_net',draw:f=>knot8(f)+(f.gem?'':tailArt()+gem8(1)),peel:{top:'i_gem',under:'i_knt',set:'gem',if:f=>!f.gem}};
+const crd8=(y,up)=>dusk(200,up?1150:560,3)+mesh8(166,133,up?-33:66,up?-33:-66,3.4,14)+cord8(y,8,40);
+V.i_crd={name:'nitka pereł',out:'i_net',draw:f=>crd8(100,1)+(f.fin?'':bead(20,100,14))};
+V.i_cr2={name:'nitka pereł',out:'i_net',draw:f=>crd8(300,0)};
+V.i_man={name:'mandala z naszyjnikiem',draw:()=>mid(man8()),hs:[0,1,2,3].map(k=>({r:[k%2*200+4,(k>>1)*200+4,192,192],to:'i_q'+k,n:'ćwiartka mandali',sq:1}))};
+for(let k=0;k<4;k++)V['i_q'+k]={name:'ćwiartka mandali',out:'i_man',draw:()=>G(`translate(${k%2?0:400},${k>1?0:400}) scale(2)`,man8())};
+V.i_gem={cut:1,name:'klejnot',draw:()=>tailArt()+gem8(2),hs:()=>[0,1,2,3].map(k=>({r:[T8.x+(k%2)*123.6,T8.y+(k>>1)*123.6,120,120],n:'odbicie pola '+(k+1),sq:1,act:t=>copy8(t,k),if:()=>{const t=at(k);return t&&t.view!=='i_gem'}}))};
+const w8=v=>/^i_(man|q)/.test(v)?'m':/^i_(net|knt|crd|cr2)/.test(v)?'n':'',c8=w=>S.t.filter(t=>w8(t.view)===w);
+/* odbicie wychodzi z klejnotu na wolne pole */
+async function copy8(t,k){const o=at(k),s=free()[0];if(!o||s==null)return shake(t);sfx('chime');unlink();const n=mk(o.view,s);n.el.classList.add('top');const c=q=>[q%2*412+200,(q>>1)*412+200],[gx,gy]=c(t.slot),[x,y]=c(s),fx=gx-200+T8.x+(k%2*412+200)*.3,fy=gy-200+T8.y+((k>>1)*412+200)*.3;await anim(n.el,[{transform:`translate(${(fx-x)/4}%,${(fy-y)/4}%) scale(.3)`,opacity:.4},{transform:'none',opacity:1}],850);n.el.getAnimations().forEach(a=>a.cancel());n.el.classList.remove('top')}
+const port8={i_crd:{l:100,r:100},i_cr2:{l:300,r:300},i_q0:{b:100,r:100},i_q1:{l:100,b:300},i_q2:{t:100,r:300},i_q3:{t:300,l:300},i_gem:{r:300}};
+const set8=()=>{S.t.forEach(t=>/^i_(gem|knt)$/.test(t.view)&&paint(t));[[0,1,'h'],[2,3,'h'],[0,2,'v'],[1,3,'v']].forEach(([a,b,d])=>{const p=at(a)&&port8[at(a).view],q=at(b)&&port8[at(b).view];if(!p||!q)return;const u=d==='h'?p.r:p.b,w=d==='h'?q.l:q.t;if(!u||u!==w)return;const[x,y]=bp(b,0,0),g=nsG();g.setAttribute('class','kl');const D=d==='h'?`M${x-GAP-3},${y+u} h${GAP+6}`:`M${x+u},${y-GAP-3} v${GAP+6}`;g.innerHTML=L(D,A8.d,7)+L(D,A8.g,4)})};
+const ok8=()=>[['i_crd',0],['i_q1',1],['i_gem',2],['i_q3',3]].every(([v,s])=>at(s)&&at(s).view===v);
+/* koralik biegnie po nitce w głąb odbicia, a my za nim: plansza w klejnocie zajmuje miejsce planszy */
+async function droste(){const e=document.createElement('div');e.id='dro';e.innerHTML=`<svg viewBox="0 0 812 812" style="transform-origin:${120/8.12}% ${700/8.12}%">${mini(3)}</svg><svg viewBox="0 0 812 812" style="overflow:visible"><g></g></svg>`;board.append(e);const[A,B]=e.children,g=B.firstChild;g.innerHTML=beadArt(13);
+ const pts=[...lin(0,100,406,100,30).map(p=>[...p,1]),...Array.from({length:61},(_,i)=>{const[x,y]=pm(300,i*3);return[412+x,406+y+(i>30?6:i<30?-6:0),1]}),...tail8.map(([x,y],i)=>[x,412+y,.3**(i/(tail8.length-1))])],len=[0];for(let i=1;i<pts.length;i++)len.push(len[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])/((pts[i][2]+pts[i-1][2])/2));
+ const put=(x,y,k)=>g.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${k.toFixed(3)})`),T=len.at(-1);
+ const run=ms=>new Promise(res=>{const t0=performance.now(),f=n=>{const u=Math.min((n-t0)/ms*FAST,1),q=u*T;let i=1;while(i<pts.length-1&&len[i]<q)i++;const a=pts[i-1],b=pts[i],w=(q-len[i-1])/(len[i]-len[i-1]||1);put(...[0,1,2].map(j=>a[j]+(b[j]-a[j])*w));u<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
+ const dive=ms=>new Promise(res=>{const an=A.animate([{transform:'scale(1)'},{transform:`scale(${1/.3})`}],{duration:ms/FAST,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'}),f=()=>{const p=an.playState==='finished'?1:(an.effect.getComputedTiming().progress??1),s=1+(1/.3-1)*p;put(120+s*(84-120),700+s*(520-700),.3*s);if(p<1)requestAnimationFrame(f);else{an.cancel();res()}};requestAnimationFrame(f)});
+ for(const[a,b]of [[4200,1500],[2600,1100],[1700,800],[1100,600]]){await run(a);sfx('in');await dive(b);sfx('chime')}
+ return e}
+FULL[8]=(ln,d=1)=>`<rect x="-406" y="-406" width="812" height="812" fill="${ln?'none':A8.n}"/>`+(ln||!d?'':G('translate(-406,-406) scale(2.03)',mesh8(50,40,0,3,1.2,3)))+K('hal',rot(24,i=>P(petal(296,400,46),i%2?A8.m2:A8.c2,k8(4))+P(petal(312,384,24),i%2?A8.m:A8.c)))
+ +K('hal',C(0,0,312,A8.v,k8(5))+C(0,0,306,'none',sk1(A8.g,4))+rot(16,i=>G('translate(0,-262)',jew(41,...JC[i%4])+rot(8,j=>P(petal(4,21,8),[A8.w,A8.g,A8.c,A8.m][(i+j)%4])))))+K('hal',C(0,0,214,A8.n,k8(4))+C(0,0,207,'none',sk1(A8.g,3))+rot(48,i=>pearl(0,-207,i%4?6:9,i%4?A8.p:A8.g)))
+ +K('hal',C(0,0,192,A8.v2,k8(3))+rot(16,i=>P(petal(96,190,46),i%2?A8.l:A8.m,k8(3))+P(petal(116,172,22),i%2?A8.w:'#ffaedb')))+C(0,0,107,A8.n,sk1(A8.g,5))+(d>0?`<g transform="scale(.262)">${FULL[8](1,d-1)}</g>`:K('hal',rot(8,()=>P(petal(8,92,40),A8.g,k8(4)))))+(d===1?C(0,0,46,'url(#glow)'):'');
+const gem=()=>has('i_gem');
+CH.push({n:'Sieć Indry',m:1,num:'8',e:'g',bg:'#2c1a5c',sc:[0,2,4,7,9,11,12],base:164.8,t:[['i_net',1],['i_man',2]],f:{},card:()=>mandCard(12),settled:set8,
+ rules:[{stack:1,eat:1,mute:1,a:v=>!!w8(v),b:'i_gem',if:(f,t)=>c8(w8(t.view)).length>1,run:async(a,b)=>{sfx('out');await anim(a.el,[{transform:'none',opacity:1},{transform:'scale(.28)',opacity:0}],420);kill(a)}},
+ {st:2,check:()=>!S.f.fin&&ok8(),run:async()=>{await sleep(700);const e=await droste();setTimeout(()=>e.remove(),1700/FAST);await finishM(null)}}],
+ steps:[
+ {done:f=>f.gem,peel:'i_knt',h:'W środkowym węźle sieci wisi klejnot. Przyjrzyj mu się i zdejmij go z oprawy.'},
+ {done:()=>S.f.fin||c8('m').length>1&&gem(),plan:()=>{if(free().length)return{t:gem(),e:{k:'in',h:hsOf('i_gem').find(h=>+h.n.slice(-1)-1===c8('m')[0].slot)}};return{t:c8('n')[1],slot:gem().slot,x:'Zbędne odbicie odłóż na klejnot.'}},h:'Klejnot odbija całą planszę, także samego siebie. Stuknięte odbicie wychodzi na wolne pole.'},
+ {done:f=>f.fin,plan:()=>{if(!gem())return toPeel('i_knt');const N=c8('n'),M=c8('m');if(N.length>1)return{t:N[1],slot:gem().slot};if(M.length>2)return{t:M[2],slot:gem().slot};const n=nav(N[0],'i_crd');if(n)return n;if(gem().slot!==2)return{t:gem(),slot:2};if(N[0].slot!==0)return{t:N[0],slot:0};const[a,b]=M[0].slot===3?[M[1],M[0]]:M;return a.slot!==1?{t:a,slot:1}:b.slot!==3?{t:b,slot:3}:nav(a,'i_q1')||nav(b,'i_q3')},h:'Perły mają biec bez przerwy: od lewej krawędzi planszy, przez dwa łuki, do klejnotu i dalej w głąb odbicia. Popatrz, w którym miejscu nitka dochodzi do obrazu w klejnocie.'}]});
+/* ---- koniec trybu: mandala zamienia się w piasek, zostaje zmieciona i spływa ---- */
+async function sandEnd(e){const N=170,Q=600,txt='Tybetańscy mnisi zmiatają gotową mandalę z piasku od brzegu do środka i wsypują piasek do płynącej wody.';const end=()=>{endBox('Osiem mandali ułożonych',txt)};
+ let px;try{const xml=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-406 -406 812 812" width="${N}" height="${N}">${DEFS.replace(/^<svg[^>]*>|<\/svg>$/g,'')}${FULL[8]()}</svg>`,im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);await im.decode();const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.drawImage(im,0,0,N,N);px=x.getImageData(0,0,N,N).data}catch(_){}
+ const cv=document.createElement('canvas');cv.id='sand';cv.width=cv.height=Q;const cx=cv.getContext('2d');
+ if(!px||!cx||matchMedia('(prefers-reduced-motion:reduce)').matches){await sleep(1200);return end()}
+ const im=cx.createImageData(Q,Q),b=new Uint32Array(im.data.buffer),r=rng(9),k=Q/N,n=N*N,X=new Float32Array(n),Y=new Float32Array(n),A=new Float32Array(n),B=new Float32Array(n),T0=new Float32Array(n),O=new Float32Array(n),col=new Uint32Array(n);let m=0;
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const p=(j*N+i)*4,x=(i+.5+(r()-.5)*.9)*k,y=(j+.5+(r()-.5)*.9)*k,dx=x-Q/2,dy=y-Q/2,R0=Math.hypot(dx,dy),an=(Math.atan2(dy,dx)+Math.PI*2.5)%(Math.PI*2),v=.86+r()*.26,h=r(),q=r()*Math.PI*2,hr=Math.sqrt(r())*74;const c=[0,1,2].map(z=>Math.min(255,px[p+z]*v)|0);X[m]=x;Y[m]=y;A[m]=Q/2+Math.cos(q)*hr;B[m]=Q*.53+Math.sin(q)*hr*.5-(74-hr)*.62;T0[m]=1.1+(1-Math.min(R0/(Q*.7),1))*4.300+an/(Math.PI*2)*1.5+h*.25;O[m]=h;col[m]=255<<24|c[2]<<16|c[1]<<8|c[0];m++}
+ board.append(cv);const bg=255<<24|0x2e<<16|0x1a<<8|0x1c,line=255<<24|0x5a<<16|0x3a<<8|0x40,base=new Uint32Array(Q*Q).fill(bg),dot=(x,y)=>{x|=0;y|=0;if(x>=0&&y>=0&&x<Q&&y<Q)base[y*Q+x]=line};
+ /* pod piaskiem zostaje rysunek kredą */
+ for(const R1 of [290,228,152,140,78])for(let i=0;i<R1*7;i++){const a=i/(R1*7)*Math.PI*2;dot(Q/2+Math.cos(a)*R1,Q/2+Math.sin(a)*R1)}for(let q=0;q<8;q++)for(let i=0;i<290;i++){const a=q*Math.PI/4;dot(Q/2+Math.cos(a)*i,Q/2+Math.sin(a)*i)}
+ const t0=performance.now(),END=12.5;let snd8=0;sfx('wind');
+ await new Promise(res=>{const f=now=>{const t=(now-t0)/1000*FAST;if(t>snd8+1.6&&t<8){snd8=t;sfx('wind')}b.set(base);if(e.isConnected&&t>.15)e.remove();
+  for(let i=0;i<m;i++){let x=X[i],y=Y[i],u=(t-T0[i])/1.25;if(u>0){u=u<1?u*u*(3-2*u):1;const s=Math.sin(u*Math.PI)*46*(.4+O[i]);const dx=A[i]-x,dy=B[i]-y,l=Math.hypot(dx,dy)||1;x+=dx*u-dy/l*s;y+=dy*u+dx/l*s*.8}
+   const w=t-8.6-O[i]*1.900;if(w>0){y+=w*w*330;x+=Math.sin(w*5+O[i]*6)*9*w+(Q/2-x)*Math.min(w*1.1,.72)}
+   const x0=x|0,y0=y|0;if(x0<1||y0<1||x0>Q-4||y0>Q-4)continue;const c=col[i],z=y0*Q+x0;b[z]=b[z+1]=b[z+2]=b[z+Q]=b[z+Q+1]=b[z+Q+2]=b[z+2*Q]=b[z+2*Q+1]=b[z+2*Q+2]=c;if(u<=0){b[z+3]=b[z+Q+3]=b[z+2*Q+3]=b[z+3*Q]=b[z+3*Q+1]=b[z+3*Q+2]=c}}
+  cx.putImageData(im,0,0);if(t<END&&cv.isConnected)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
+ if(cv.isConnected){sfx('match');end()}}
 /* ================= KODEKS ================= */
 const key=n=>NOTES.indexOf(n);let toastT;
 function unlock(ch,st){const nw=NOTES.filter(n=>n.ch===ch&&n.st===st&&!G0.notes.includes(key(n)));if(!nw.length)return;nw.forEach(n=>G0.notes.push(key(n)));badge();save();const b=$('#toast');b.innerHTML=`<small>${nw.length>1?'Nowe notki w kodeksie':'Nowa notka w kodeksie'}</small>${nw.map(n=>n.t).join(', ')}`;b.dataset.k=key(nw[0]);b.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>b.classList.remove('on'),7000)}

@@ -25,7 +25,7 @@ s Ovid, “Metamorphoses”, Books I–II
 
 t Fire for humans
 m According to Hesiod, Zeus took fire away from humans, and the Titan Prometheus stole it back, hidden in a stalk of fennel. As punishment he was chained up, and every day an eagle ate his liver, which grew back at night. The rock at the end of the world appears later, in a tragedy attributed to Aeschylus.
-g The traveler with a lantern who gathers light from four worlds. This is an invented character who connects the chapters.
+g The traveler with a candle who gathers light from four worlds. This is an invented character who connects the chapters.
 s Hesiod, “Theogony” and “Works and Days”; “Prometheus Bound”
 
 t Runestones
@@ -781,4 +781,16 @@ x The blurred eyebrows high on the forehead were a fashion of court ladies in th
 t Glass from a volcano
 m Obsidian is natural glass. It forms when lava cools so fast that crystals have no time to grow in it. It breaks like a thick pane, into smooth shell shapes with fine ripples, and its edges are very sharp. That is why people have made blades from it since the Stone Age.
 x The edge of such a blade can be about three nanometers thick and sharper than a steel scalpel. Obsidian is usually black because it contains microscopic specks of magnetite.
-g The pictures scratched into black glass, which take on color where the light falls.`.split('\n\n').map(b=>Object.fromEntries(b.split('\n').map(l=>[l[0],l.slice(2)])));
+g The pictures scratched into black glass, which take on color where the light falls.
+
+t A candle by the cradle
+m In an Icelandic tale from the early 14th century, Norna-Gest remembers lying in his cradle with two candles burning above him. Three seeresses had come to foretell his fate. The youngest had been pushed off her seat, so she said in anger that the boy would live only as long as the candle beside him burned. The eldest put that candle out at once and gave it to his mother to keep.
+x Gest later carried it inside his harp. He was three hundred years old when it was lit at the court of King Olaf, and he died as it went out. The Greeks told something similar about Meleager: he was to live until a log from the hearth burned up, so his mother hid it in a chest.
+g Our traveler is not Norna-Gest. He has the candle and the three hundred years from him, and the game added the scarf, the fading and the road through four worlds.
+s “Norna-Gests þáttr”
+
+t The House of Darkness
+m In the “Popol Vuh” the lords of the underworld shut the twins in the House of Darkness for a night. They give them a torch and cigars, and in the morning everything has to come back whole. The boys light nothing. They put a red macaw tail feather on the torch and fireflies on the tips of the cigars. All night the guards see fire, and in the morning nothing is burned.
+x Their father and his brother had faced the same trial before them. They burned the torch and the cigars to the end and paid for it with their lives.
+g The comparison with the traveler’s candle.
+s “Popol Vuh”`.split('\n\n').map(b=>Object.fromEntries(b.split('\n').map(l=>[l[0],l.slice(2)])));

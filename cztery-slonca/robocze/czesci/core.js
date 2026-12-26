@@ -155,7 +155,7 @@ const nsG=()=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g'
 function fly(art,pts,ms,o={}){const g=nsG();g.innerHTML=art;const p=pts.map(([s,x,y,k=1,a=0])=>[...bp(s,x,y),k,a]);const len=[0];for(let i=1;i<p.length;i++)len.push(len[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1])+.01);const T=len.at(-1);ms/=FAST;
  return poki(new Promise(res=>{const t0=performance.now();const f=now=>{const u=Math.min(Math.max((now-t0)/ms,0),1),e=o.lin?u:u*u*(3-2*u),q=e*T;let i=1;while(i<p.length-1&&len[i]<q)i++;const a=p[i-1],b=p[i],w=(q-len[i-1])/(len[i]-len[i-1]),m=j=>a[j]+(b[j]-a[j])*w;
   g.setAttribute('transform',`translate(${m(0)},${m(1)}) rotate(${m(3)}) scale(${m(2)})`);
-  if(o.fade&&u>1-o.fade)g.setAttribute('opacity',(1-u)/o.fade);if(u<1)requestAnimationFrame(f);else{if(!o.keep)g.remove();res(g)}};f(t0)}))}
+  if(o.in&&u<o.in)g.setAttribute('opacity',u/o.in);else if(o.fade&&u>1-o.fade)g.setAttribute('opacity',(1-u)/o.fade);else if(o.in)g.setAttribute('opacity',1);if(u<1)requestAnimationFrame(f);else{if(!o.keep)g.remove();res(g)}};f(t0)}))}
 /* gładka droga wędrowca we współrzędnych planszy: [pole,x,y,skala] to kolejne miejsca, a {s,d,k,y} to gotowa ścieżka svg na polu s (y: o ile niżej są stopy) */
 function droga(pts){const W=[],od={},Q=pts.map(p=>Array.isArray(p)?[...bp(p[0],p[1],p[2]),p[3]??1]:p),kon=(q,z)=>Array.isArray(q)?q:q.W.at(z?-1:0);
  Q.forEach(q=>{if(Array.isArray(q))return;const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',q.d);const T=e.getTotalLength(),n=Math.ceil(T/3);q.W=Array.from({length:n+1},(_,i)=>{const p=e.getPointAtLength(T*i/n);return[...bp(q.s,p.x,p.y+(q.y||0)),q.k??1]})});

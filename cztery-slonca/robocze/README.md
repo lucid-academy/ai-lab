@@ -31,7 +31,9 @@ Grę można złożyć na próbę do innego pliku i sprawdzić tylko jego: `node 
 | `ikona.svg`, `ikona_q.png` | ikonka gry |
 | `art1`–`art5`, `mand`, `farby` | obrazki opowieści, wspólne pomocniki rysunkowe, wzory mandal, przejścia kolorów |
 | `core` | silnik: kafle, przesuwanie, przybliżanie, podpowiedzi, trudność, zapis gry, dźwięki |
-| `story` | pięć rozdziałów opowieści (poziomy 0–4) i wstęp bez słów |
+| `story` | pięć rozdziałów opowieści (poziomy 0–4): zagadki, karty rozdziałów, finał |
+| `postacie` | wędrowiec w stylu każdego świata i postacie z mitów |
+| `opow` | opowieść o świecy: prolog, zdania na kartach, sceny na końcu rozdziałów i ostatnia scena |
 | `mm`, `m1`–`m15`, `ebru` | mandale (poziomy 5–18 i 24) i farby na wodzie |
 | `w0`–`w6` | witraże (poziomy 19–23) i ich zakończenie |
 | `gal`, `prac` | galeria wzorów i pracownia malowania na wodzie |
@@ -68,6 +70,25 @@ Plansza ma cztery pola: 0 i 1 u góry, 2 i 3 na dole. Na polach leżą kafle, a 
 Z `steps` korzystają podpowiedzi, samouczek i test `solver.js`. Kto zmienia zagadkę, musi poprawić też jej kroki, inaczej podpowiedzi będą kłamać. Solver to wyłapie.
 
 Dwa obrazki, które trzeba położyć obok siebie, powinny mieć przy wspólnej krawędzi coś, co się zgadza: linię wody, ciąg muru, przerwany kształt albo ten sam wzór podłogi. Helios i niebo mają na przykład ten sam pas fal (`pasFal` w `art1`), którego nie ma na innych malowidłach. Koguta i lampion łączy obłok przecięty krawędzią (`oblP` w `art2`), a Uzume i grotę bóg, który siedzi w połowie na jednym, a w połowie na drugim obrazku (`kamiP` w `art3`). Przeciętych kształtów się nie animuje, bo dwa kafle nie ruszałyby się równo.
+
+## Opowieść o świecy
+
+Trzy prządki przyszły do kołyski i najmłodsza powiedziała, że chłopiec będzie żył, dopóki nie wypali się świeca. Najstarsza ją zdmuchnęła, mama schowała. Przez trzysta lat nikt jej nie palił, więc żył, tylko coraz mniej było go widać. W każdym świecie zapala ją od nowa: świecy ubywa, a jego widać coraz lepiej. Na końcu zostawia płomień w środku czterech słońc. Pomysł ze świecą pochodzi z sagi o Norna-Geście (notka „Świeca przy kołysce”), reszta jest wymyślona.
+
+- `S.f.at` mówi, gdzie stoi wędrowiec. Pusty napis znaczy, że właśnie idzie. `S.f.lit` znaczy, że świeca się pali.
+
+  | Rozdział | Miejsca |
+  |---|---|
+  | I. Grecja | `g` świątynia, `v` malowidło na amforze, `k` koło wycięte z labiryntu, `h` rydwan Heliosa |
+  | II. Północ | `n` port, `nw` brzeg z wilkiem |
+  | III. Mezoameryka | `a` pole, `as` schody na tkaninie, `ap` szczyt piramidy |
+  | IV. Japonia | `j` brama, `jc` grota |
+
+- `zjK()` liczy z rozdziału i ze świecy, jak dobrze go widać, od 0 (sina, prawie przezroczysta zjawa) do 4 (ciepłe barwy i rumieńce).
+- W każdym obrazku jest narysowany tak jak ten obrazek: na wazach czarną figurą (`zjWaz`), na tkaninach krzyżykami (`zjTka`), gdzie indziej zwykle (`travArt`). Styl wybiera `zjSt`.
+- `walk(punkty, czas, opcje)` w `core` prowadzi go przez kolejne obrazki. Punkt to `[pole, x, y, skala]`, a zamiast punktu może być ścieżka `{s, d}`, na przykład nić w labiryncie. Między kaflami znika za ramą.
+- Sceny z podpisami (prolog, koniec rozdziału, ostatnia scena) pokazuje `sceny(lista)` w `opow`. Stuknięcie, Enter, spacja albo strzałka w prawo idą dalej, a „Pomiń” i Esc kończą całość. Przy ograniczeniu ruchu obrazki tylko się przenikają.
+- Zdania są w jednym miejscu: `PROL` (prolog), `OPT` (karty rozdziałów), `OPK` (końce rozdziałów), `PLN` (spotkanie z Nornami, gdy dostaną trzecią runę) i `oKoF` (ostatnia scena). Karta rozdziału czeka na stuknięcie. Gdy ktoś wraca do zaczętego rozdziału, karta jest bez zdania i znika sama.
 
 ## Głośność muzyki
 
@@ -143,8 +164,8 @@ Gry nie sprawdzano na prawdziwym telefonie ani w prawdziwym Safari.
 - Nowe poziomy i notki dopisuje się tylko na końcu, bo zapisy graczy pamiętają ich numery. Kolejność mandal i witraży w menu ustala lista `MORD` / `WORD` w `mm.js`.
 - Jeśli zmiana poziomu sprawia, że stare zapisy przestają pasować, trzeba podnieść `SV` w `core.js`. Rozpoczęte poziomy zaczną się wtedy od początku, a ukończone zostaną.
 - Intro ma być powolne i bez błysków. Granica z normy WCAG 2.3.1 to najwyżej 25% okna 341 × 256 pikseli z więcej niż trzema błyskami na sekundę. Po każdej zmianie filmu trzeba uruchomić `film-blyski.js`.
-- Przed pierwszym rozdziałem jest kilkunastosekundowy wstęp z przyciskiem pomijania. Testy bez `?szybko` w adresie muszą go kliknąć.
-- Dopiski do adresu dla testów: `?menu` otwiera od razu menu zamiast intra, a `?szybko` robi to samo i jeszcze przyspiesza animacje 20 razy.
+- Przed pierwszym rozdziałem jest prolog (około 40 sekund, z przyciskiem pomijania), a karta rozdziału czeka na „Dalej”. Testy bez `?szybko` w adresie muszą kliknąć jedno i drugie.
+- Dopiski do adresu dla testów: `?menu` otwiera od razu menu zamiast intra, a `?szybko` robi to samo, przyspiesza animacje 20 razy i opuszcza prolog (`?szybko&wstep` go zostawia). Karty i sceny na końcu rozdziałów idą wtedy dalej same.
 - W jednym programie może działać naraz tylko jedna przeglądarka WebKit, bo dwie wchodzą sobie w drogę.
 - WebKit na Linuksie nie miesza barw osobnych warstw, więc kolorowe szkła i snopy światła wyglądają w nim inaczej niż w Chrome. Gra to rozpoznaje (klasa `nomix`) i robi je półprzezroczyste. Według kodu WebKita Safari na iPhonie i Macu miesza je normalnie, ale na urządzeniu nikt tego nie sprawdził.
 

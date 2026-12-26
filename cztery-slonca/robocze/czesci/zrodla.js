@@ -279,7 +279,9 @@ repository.uwtsd.ac.uk/id/eprint/1693/|en:Maya_astronomy
 www.cambridge.org/core/journals/latin-american-antiquity/article/abs/bats-and-the-camazotz-correcting-a-century-of-mistaken-identity/A7EA76CA036831A04D75B2318F2B9BC6
 viewingjapaneseprints.net/texts/topics_faq/faq_inscript_seals.html|d-museum.kokugakuin.ac.jp/eos/detail/?id=9405
 www.the-noh.com/en/world/mask.html|www.metmuseum.org/art/collection/search/45501|pmc.ncbi.nlm.nih.gov/articles/PMC3503996
-pl:Obsydian|www.worldhistory.org/article/2060/obsidian-in-mesoamerica/`.split('\n');
+pl:Obsydian|www.worldhistory.org/article/2060/obsidian-in-mesoamerica/
+germanicmythology.com/FORNALDARSAGAS/NornaGestrSagaKershaw.html^„Norna-Gests þáttr”, przekład z 1921 roku|pl:Meleager
+www.mesoweb.com/publications/Christenson/PopolVuh.pdf^„Popol Vuh”, przekład Allena Christensona|pl:Popol_Vuh`.split('\n');
 /* w wersji angielskiej hasła z polskiej Wikipedii zamieniają się w angielskie (PLEN w en.js), a dopisek o języku mają strony, które nie są po angielsku */
 const lnkF=k=>(LNK[k]||'').split('|').filter(Boolean).map(s=>{let[a,p]=s.split('^'),w=/^(pl|en):(.*)/.exec(a);const E=LG!=='pl',h=a.split('/')[0].replace(/^www\./,'');if(E&&w&&w[1]==='pl'&&PLEN[w[2]]){w=[0,'en',PLEN[w[2]]];p=null}if(E)a=a.replace(/^(cordis\..*)\/pl$/,'$1');
  const J=w?w[1]==='en'?'ang.':'':LNJ[h]??'ang.',j=!E?J:J==='ang.'||h.startsWith('cordis')?'':tr(J||'pol.');

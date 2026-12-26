@@ -1,6 +1,6 @@
 /* ================= OPOWIEŚĆ ================= */
 /* składnik nici: znak pojawia się na styku kafli i chowa w pniu, gdzie siedzą Norny */
-async function giveN(k,s,x,y,to){const a=G('scale(1.7)',C(0,0,58,'url(#glow)')+med(k,1));sfx('chime');const g=await fly(a,[[s,x,y,.1],[s,x,y+.5,1]],600,{keep:1});await sleep(800);g.remove();sfx('out');await fly(a,[[s,x,y,1],[to,200,200,.1]],900,{fade:.12})}
+async function giveN(k,s,x,y,to){const a=G('scale(1.7)',C(0,0,58,'url(#glow)')+med(k,1));sfx('chime');const g=await fly(a,[[s,x,y,.1],[s,x,y+.5,1]],600,{keep:1});await sleep(800);g.remove();sfx('out');await fly(a,[[s,x,y,1],[to,200,200,.1]],900,{fade:.12});if(n3(S.f)){await sleep(500);await opNor()}}
 async function lit(){S.f.lit=1;rr();sfx('lit');await sleep(1500)}
 const emblem=(e,s)=>`<svg viewBox="-370 -370 740 740" width="${s}" height="${s}" aria-hidden="true">${DISC[e]()}</svg>`;
 /* pierwsze dotknięcie amfory: wędrowiec podchodzi do niej po schodach i wślizguje się w malowidło */
@@ -158,8 +158,8 @@ async function nest(a,b,y,over){const f=S.f,s=b.slot,r=sunR(over?a.view[3]:/^fr/
 async function suns(b){const f=S.f;await sleep(400);while(kOf(b)<2){await go(b,'f_g'+(kOf(b)+1),'in',hsOf(b.view)[0].r);busy=true;await sleep(150)}
  const g=nsG(),[x,y]=bp(b.slot,200,200),rs=[...'gnaj'].map((c,i,a)=>a.slice(0,i).reduce((r,q)=>r*SRAT[q],sunR('g',2)));g.setAttribute('transform',`translate(${x},${y})`);
  g.innerHTML=[...'gnaj'].map((c,i)=>`<g>${G(`scale(${(rs[i]/100).toFixed(4)})`,SUN[c]())}</g>`).join('')+`<g>${flame(0,14,1.1)}</g>`;const k=[...g.children];b.el.classList.remove('sp');b.el.querySelector('.win').innerHTML=`<svg class="art" viewBox="0 0 400 400">${gateV('g',2)}</svg>`;b.el.querySelector('.out').remove();
- /* wędrowiec podlatuje do pustego środka i zostawia w nim swój płomień */
- k[4].style.opacity=0;const wz=await fly(travArt(1,4,1),[[b.slot,336,470,1.5],[b.slot,262,330,1.45],[b.slot,185,262,1.4]],2000,{keep:1,fade:.2});await sleep(350);sfx('lit');wz.innerHTML=travArt(0,4,0,0);wz.animate([{opacity:1},{opacity:1,transform:'translate(60px,110px)',offset:.6},{opacity:0,transform:'translate(120px,190px)'}],{duration:1900/FAST,easing:'ease-in-out',composite:'add',fill:'forwards'}).finished.then(()=>wz.remove(),()=>{});anim(k[4],[{opacity:0},{opacity:1}],700);
+ /* wędrowiec podlatuje do lustra w samym środku i zostawia w nim swój płomień */
+ k[4].style.opacity=0;const wz=await fly(travArt(1,4,1),[[b.slot,336,470,1.5],[b.slot,262,330,1.45],[b.slot,185,262,1.4]],2000,{keep:1,in:.25});await sleep(350);sfx('lit');wz.innerHTML=travArt(0,4,0,0);wz.animate([{opacity:1},{opacity:1,transform:'translate(60px,110px)',offset:.6},{opacity:0,transform:'translate(120px,190px)'}],{duration:1900/FAST,easing:'ease-in-out',composite:'add',fill:'forwards'}).finished.then(()=>wz.remove(),()=>{});anim(k[4],[{opacity:0},{opacity:1}],700);
  await Promise.all(k.slice(0,4).map((e,i)=>anim(e,[{transform:'rotate(0deg)'},{transform:`rotate(${i%2?-180:180}deg)`}],3400,'ease-in-out')));await sleep(250);
  f.four=1;S.t.filter(t=>t!==b).forEach(kill);const ts=[['a',0],['g',1],['j',2],['n',3]].map(([c,s])=>{const t=mk('e_'+c,s);t.el.style.opacity=0;return[c,s,t]});
  const bs=b.slot;await Promise.all([anim(b.el,[{opacity:1},{opacity:0}],900),anim(k[4],[{opacity:1},{opacity:0}],500)]);kill(b);g.remove();sfx('chime');

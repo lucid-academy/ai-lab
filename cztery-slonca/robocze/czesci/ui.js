@@ -29,7 +29,7 @@ const mName=e=>{const M=e.currentTarget,b=e.target.closest&&e.target.closest('[d
 let rsT;const rsOff=()=>{clearTimeout(rsT);const b=$('#sReset');b.textContent=tr('Zacznij ten poziom od nowa');b.classList.remove('pyt')};
 const snd=()=>{const s=$('#sSnd'),m=$('#sMus'),d=dif();s.checked=!G0.mute;m.checked=!G0.nomus;m.disabled=$('#sGlo').disabled=!!G0.mute;muzU();/* trudność dotyczy trybu, w który się właśnie gra; w menu ma przycisk przy każdym trybie */$('#lTru').hidden=d<0;
  document.querySelectorAll('#lTru button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===d));document.querySelectorAll('#lJez button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LG));if(d>=0)$('#oTru').textContent=nbs(tr(TRU[d][1]));document.body.classList.toggle('nohint',d===2)};
-function boot(){jezB();document.body.insertAdjacentHTML('afterbegin',DEFS.replace('</defs>',SZT+KL19+KL21+KL22+ZL22+KL23+'</defs>')+farby());
+function boot(){jezB();document.body.insertAdjacentHTML('afterbegin',DEFS.replace('</defs>',SZT+ZJGR+KL19+KL21+KL22+ZL22+KL23+'</defs>')+farby());
 /* Chrome gubi zapisy strony otwartej z dysku, jeśli sięgnie ona do pamięci w pierwszych 1–2 ms (sprawdzone); 12 ms daje zapas */
 for(const t=performance.now();performance.now()-t<12;);
 G0={...G0,...(store.get('ogolne')||{})};delete G0.hints;mvB=G0.mv;$('#menu>div').insertAdjacentHTML('afterbegin',muzP());$('#bMuz').innerHTML=NUT;LG='pl';NOTES.forEach(n=>['t','m','x','g','s'].forEach(f=>{if(n[f])n[f]=nbs(n[f])}));LG=G0.lg==='pl'?'pl':'en';jezH();$('#nos').hidden=store.ok();

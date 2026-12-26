@@ -4,7 +4,7 @@ const fs=require('fs'),vm=require('vm'),path=require('path');
 const cz=f=>path.join(__dirname,'czesci',f),r=f=>fs.readFileSync(cz(f),'utf8');
 const WYJ=process.argv[2]?path.resolve(process.argv[2]):path.resolve(__dirname,'../index.html');
 /* kolejność ma znaczenie: późniejsze pliki korzystają z wcześniejszych, a wszystkie razem są jednym skryptem */
-const F=['art1','farby','art2','art3','mand','art4','art5','notes','mnotes','wnotes','barwy','enotes','zrodla','en','ennot','jez','core','music','story','mm','m1','m2','m3','m4','m5','m6','m7','m8','m9','m10','m11','m12','m13','m14','ebru','m15','w0','w1','w2','w3','w4','w5','w6','gal','prac','intro','samo','wybor','ui'];
+const F=['art1','farby','art2','art3','mand','art4','art5','postacie','notes','mnotes','wnotes','barwy','enotes','zrodla','en','ennot','jez','core','music','story','mm','m1','m2','m3','m4','m5','m6','m7','m8','m9','m10','m11','m12','m13','m14','ebru','m15','w0','w1','w2','w3','w4','w5','w6','gal','prac','intro','samo','wybor','ui'];
 const js=F.map(f=>r(f+'.js')).join('');
 
 /* słownik: ten sam polski napis wpisany dwa razy z różnym tłumaczeniem byłby cichą pomyłką */

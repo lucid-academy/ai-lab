@@ -12,22 +12,20 @@ const SUN={
 /* słońce x o promieniu r razem ze wszystkim, co już w nim siedzi */
 const sunA=(x,r,f)=>G(`scale(${(r/100).toFixed(4)})`,SUN[x]()+(SKID[x]&&f[SFLG[SKID[x]]]?sunA(SKID[x],100*SRAT[x],f):''));
 const cabin=(x,y,s,c)=>G(`translate(${x},${y}) scale(${s})`,R(-22,-26,44,26,c,`stroke="${nN}" stroke-width="3"`)+P('M-30,-24 L0,-50 L30,-24Z','#f6f9ff',`stroke="${nN}" stroke-width="3" stroke-linejoin="round"`)+R(-14,-19,10,10,'#ffd45e',`stroke="${nN}" stroke-width="2"`)+R(5,-19,10,10,'#ffd45e',`stroke="${nN}" stroke-width="2"`)+rep(5,i=>L(`M${-18+i*9},-7 V-1`,nN,1.4)));
-/* ktoś, kto wita słońce */
-const greet=(x,y,s,c,k)=>G(`translate(${x},${y}) scale(${s})`,L('M-6,-26 L-17,-46 M6,-26 L17,-46',c,6)+P('M-9,0 L-8,-24 Q0,-34 8,-24 L9,0Z',c,`stroke="${nN}" stroke-width="2"`)+C(0,-37,7,'#f4c79a',`stroke="${nN}" stroke-width="2"`)+P('M-8,-38 Q0,-54 8,-38Z',k,`stroke="${nN}" stroke-width="2"`));
 const glint2=(c,y0,n,w0,w1)=>rep(n,i=>{const w=w0+(w1-w0)*((i*7%5)/5+i/n*.5),y=y0+i*8;return L(`M${(200-w).toFixed(1)},${y} H${(200+w).toFixed(1)}`,c,3,`opacity="${(.85-i/n*.45).toFixed(2)}"`)});
 const GATE={
  g:()=>R(0,0,400,400,'url(#gsky)')+rep(24,i=>G(`rotate(${i*15+7.5} 200 200)`,P('M198,200 L183,-130 H217 L202,200Z','#ffe2a0','opacity=".17"')))
   +P('M0,296 V262 Q34,246 64,266 T130,296Z','#8e2f7c')+P('M400,296 V254 Q356,242 326,268 T262,296Z','#74287e')+R(0,292,400,70,gv('#9a3f8c','#5a2f8c'))+rep(4,i=>L(rep(11,j=>`M${j*40-(i%2)*20},${304+i*15} q10,-7 20,0 q10,7 20,0 `),'#d06aa0',2))+glint2('#ffcf7a',297,7,10,44)
   +[[104,60,26,300],[270,60,26,300]].map(a=>column(...a)).join('')+[[20,40,52,324],[328,40,52,324]].map(a=>column(...a)).join('')
   +R(-4,-4,408,34,gC,`stroke="${gB}" stroke-width="3"`)+meander(0,4,400,20,gB,2.4)+R(-4,30,408,11,gO,`stroke="${gB}" stroke-width="2.4"`)+rep(20,i=>R(4+i*20,32,8,7,gB))
-  +R(-4,356,408,48,'#ffdc9a',`stroke="${gB}" stroke-width="3"`)+L('M0,372 H400 M60,356 V372 M140,356 V372 M260,356 V372 M340,356 V372 M20,372 V400 M100,372 V400 M200,372 V400 M300,372 V400 M380,372 V400','#e8a85e',2)+trav(236,364,.92,1),
+  +R(-4,356,408,48,'#ffdc9a',`stroke="${gB}" stroke-width="3"`)+L('M0,372 H400 M60,356 V372 M140,356 V372 M260,356 V372 M340,356 V372 M20,372 V400 M100,372 V400 M200,372 V400 M300,372 V400 M380,372 V400','#e8a85e',2)+trav(236,364,.92,1,0,0),
  n:()=>R(0,0,400,400,'url(#fnor)')+stars(63,46,'#fff',120)+G('translate(0,-46)',aurora(),'opacity=".55"')+C(200,206,150,'url(#glow)','opacity=".7"')
   +P('M-10,262 L50,204 L104,232 L150,212 L200,242 L252,214 L300,234 L356,196 L410,240 V270 H-10Z','#b08ae6')
   +P('M-20,276 V96 L38,38 L72,92 L98,74 L138,164 L160,190 L188,276Z','#4a66d0',`stroke="${nN}" stroke-width="3" stroke-linejoin="round"`)+P('M38,38 L72,92 L98,74 L138,164 L160,190 L188,276 H118 L92,176 L62,140Z','#3046a4')+P('M38,38 L6,70 L22,90 L36,74 L52,104 L62,84 L72,92Z M98,74 L84,104 L98,98 L106,120 L114,108Z','#f6f9ff')
   +P('M420,276 V72 L356,24 L322,84 L296,66 L260,160 L238,188 L212,276Z','#4458c4',`stroke="${nN}" stroke-width="3" stroke-linejoin="round"`)+P('M356,24 L322,84 L296,66 L260,160 L238,188 L212,276 H290 L306,170 L338,132Z','#5a88e4')+P('M356,24 L330,68 L344,80 L356,66 L370,96 L384,74 L396,84 L404,58Z M296,66 L278,112 L290,104 L300,122 L310,98Z','#f6f9ff')
   +R(0,272,400,80,gv('#2a90c4','#2458b4'))+rep(4,i=>L(rep(11,j=>`M${j*40-(i%2)*20},${286+i*15} q10,-6 20,0 q10,6 20,0 `),'#7cc8f0',2,'opacity=".8"'))+glint2('#ffe0a0',277,8,6,30)
   +P('M-10,348 Q70,322 176,344 T410,326 V410 H-10Z','#eef3ff',`stroke="${nN}" stroke-width="3"`)+L('M20,372 q40,-12 90,0 M220,366 q60,-14 120,-4 M90,392 q50,-8 100,0','#b4c4f4',3)
-  +cabin(52,362,1.05,'#d6402c')+cabin(108,372,.86,'#f0a62c')+cabin(346,360,1.1,'#d6402c')+cabin(292,368,.82,'#1c9aa8')+greet(176,374,.8,'#1c9aa8','#d6402c')+greet(204,380,.92,'#d6402c','#f6f9ff')+greet(234,375,.76,'#f0a62c','#1f459a'),
+  +cabin(52,362,1.05,'#d6402c')+cabin(108,372,.86,'#f0a62c')+cabin(346,360,1.1,'#d6402c')+cabin(292,368,.82,'#1c9aa8')+fiordL(170,374,.86,'#1c7a94',0)+fiordL(238,376,.8,'#b8762c',2)+fiordL(204,382,1.04,'#b8322e',1),
  a:()=>R(0,0,400,400,'url(#asky)')+rep(6,i=>R(0,i*24,400,3,'#fff','opacity=".07"'))+ros('a',200,200,250,aO,.3,2)
   +P('M-10,330 V222 Q14,196 36,220 Q58,190 82,226 L96,330Z M410,330 V214 Q384,192 364,220 Q342,188 316,228 L304,330Z','#6a30a4')
   +R(0,318,400,90,gv('#aed23c','#3f9e4a'))+rep(5,i=>L(`M0,${334+i*15} H400`,'#3c8c3c',3,'stroke-dasharray="14 9"'))

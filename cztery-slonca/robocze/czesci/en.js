@@ -115,7 +115,7 @@ const EN={
 "Labirynt nie jest już labiryntem. To, co powstało, da się zdjąć ze ściany.":"The labyrinth is not a labyrinth anymore. What it has become can be taken off the wall.",
 "Rydwanowi Heliosa brakuje koła. Przyjrzyj się osi z bliska.":"Helios’s chariot is missing a wheel. Take a close look at the axle.",
 "Konie biegną w prawo. Daj im niebo, które widać przez otwór w dachu dziedzińca.":"The horses are running to the right. Give them the sky you can see through the opening in the courtyard roof.",
-"W środku płonie ogień, a wędrowiec wciąż stoi na schodach. Złóż świątynię z powrotem.":"The fire is burning inside, but the traveler is still standing on the steps. Put the temple back together.",
+"W środku płonie ogień, a wędrowiec znowu stoi na schodach. Złóż świątynię z powrotem.":"The fire is burning inside, and the traveler is back on the steps. Put the temple back together.",
 "Pierścień pociąga za sobą sąsiada bliżej środka. Zacznij więc od zewnątrz, a ostatni ustaw najmniejszy.":"Each ring drags along its neighbor closer to the center. So start from the outside and set the smallest one last.",
 "Na kamieniu jest wyryty okręt. Fale na kamieniu i fale we fiordzie leżą na tej samej wysokości.":"A ship is carved on the stone. The waves on the stone and the waves in the fjord are at the same height.",
 "Za kamieniem runicznym rośnie drzewo. Ktoś patrzy z jego pnia, a za tą twarzą coś świeci.":"A tree grows behind the runestone. Someone is looking out of its trunk, and something glows behind that face.",

@@ -3,6 +3,8 @@
 async function giveN(k,s,x,y,to){const a=G('scale(1.7)',C(0,0,58,'url(#glow)')+med(k,1));sfx('chime');const g=await fly(a,[[s,x,y,.1],[s,x,y+.5,1]],600,{keep:1});await sleep(800);g.remove();sfx('out');await fly(a,[[s,x,y,1],[to,200,200,.1]],900,{fade:.12})}
 async function lit(){S.f.lit=1;rr();sfx('lit');await sleep(1500)}
 const emblem=(e,s)=>`<svg viewBox="-370 -370 740 740" width="${s}" height="${s}" aria-hidden="true">${DISC[e]()}</svg>`;
+/* pierwsze dotknięcie amfory: wędrowiec podchodzi do niej po schodach i wślizguje się w malowidło */
+async function doWazy(t){if(S.ch||S.f.at!=='g'||S.f.thread)return;S.f.at='';paint(t);sfx('out');await walk([[t.slot,80,356,1],[t.slot,180,360,.96],[t.slot,268,356,.78],[t.slot,308,336,.36],[t.slot,319,312,.1]],1700);S.f.at='v';paint(t)}
 const ORDP=['Rozdział pierwszy','Rozdział drugi','Rozdział trzeci','Rozdział czwarty','Finał'];
 const storyCard=i=>`<svg class="big" viewBox="-100 -100 200 200" aria-hidden="true"><g class="spinslow">${ROS['gnajg'[i]]('#fff6df',.5)}</g><g transform="scale(.55)">${ROS['gnajg'[i]]('#fff6df',.8)}</g></svg><div>${i<4?emblem(CH[i].e,170):`<svg viewBox="-370 -370 740 740" width="170" height="170">${quad()}</svg>`}<p>${tr(ORDP[i])}</p><h2>${tr(CH[i].n)}</h2></div>`;
 const RUNE4=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
@@ -10,17 +12,24 @@ CH.push(
 {n:'Grecja',num:'I',e:'g',bg:'#d5713a',pw:['#1583a0','#0c4a86','#111a5c','#3fa6c4','#7fd0e2'],sc:[0,2,3,5,7,9,10,12],base:220,t:[['g_temple',0]],f:{at:'g'},card:()=>storyCard(0),
  lock:{m:[1,3,2,1],mv:RUNE4,h:'Stukaj pierścienie. Dwie czerwone nici mają biec bez przerwy od brzegu do środka.'},
  rules:[
- {st:1,a:'g_frieze2',b:'g_laby',dir:'h',if:f=>!f.thread,run:async(a,b)=>{const g=await trace(b.slot,THREAD,'#c8352b',5,2600);sfx('chime');S.f.thread=1;await fade(b);g.remove()}},
- {st:3,stack:1,eat:1,a:'g_wheel',b:'g_axle',run:async(a,b)=>{await sleep(200);S.f.wheel=1;await wtop(a,b);sfx('chime');await go(b,'g_frieze','out',[58,218,113,113]);busy=true}},
- {st:4,a:'g_frieze',b:'g_sky',dir:'h',if:f=>f.wheel&&!f.gone,run:async(a,b)=>{await sleep(500);S.f.gone=1;rr();sfx('gallop');const art=G('translate(-200,-250)',chariot(1));await fly(art,[[a.slot,200,250,1,0],[b.slot,-10,240,.9,-14],[b.slot,170,130,.6,-22],[b.slot,330,86,.3,-8],[b.slot,390,76,.12,0]],3000,{fade:.12});S.f.fire=1;sfx('lit');await sleep(500);await go(b,'g_court','out',[130,0,140,66]);busy=true;await sleep(500)}},
- {st:5,stack:1,a:'g_arch',b:'g_court',if:f=>f.fire,run:async(a,b)=>{const s=b.slot;S.f.at='';rr();await walk([[s,80,356,1],[s,200,362,1],[s,200,342,.86],[s,176,342,.8]],2600);const g=nsG(),[x,y]=bp(s,0,0);const put=l=>g.innerHTML=G(`translate(${x},${y})`,trav(176,342,.8,l));put(0);await sleep(400);put(1);await lit();await endChapter()}}],
+ /* idzie po nici Ariadny jak po linie, a w labiryncie nić rozwija się za nim. Kiedy dochodzi do Minotaura, korytarze składają się w koło i zostaje na jego piaście */
+ {st:1,a:'g_frieze2',b:'g_laby',dir:'h',if:f=>!f.thread,run:async(a,b)=>{const A=a.slot,B=b.slot,g=nsG(),[x,y]=bp(B,0,0);S.f.at='';rr();g.setAttribute('transform',`translate(${x},${y})`);g.innerHTML=L(THREAD,INK,8)+L(THREAD,'#c8352b',5);
+  const N=[...g.children].map(p=>{const l=p.getTotalLength();p.style.strokeDasharray=l+' '+(l+40);p.style.strokeDashoffset=l+9;return[p,l]});
+  await walk([[A,...WAZB,1.15],[A,150,324,1.1],[A,226,286,.84],[A,272,230,.62],[A,318,220,.55],[A,392,215,.53],{s:B,d:THREAD,k:.53,y:15}],6200,{on:u=>N.forEach(([p,l])=>p.style.strokeDashoffset=l*(1-u)+(u?0:9))});sfx('chime');S.f.thread=1;
+  await Promise.all([fade(b),walk([[B,175,215,.53],[B,172,180,.85],[B,...KOLO,1.3]],1300,{keep:1}).then(w=>{S.f.at='k';paint(b);w.remove()})]);g.remove()}},
+ {st:3,stack:1,eat:1,a:'g_wheel',b:'g_axle',run:async(a,b)=>{await sleep(200);S.f.wheel=1;if(S.f.at==='k')S.f.at='h';await wtop(a,b);sfx('chime');await go(b,'g_frieze','out',[58,218,113,113]);busy=true}},
+ /* jedzie z Heliosem przez niebo, potem zeskakuje i opada jak piórko, a w świątyni znowu stoi na schodach */
+ {st:4,a:'g_frieze',b:'g_sky',dir:'h',if:f=>f.wheel&&!f.gone,run:async(a,b)=>{const z=S.f.at==='h',B=b.slot;await sleep(500);S.f.gone=1;if(z)S.f.at='';rr();sfx('gallop');const lot=(z,p,ms,o)=>fly(G('translate(-200,-250)',chariot(1,z)),p,ms,o),p=[B,330,86,.3,-8];
+  await lot(z,[[a.slot,200,250,1,0],[B,-10,240,.9,-14],[B,170,130,.6,-22],p],2700,{keep:1}).then(g=>g.remove());sfx('lit');
+  await Promise.all([lot(0,[p,[B,390,76,.12,0]],600,{fade:.7}),z?walk([[B,300,96,.36],[B,236,140,.6],[B,300,196,.8],[B,206,250,.95],[B,236,300,1.02],[B,222,328,1.05]],3400,{nf:1,lean:13,fade:.14}):0]);S.f.at='g';S.f.fire=1;await sleep(400);await go(b,'g_court','out',[130,0,140,66]);busy=true;await sleep(500)}},
+ {st:5,stack:1,a:'g_arch',b:'g_court',if:f=>f.fire,run:async(a,b)=>{const s=b.slot;S.f.at='';rr();await walk([[s,80,356,1],[s,116,361,1],[s,150,357,.93],[s,176,342,.8]],2200);const g=nsG(),[x,y]=bp(s,0,0);const put=l=>g.innerHTML=G(`translate(${x},${y})`,trav(176,342,.8,l));put(0);await sleep(400);put(1);await lit();await endChapter()}}],
  steps:[
  {done:f=>f.open,peel:'g_temple',h:'Fasada świątyni to tylko pierwsza warstwa. Spróbuj ją odsunąć na wolne pole.'},
  {done:f=>f.thread,adj:['g_frieze2','g_laby','h'],h:'Amfora ma dwie strony. Kobieta z kłębkiem trzyma nić, która chce biec dalej, do wejścia labiryntu.'},
  {done:f=>f.wheelTaken,peel:'g_laby',h:'Labirynt nie jest już labiryntem. To, co powstało, da się zdjąć ze ściany.'},
  {done:f=>f.wheel,stack:['g_wheel','g_axle'],h:'Rydwanowi Heliosa brakuje koła. Przyjrzyj się osi z bliska.'},
  {done:f=>f.fire,adj:['g_frieze','g_sky','h'],h:'Konie biegną w prawo. Daj im niebo, które widać przez otwór w dachu dziedzińca.'},
- {done:f=>f.fin,stack:['g_arch','g_court'],h:'W środku płonie ogień, a wędrowiec wciąż stoi na schodach. Złóż świątynię z powrotem.'}]},
+ {done:f=>f.fin,stack:['g_arch','g_court'],h:'W środku płonie ogień, a wędrowiec znowu stoi na schodach. Złóż świątynię z powrotem.'}]},
 {n:'Północ',num:'II',e:'n',bg:'#24406b',pw:['#9a2f96','#4a229c','#0d1a56','#a06ae0','#c9a4ff'],sc:[0,3,5,7,10,12],base:146.8,t:[['n_rune',0],['n_fjord',3]],f:{at:'n'},card:()=>storyCard(1),
  lock:{m:[3,2,1,2],mv:[[1,1,0,0],[0,1,1,0],[0,0,1,1],[0,0,0,1]],h:'Pierścień pociąga za sobą sąsiada bliżej środka. Zacznij więc od zewnątrz, a ostatni ustaw najmniejszy.'},
  rules:[
@@ -44,8 +53,8 @@ CH.push(
  lock:{m:[2,1,3,3],mv:[[1,1,0,0],[1,1,1,0],[0,1,1,1],[0,0,1,1]],h:'Każdy pierścień pociąga teraz obu sąsiadów. Najpierw wyrównaj dwa zewnętrzne względem siebie, potem resztę.'},
  rules:[
  {st:0,a:'a_half',b:'a_weft',dir:'v',if:f=>!f.door,run:async(a,b)=>{await sleep(500);const ball=C(0,0,26,'#3a2a22',`stroke="${aB}" stroke-width="4"`)+L('M-18,-8 Q0,8 18,-8 M-14,12 Q0,-4 14,12','#7a5a44',3);sfx('move');await fly(ball,[[a.slot,40,60,1.2],[a.slot,140,220,1.1,120],[a.slot,200,406,.7,300]],1100,{lin:1});S.f.door=1;rr();sfx('chime');await sleep(500);const s=free()[0];const g=await fly(C(0,0,70,'#fff0b0',`stroke="${aB}" stroke-width="6"`),[[a.slot,200,406,1],[s,200,200,1],[s,200,200.5,2.4]],1100,{keep:1});const t=mk('a_peak',s);puls(t.el,[{opacity:0,scale:.4},{opacity:1,scale:1}],600);await sleep(350);g.remove();await sleep(300)}},
- {st:1,a:'a_terrace',b:'a_steps',dir:'h',if:f=>f.at==='a',run:async(a,b)=>{S.f.at='';rr();const p=[[a.slot,70,302,1],[a.slot,400,302,1],[b.slot,24,302,.85]];for(let i=1;i<=5;i++)p.push([b.slot,i*50-6,302-(i-1)*50,.8],[b.slot,i*50+6,302-i*50,.8]);p.push([b.slot,274,52,.8]);await walk(p,4200);S.f.at='as';rr()}},
- {st:2,a:'a_peak',b:'a_steps',dir:'v',if:f=>f.at==='as',run:async(a,b)=>{S.f.at='';rr();await walk([[b.slot,274,52,.8],[b.slot,300,40,.8],[b.slot,324,0,.85],[a.slot,325,398,.9],[a.slot,325,292,.95]],2600);S.f.at='ap';rr()}},
+ {st:1,a:'a_terrace',b:'a_steps',dir:'h',if:f=>f.at==='a',run:async(a,b)=>{S.f.at='';rr();await walk([[a.slot,70,302,1],[a.slot,394,302,1],[b.slot,6,302,.92],[b.slot,40,290,.84],[b.slot,250,66,.8],[b.slot,274,52,.8]],4200);S.f.at='as';rr()}},
+ {st:2,a:'a_peak',b:'a_steps',dir:'v',if:f=>f.at==='as',run:async(a,b)=>{S.f.at='';rr();await walk([[b.slot,274,52,.8],[b.slot,300,40,.8],[b.slot,324,0,.85],[a.slot,325,398,.9],[a.slot,325,292,.95]],2600,{f1:-1});S.f.at='ap';rr()}},
  {st:4,stack:1,mute:1,a:'a_jag',b:'a_sk2',if:f=>!f.jag,run:async(a,b)=>{sfx('rumble');await puls(a.el,[{scale:1},{scale:1.05},{scale:1}],700);const g=nsG(),[x,y]=bp(b.slot,0,0);g.setAttribute('transform',`translate(${x},${y})`);for(let i=0;i<4;i++){const c=document.createElementNS(g.namespaceURI,'g');c.innerHTML=C(...SOCK[i],26,'url(#glow)')+C(...SOCK[i],11,'#fff0b0');g.append(c);note(deg(i,2),0,.9,.14);anim(c,[{opacity:0},{opacity:1}],260);await sleep(330)}S.f.jag=1;rr();sfx('match');g.remove();await sleep(900)}},
  {st:6,a:'a_stela',b:'a_peak',dir:'h',if:f=>f.quipu&&f.at==='ap',run:async(a,b)=>{sfx('wind');const s=b.slot;const body=await Promise.all([fly(serpHead(),[[a.slot,360,150,1],[s,60,150,1,10],[s,190,190,.9,0],[s,300,150,.8,-70],[s,340,90,.7,-90],[s,286,40,.7,-190],[s,220,90,.6,-260]],2600,{fade:.08}),trace(s,'M-12,150 Q100,210 200,190 Q340,170 336,96 Q330,40 286,44 Q236,52 236,96',aT,16,2500)]);S.f.tied=1;body[1].remove();await fade(b);sfx('chime');await sleep(500);await lit();await endChapter()}}],
  steps:[

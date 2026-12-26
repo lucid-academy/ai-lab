@@ -13,15 +13,8 @@ const star=(x,y,r,f)=>P(`M${x},${y-r} Q${x},${y} ${x+r},${y} Q${x},${y} ${x},${y
 const sub=(v,x,y,w,f)=>`<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 400 400">${V[v].draw(f)}</svg>`;
 const INK='#1d1714';
 
-/* wędrowiec: stopy w punkcie (x,y) */
-const travArt=lit=>P('M0,-60 C-11,-60 -14,-49 -12,-41 L-20,0 Q0,5 18,0 L12,-41 C14,-50 9,-60 0,-60Z','#f7efdc',`stroke="${INK}" stroke-width="2" stroke-linejoin="round"`)
- +L('M-6,-30 L-10,-3 M2,-28 L3,-2','#c9b793',1.5)
- +EL(4,-49,6.5,7.5,'#3a2a22')+C(6,-50,1.1,'#fff')+C(2,-50,1.1,'#fff')
- +P('M-13,-42 Q0,-33 13,-42 L13,-35 Q0,-26 -13,-35Z','#c8352b')+P('M-11,-37 L-25,-27 L-20,-22 L-8,-32Z','#a82820')
- +L('M9,-28 L25,-38',INK,2.5)
- +(lit?C(26,-25,17,'url(#glow)'):'')+L('M25,-38 V-33',INK,1.5)
- +R(20,-33,11,14,lit?'#ffd45e':'#4a4038',`rx="3" stroke="${INK}" stroke-width="1.8"`)+(lit?EL(25.5,-26,2.4,4,'#fff6cf'):'');
-const trav=(x,y,s,lit,flip)=>G(`translate(${x},${y}) scale(${flip?-s:s},${s})`,travArt(lit));
+/* wędrowiec: stopy w punkcie (x,y); rysunek jest w postacie.js. ru: unosi się w miejscu, a płomień migocze (nie w wyciętych kształtach, bo te się nie ruszają) */
+const trav=(x,y,s,lit,flip,ru=1)=>G(`translate(${x},${y}) scale(${flip?-s:s},${s})`,ru?K('zjaw',travArt(lit,undefined,1)):travArt(lit));
 const flame=(x,y,s)=>G(`translate(${x},${y}) scale(${s})`,C(0,-14,40,'url(#glow)')+K('flick',P('M0,6 C-18,4 -17,-14 -6,-24 C-7,-14 0,-16 0,-40 C14,-26 20,-8 13,1 C10,5 5,6 0,6Z','#f08a24')+P('M0,5 C-9,3 -8,-8 0,-18 C8,-8 9,2 0,5Z','#ffe28a')));
 
 /* ================= GRECJA ================= */
@@ -29,17 +22,18 @@ const gB='#1c1018',gT='#e4682c',gC='#fbe6b4',gD='#b53d1c',gO='#f3a23e';
 const meander=(x,y,w,s,col,sw)=>{const n=Math.round(w/s);let d=`M${x},${y+s*.9}`;for(let i=0;i<n;i++){const a=x+i*s;d+=` V${y+s*.1} H${a+s*.8} V${y+s*.68} H${a+s*.4} V${y+s*.4}  M${a+s*.8},${y+s*.68} M${a},${y+s*.9} H${a+s}`}return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${sw}"/>`};
 const labyWalls=(col,w)=>{const a=(r,left)=>{const g=17,h=Math.sqrt(r*r-g*g),s=left?-1:1;return `M${200+s*h},${200-g} A${r},${r} 0 1 ${left?1:0} ${200+s*h},${200+g}`};
  return L(a(170,1)+a(140,0)+a(110,1)+a(80,0)+a(50,1),col,w)};
-const THREAD='M0,200 H45 A155,155 0 0 1 355,200 H325 A125,125 0 0 1 75,200 H105 A95,95 0 0 1 295,200 H265 A65,65 0 0 1 135,200 H175';
+const KOLO=[200,161],THREAD='M0,200 H45 A155,155 0 0 1 355,200 H325 A125,125 0 0 1 75,200 H105 A95,95 0 0 1 295,200 H265 A65,65 0 0 1 135,200 H175';
 const bull=()=>P('M200,232 C188,232 184,218 182,206 C172,204 166,196 164,186 C172,188 178,188 182,184 C168,180 162,166 168,154 C174,168 184,172 200,172 C216,172 226,168 232,154 C238,166 232,180 218,184 C222,188 228,188 236,186 C234,196 228,204 218,206 C216,218 212,232 200,232Z',gB)+C(191,195,2.6,gT)+C(209,195,2.6,gT)+L('M194,220 Q200,226 206,220',gT,2)+C(200,228,4,'none','stroke="#d9a441" stroke-width="2"');
-const wheel=()=>C(200,200,170,'none',`stroke="${gB}" stroke-width="34"`)+C(200,200,170,'none','stroke="#f7b72c" stroke-width="26"')
+/* z: na piaście stoi wędrowiec */
+const wheel=z=>C(200,200,170,'none',`stroke="${gB}" stroke-width="34"`)+C(200,200,170,'none','stroke="#f7b72c" stroke-width="26"')
  +rep(24,i=>G(`rotate(${i*15} 200 200)`,P('M200,18 L207,40 H193Z',gB)))
  +rep(8,i=>G(`rotate(${i*45} 200 200)`,P('M193,165 L188,46 H212 L207,165Z','#f7b72c',`stroke="${gB}" stroke-width="4"`)+C(200,100,6,gB)))
- +C(200,200,42,'#f7b72c',`stroke="${gB}" stroke-width="5"`)+C(200,200,26,gT,`stroke="${gB}" stroke-width="4"`)+C(200,200,10,gB);
+ +C(200,200,42,'#f7b72c',`stroke="${gB}" stroke-width="5"`)+C(200,200,26,gT,`stroke="${gB}" stroke-width="4"`)+C(200,200,10,gB)+(z?G(`translate(${KOLO}) scale(1.3)`,zjWaz(0)):'');
 const labyDisc=f=>{const r=rng(5);return C(200,200,184,gC)+C(200,200,184,'none',`stroke="${gD}" stroke-width="7"`)
  +rep(60,i=>G(`rotate(${i*6} 200 200)`,R(197,17,6,6,i%2?gT:gB)))
  +(f.wheelTaken?C(200,200,170,'#74204a')+C(200,200,150,'#4a123c')+rep(5,i=>C(200,200,40+i*24,'none','stroke="#a83c6c" stroke-width="3" stroke-dasharray="7 6"'))+bull()+L('M184,196 q7,5 12,0 M204,196 q6,5 12,0','#e9b27a',2)
  :R(0,183,32,34,gC)+labyWalls(gB,9)+bull()+(f.thread?L(THREAD,'#c8352b',5):''))
- +(f.thread&&!f.wheelTaken?wheel():'')};
+ +(f.thread&&!f.wheelTaken?wheel(f.at==='k'):'')};
 const horse=(k=gB,o='none')=>{const e=o==='none'?'':`stroke="${o}" stroke-width="1.7" stroke-linejoin="round"`,g='#f7b72c';return P('M-59,-20 C-76,-31 -92,-19 -112,-26 C-105,-11 -88,-7 -74,-8 C-67,-6 -60,-7 -55,-8Z',k,e)
  +P('M-60,-10 C-68,0 -75,6 -84,8 C-89,10 -89,15 -86,18 L-103,24 L-114,24 L-115,33 L-101,33 L-79,25 C-64,21 -50,17 -40,10Z',k,e)+P('M-50,2 C-47,12 -43,19 -45,25 C-47,30 -51,33 -54,37 L-66,46 L-65,55 L-53,53 L-45,41 C-37,33 -26,23 -16,10Z',k,e)
  +P('M38,-6 C54,-11 70,-12 84,-8 C89,-6 90,-1 88,2 L101,12 L111,14 L112,22 L99,22 L82,9 C70,7 58,11 44,15Z',k,e)+P('M32,6 C46,7 60,11 70,16 C74,19 73,24 70,26 L61,37 L66,46 L53,48 L50,38 L57,25 C48,23 38,21 28,17Z',k,e)
@@ -58,7 +52,8 @@ const helios=()=>C(4,-82,21,'#f7b72c',`stroke="${gB}" stroke-width="1.6"`)+rep(1
  +P('M-19,2 L-14,-50 Q-13,-58 -5,-59 L9,-59 Q16,-57 16,-49 L20,2Z',gC,`stroke="${gB}" stroke-width="2.2" stroke-linejoin="round"`)+L('M-9,-34 L-12,0 M-2,-34 L-3,0 M5,-34 L6,0 M12,-34 L14,0 M-6,-58 Q2,-52 10,-58',gB,1.5)+L('M-15,-38 Q2,-32 17,-38 M-12,-54 L14,-38 M13,-55 L-14,-38','#a8321f',3.2)
  +L('M-6,-52 L20,-40 L46,-48',gB,7)+L('M10,-51 L30,-44 L49,-53',gB,7.6)+C(47,-48,4.4,gB)+C(50,-53,4.6,gB)+L('M12,-48 L29,-42 L44,-49',gC,1)
  +G('translate(3,-82) scale(.62)',glowa(1,'#7a2c18')+L('M-19,-10 Q-6,-20 9,-14 M-20,-3 Q-6,-12 5,-7','#f7b72c',2.4)+L('M-12,2 Q-8,8 -10,13 M-7,-1 Q-10,4 -8,12',gC,1.2));
-const chariot=(w)=>L('M166,200 C205,204 250,206 292,204 M168,196 Q230,170 300,186 M168,198 Q236,184 296,194',gB,2.2)+L('M150,262 C184,254 226,246 262,232',gB,6)+G('translate(264,241)',zaprz())+L('M292,204 Q318,204 334,187 M296,194 Q316,196 332,184',gC,1.2)
+/* w: rydwan ma koło, z: z tyłu jedzie wędrowiec */
+const chariot=(w,z)=>L('M166,200 C205,204 250,206 292,204 M168,196 Q230,170 300,186 M168,198 Q236,184 296,194',gB,2.2)+L('M150,262 C184,254 226,246 262,232',gB,6)+G('translate(264,241)',zaprz())+L('M292,204 Q318,204 334,187 M296,194 Q316,196 332,184',gC,1.2)+(z?G('translate(80,262) scale(1.12)',zjWaz(0)):'')
  +P('M70,215 Q66,262 92,268 H160 L172,214 Q176,204 164,206 L150,240 Q110,250 92,240 L84,212Z',gB)+L('M96,250 Q124,258 150,250','#f7b72c',3)+G('translate(118,248)',helios())
  +(w?G('translate(115,275) scale(.282) translate(-200,-200)',`<g class="spin" style="transform-origin:200px 200px">${wheel()}</g>`):C(115,275,48,'none',`stroke="${gB}" stroke-width="2.4" stroke-dasharray="6 6"`)+C(115,275,6,gB));
 /* dolny pas malowidła. Fale Okeanosu biegną tylko pod Heliosem i pod niebem, żeby było widać, które dwa obrazki leżą obok siebie; Ariadna ma trójkąty */
@@ -66,9 +61,11 @@ const pasDol=s=>R(0,338,400,62,gB)+s+R(0,328,400,5,gB),pasTr=()=>pasDol(rep(20,i
  pasFal=()=>pasDol(L('M0,388 '+rep(8,i=>`M${i*50-4},388 c10,0 14,-8 16,-17 c3,-15 13,-22 23,-19 c11,3 12,17 3,21 c-8,3 -14,-4 -9,-10`)+'M0,388 H400',gT,6.5));
 const friezeBg=(pas=pasTr)=>R(0,0,400,400,gT)+R(0,0,400,62,gB)+meander(0,14,400,40,gT,4)+R(0,68,400,5,gB)+pas()
  +rep(7,i=>G(`translate(${30+i*58},${92+(i%2)*14})`,rep(6,k=>G(`rotate(${k*60})`,EL(0,-6,2.2,5,gD)))));
+/* wędrowiec w malowidle: za rydwanem bez koła, a po drugiej stronie amfory obok Ariadny */
+const wazA=(f,ru)=>f.at==='v'&&!f.gone?G('translate(36,328) scale(1.12)',ru?K('zjaw',zjWaz(0)):zjWaz(0)):'';
 const vaseShape='M165,62 H235 L229,82 Q226,112 258,132 Q312,168 296,238 Q282,300 232,338 L238,356 H162 L168,338 Q118,300 104,238 Q88,168 142,132 Q174,112 171,82Z';
 const vaseArt=f=>ros('g',200,200,178,'#ffc070',.35)+P('M168,92 C110,82 92,132 118,158 M232,92 C290,82 308,132 282,158','none',`stroke="${gB}" stroke-width="13"`)+P(vaseShape,gB)
- +`<clipPath id="vc"><path d="${vaseShape}"/></clipPath><g clip-path="url(#vc)">${R(90,150,220,132,gT)}<svg x="110" y="146" width="180" height="140" viewBox="0 60 400 280" preserveAspectRatio="none">${friezeBg(pasFal)}${imie('HELIOS',190,134)}${f.gone?'':chariot(f.wheel)}</svg>${R(90,140,220,8,gT)}${R(90,284,220,5,gT)}${rep(12,i=>P(`M${140+i*11},336 L${145+i*11},300 L${150+i*11},336Z`,gT))}${meander(168,100,66,11,gT,1.8)}${P('M120,130 Q100,220 170,350 L90,350 L80,120Z','#fff','opacity=".10"')}</g>`;
+ +`<clipPath id="vc"><path d="${vaseShape}"/></clipPath><g clip-path="url(#vc)">${R(90,150,220,132,gT)}<svg x="110" y="146" width="180" height="140" viewBox="0 60 400 280" preserveAspectRatio="none">${friezeBg(pasFal)}${imie('HELIOS',190,134)}${f.gone?'':chariot(f.wheel,f.at==='h')}${wazA(f)}</svg>${R(90,140,220,8,gT)}${R(90,284,220,5,gT)}${rep(12,i=>P(`M${140+i*11},336 L${145+i*11},300 L${150+i*11},336Z`,gT))}${meander(168,100,66,11,gT,1.8)}${P('M120,130 Q100,220 170,350 L90,350 L80,120Z','#fff','opacity=".10"')}</g>`;
 const gSkyBg=()=>R(0,0,400,400,'url(#gsky)');
 const column=(x,y,w,h)=>R(x-6,y,w+12,10,gC)+R(x-3,y+10,w+6,6,gO)+R(x,y+16,w,h-28,gC)+rep(4,i=>R(x+3+i*(w-4)/4,y+18,2.6,h-32,'#eab878'))+R(x-6,y+h-12,w+12,12,gC)+L(`M${x-6},${y} h${w+12} M${x},${y+16} V${y+h-12} M${x+w},${y+16} V${y+h-12} M${x-6},${y+h-12} h${w+12}`,gB,1.8);
 const olive=(x,y,s)=>G(`translate(${x},${y}) scale(${s})`,L('M0,0 C-6,-30 8,-40 0,-70 M0,-40 L-22,-66 M2,-46 L24,-72','#5a2418',7)+rep(26,i=>{const a=i*2.4,r=8+i*1.7;return G(`translate(${Math.cos(a)*r},${-86+Math.sin(a)*r*.7}) rotate(${i*47})`,EL(0,0,11,4.5,i%3?'#6f9a2c':'#aac64a',`stroke="#234018" stroke-width="1"`))}));
@@ -90,12 +87,12 @@ const archArt=f=>P('M0,0H400V400H0Z M131,125V340H269V125Z','url(#gsky)','fill-ru
  +R(14,104,372,22,gC,`stroke="${gB}" stroke-width="3"`)+meander(18,106,360,18,gD,2.4)
  +column(30,126,30,214)+column(94,126,30,214)+column(276,126,30,214)+column(340,126,30,214)
  +[0,1,2].map(i=>R(14-i*14,340+i*20,372+i*28,20,i%2?'#f7cb8c':gC,`stroke="${gB}" stroke-width="2.5"`)).join('')
- +G('translate(320,310) scale(.19) translate(-200,-200)',vaseArt(f))+(f.at==='g'?trav(80,356,1,f.lit):'');
-V.g_arch={cut:1,name:'świątynia',draw:archArt,hs:[{r:[288,276,64,68],to:'g_vase',n:'amfora'}]};
+ +G('translate(320,310) scale(.19) translate(-200,-200)',vaseArt(f))+(f.at==='g'?trav(80,356,1,f.lit,0,0):'');
+V.g_arch={cut:1,name:'świątynia',draw:archArt,hs:[{r:[288,276,64,68],to:'g_vase',n:'amfora',pre:t=>doWazy(t)}]};
 V.g_temple={name:'świątynia',draw:f=>V.g_court.draw(f)+R(125,120,150,222,'#3a0a2a','opacity=".28"')+archArt(f),hs:V.g_arch.hs,peel:{top:'g_arch',under:'g_court',set:'open'}};
 V.g_vase={name:'amfora',out:f=>f.open?'g_arch':'g_temple',draw:f=>R(0,0,400,400,gv('#c0325c','#7f1c5c','#43124f'))+column(16,-20,74,360)+column(312,-20,74,360)+R(0,338,400,62,gC)+L('M0,338 H400 M0,372 H400',gB,3)+EL(200,358,90,10,gB,'opacity=".3"')+vaseArt(f),hs:[{r:[105,146,190,140],to:'g_frieze',n:'malowidło'}]};
-V.g_frieze={name:'rydwan Heliosa',out:'g_vase',left:'g_frieze2',right:'g_frieze2',draw:f=>friezeBg(pasFal)+imie('HELIOS',190,134)+(f.gone?L('M60,322 H330',gD,3,'stroke-dasharray="14 9"'):K(f.wheel?'prance':'',chariot(f.wheel))),hs:[{r:[60,220,110,110],to:'g_axle',n:'oś rydwanu',if:f=>!f.gone}]};
-V.g_axle={name:'oś',out:'g_frieze',draw:f=>G('scale(3.546) translate(-58.6,-218.6)',friezeBg(pasFal)+chariot(f.wheel)),hs:[]};
+V.g_frieze={name:'rydwan Heliosa',out:'g_vase',left:'g_frieze2',right:'g_frieze2',draw:f=>friezeBg(pasFal)+imie('HELIOS',190,134)+(f.gone?L('M60,322 H330',gD,3,'stroke-dasharray="14 9"'):K(f.wheel?'prance':'',chariot(f.wheel,f.at==='h')))+wazA(f,1),hs:[{r:[60,220,110,110],to:'g_axle',n:'oś rydwanu',if:f=>!f.gone}]};
+V.g_axle={name:'oś',out:'g_frieze',draw:f=>G('scale(3.546) translate(-58.6,-218.6)',friezeBg(pasFal)+chariot(f.wheel,f.at==='h')),hs:[]};
 /* imiona obok postaci, tak jak na prawdziwych wazach */
 const GREK={A:'M0,12L4,0L8,12M1.7,8H6.3',R:'M0,12V0H4Q7.4,.2 7.4,3.4Q7.4,6.6 4,6.8H0',I:'M4,0V12',D:'M0,12L4,0L8,12Z',N:'M0,12V0L7.4,12V0',E:'M7,0H0V12H7M0,6H5.4',H:'M0,0V12M7.4,0V12M0,6H7.4',L:'M0,12L4,0L8,12',O:'M4,0A4,6 0 1 0 4.1,0Z',S:'M7.4,0H0L4.6,6L0,12H7.4'};
 const imie=(s,x,y,k=1,d=13)=>[...s].map((c,i)=>G(`translate(${x+i*d*k},${y}) scale(${k})`,L(GREK[c],gB,2.1))).join('');
@@ -112,12 +109,13 @@ const ariad=()=>{const k=`stroke="${gB}" stroke-width="2" stroke-linejoin="round
  +P('M137,157 Q149,149 158,160 L183,187 L206,200 Q212,204 214,210 Q220,219 235,219.6 Q240,221 238,225 Q224,231 209,222 Q203,216 200,212 L173,200 Q150,186 138,172Z',gC,k)+L('M196.6,195.6 L191,207.4 M159.6,163 L149,172','#f7b72c',3.2)+L('M104,221 L115.4,218.6','#f7b72c',3.2)
  +G('translate(135,121)',glowa(0,gB)+C(-25,0,10.5,gB)+P('M-33,3 L-46,13 L-41,3 L-49,-1Z',sz)+L('M10,-14 Q-6,-21 -19,-11 M-17,-7 L-15,8',sz,3.4)+L('M4,-18 Q-8,-19 -15,-13 M-2,-8 Q-9,-4 -11,4 M4,-10 Q-6,-7 -8,6 M-33,-3 Q-25,-9 -17,-4 M-33,3 Q-25,-2 -17,2',gC,1.1,'opacity=".8"')+C(-3.4,6,2.3,zl)+P('M-3.4,8 l2.4,6 h-4.8Z',zl)+L('M-7.4,27 Q1,32 8.6,26',zl,1.8))};
 const kalat=()=>P('M306,328 L299,298 Q297,276 289,264 H351 Q343,276 341,298 L334,328Z',gB)+[[303,255,10],[338,256,9.4],[320,251,12.6]].map(([x,y,r])=>C(x,y,r,gC,`stroke="${gB}" stroke-width="2"`)+L(`M${x-r*.7},${y-r*.3} Q${x},${y-r*.9} ${x+r*.7},${y-r*.2} M${x-r*.8},${y+r*.3} Q${x},${y-r*.3} ${x+r*.8},${y+r*.35}`,'#b99a63',1.4)).join('')+R(286,261,68,7,gB,'rx="3.5"')+L('M299,278 H341 M300.6,296 H339.4 M304,318 H336','#f7b72c',1.5)+P('M'+rep(15,i=>`${i?'L':''}${300+i*2.86},${i%2?281.4:292.6} `),'none',`stroke="${gC}" stroke-width="1.4"`)+rep(6,i=>P(`M${305.4+i*5.8},302 l2.6,5 l-2.6,5 l-2.6,-5Z`,gT));
+const WAZB=[42,328];
 V.g_frieze2={name:'Ariadna',out:'g_vase',left:'g_frieze',right:'g_frieze',draw:f=>friezeBg()+ariad()+imie('ARIADNE',196,132)
  +L('M244,206 C290,232 330,180 400,200','#c8352b',5)+C(226,196,21,'#c8352b',`stroke="${gB}" stroke-width="2.6"`)+L('M208,188 Q226,176 243,187 M206,197 Q226,185 246,197 M209,207 Q227,195 243,206',"#7f1d17",2)+L('M214,180 Q210,196 220,214 M224,177 Q218,196 231,215 M236,180 Q228,196 240,210','#e8705a',1.6)
- +kalat()};
+ +kalat()+(f.at==='v'?G(`translate(${WAZB}) scale(1.15)`,K('zjaw',zjWaz(0))):'')};
 V.g_laby={name:'labirynt',out:'g_court',draw:f=>{let s=R(0,0,400,400,'#0a5568');s+=rep(20,j=>rep(20,i=>R(i*20+1,j*20+1,18,18,((i*7+j*13)%5)?'#128c9c':'#0f7488')));return s+R(0,183,40,34,gC)+L('M0,183 H34 M0,217 H34',gB,6)+[[36,36],[364,36],[36,364],[364,364]].map(([x,y])=>rep(8,k=>G(`translate(${x},${y}) rotate(${k*45})`,P('M0,0 Q-7,-14 0,-24 Q7,-14 0,0Z',k%2?gC:gT)))).join('')+labyDisc(f)+(f.thread&&!f.wheelTaken?L('M0,200 H30','#c8352b',5):'')},
  peel:{if:f=>f.thread&&!f.wheelTaken,top:'g_wheel',under:'g_laby',set:'wheelTaken'}};
-V.g_wheel={cut:1,name:'koło',draw:wheel};
+V.g_wheel={cut:1,name:'koło',draw:f=>wheel(f.at==='k')};
 V.g_sky={name:'niebo',out:'g_court',draw:f=>R(0,0,400,400,f.gone?'url(#gdawn)':'url(#gnight)')+(f.gone?ros('g',330,86,190,'#fff7dc',.7)+ros('g',330,86,80,'#e4682c',.6):ros('g',215,185,165,'#f7b72c',.42)+ros('g',215,185,82,'#f2dfb6',.4))+(f.gone?'':stars(8,90,'#fff',360))
  +L('M0,250 Q180,90 400,70',f.gone?'#fff3c0':'#f7b72c',f.gone?16:2.5,f.gone?'opacity=".6"':'stroke-dasharray="3 11"')
  +(f.gone?C(330,86,80,'url(#glow)')+C(330,86,28,'#fff0b0'):L('M70,80 L110,60 L150,84 L142,126 L98,130Z M150,84 L200,60 M250,220 L290,190 L330,214 L322,262','#f2dfb6',1.2,'opacity=".7"')+[[70,80],[110,60],[150,84],[142,126],[98,130],[200,60],[250,220],[290,190],[330,214],[322,262]].map(([x,y])=>star(x,y,8,'#fff7dc')).join(''))
@@ -154,15 +152,6 @@ const runeStone=f=>P('M58,400 C44,250 60,90 128,40 C190,8 270,22 312,84 C350,160
 V.n_rune={name:'kamień runiczny',out:'n_tree',draw:f=>R(0,0,400,400,'url(#nsky)')+stars(33,50,'#fff',300)+P('M0,340 Q100,320 200,346 T400,336 V400 H0Z','#dfeaff')+ros('n',200,190,195,nY,.28)+runeStone(f)+P('M0,378 Q90,358 190,384 T400,372 V400 H0Z','#f6f9ff'),hs:[{r:[118,180,165,125],to:'n_ship',n:'rysunek na kamieniu'}]};
 V.n_ship={name:'okręt',out:'n_rune',draw:f=>R(0,0,400,400,KAM())+rep(40,i=>{const r=rng(i+90);r();return EL(r()*400,r()*400,3+r()*22,2+r()*6,r()>.5?'#8a7eda':'#b0a4f2')})+L('M30,40 l26,30 l-8,24 M350,60 l-20,22 M366,340 l-26,18','#5f52b8',2.5)
  +G(...(f.ship?['translate(205,206) scale(.86)',fishN(f.i2)]:['translate(205,284) scale(1.35)',ship('#d4dcff',nR,'#eef0ff')]))+rep(4,j=>L(rep(11,i=>`M${i*40-(j%2)*20},${290+j*22} q10,-9 20,0 q10,9 20,0 `),nR,4))+rep(11,i=>rune(i,30+i*34,36,1,nR)),hs:[{r:[115,136,184,140],to:'n_fish',n:'ryba pod okrętem',if:f=>f.ship&&f.mask}]};
-const odin=(f,w)=>P('M0,0H400V400H0Z M211,170 a44,44 0 1,0 88,0 a44,44 0 1,0 -88,0Z',w||gv('#d98434','#ac5428','#7c2f2c'),'fill-rule="evenodd"')
- +L(rep(7,i=>`M${10+i*8},0 Q${40-i*3},200 ${6+i*9},400 M${390-i*8},0 Q${362+i*3},200 ${394-i*9},400 `),'#7a2f1c',3)
- +P('M60,120 Q80,40 200,34 Q320,40 340,120 L322,112 Q200,70 78,112Z','#dc8c3a',`stroke="${INK}" stroke-width="4"`)+rep(9,i=>rune(i*3,96+i*26,84-Math.sin(i/8*Math.PI)*20,.9,'#ffeaa8',(i-4)*5))
- +P('M78,130 Q140,106 188,146 L184,160 Q136,130 84,148Z','#f2ac58',`stroke="${INK}" stroke-width="4"`)+P('M322,130 Q260,106 212,146 L216,150 Q262,116 316,148Z','#f2ac58',`stroke="${INK}" stroke-width="4"`)
- +L('M98,176 Q140,200 180,176 M108,190 l-6,10 M126,196 l-3,12 M146,196 l3,12 M164,190 l6,10',INK,5)+L('M150,120 L128,222',nR,5)
- +P('M188,150 L176,236 Q200,254 224,236 L212,150Z','#f2ac58',`stroke="${INK}" stroke-width="4"`)
- +C(255,170,49,'none',`stroke="${INK}" stroke-width="10"`)+C(255,170,49,'none',`stroke="${nG}" stroke-width="4"`)
- +P('M80,244 Q140,250 176,250 Q200,270 224,250 Q260,250 320,244 Q316,320 200,400 Q84,320 80,244Z',gv('#f4f0ff','#b6aeee'),`stroke="${INK}" stroke-width="4"`)
- +L('M120,262 Q140,330 196,384 M148,262 Q164,320 200,376 M280,262 Q260,330 204,384 M252,262 Q236,320 200,376 M98,262 Q120,340 170,380 M302,262 Q280,340 230,380',INK,3)+P('M160,266 Q200,286 240,266 Q200,304 160,266Z','#4e1a2c');
 const nW=(w=2.4)=>`stroke="${nY}" stroke-width="${w}" stroke-linejoin="round"`,nSpi=(x,y,r,c,w=3.4,d=1)=>L('M'+Array.from({length:61},(_,i)=>{const a=i/60*4.2*Math.PI*d,q=r*(1-i/68);return`${(x+q*Math.cos(a)).toFixed(1)},${(y+q*Math.sin(a)).toFixed(1)}`}).join('L'),c,w);
 const wolfRun=()=>P('M-106,-20 C-126,-50 -158,-58 -186,-46 C-202,-38 -212,-24 -208,-16 C-196,-24 -184,-24 -176,-19 C-190,-14 -198,-5 -194,3 C-178,-7 -160,-4 -142,2 C-128,6 -116,8 -108,6Z','#161e5c',nW())+L('M-194,-28 C-172,-38 -146,-28 -124,-8 M-180,-10 C-166,-14 -150,-10 -136,-4','#88aaff',2.2)
  +P('M-92,-2 C-108,14 -126,18 -146,14 L-176,4 C-186,1 -193,9 -186,16 L-150,31 C-120,38 -94,28 -76,12Z','#10174a',nW())+P('M56,4 C74,20 96,24 118,14 L146,0 C156,-4 164,4 158,12 L128,31 C98,44 64,36 42,18Z','#10174a',nW())
@@ -181,21 +170,7 @@ const nSun=(x,y,r)=>C(x,y,r*2.4,'url(#glow)')+K('spin2',G(`translate(${x},${y})`
 const wolfSky=()=>R(0,0,400,400,'url(#nsky)')+stars(44,110,'#fff')+rep(4,i=>L(`M${-20+i*30},${330+i*14} C100,${280+i*20} 240,${370+i*8} 420,${300+i*22}`,nT,3,'opacity=".5"'));
 V.n_mask={cut:1,name:'maska Odyna',draw:f=>(f.vision?`<clipPath id="ey"><circle cx="255" cy="170" r="46"/></clipPath><g clip-path="url(#ey)">${sub('n_wolf',209,124,92,f)}</g>`:'')+odin(f)+(f.vision&&!f.i3?K('drip',G('translate(200,378) scale(.8)',dropN)):''),hs:[{r:[209,124,92,92],to:'n_wolf',n:'oko',if:f=>f.vision}]};
 V.n_face={name:'twarz w pniu',out:'n_tree',draw:f=>V.n_norns.draw(f)+odin(f),peel:{top:'n_mask',under:'n_norns',set:'mask'}};
-/* Norny: Skuld z kądzielą, Werdandi z wrzecionem, Urd z drewnem, na którym się rzezało runy */
-const norn=(x,h,c,d,hood,skin,k)=>{const y=-h,o=`stroke="${INK}" stroke-width="3" stroke-linejoin="round"`,o2=`stroke="${INK}" stroke-width="2"`,wl=['#e3b45f','#7a4526','#c9c4bb'][k],war=z=>L(`M${z*13},${y+12} q${z*5},14 ${z*2},28 q${-z*3},12 ${z},24`,INK,9.5)+L(`M${z*13},${y+12} q${z*5},14 ${z*2},28 q${-z*3},12 ${z},24`,wl,6)+rep(6,i=>L(`M${z*(14+(i<3?i:4-i*.6))-2.6},${y+19+i*8} l5.2,4`,'#9c7430',1.6))+L(`M${z*14-3.5},${y+63} h7`,nR,3.4);
- return G(`translate(${x},322)`,P(`M-45,0C-43,-46 -37,${y+42} -21,${y+24}H21C37,${y+42} 43,-46 45,0Z`,d,o)+P(`M-31,0C-29,-42 -21,${y+46} -14,${y+26}H14C21,${y+46} 29,-42 31,0Z`,c,`stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"`)
- +L(`M-17,-15C-15,-34 -13,${y+84} -10,${y+72}M17,-15C15,-34 13,${y+84} 10,${y+72}M-38,-6C-36,-34 -34,${y+66} -28,${y+48}M38,-6C36,-34 34,${y+66} 28,${y+48}`,INK,1.8,'opacity=".45"')
- +P('M-30.4,-13H30.4L31,-2H-31Z',nG,o2)+L('M-28,-4l4.7,-7 4.7,7 4.7,-7 4.7,7 4.7,-7 4.5,7 4.7,-7 4.7,7 4.7,-7 4.7,7 4.7,-7 4.7,7',nR,1.8)
- +P(`M-18.5,${y+63}H18.5L19.4,${y+69}H-19.4Z`,nG,`stroke="${INK}" stroke-width="1.8"`)
- +P(`M0,${y-23}C-28,${y-21} -29,${y+12} -22,${y+36}C-12,${y+42} 12,${y+42} 22,${y+36}C29,${y+12} 28,${y-21} 0,${y-23}Z`,hood,o)+(k?'':war(-1)+war(1))
- +EL(0,y+8,14.4,18.6,k===2?'#7a66ba':INK,'opacity=".32"')+EL(0,y+8.5,12.6,16.4,skin)+P(`M-12.6,${y+9}C-13,${y-10} -5,${y-9} 0,${y-6}C5,${y-9} 13,${y-10} 12.6,${y+9}C11,${y} 6,${y-3} 0,${y-4.4}C-6,${y-3} -11,${y} -12.6,${y+9}Z`,wl)
- +L(`M-8.6,${y+7.6}q3.2,3.4 6.4,0M2.2,${y+7.6}q3.2,3.4 6.4,0`,INK,1.9)+L(`M-8.4,${y+2.6}q3,-2 6,0M2.4,${y+2.6}q3,-2 6,0`,wl,1.7)+L(`M0,${y+8}l-1.6,5.4h2.8`,'#a0664a',1.4)+L(`M-3.6,${y+17.6}q3.6,2.6 7.2,0`,nR,2.2)+C(-7.6,y+13.6,2.6,nR,'opacity=".22"')+C(7.6,y+13.6,2.6,nR,'opacity=".22"')+(k===2?L(`M-10.4,${y+10.4}l2.4,1.4M10.4,${y+10.4}l-2.4,1.4M-6.2,${y+14.6}q-1.6,2.4 -.6,5M6.2,${y+14.6}q1.6,2.4 .6,5`,'#a0826a',1.2):'')
- +rep(7,i=>C((-7.5+i*2.5).toFixed(1),(y+45+Math.sin(i/6*Math.PI)*4.6).toFixed(1),1.7,['#3cc6ee',nR,'#f4ead0'][i%3]))+[-1,1].map(z=>EL(z*10,y+44,4,5.6,nG,o2)+EL(z*10,y+44,1.4,2.6,'#8c5a14')).join(''))};
-const norny=f=>{const w=n3(f),rek=(d,x,y)=>L(d,INK,18)+L(d,nR,13)+C(x,y,6.2,'#eec49c',`stroke="${INK}" stroke-width="2.2"`);
- return L('M34,322L42,196','#7a2f1c',7)+L('M34,322L42,196','#dc8c3a',3.4)+(w?C(43,196,36,'url(#glow)')+EL(43,192,13,22,'#fff0c0',`stroke="${INK}" stroke-width="2.4" transform="rotate(4 43 192)"`)+L('M36,182q8,6 15,1M34,191q9,6 18,1M35,200q8,5 16,1',nG,1.8):L('M31,189L53,185M31,204L53,200',INK,5)+L('M31,189L53,185M31,204L53,200','#dc8c3a',2.4))
- +norn(84,120,'#2a6ccc','#1c2f7e','#62a2f0','#f4d6b4',0)+(w?L('M44,213C48,250 76,262 113,241',nG,2.6):'')+C(40,262,5.6,'#f4d6b4',`stroke="${INK}" stroke-width="2"`)+norn(316,112,'#7e58be','#432880','#c2a6f2','#dfc8b0',2)+norn(200,150,nR,'#8c1c36','#f27e4c','#eec49c',1)
- +rek('M180,208C158,214 140,224 124,235',113,240)+rek('M220,208C242,214 262,226 279,239',290,244)+L('M126,227l6,12M276,231l-7,12',nG,3.4)
- +G('translate(346,268) rotate(12)',R(-8,-34,16,62,'#f2ac58',`stroke="${INK}" stroke-width="2.4" rx="2"`)+rune(3,0,-21,.66,INK,0,2.4)+rune(7,0,-3,.66,INK,0,2.4)+rune(9,0,15,.66,INK,0,2.4))+C(338,272,5.6,'#dfc8b0',`stroke="${INK}" stroke-width="2"`)};
+/* Norny: Skuld z kądzielą, Werdandi z wrzecionem, Urd z drewnem, na którym się rzezało runy. Rysunek postaci jest w postacie.js */
 const n3=f=>f.i1&&f.i2&&f.i3;
 V.n_norns={name:'Norny',out:'n_tree',draw:f=>R(0,0,400,400,'#2c1036')+C(200,170,230,'url(#cave)')+L('M-10,60 C80,90 60,-20 150,10 M410,60 C320,90 340,-20 250,10 M-10,130 C40,150 40,60 110,50 M410,140 C360,160 360,60 290,50 M0,260 C30,240 20,200 50,150 M400,260 C370,240 380,200 350,150','#7a2f1c',22)+L('M-10,60 C80,90 60,-20 150,10 M410,60 C320,90 340,-20 250,10 M-10,130 C40,150 40,60 110,50 M410,140 C360,160 360,60 290,50','#a85a28',6)
  +ros('n',200,150,150,'#ffd98a',.55,2)+[[84,112],[200,74],[316,120]].map(([x,y],k)=>(f['i'+(k+1)]?C(x,y,60,'url(#glow)','opacity=".7"')+L(['M84,144 Q60,200 112,240','M200,106 V170','M316,152 Q346,210 290,244'][k],nG,3.5):'')+G(`translate(${x},${y})`,med(k,f['i'+(k+1)]))).join('')+norny(f)

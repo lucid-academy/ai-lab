@@ -103,21 +103,27 @@ IN.L2=[{b:'m1',h:.26,z:.05},{b:'m2',h:.26,z:-.05},{f:in3}];
 /* [chwila, co zagrać, 1 dla efektu]; muzykę zamawia się z małym wyprzedzeniem i funkcja dostaje, za ile sekund ma zabrzmieć */
 const nD=(s,o=1)=>146.83*o*2**(s/12),inGl=(s,o,d,g)=>[[1,1],[2,.34],[3.01,.1]].forEach(([m,x],i)=>pad(nD(s)*m,o+i*.04,d,g*x,d*.3,d*.5));
 const inMu=(()=>{const M=[],m=(t,f)=>M.push([t,f]),e=(t,f)=>M.push([t,f,1]),ly={d:3,b:.4},ko={d:2.8,b:.72,p:.12},lo={d:3.600,b:.24},mel=(t,s,l,g,o)=>s.forEach((n,i)=>m(t+i*l,z=>pluck(nD(n),z,g,o))),
+  /* melodia z rytmem: pary [dźwięk, ile razy trwa dłużej niż q] */nut=(t,q,A,f)=>A.reduce((t,[s,l])=>(m(t,o=>f(nD(s),o)),t+l*q),t),
   /* przylot do kolejnego świata i lot między światami */P=i=>IT.nur[2*i+2][0]-.5,lot=i=>e(IT.nur[2*i+1][0]-.1,()=>noise(4,180,850,.042));
- /* cichy podkład na czas lotów: między światami nie zapada cisza, a melodia prowadzi do następnego */
+ /* Muzyka świata wchodzi, kiedy jego obraz robi się wyraźny w pierścieniu, około dwóch sekund przed przylotem, i gra, aż to samo stanie się z następnym.
+    Na wejście są prawdziwe dawne melodie z tych stron. Pod spodem przez cały lot trzyma się cichy podkład, więc nie zapada cisza */
  const mo=(t,l,K,f)=>{m(t,o=>{pad(nD(-12),o,l+1.600,.026,1.200,2);pad(nD(-5),o+.4,l+1,.015,1.200,2)});K.forEach((s,i)=>m(t+.35+i*(l-.5)/K.length,o=>f(nD(s),o)))};
  /* noc: lira wznosi się powoli */
  m(.05,o=>{pad(nD(-12),o,10,.034,2,3);pad(nD(-5),o+.8,9,.018,2,3);bowl(nD(0),o+.1,.05)});mel(.6,[0,7,12,14,15,19,21,24],.42,.12,ly);[0,1,2,3,4].forEach(lot);
- /* Grecja: lira */
- const g=P(0);m(g,o=>[-12,0,7,12,19].forEach((s,i)=>pluck(nD(s),o+i*.08,.12,ly)));mel(g+.9,[21,19,17,15,14,12],.36,.12,ly);
- /* Północ: róg, niska lira i wiatr */
- const n=P(1);m(n,o=>{horn(nD(0),o,3.200,.045);horn(nD(7),o+1,3,.036);hiss(o,4,430,.03,.8)});mel(n+.3,[-12,-5,0],.5,.16,lo);mel(n+1.900,[10,7,5,3],.38,.12,lo);
+ /* Grecja: lira. Na wejście pierwszy wers pieśni ze steli Seikilosa („Dopóki żyjesz, lśnij”), najstarszej zachowanej w całości */
+ const g=P(0);nut(g-2.400,.2,[[17,1],[24,2],[24,3],[21,1],[22,1],[24,1],[22,3]],(f,o)=>pluck(f,o,.11,ly));mel(g-2.400,[0,5],1.200,.08,ly);
+ m(g,o=>[-12,0,7,12,19].forEach((s,i)=>pluck(nD(s),o+i*.08,.12,ly)));mel(g+.9,[21,19,17,15,14,12,7,0],.36,.12,ly);
+ /* Północ: róg, wiatr i niska lira, a na niej „Śnił mi się sen tej nocy” z Codex Runicus, melodia zapisana około 1300 roku obok tekstu w runach */
+ const n=P(1)-1.800;m(n,o=>{horn(nD(0),o,3.800,.045);horn(nD(7),o+1.900,3.600,.036);hiss(o,5.800,430,.03,.8)});
+ nut(n+.6,.26,[[3,2],[7,1],[5,2],[7,1],[3,2],[2,1],[0,2],[3,1],[7,1],[7,1],[7,1],[7,2],[3,1],[0,1]],(f,o)=>{pluck(f,o,.15,lo);pluck(f*2,o+.01,.045,ly)});mel(n+.6,[-12,-5,-12,-12],1.560,.13,lo);
  /* Majowie i Aztekowie: bęben szczelinowy, grzechotka i okaryna */
- const w=P(2);[...'x.yxx.yx.xyxx.x.'].forEach((c,i)=>m(w+i*.215,o=>{if(c==='x')wood(nD(0),o,.13);if(c==='y')wood(nD(3),o,.115);if(i%4===2)hiss(o,.09,6200,.026,1.2);if(i%4===0)skin(62,o,.17)}));
- [[12,.43],[15,.43],[17,.43],[19,1.300]].reduce((t,[s,l])=>(m(t,o=>blow(nD(s),o,l*.94,.045,{k:.07,br:.12,sc:.97})),t+l),w+.86);
+ const w=P(2)-1.720;/* „toko ti toko ti”: takimi sylabami zapisano w XVI wieku bęben przy azteckich pieśniach. Rytm to jedno z możliwych odczytań. Bęben i okaryna mają cichą oktawę wyżej, bo mały głośnik telefonu nie oddaje niskich dźwięków */
+ [...'xxy.xxy.xxy.xxy.xxy.y.y.'].forEach((c,i)=>m(w+i*.215,o=>{const v=Math.min(1,.7+i*.06);if(c!=='.')[1,2].forEach(k=>wood(nD(c==='x'?0:3,k),o,.15*v/k));if(i%4===2)hiss(o,.09,6200,.036*v,1.2);if(i%4===0)skin(62,o,.17*v)}));
+ const ok=(f,o,l,g)=>[1,2].forEach(k=>blow(f*k,o,l*.94,g/k**1.5,{k:.07,br:.12,sc:.97}));[[w+.86,[[15,2],[12,3.500]],.052],[w+2.580,[[12,2],[15,2],[17,2],[19,6]],.058]].forEach(([t,A,g])=>A.reduce((t,[s,l])=>(m(t,o=>ok(nD(s),o,l*.215,g)),t+l*.215),t));
  /* Japonia: koto i flet */
- const j=P(3);[24,20,19,17,13,12].reduce((t,s,i)=>(m(t,o=>pluck(nD(s),o,.14,ko)),t+.44-i*.03),j);m(j+2.400,o=>{pluck(nD(-12),o,.18,{...ko,d:4});blow(nD(19),o+.1,2.600,.042,{k:.25,br:.45,sc:.93,v:.012})});
- const F=i=>IT.nur[2*i+1][0],T=i=>IT.nur[2*i+2][0]-F(i);mo(F(1)+.3,T(1)-.5,[7,12,14,12],(f,o)=>pluck(f,o,.08,ly));mo(F(2)+.6,T(2)-.8,[-5,0,2,7],(f,o)=>pluck(f,o,.1,lo));mo(F(3)+.3,T(3)-.5,[12,10,7,10,12],(f,o)=>wood(f,o,.07));mo(F(4)+.9,T(4)-1,[13,12,8,7],(f,o)=>pluck(f,o,.09,ko));mo(IT.s+.3,5.800,[12,16,19,24,19,28],(f,o)=>kal(f,o,.035));
+ const j=P(3);/* na wejście początek „Sakury”: miejska melodia z epoki Edo, od 1888 roku w zbiorze dla początkujących na koto */nut(j-2.400,.3,[[17,1],[17,1],[19,2],[17,1],[17,1],[19,2]],(f,o)=>pluck(f,o,.155,ko));mel(j-2.400,[5,0],1.200,.09,ko);
+ [24,20,19,17,13,12].reduce((t,s,i)=>(m(t,o=>pluck(nD(s),o,.14,ko)),t+.44-i*.03),j);m(j+2.400,o=>{pluck(nD(-12),o,.18,{...ko,d:4});blow(nD(19),o+.1,2.600,.042,{k:.25,br:.45,sc:.93,v:.012})});
+ const F=i=>IT.nur[2*i+1][0],T=i=>IT.nur[2*i+2][0]-F(i);[1,2,3].forEach(i=>mo(F(i)+.3,T(i)-.5,[]));mo(F(4)+.9,T(4)-1,[13,12,8,7],(f,o)=>pluck(f,o,.09,ko));mo(IT.s+.3,5.800,[12,16,19,24,19,28],(f,o)=>kal(f,o,.035));
  /* trzy tryby i opowieść; A przelicza czas sceny na czas filmu */
  const a=IT.nur[10][0],A=u=>IT.a+u*IT.za;m(a-.2,o=>{bowl(nD(0),o,.065);pad(nD(-12),o,12,.03,1.500,3);pad(nD(-5),o+.6,11,.017,1.500,3)});mel(a+.3,[12,19,24],.5,.09,ly);
  e(A(.72),()=>noise(1.300,300,1100,.07));e(A(1.780),()=>sfx('lift'));e(A(2.450),()=>sfx('move'));m(A(2.500),o=>[0,7,12,19,24].forEach((s,i)=>pluck(nD(s),o+i*.1,.12,ly)));

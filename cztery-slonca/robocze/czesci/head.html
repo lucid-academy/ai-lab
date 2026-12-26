@@ -57,7 +57,7 @@ body.wt .tile:not(.cut){box-shadow:0 0 0 1px #000,0 3px 8px #000c,0 14px 34px #0
 .b::after{content:"";position:absolute;inset:-4px;border-radius:50%}
 .b svg{width:56%;fill:none;stroke:#2a211b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .b:hover{background:#fff}body.wt .b{background:#150c14d9;box-shadow:0 0 0 1.5px #d9b98a99,0 2px 8px #000c}body.wt .b svg{stroke:#f6e6c8}body.wt .b:hover{background:#3a2230}.out{top:2.5%;right:2.5%}.out.bl{top:auto;right:auto;bottom:2.5%;left:2.5%}.lt{left:2%;top:44%}.rt{right:2%;top:44%}
-#sw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;mix-blend-mode:multiply}#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:7;overflow:hidden}#ov.mul{mix-blend-mode:multiply}.nomix .tile.mul>.win,.nomix #ov.mul{opacity:.7}
+#sw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;mix-blend-mode:multiply}#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:7;overflow:hidden}#ov.mul{mix-blend-mode:multiply}.nomix .tile.mul.top>.win,.nomix .tile.mul.drag>.win,.nomix #ov.mul{opacity:.7}.nomix #sw[style*=dodge]{opacity:.35}
 .mark{position:absolute;border:4px solid var(--gold);box-shadow:0 0 0 2px #2a211b,inset 0 0 0 2px #2a211b;border-radius:14px;z-index:9;pointer-events:none;animation:pul 1.1s infinite alternate}
 @keyframes pul{to{opacity:.35}}
 body:not(.tut) #bPom,.tut #bHint,.tut #bBook,.tut #bSet,.tut #bMenu{display:none}.tut #bPom{display:inline-flex;border:2px solid #f1e8d699;padding:0 18px;font-size:19px}.tut #ov{overflow:visible}

@@ -67,6 +67,21 @@ Plansza ma cztery pola: 0 i 1 u góry, 2 i 3 na dole. Na polach leżą kafle, a 
 
 Z `steps` korzystają podpowiedzi, samouczek i test `solver.js`. Kto zmienia zagadkę, musi poprawić też jej kroki, inaczej podpowiedzi będą kłamać. Solver to wyłapie.
 
+Dwa obrazki, które trzeba położyć obok siebie, powinny mieć przy wspólnej krawędzi coś, co się zgadza: linię wody, ciąg muru, przerwany kształt albo ten sam wzór podłogi. Helios i niebo mają na przykład ten sam pas fal (`pasFal` w `art1`), którego nie ma na innych malowidłach.
+
+## Muzyka intra
+
+Muzykę filmu układa lista `inMu` w `intro.js`: chwila i to, co ma wtedy zagrać. Wszystko jest w tonacji D, a dźwięki to numery półtonów (`nD(0)` to D). Motyw każdego świata wchodzi, kiedy jego obraz robi się wyraźny, czyli około dwóch sekund przed przylotem, i trwa, aż pojawi się następny świat. Na wejście grają prawdziwe dawne melodie:
+
+| Świat | Melodia |
+|---|---|
+| Grecja | początek pieśni ze [steli Seikilosa](https://en.wikipedia.org/wiki/Seikilos_epitaph), najstarszej zachowanej w całości |
+| Północ | [„Śnił mi się sen tej nocy”](https://da.wikipedia.org/wiki/Dr%C3%B8mte_mig_en_dr%C3%B8m_i_nat) z Codex Runicus (około 1300 roku) |
+| Majowie i Aztekowie | rytm bębna [teponaztli](https://en.wikipedia.org/wiki/Teponaztli) według sylab zapisanych w XVI wieku (jedno z możliwych odczytań); melodia okaryny jest wymyślona |
+| Japonia | początek [„Sakury”](https://en.wikipedia.org/wiki/Sakura_Sakura), melodii z epoki Edo |
+
+Głośność i przesterowanie sprawdza `testy/muzyka.js film`. Nagranie zostaje w `wyniki/film.wav`.
+
 ## Wygląd witraży
 
 Witraże ogląda się nocą: strona jest prawie czarna (`body.wt` w `head.html`), a świecą tylko kafle. Mrok bierze się z kontrastu, czyli z czystej czerwieni, kobaltu i bursztynu na czerni, a nie z przyciemniania całości, bo wtedy barwy robią się bure.
@@ -125,6 +140,7 @@ Gry nie sprawdzano na prawdziwym telefonie ani w prawdziwym Safari.
 - Przed pierwszym rozdziałem jest kilkunastosekundowy wstęp z przyciskiem pomijania. Testy bez `?szybko` w adresie muszą go kliknąć.
 - Dopiski do adresu dla testów: `?menu` otwiera od razu menu zamiast intra, a `?szybko` robi to samo i jeszcze przyspiesza animacje 20 razy.
 - W jednym programie może działać naraz tylko jedna przeglądarka WebKit, bo dwie wchodzą sobie w drogę.
+- WebKit na Linuksie nie miesza barw osobnych warstw, więc kolorowe szkła i snopy światła wyglądają w nim inaczej niż w Chrome. Gra to rozpoznaje (klasa `nomix`) i robi je półprzezroczyste. Według kodu WebKita Safari na iPhonie i Macu miesza je normalnie, ale na urządzeniu nikt tego nie sprawdził.
 
 ## Znany drobiazg
 

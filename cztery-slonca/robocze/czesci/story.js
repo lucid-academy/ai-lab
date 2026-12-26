@@ -1,14 +1,19 @@
 /* ================= OPOWIEŚĆ ================= */
 /* składnik nici: znak pojawia się na styku kafli i chowa w pniu, gdzie siedzą Norny */
-async function giveN(k,s,x,y,to){const a=G('scale(1.7)',C(0,0,58,'url(#glow)')+med(k,1));sfx('chime');const g=await fly(a,[[s,x,y,.1],[s,x,y+.5,1]],600,{keep:1});await sleep(800);g.remove();sfx('out');await fly(a,[[s,x,y,1],[to,200,200,.1]],900,{fade:.12});if(n3(S.f)){await sleep(500);await opSc(PLN)}}
+async function giveN(k,s,x,y,to){const a=G('scale(1.7)',C(0,0,58,'url(#glow)')+med(k,1));sfx('chime');const g=await fly(a,[[s,x,y,.1],[s,x,y+.5,1]],600,{keep:1});await sleep(800);g.remove();sfx('out');await fly(a,[[s,x,y,1],[to,200,200,.1]],900,{fade:.12});if(n3(S.f)){await sleep(300);await poGal(at(to));await opSc(PLN);S.f.at='n';rr()}}
+/* Norny mają z czego prząść, więc idzie do nich: wychodzi ze świata na końcu gałęzi i po gałęzi jesionu dochodzi do pnia. Tymczasem na pomoście go nie ma */
+async function poGal(t){const z=has('n_bre'),ob=async(v,k,r)=>{await go(t,v,k,r);busy=true};if(z){await outR(z,'n_fjord');busy=true}S.f.at='';rr();while(t.view!=='n_tree'){await outR(t,outOf(t.view));busy=true}
+ await sleep(350);await ob('n_gal','in',[48,92,184,184]);const s=t.slot;sfx('move');await walk([[s,74,140,.08],[s,96,116,.4],[s,141,91,.85],[s,189,104,1],[s,235,122,1.05],[s,285,152,1.05],[s,312,226,1],[s,322,338,.72]],3600,{lean:7,fade:.08});note(deg(4,1),0,2,.12);await ob('n_norns','in',[252,213,157,157]);await sleep(400)}
+/* obrót jak kartka parawanu: rysunek a zwęża się do zera, a zamiast niego rozkłada się b, już odwrócony w lewo */
+async function zwrot(s,x,y,k,a,b,ms){const g=nsG(),[X,Y]=bp(s,x,y),c=(e,p,q,z)=>anim(e,[{transform:`scale(${p*k},${k})`},{transform:`scale(${q*k},${k})`}],ms,z);g.setAttribute('transform',`translate(${X},${Y})`);g.innerHTML='<g></g>';const e=g.firstChild;e.innerHTML=a;await c(e,1,0,'ease-in');sfx('fold');e.innerHTML=b;await c(e,0,-1,'ease-out');return g}
 /* Pierzasty Wąż wypełza ze steli i wypełnia pusty kształt na niebie: ciało rośnie za głową, w tych samych falach co pas na steli */
 function wazSun(s,ms){const g=nsG(),[x,y]=bp(s,0,0),{S:C,A,B,D,T}=wazP,n=C.length-1,k=wazI();g.setAttribute('transform',`translate(${x},${y})`);g.innerHTML=P('M0,0',aT,`stroke="${aB}" stroke-width="5" stroke-linejoin="round"`)+rep(k,i=>wazZ(i))+G('',serpHead());const c=[...g.children],h=c.pop(),d=c.shift();ms/=FAST;
  return poki(new Promise(res=>{const t0=performance.now(),f=now=>{const u=Math.min(Math.max((now-t0)/ms,0),1),e=u*u*(3-2*u)*T;let i=1;while(i<n&&D[i]<e)i++;const w=(e-D[i-1])/(D[i]-D[i-1]),m=q=>[0,1].map(j=>q[i-1][j]+(q[i][j]-q[i-1][j])*w),[X,Y]=m(C),j=Math.min(i+3,n),z=Math.max(i-4,0),r=Math.atan2(C[j][1]-C[z][1],C[j][0]-C[z][0])*180/Math.PI;
   d.setAttribute('d',wazL([...A.slice(0,i),m(A),m(B),...B.slice(0,i).reverse()])+'Z');c.forEach((q,a)=>q.setAttribute('visibility',a*25+30<e?'visible':'hidden'));h.setAttribute('transform',`translate(${X.toFixed(1)},${Y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${(1-e/T*.35).toFixed(3)})`);if(u<1)requestAnimationFrame(f);else res(g)};f(t0)}))}
 async function lit(){S.f.lit=1;rr();sfx('lit');await sleep(1500)}
 const emblem=(e,s)=>`<svg viewBox="-370 -370 740 740" width="${s}" height="${s}" aria-hidden="true">${DISC[e]()}</svg>`;
-/* pierwsze dotknięcie amfory: wędrowiec podchodzi do niej po schodach i wślizguje się w malowidło */
-async function doWazy(t){if(S.ch||S.f.at!=='g'||S.f.thread)return;S.f.at='';paint(t);sfx('out');await walk([[t.slot,80,356,1],[t.slot,180,360,.96],[t.slot,268,356,.78],[t.slot,308,336,.36],[t.slot,319,312,.1]],1700);S.f.at='v';paint(t)}
+/* pierwsze dotknięcie amfory, w rozdziale I i w finale: wędrowiec podchodzi do niej po schodach i wślizguje się w malowidło */
+async function doWazy(t){if(S.f.at!=='g'||S.f.thread||S.f.u1)return;S.f.at='';paint(t);sfx('out');await walk([[t.slot,80,356,1],[t.slot,180,360,.96],[t.slot,268,356,.78],[t.slot,308,336,.36],[t.slot,319,312,.1]],1700);S.f.at=S.ch?'ug':'v';paint(t)}
 const ORDP=['Rozdział pierwszy','Rozdział drugi','Rozdział trzeci','Rozdział czwarty','Finał'];
 /* t: ze zdaniami opowieści i przyciskiem, bez nich karta sama znika (wczytany zapis) */
 const storyCard=(i,t=1)=>`<svg class="big" viewBox="-100 -100 200 200" aria-hidden="true"><g class="spinslow">${ROS['gnajg'[i]]('#fff6df',.5)}</g><g transform="scale(.55)">${ROS['gnajg'[i]]('#fff6df',.8)}</g></svg><div>${i<4?emblem(CH[i].e,170):`<svg viewBox="-370 -370 740 740" width="170" height="170">${quad()}</svg>`}<p>${tr(ORDP[i])}</p><h2>${tr(CH[i].n)}</h2>${t?`<p class="op">${tr(OPT[i])}</p><button class="cta dal">${tr('Dalej')}</button>`:''}</div>`;
@@ -35,24 +40,26 @@ CH.push(
  {done:f=>f.wheel,stack:['g_wheel','g_axle'],h:'Rydwanowi Heliosa brakuje koła. Przyjrzyj się osi z bliska.'},
  {done:f=>f.fire,adj:['g_frieze','g_sky','h'],h:'Konie biegną w prawo. Daj im niebo, które widać przez otwór w dachu dziedzińca.'},
  {done:f=>f.fin,stack:['g_arch','g_court'],h:'W środku płonie ogień, a wędrowiec znowu stoi na schodach. Złóż świątynię z powrotem.'}]},
-{n:'Północ',num:'II',e:'n',bg:'#24406b',pw:['#9a2f96','#4a229c','#0d1a56','#a06ae0','#c9a4ff'],sc:[0,3,5,7,10,12],base:146.8,t:[['n_rune',0],['n_fjord',3]],f:{at:'n'},card:t=>storyCard(1,t),
+{n:'Północ',num:'II',e:'n',bg:'#24406b',pw:['#9a2f96','#4a229c','#0d1a56','#a06ae0','#c9a4ff'],sc:[0,3,5,7,10,12],base:146.8,t:[['n_rune',0],['n_fjord',3]],f:{at:'ns'},card:t=>storyCard(1,t),
  lock:{m:[3,2,1,2],mv:[[1,1,0,0],[0,1,1,0],[0,0,1,1],[0,0,0,1]],h:'Pierścień pociąga za sobą sąsiada bliżej środka. Zacznij więc od zewnątrz, a ostatni ustaw najmniejszy.'},
  rules:[
- {st:0,a:'n_fjord',b:'n_ship',dir:'h',if:f=>!f.ship,run:async(a,b)=>{S.f.ship=1;S.f.sail=1;rr();sfx('wind');await fly(ship('#8a5a30',nN,nBo),[[b.slot,205,284,1.35],[a.slot,262,290,.8]],2800);S.f.sail=0;rr()}},
+ {st:0,a:'n_fjord',b:'n_ship',dir:'h',if:f=>!f.ship,run:async(a,b)=>{const f=S.f,s=a.slot,z=f.at==='ns',o=q=>z?G('translate(-64,-14) scale(-1,1)',q):'';if(z)f.at='';f.ship=1;f.sail=1;rr();sfx('wind');
+  await flyW({[b.slot]:o(zjRyt(0))+ship('#d4dcff',nR,'#eef0ff'),[s]:o(travArt(0))+ship('#bc662a',nN,nBo)},[[b.slot,205,284,1.35],[s,212,290,.8]],3000);f.sail=0;rr();
+  if(z){await walk([[s,161,279,.8],[s,122,278,.9],[s,58,284,.95]],1300,{f0:-1,f1:1});f.at='n';rr()}}},
  {st:2,stack:1,a:'n_mask',b:'n_well',if:f=>!f.vision,run:async(a,b)=>{sfx('chime');await puls(a.el,[{filter:'brightness(1)'},{filter:'brightness(1.5)'},{filter:'brightness(1)'}],1200);S.f.vision=1;await fade(a);a.el.getAnimations().forEach(x=>x.cancel())}},
  {st:3,a:'n_mnt',b:'n_root',dir:'v',if:f=>f.mask&&!f.i1,run:async(a,b)=>{await sleep(400);sfx('rumble');S.f.i1=1;await Promise.all([fade(a),fade(b)]);await giveN(0,a.slot,200,406,b.slot)}},
  {st:4,a:'n_bre',b:'n_fish',dir:'h',if:f=>f.mask&&!f.i2,run:async(a,b)=>{sfx('wind');const d=pth(bez([222,186],[280,150],[330,230],[408,200],20),a.slot)+pth(lin(-6,200,46,204,5),b.slot).replace('M','L');await slide(C(0,0,15,'#fff','opacity=".9"')+C(0,0,34,'url(#moong)'),d,1500,{trail:'#eafcff',w:20});S.f.i2=1;await Promise.all([fade(a),fade(b)]);await giveN(1,a.slot,406,200,b.slot)}},
  {st:5,a:'n_mask',b:'n_rav',dir:'v',if:f=>f.vision&&!f.i3,run:async(a,b)=>{await sleep(300);for(let i=0;i<3;i++){sfx('tick');await fly(dropN,[[a.slot,200,372,.5],[a.slot,200,392,.9],[b.slot,200,-6,1],[b.slot,198,78,1.05]],620,{lin:1})}S.f.i3=1;await Promise.all([fade(a),fade(b)]);await giveN(2,b.slot,200,90,b.slot)}},
  {st:6,a:'n_norns',b:'n_wolf',dir:'v',if:f=>n3(f)&&!f.bound,run:async(a,b)=>{const g=await trace(b.slot,'M200,-12 V60 C200,140 120,130 110,200 C104,270 200,280 220,210 C236,150 150,150 160,230 C170,290 270,260 290,180 C300,130 330,120 336,150 C340,180 300,190 290,160',nG,6,2600);sfx('howl');S.f.bound=1;await fade(b);g.remove();await sleep(400)}},
- {st:7,a:'n_fjord',b:'n_wolf',dir:'h',if:f=>f.bound&&f.ship,run:async(a,b)=>{S.f.at='';rr();await walk([[a.slot,58,284,.95],[a.slot,190,284,.95],[a.slot,250,276,.8],[a.slot,312,277,.8]],1900);S.f.sail=1;rr();sfx('wind');await fly(G('translate(62,-16)',travArt(0))+ship('#8a5a30',nN,nBo),[[a.slot,262,290,.8],[b.slot,40,292,.75]],3000);const g=nsG(),[x,y]=bp(b.slot,0,0);g.innerHTML=G(`translate(${x+40},${y+292}) scale(.75)`,ship('#8a5a30',nN,nBo));await walk([[b.slot,87,280,.78],[b.slot,116,292,.95],[b.slot,140,298,.95]],1200);S.f.at='nw';await lit();await endChapter()}}],
+ {st:7,a:'n_fjord',b:'n_wolf',dir:'h',if:f=>f.bound&&f.ship,run:async(a,b)=>{S.f.at='';rr();await walk([[a.slot,58,284,.95],[a.slot,122,278,.9],[a.slot,161,279,.8],[a.slot,262,277,.8]],1900);S.f.sail=1;rr();sfx('wind');await fly(G('translate(62,-16)',travArt(0))+ship('#bc662a',nN,nBo),[[a.slot,212,290,.8],[b.slot,40,292,.75]],3200);const g=nsG(),[x,y]=bp(b.slot,0,0);g.innerHTML=G(`translate(${x+40},${y+292}) scale(.75)`,ship('#bc662a',nN,nBo));await walk([[b.slot,87,280,.78],[b.slot,116,292,.95],[b.slot,140,298,.95]],1200);S.f.at='nw';await lit();await endChapter()}}],
  steps:[
- {done:f=>f.ship,adj:['n_fjord','n_ship','h'],h:'Na kamieniu jest wyryty okręt. Fale na kamieniu i fale we fiordzie leżą na tej samej wysokości.'},
+ {done:f=>f.ship,adj:['n_fjord','n_ship','h'],h:'Na kamieniu jest wyryty okręt, a na dziobie ktoś stoi. Fale na kamieniu i fale we fiordzie leżą na tej samej wysokości.'},
  {done:f=>f.mask,peel:'n_face',h:'Za kamieniem runicznym rośnie drzewo. Ktoś patrzy z jego pnia, a za tą twarzą coś świeci.'},
  {done:f=>f.vision,stack:['n_mask','n_well'],h:'Odyn oddał oko studni. Pusty oczodół potrzebuje jej wody.'},
  {done:f=>f.i1,adj:['n_mnt','n_root','v'],h:'Norny nie mają z czego prząść, a trzy medaliony nad nimi są ciemne. Na pierwszym góra ma korzenie. Prawdziwa góra ich nie ma, ale mogłaby je od kogoś pożyczyć.'},
  {done:f=>f.i2,adj:['n_bre','n_fish','h'],h:'Na drugim medalionie ryba wypuszcza parę z pyska. Ryba z runicznego kamienia nie oddycha, za to na mrozie nad fiordem ktoś oddycha bardzo wyraźnie.'},
  {done:f=>f.i3,adj:['n_mask','n_rav','v'],h:'Na trzecim medalionie ptak łapie kroplę. Kruk na drzewie zadziera dziób, a broda Odyna jest jeszcze mokra od studni.'},
- {done:f=>f.bound,adj:['n_norns','n_wolf','v'],h:'Medaliony świecą i nić Norn spada w dół. Wilk w oku Odyna zatrzyma się dopiero, gdy znajdzie się pod nią.'},
+ {done:f=>f.bound,adj:['n_norns','n_wolf','v'],h:'Medaliony świecą i nić Norn spada w dół. Luźny koniec tej samej nici wisi nad wilkiem w oku Odyna.'},
  {done:f=>f.fin,adj:['n_fjord','n_wolf','h'],h:'Wilk leży na wyspie, a okręt czeka we fiordzie. To jedno morze.'}]},
 {n:'Mezoameryka',num:'III',e:'a',bg:'#b8322a',pw:['#0c9a80','#07606c','#0b2650','#38bfa4','#86e6c8'],sc:[0,2,4,7,9,12],base:261.6,t:[['a_terrace',1],['a_weaver',2]],f:{at:'a'},card:t=>storyCard(2,t),
  lock:{m:[2,1,3,3],mv:[[1,1,0,0],[1,1,1,0],[0,1,1,1],[0,0,1,1]],h:'Każdy pierścień pociąga teraz obu sąsiadów. Najpierw wyrównaj dwa zewnętrzne względem siebie, potem resztę.'},
@@ -64,16 +71,18 @@ CH.push(
  {st:6,a:'a_stela',b:'a_peak',dir:'h',if:f=>f.quipu&&f.at==='ap',run:async(a,b)=>{sfx('wind');const g=await wazSun(b.slot,3000);S.f.tied=1;anim(g,[{opacity:1},{opacity:0}],500);await Promise.all([fade(a),fade(b)]);g.remove();sfx('chime');await sleep(500);await lit();await endChapter()}}],
  steps:[
  {done:f=>f.door,adj:['a_half','a_weft','v'],h:'W niszy muru jest pół obręczy, przy brzegu tkaniny druga połowa. Koło potrzebuje obu.'},
- {done:f=>f.at==='as'||f.at==='ap',adj:['a_terrace','a_steps','h'],h:'Ścieżka przez pole urywa się po prawej. Na tkaninie jest wzór, po którym da się wejść.'},
- {done:f=>f.at==='ap',adj:['a_peak','a_steps','v'],h:'Schody z tkaniny kończą się u góry. Nad nimi powinno coś być.'},
+ {done:f=>f.at==='as'||f.at==='ap',adj:['a_terrace','a_steps','h'],h:'Jasna ścieżka i mur pod nią urywają się po prawej. Na tkaninie ze schodami biegną dalej.'},
+ {done:f=>f.at==='ap',adj:['a_peak','a_steps','v'],h:'Schody na tkaninie urywają się u góry. Takie same widać na dole obrazka ze szczytem piramidy.'},
  {done:f=>f.jagT||f.jag,peel:'a_alt',h:'Na steli śpi jaguar i jego liczba jest zakryta. Drugi jaguar leży na ołtarzu na szczycie piramidy.'},
  {done:f=>f.jag,stack:['a_jag','a_sk2'],h:'Maska nie ma oczu, tylko dwa otwory. Nad polem kukurydzy świecą dwie jasne gwiazdy. Muszą być od siebie tak daleko jak oczy.'},
  {done:f=>f.quipu,tap:['a_stela',f=>{const q=f.q||[0,0,0];return [3,5,4].findIndex((n,i)=>n!==q[i])}],h:'Stela pyta o liczby. Policz na polu czerwone kwiaty i kolby kukurydzy, a u jaguara kropki na czole. Kropka to jeden, kreska to pięć.'},
- {done:f=>f.fin,adj:['a_stela','a_peak','h'],h:'Pierzasty Wąż wychodzi poza prawą krawędź steli. Słońce nad piramidą stoi nieruchomo.'}]},
+ {done:f=>f.fin,adj:['a_stela','a_peak','h'],h:'Pierzasty Wąż wychodzi poza prawą krawędź steli. Na niebie nad piramidą czeka już na niego pusty kształt.'}]},
 {n:'Japonia',num:'IV',e:'j',bg:'#20426b',pj:1,kt:['#f4703a','#cf2a4c','#4e1260'],pw:['#ffe27a','#ffae5e','#f0607e','#c8542c','#d8662c'],sc:[0,1,5,7,8,12],base:220,t:[['j_shore',2]],f:{at:'j'},card:t=>storyCard(3,t),
  lock:{m:[1,2,3,1],mv:[[1,-1,0,0],[-1,1,-1,0],[0,-1,1,-1],[0,0,-1,1]],h:'Pierścienie zazębiają się jak koła: gdy jeden idzie w prawo, sąsiednie cofają się w lewo.'},
  rules:[
- {st:1,stack:1,a:'j_torii',b:'j_cave',if:f=>f.at==='j',run:async(a,b)=>{const s=b.slot;S.f.at='';rr();await walk([[s,56,372,1.05],[s,200,386,1.05],[s,200,356,.85]],2000);S.f.at='jc';rr();await sleep(800);await opSc(PLJ)}},
+ {st:1,stack:1,a:'j_torii',b:'j_cave',if:f=>f.at==='j',run:async(a,b)=>{const s=b.slot;S.f.at='';rr();await walk([[s,56,372,1.05],[s,150,384,1.05],[s,200,360,.85]],1700,{st:[l=>travArt(l,undefined,1)]});
+  /* w bramie obraca się jak kartka parawanu i dalej jest już namalowany; za słupem bramy go nie widać */
+  const g=await zwrot(s,200,360,.85,travArt(0),zjPar(0),260),p=walk([[s,200,360,.85],[s,150,366,.95],[s,72,372,1.05]],1500,{f0:-1,f1:1}),n=nsG();g.remove();n.innerHTML=G(`translate(${bp(s,0,0)})`,toriiArt(S.f));await p;S.f.at='jc';rr();n.remove();await sleep(700);await opSc(PLJ)}},
  {st:2,a:'j_rooster',b:'j_lantern',dir:'h',if:f=>!f.crow,run:async(a,b)=>{await sleep(600);S.f.crow=1;sfx('crow');await fade(a);await sleep(900)}},
  {st:3,stack:1,eat:1,a:'j_fn2',b:'j_lan2',if:f=>!f.fan,run:async(a,b)=>{await sleep(250);S.f.fan=1;await wtop(a,b);sfx('drum');await sleep(1700)}},
  {st:4,a:'j_lan2',b:'j_cave',dir:'h',if:f=>f.fan&&!f.crack&&f.at==='jc',run:async(a,b)=>{for(let i=0;i<3;i++){sfx('laugh');fly(L('M0,-70 Q34,0 0,70',jV,9)+L('M-18,-46 Q6,0 -18,46',jV,7),[[a.slot,300,200,.7],[a.slot,404,200,1],[b.slot,90,220,.9]],900,{fade:.25,lin:1});await sleep(520)}await sleep(500);S.f.crack=1;sfx('rumble');await fade(b);await sleep(700)}},
@@ -81,16 +90,18 @@ CH.push(
  {st:7,a:'j_sakaki',b:'j_cave',dir:'h',if:f=>f.mirror&&f.crack&&f.at==='jc',run:async(a,b)=>{const g=await trace(a.slot,'M600,205 L200,226',"#fff3b8",16,900);sfx('chime');await puls(a.el,[{filter:'brightness(1)'},{filter:'brightness(1.6)'},{filter:'brightness(1)'}],900);g.remove();S.f.dawn=1;sfx('rumble');await fade(b);await sleep(600);await lit();await endChapter()}}],
  steps:[
  {done:f=>f.open,peel:'j_shore',h:'Brama stoi przed obrazem, a nie w nim. Odsuń ją.'},
- {done:f=>f.at==='jc',stack:['j_torii','j_cave'],h:'Morze to tylko jeden z obrazów na parawanie. Przez bramę można wejść do innego, na przykład do groty.'},
- {done:f=>f.crow,adj:['j_rooster','j_lantern','h'],h:'Kogut śpi, bo nie widzi wschodu słońca. Na lampionie przy bramie namalowano coś podobnego.'},
+ {done:f=>f.at==='jc',stack:['j_torii','j_cave'],h:'Morze to tylko jeden z obrazów na parawanie. Przez bramę można wejść do innego, na przykład do groty. Leżą przed nią dwie kamienne podstawy, w sam raz pod słupy.'},
+ {done:f=>f.crow,adj:['j_rooster','j_lantern','h'],h:'Kogut śpi, bo nie widzi wschodu słońca. Wschód namalowano na lampionie przy bramie, razem z końcem dachu, na którym stoi kogut.'},
  {done:f=>f.fan,plan:()=>{for(const k of [1,3])if(has('j_fn'+k)){const p=toPair('j_fn'+k,'j_sg'+k);return p&&{...p,x:'Ta łuska ma złą wielkość, odłóż ją na miejsce.'}}return has('j_fn2')?toPair('j_fn2','j_lan2'):toPeel('j_sei2')},h:'Bogowie się zebrali, a lampion zaczął się obracać. Na jego drugiej stronie tańczy Uzume, tylko w dłoni czegoś jej brakuje. Podobny kształt ma jedna złota łuska na morzu.'},
  {done:f=>f.crack,adj:['j_lan2','j_cave','h'],h:'Bogowie na lampionie pękają ze śmiechu. Ten śmiech biegnie w prawo i powinna go usłyszeć nawet Amaterasu.'},
  {done:f=>f.moonTaken,peel:'j_pond',h:'Księżyc w stawie to odbicie. Tutaj da się je wyłowić.'},
  {done:f=>f.mirror,stack:['j_moon','j_sakaki'],h:'Na drzewku obok bramy jest puste, okrągłe miejsce.'},
  {done:f=>f.fin,adj:['j_sakaki','j_cave','h'],h:'Z groty bije smuga światła w lewo. Gdyby Amaterasu zobaczyła w niej własne odbicie...'}]},
-{n:'Cztery słońca',num:'V',e:'g',bg:'#e3ab3f',kt:['#dd7420','#b02860','#3c1a80'],pw:['#ea8a28','#b02860','#3c1a80','#f0a860','#ffd79a'],sc:[0,2,4,7,9,12],base:196,t:[['u_0',0]],f:{},card:t=>storyCard(4,t),
+{n:'Cztery słońca',num:'V',e:'g',bg:'#e3ab3f',kt:['#dd7420','#b02860','#3c1a80'],pw:['#ea8a28','#b02860','#3c1a80','#f0a860','#ffd79a'],sc:[0,2,4,7,9,12],base:196,t:[['u_0',0]],f:{at:'g',lit:1},card:t=>storyCard(4,t),
  /* zapis sprzed dodania części z nicią: jest już za graczem */
- init:()=>{if(!S.t.some(t=>t.view[0]==='u')&&!S.f.u4){Object.assign(S.f,{p3:1,u1:1,u2:1,u3:1,u4:1});S.st=[0,1,2,3,4,...S.st.map(i=>i+5)]}},
+ init:()=>{if(!S.t.some(t=>t.view[0]==='u')&&!S.f.u4){Object.assign(S.f,{p3:1,u1:1,u2:1,u3:1,u4:1});S.st=[0,1,2,3,4,...S.st.map(i=>i+5)]}
+  /* zapis sprzed dodania wędrowca do tej części: stoi tam, dokąd doszła nić */
+  const f=S.f;if(f.at===undefined){f.lit=1;f.at=f.u4||!f.u1&&S.t.some(t=>/^u_g[123]/.test(t.view))?'ug':f.u3?'uj':f.u2?'ua':f.u1?'un':'g'}},
  settled:()=>uLinks(),
  rules:[
  {st:1,a:'u_g2',b:'u_n1',dir:'h',if:f=>!f.u1,run:(a,b)=>uRun1(a,b)},
@@ -100,8 +111,8 @@ CH.push(
  ...sunRules(),{st:8,check:()=>finaleOK(),run:async()=>finale()}],
  steps:[
  {done:f=>f.p3||f.u1,plan:()=>uPeel(),h:'Cztery bramy stoją jedna za drugą. Każdą da się odsunąć, tak jak świątynię na samym początku.'},
- {done:f=>f.u1,plan:()=>uPeel()||toPair('u_g2','u_n1','h'),h:'Na amforze Ariadna znowu trzyma kłębek, a pod jej stopami biegnie równa linia. Pod jesionem są trzy korzenie i trzy studnie. Tylko jeden korzeń zaczyna się na tej samej wysokości co ta linia.'},
- {done:f=>f.u2,plan:()=>uPeel()||toPair('u_n1','u_a2','v'),h:'Kłębek wpadł do studni Norn i wisi w szybie, który nie ma dna. W ziemi Majów też są otwory, a pod nimi woda. Szyb i otwór muszą mieć tę samą szerokość.'},
+ {done:f=>f.u1,plan:()=>uPeel()||toPair('u_g2','u_n1','h'),h:'Na amforze Ariadna znowu trzyma kłębek, a pod jej stopami biegnie pas z greckim wzorem. Pod jesionem są trzy korzenie i trzy studnie, ale tylko na jednym korzeniu wyryto taki sam pas.'},
+ {done:f=>f.u2,plan:()=>uPeel()||toPair('u_n1','u_a2','v'),h:'Kłębek wpadł do studni Norn i wisi w szybie, który nie ma dna. W ziemi Majów też są otwory, a pod nimi woda. Szyb i otwór muszą mieć tę samą szerokość i takie same kamienie po bokach.'},
  {done:f=>f.u3===1,plan:()=>uPeel()||((S.f.td??0)===2?toPair('u_j1','u_a2','h'):tapAt('u_j1',(S.f.td??0)<2?0:1)),h:'Podziemna rzeka płynie w lewo, w stronę morza. Na japońskim brzegu jest jaskinia, do której mogłaby wpaść, tylko woda musi w niej stać tak samo wysoko. Smok trzyma dwa klejnoty: w jednym morze jest pełne, w drugim prawie go nie ma.'},
  {done:f=>f.u4===1,plan:()=>uPeel()||toPair('u_g2','u_j1','v'),h:'Żuraw złapał koniec nici i leci w górę. Drugi koniec zwisa z dłoni Ariadny, aż poza ramę malowidła.'},
  {done:f=>f.gn,plan:()=>nestPlan('n'),h:'Każdy świat ma swoją bramę i swoje słońce, ale trzy z nich są puste w środku. Greckie jest największe. To z Północy może w nim zamieszkać, jeśli będzie dokładnie tak duże jak otwór.'},
@@ -119,19 +130,24 @@ function uRoll(s,c,d,ms,r0,r1,o={}){const g=nsG();g.innerHTML=(d?[[INK,7.6],[uR,
  return new Promise(res=>{const t0=performance.now(),f=now=>{const u=Math.min(Math.max((now-t0)/ms,0),1),v=o.fall?u*u:u,q=p.getPointAtLength(v*T),r=r0+(r1-r0)*v;tr+=(v*T-lp)/r*57.3*(o.spin??1);lp=v*T;e.forEach((x,i)=>x.style.strokeDashoffset=l[i]*(1-v));
   b.setAttribute('transform',`translate(${q.x},${q.y+(o.bob?Math.sin(now/130)*1.6:0)}) rotate(${tr*(o.dir||1)}) scale(${r/20})`);b.setAttribute('opacity',o.in&&u<o.in?u/o.in:o.out&&u>1-o.out?(1-u)/o.out:1);if(u<1)requestAnimationFrame(f);else{if(o.hide)b.remove();res(g)}};requestAnimationFrame(f)})}
 const uDrop=(s,x,y,c='#d8fbf0')=>Promise.all([0,1,2].map(async i=>{await sleep(i*150);const g=nsG(),[a,b]=bp(s,x,y);g.innerHTML=G(`translate(${a},${b})`,EL(0,0,22,5,'none',`stroke="${c}" stroke-width="3.4"`));g.firstChild.firstChild.style.transformBox='fill-box';g.firstChild.firstChild.style.transformOrigin='center';await anim(g.firstChild.firstChild,[{transform:'scale(.3)',opacity:1},{transform:`scale(${2.6-i*.4})`,opacity:0}],1000,'ease-out');g.remove()}));
-async function uRun1(a,b){const s=a.slot,q=b.slot,gs=[];S.f.uh=1;paint(a);sfx('tick');
+/* wędrowiec idzie za nicią przez wszystkie cztery światy: ug to waza obok Ariadny, un korzeń przy studni, ua łódka w cenocie, uj łódka u wejścia do japońskiej jaskini */
+const uJest=(k,t)=>{if(S.f.at!==k){S.f.at=k;paint(t)}};
+async function uRun1(a,b){const s=a.slot,q=b.slot,gs=[],z=S.f.at==='ug';S.f.uh=1;paint(a);sfx('tick');
+ const id=z&&(async()=>{await sleep(900);S.f.at='';paint(a);await walk([[s,300,214,1.75],[s,404,214,1.6],[q,-4,210,1.45],[q,60,212,1.3],[q,140,233,1.12]],2900,{f0:-1})})();
  gs.push(await uRoll(s,'M204,121 C222,130 232,160 236,198','M194,120 C212,134 214,196 236,210',520,15,15,{fall:1}));sfx('thud');noise(2.4,150,240,.16);
  gs[0].lastChild.remove();gs.push(await uRoll(s,'M236,198 L406,198','M236,210 C246,211 252,211 262,211 L412,211',820,15,14,{hide:1}));
  gs.push(await uRoll(q,'M-6,198 C60,198 112,206 164,228 C214,250 236,266 256,272','M-12,211 C60,211 110,219 160,241 C210,263 230,281 254,287',1300,14,13));gs[2].lastChild.remove();sfx('tick');
  gs.push(await uRoll(q,'M256,272 C270,268 284,276 285,296','M254,287 Q268,286 276,296',360,13,12,{fall:1,out:.3,hide:1}));await sleep(160);noise(.5,900,300,.12);note(deg(4,2),0,1.8,.1,'sine');
- gs.push(await uRoll(q,'M285,336 L285,385','M285,336 L285,384',700,13,13,{in:.2,spin:.2}));S.f.u1=1;delete S.f.uh;paint(a);paint(b);gs.forEach(g=>g.remove());uLinks();await sleep(300)}
-async function uRun2(a,b){S.f.u2=1;paint(a);const g=[];noise(.9,900,260,.12);g.push(await uRoll(a.slot,'M285,385 L285,412','M285,340 L285,412',200,13,13,{hide:1,spin:.2}));
- g.push(await uRoll(b.slot,'M285,-12 L285,252','M285,-12 L285,240',620,13,11,{fall:1,spin:.2}));sfx('thud');noise(.7,1400,300,.2);const d=uDrop(b.slot,285,250);paint(b);g.forEach(x=>x.remove());uLinks();note(deg(2,2),0,1.8,.12,'sine');await d}
-async function uRun3(a,b){const s=b.slot,q=a.slot,g=[];S.f.u3=.5;paint(b);noise(2.6,240,420,.12);[0,2,4,5,7].forEach((n,i)=>note(deg(n,1),i*.5,2,.08,'sine'));
- g.push(await uRoll(s,'M285,246 C262,247 240,246 -6,246','M285,232 C285,246 270,247 250,247 L-12,247',1700,11,9,{bob:1,hide:1,dir:-1,spin:.35}));g.push(await uRoll(q,'M406,246 L250,246','M412,247 L250,247',1000,9,7,{bob:1,dir:-1,spin:.35}));sfx('chime');await sleep(350);S.f.u3=1;paint(b);const p=fade(a);await sleep(350);g.forEach(x=>x.remove());await p;uLinks();sfx('wind');await sleep(400)}
-async function uRun4(a,b){const s=a.slot,q=b.slot,f=S.f;await sleep(300);sfx('wind');f.u4=.5;paint(b);
+ gs.push(await uRoll(q,'M285,336 L285,385','M285,336 L285,384',700,13,13,{in:.2,spin:.2}));S.f.u1=1;delete S.f.uh;paint(a);paint(b);gs.forEach(g=>g.remove());uLinks();await id;uJest('un',b);await sleep(300)}
+async function uRun2(a,b){const z=S.f.at==='un';S.f.u2=1;paint(a);const g=[],p=a.slot,q=b.slot;
+ const id=z&&(async()=>{await sleep(500);S.f.at='';paint(a);const w=walk([[p,140,233,1.12],[p,214,250,1],[p,285,256,.95],[p,285,330,.9],[p,280,404,.9],[q,290,40,.9],[q,278,110,.9],[q,294,176,.9],[q,346,246,.9]],4200,{f1:-1,lean:3}),n=nsG();n.innerHTML=G(`translate(${bp(p,0,0)})`,uCem())+G(`translate(${bp(q,346,250)}) scale(.9)`,uLod());await w;uJest('ua',b);n.remove()})();noise(.9,900,260,.12);g.push(await uRoll(a.slot,'M285,385 L285,412','M285,340 L285,412',200,13,13,{hide:1,spin:.2}));
+ g.push(await uRoll(b.slot,'M285,-12 L285,252','M285,-12 L285,240',620,13,11,{fall:1,spin:.2}));sfx('thud');noise(.7,1400,300,.2);const d=uDrop(b.slot,285,250);paint(b);g.forEach(x=>x.remove());uLinks();note(deg(2,2),0,1.8,.12,'sine');await d;await id;uJest('ua',b)}
+async function uRun3(a,b){const s=b.slot,q=a.slot,g=[],z=S.f.at==='ua';S.f.at='';S.f.u3=.5;paint(b);const lo=uLodz(z),id=flyW({[s]:lo,[q]:lo},[[s,346,250],[q,330,250]],3100,{keep:1});noise(2.6,240,420,.12);[0,2,4,5,7].forEach((n,i)=>note(deg(n,1),i*.5,2,.08,'sine'));
+ g.push(await uRoll(s,'M285,246 C262,247 240,246 -6,246','M285,232 C285,246 270,247 250,247 L-12,247',1700,11,9,{bob:1,hide:1,dir:-1,spin:.35}));g.push(await uRoll(q,'M406,246 L250,246','M412,247 L250,247',1000,9,7,{bob:1,dir:-1,spin:.35}));sfx('chime');g.push(...await id);S.f.at='uj';S.f.u3=1;paint(b);const p=fade(a);await sleep(350);g.forEach(x=>x.remove());await p;uLinks();sfx('wind');await sleep(400)}
+async function uRun4(a,b){const s=a.slot,q=b.slot,f=S.f,z=f.at==='uj';await sleep(300);sfx('wind');f.u4=.5;if(z)f.at='';paint(b);
+ const id=z&&walk([[q,330,247,.9],[q,262,242,.9],[q,160,212,.9],[q,90,120,.95],[q,72,-8,1],[s,74,412,1.05],[s,92,340,1.2],[s,196,296,1.45],[s,300,214,1.75]],3600,{f1:-1,lean:8});
  const g1=trace(q,'M92,88 C82,58 72,30 72,-6',uR,4.6,900);await uFly('j',[[q,150,150,.8,-40],[q,120,60,.8,-52],[q,96,-40,.8,-64]],900);const G1=await g1;
- const g2=trace(s,'M72,406 C70,330 112,300 109,214 C108,180 107,140 107,108 Q118,124 123,142',uR,4.6,1300);await uFly('g',[[s,96,440,.8,-64],[s,84,300,.8,-50],[s,70,176,.86,-14],[s,62,150,.9,0]],1300);const G2=await g2;f.u4=1;paint(b);await Promise.all([fade(a)]);G1.remove();G2.remove();sfx('chime');await uClose()}
+ const g2=trace(s,'M72,406 C70,330 112,300 109,214 C108,180 107,140 107,108 Q118,124 123,142',uR,4.6,1300);await uFly('g',[[s,96,440,.8,-64],[s,84,300,.8,-50],[s,70,176,.86,-14],[s,62,150,.9,0]],1300);const G2=await g2;f.u4=1;paint(b);await fade(a);G1.remove();G2.remove();await id;uJest('ug',a);sfx('chime');await sleep(400);await uClose()}
 /* żuraw leci: skrzydła poruszają się przez skalowanie, dziób zwrócony w lewo, w stronę ruchu */
 function uFly(k,pts,ms){const g=nsG(),p=pts.map(([s,x,y,z,a])=>[...bp(s,x,y),z,a]),n=p.length-1;ms/=FAST;return new Promise(res=>{const t0=performance.now(),f=now=>{const u=Math.min(Math.max((now-t0)/ms,0),1),i=Math.min(n-1,Math.floor(u*n)),w=u*n-i,m=j=>p[i][j]+(p[i+1][j]-p[i][j])*w;g.innerHTML=G(`translate(${m(0).toFixed(1)},${m(1).toFixed(1)}) scale(${(-m(2)).toFixed(3)},${m(2).toFixed(3)}) rotate(${m(3).toFixed(1)})`,tsuruF(k,Math.cos((now-t0)/95).toFixed(2)));if(u<1)requestAnimationFrame(f);else{g.remove();res()}};requestAnimationFrame(f)})}
 /* światło obiega całą nić, a w każdym obrazie, który mija, zapala się słońce */

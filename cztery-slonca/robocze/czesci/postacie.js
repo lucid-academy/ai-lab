@@ -101,8 +101,29 @@ kwbwwwbwwwbwwk......
 .kwwkwbwkwwbwk......
 ..kk.kkk.kkkkk......`.split('\n'),TKF={k:()=>aB,w:()=>aC,f:()=>'#f6c98c',r:()=>aR,o:()=>'#f7c65a',R:()=>aR,b:()=>aT};
 const zjTka=l=>G('translate(-27,-63)',TKZ.map((w,j)=>{let o='',i=0;while(i<w.length){let n=i;while(w[n]===w[i])n++;if(w[i]!=='.')o+=R(i*3,j*3,(n-i)*3,3.1,TKF[w[i]]());i=n}return o}).join('')+(l?R(45,18,12,9,aO)+R(48,12,6,18,aO)+R(48,18,6,9,'#ffe9a8'):'')+L(rep(20,j=>`M0,${j*3+3}H60`),aB,.35,'opacity=".3"'));
+/* kamień runiczny: ryte kontury zapuszczone czerwoną farbą, tak samo jak okręt obok */
+const zjRyt=l=>{const o=(q=13)=>`stroke="${nR}" stroke-width="${q}" stroke-linejoin="round"`,W='#eef0ff',D='#d4dcff';return G('translate(-14,0) scale(.2) translate(0,-300)',
+ P('M106,10C92,-4 68,-5 50,7C38,15 24,20 10,18C22,28 33,40 35,60C36,82 28,98 20,116C4,152 4,200 -6,240C-13,266 -32,286 -58,296C-40,304 -10,304 8,298H86C100,282 104,256 106,226C110,190 112,160 108,136C120,118 129,98 129,70C129,44 120,22 106,10Z',W,o(15))
+ +L('M36,132C22,170 22,214 6,262M62,196C58,230 56,254 50,278M88,192C88,222 86,250 80,276',nR,8)
+ +P('M102,26C80,28 66,48 66,71C66,94 80,108 98,108C114,108 122,92 122,69C122,48 116,28 102,26Z',D,o(10))+L('M80,66q9,9 18,0M106,66q5,6 11,0M96,92h10',nR,8)
+ +P('M36,98C60,124 98,128 124,110L126,132C100,154 54,152 24,120ZM34,102C10,90 -6,108 -40,98L-46,122C-12,132 6,114 28,126Z',nR,o(6))+L('M-44,110C-62,100 -70,124 -92,114S-114,132 -134,120',nR,9)
+ +P('M98,160C118,154 132,142 142,122C146,110 155,106 159,112C162,122 158,140 150,150C138,166 122,174 104,180Z',W,o(10))
+ +G('translate(130,170)',P('M-34,0Q0,18 34,0L24,-6H-24Z',nG,o(8))+P('M-14,-2V-30H14V-2Z',W,o(8))+(l?P('M0,-34C-17,-42 -13,-64 0,-92C13,-64 17,-42 0,-34Z',nG,o(8)):L('M0,-34V-48',nR,8)))
+ +P('M42,136C32,160 38,184 58,196C68,210 80,220 96,224C98,208 104,196 108,186C108,174 104,164 98,156C88,152 82,146 78,138Z',W,o(12))+L('M62,160C62,176 72,190 88,204',nR,7))};
+/* malowany parawan: płaskie barwy, cienki tusz, wzór fal na szacie i dół, który rozpływa się w nic */
+const zjPar=l=>{const o=(q=7)=>`stroke="${jK}" stroke-width="${q}" stroke-linejoin="round" stroke-linecap="round"`;return G('translate(-14,0) scale(.2) translate(0,-300)',
+ P('M106,10C92,-4 68,-5 50,7C38,15 24,20 10,18C22,28 33,40 35,60C36,82 28,98 20,116C6,150 10,192 2,226C-6,256 -26,280 -62,294C-30,304 16,296 44,272C54,288 48,306 30,322C66,318 92,292 98,258C108,222 112,176 108,136C120,118 129,98 129,70C129,44 120,22 106,10Z',frb('zjq',id=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#fffaf0"/><stop offset=".72" stop-color="#cfdcf6" stop-opacity=".95"/><stop offset="1" stop-color="#7fa6e0" stop-opacity=".15"/></linearGradient>`),`stroke="${frb('zjr',id=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="${jK}"/><stop offset="1" stop-color="${jK}" stop-opacity=".25"/></linearGradient>`)}" stroke-width="8" stroke-linejoin="round"`)
+ +[[22,214],[46,214],[70,214],[34,236],[58,236],[82,236],[18,196],[92,212],[22,258],[46,256],[70,256]].map(([x,y])=>L(`M${x-11},${y}a11,11 0 0 1 22,0M${x-5.5},${y}a5.5,5.5 0 0 1 11,0`,'#5b86d2',3)).join('')
+ +L('M50,8C62,12 69,20 69,30M34,62C44,52 52,48 60,46',jK,3.4,'opacity=".5"')
+ +P('M102,18C76,20 61,44 61,69C61,94 77,112 98,112C116,112 125,92 125,68C125,44 119,20 102,18Z','#1c1640',o(5))
+ +P('M104,32C84,32 75,50 75,70C75,90 86,104 100,105C113,104 120,90 120,70C120,50 116,32 104,32Z','#fff6e8',o(4))
+ +L('M80,64q9,4 19,0M106,64q6,3 11,0',jK,5)+L('M80,53q9,-6 18,-2M105,51q6,-4 11,0',jK,3,'opacity=".6"')+L('M103,62l5,13q-3,3 -7,1',jK,3)+L('M98,90h8',jV,5)
+ +zjS([[36,96],[60,122],[98,126],[124,108]],[[24,118],[54,150],[100,152],[126,130]],1,0,9,2,[jV,jK,'#ffd9c4'])+zjS([[34,100],[10,88],[-6,106],[-34,98]],[[28,124],[8,112],[-10,130],[-42,120]],1,0,9,2,[jV,jK,'#ffd9c4'])+L('M-38,108C-58,98 -64,122 -86,112S-108,130 -128,118',jV,5)
+ +P('M92,150C114,148 130,140 142,120C146,110 153,104 157,108C161,112 160,122 158,130C152,152 130,170 100,176Z','#fffaf0',o(6))
+ +G('translate(127,172)',(l?C(0,-44,90,'url(#zjg)'):'')+P('M-32,0Q0,16 32,0L24,-5H-24Z',jG,o(5))+P('M-13,-2V-26H13V-2Z','#fff6e8',o(5))+(l?P('M0,-30C-20,-38 -15,-60 -4,-72C-3,-62 4,-62 3,-88C18,-66 20,-40 0,-30Z','#f2622e',o(4))+P('M0,-34C-8,-40 -5,-52 1,-58C7,-50 8,-40 0,-34Z','#ffe28a'):L('M0,-28V-40',jK,5)))
+ +P('M42,134C32,158 38,182 56,194C64,206 76,216 92,220C95,206 98,196 103,186C104,176 102,168 98,160C90,156 84,148 78,136Z','#fffaf0',o(7))+P('M92,220C95,206 98,196 103,186L96,180C90,190 84,200 80,212Z',jV,o(4))+L('M58,152C58,168 66,182 80,196',jK,3,'opacity=".5"'))};
 /* którym stylem rysować go w danym obrazku; w tkaninie przesuwa się o całe oczka */
-const zjSt=v=>/^a_(steps|cloth|weft)$/.test(v)?[zjTka,3]:/^g_(frieze2?|laby)$/.test(v)?[zjWaz]:[l=>travArt(l,undefined,1)];
+const zjSt=v=>/^a_(steps|cloth|weft)$/.test(v)?[zjTka,3]:/^(g_(frieze2?|laby)|u_g2)$/.test(v)?[zjWaz]:v==='n_ship'?[zjRyt]:v==='j_cave'?[zjPar]:[l=>travArt(l,undefined,1)];
 
 /* ---- Północ ---- */
 /* Odyn wyrzezany w pniu. Pusty oczodół w (255,170) jest prawdziwym otworem, a z brody kapie na x=200 */

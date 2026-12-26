@@ -283,7 +283,7 @@ pl:Obsydian|www.worldhistory.org/article/2060/obsidian-in-mesoamerica/
 germanicmythology.com/FORNALDARSAGAS/NornaGestrSagaKershaw.html^„Norna-Gests þáttr”, przekład z 1921 roku|pl:Meleager
 www.mesoweb.com/publications/Christenson/PopolVuh.pdf^„Popol Vuh”, przekład Allena Christensona|pl:Popol_Vuh
 www.runforum.nordiska.uu.se/blog/bite-me-runestones^Uniwersytet w Uppsali, blog o runach|pl:Kamienie_runiczne
-mayadecipherment.com/2016/07/28/more-on-the-paddler-gods/^David Stuart o bogach wioślarzach|www.penn.museum/sites/expedition/the-splendid-tomb-of-temple-i-at-tikal-guatemala/^Penn Museum o grobie w Tikal`.split('\n');
+mayadecipherment.com/2016/07/28/more-on-the-paddler-gods/^David Stuart o bogach wioślarzach|www.penn.museum/sites/expedition/the-splendid-tomb-of-temple-i-at-tikal-guatemala/^Penn Museum, artykuł z 1963 roku|en:Tikal_Temple_I`.split('\n');
 /* w wersji angielskiej hasła z polskiej Wikipedii zamieniają się w angielskie (PLEN w en.js), a dopisek o języku mają strony, które nie są po angielsku */
 const lnkF=k=>(LNK[k]||'').split('|').filter(Boolean).map(s=>{let[a,p]=s.split('^'),w=/^(pl|en):(.*)/.exec(a);const E=LG!=='pl',h=a.split('/')[0].replace(/^www\./,'');if(E&&w&&w[1]==='pl'&&PLEN[w[2]]){w=[0,'en',PLEN[w[2]]];p=null}if(E)a=a.replace(/^(cordis\..*)\/pl$/,'$1');
  const J=w?w[1]==='en'?'ang.':'':LNJ[h]??'ang.',j=!E?J:J==='ang.'||h.startsWith('cordis')?'':tr(J||'pol.');

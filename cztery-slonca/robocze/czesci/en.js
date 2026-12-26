@@ -832,7 +832,7 @@ const EN={
 "„Popol Vuh”, przekład Allena Christensona":"“Popol Vuh”, translated by Allen Christenson",
 "Uniwersytet w Uppsali, blog o runach":"Uppsala University, blog about runes",
 "David Stuart o bogach wioślarzach":"David Stuart on the Paddler Gods",
-"Penn Museum o grobie w Tikal":"Penn Museum on the tomb at Tikal",
+"Penn Museum, artykuł z 1963 roku":"Penn Museum, article from 1963",
 "Prządka powiedziała, że będzie żył, dopóki świeca się nie wypali. Teraz jego świecą jest słońce.":"The spinner said he would live until the candle burned out. Now his candle is the sun.",
 };
 /* nazwy składane z części: tr() tłumaczy je tymi wzorcami */

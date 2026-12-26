@@ -1,0 +1,17 @@
+// node postepy.js <rozdział 0-4> [wersja] : czy rozdział zaczęty w grze, która jest teraz publiczna, da się dokończyć w nowej wersji
+// przechodzi rozdział starą wersją (z gita, domyślnie z gałęzi main) i po każdym kroku odkłada zapis, a potem każdy taki zapis wczytuje w nowej i gra do końca; gdy brakuje gałęzi main: git fetch origin main
+const {chromium,PLIK}=require('./wspolne.js'),fs=require('fs');(async()=>{const ch=+process.argv[2]||0,wer=process.argv[3]?[process.argv[3]]:['origin/main','main'];let stara,bl=0;
+for(const v of wer)try{stara=stara||require('child_process').execFileSync('git',['-C',__dirname,'show',v+':cztery-slonca/index.html'],{maxBuffer:1e8,stdio:['ignore','pipe','ignore']}).toString()}catch(e){}
+if(!stara){console.log('BLAD nie ma starej wersji',wer.join(' ani '));process.exit(1)}
+const b=await chromium.launch(),otworz=async(tresc,z)=>{const x=await b.newContext({viewport:{width:900,height:900}}),p=await x.newPage(),E=[];p.on('pageerror',e=>E.push(e.message));await x.route('http://gra.test/**',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:tresc}));
+ await p.addInitScript(z=>{if(sessionStorage.x)return;sessionStorage.x=1;localStorage.setItem('cztery-slonca.ogolne',JSON.stringify({open:5,md:[],notes:[],seen:[0,1,2,3,4],mute:1,pw:3,lg:'pl',df:{gra:1,mandala:1,witraz:1}}));if(z)localStorage.setItem('cztery-slonca.gra',JSON.stringify(z))},z||null);await p.goto('http://gra.test/?szybko');await p.waitForFunction(()=>window.gotowe);return{x,p,E}};
+const spok=p=>p.waitForFunction(()=>S&&(S.f.end||!busy&&!S.done&&document.querySelector('#card').hidden&&!document.querySelector('#pro')),null,{timeout:25000}).then(()=>1,()=>0);
+/* jeden ruch tak, jak prowadzą podpowiedzi; pusty napis znaczy, że wszystko w porządku */
+const krok=async p=>{const r=await p.evaluate(()=>{const q=plan()||{};if(q.err)return'UTKNELO '+q.h;if(q.wait)return'';if(q.ring!=null){document.querySelector(`.ring[data-i="${q.ring}"]`)?.dispatchEvent(new MouseEvent('click',{bubbles:true}));return''}
+ if(q.e){if(q.e.k!=='in'){q.t.el.querySelector('.'+{out:'out',l:'lt',r:'rt'}[q.e.k]).click();return''}const b=document.querySelector('#board').getBoundingClientRect(),k=b.width/812,s=q.t.slot,r=q.e.h.r;return[b.x+((s%2)*412+r[0]+r[2]/2)*k,b.y+((s>>1)*412+r[1]+r[3]/2)*k]}
+ if(q.t&&q.slot!=null){void moveTile(q.t,q.slot);return''}return'UTKNELO'});if(Array.isArray(r))await p.mouse.click(...r);await p.waitForTimeout(40);return Array.isArray(r)?'':r};
+const doKonca=async(p,co)=>{for(let i=0;i<260;i++){if(!await spok(p))return'ZAWIESZONE';if(await p.evaluate(c=>!!S.f.end||S.ch!==c,ch))return'';if(co)await co();const r=await krok(p);if(r)return r}return'LIMIT'};
+const Z=new Map(),o=await otworz(stara);await o.p.evaluate(c=>{start(c)},ch);const r0=await doKonca(o.p,async()=>{const z=await o.p.evaluate(()=>({ver:SV,ch:S.ch,f:S.f,t:S.t.filter(t=>t.slot!=null).map(t=>[t.view,t.slot]),st:S.st,m:S.m}));Z.set(JSON.stringify([z.f.at,z.st.length]),z)});await o.x.close();
+console.log(r0?'BLAD':'ok  ','stara wersja, rozdział',ch,'różnych zapisów',Z.size,r0);if(r0||!Z.size)bl++;
+const L=[...Z.values()];await Promise.all([0,1].map(async()=>{for(let z;z=L.shift();){const{x,p,E}=await otworz(fs.readFileSync(PLIK,'utf8'),z);await p.evaluate(()=>document.querySelector('#go').click());const r=await doKonca(p)||E.join(' | ');if(r)bl++;console.log(r?'BLAD':'ok  ','po',z.st.length,'krokach, wędrowiec:',z.f.at??'brak',r);await x.close()}}));
+console.log('bledy',bl);await b.close();process.exit(bl?1:0)})();

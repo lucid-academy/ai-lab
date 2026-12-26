@@ -793,4 +793,14 @@ t The House of Darkness
 m In the “Popol Vuh” the lords of the underworld shut the twins in the House of Darkness for a night. They give them a torch and cigars, and in the morning everything has to come back whole. The boys light nothing. They put a red macaw tail feather on the torch and fireflies on the tips of the cigars. All night the guards see fire, and in the morning nothing is burned.
 x Their father and his brother had faced the same trial before them. They burned the torch and the cigars to the end and paid for it with their lives.
 g The comparison with the traveler’s candle.
-s “Popol Vuh”`.split('\n\n').map(b=>Object.fromEntries(b.split('\n').map(l=>[l[0],l.slice(2)])));
+s “Popol Vuh”
+
+t Painted stones
+m Rune stones were not grey. Some were broken up early and built into churches, so traces of paint survived on them. Red, white and black were certainly used. A whole stone could be black, with a white and red band of runes.
+x Sometimes the inscriptions say so themselves. On one Swedish stone both craftsmen left their names: Ásbjörn carved and Ulfr painted.
+g The red lines of the ship, and the traveler carved at its bow.
+
+t The canoe of the gods
+m A ruler’s tomb at Tikal held bones with incised drawings. Several show a canoe in which two old gods take the Maize God down into the underground water. With him ride a parrot, a monkey, an iguana and one more mammal that is hard to identify. Bright red cinnabar was rubbed into the lines.
+x The same journey is painted on a Maya vessel. It belongs to the story of the Maize God’s death and return to life.
+g The canoe on the underground river. The traveler rides in it alone, without paddles.`.split('\n\n').map(b=>Object.fromEntries(b.split('\n').map(l=>[l[0],l.slice(2)])));

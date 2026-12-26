@@ -69,7 +69,24 @@ Plansza ma cztery pola: 0 i 1 u góry, 2 i 3 na dole. Na polach leżą kafle, a 
 
 Z `steps` korzystają podpowiedzi, samouczek i test `solver.js`. Kto zmienia zagadkę, musi poprawić też jej kroki, inaczej podpowiedzi będą kłamać. Solver to wyłapie.
 
-Dwa obrazki, które trzeba położyć obok siebie, powinny mieć przy wspólnej krawędzi coś, co się zgadza: linię wody, ciąg muru, przerwany kształt albo ten sam wzór podłogi. Helios i niebo mają na przykład ten sam pas fal (`pasFal` w `art1`), którego nie ma na innych malowidłach. Koguta i lampion łączy obłok przecięty krawędzią (`oblP` w `art2`), a Uzume i grotę bóg, który siedzi w połowie na jednym, a w połowie na drugim obrazku (`kamiP` w `art3`). Przeciętych kształtów się nie animuje, bo dwa kafle nie ruszałyby się równo.
+Dwa obrazki, które trzeba położyć obok siebie, muszą mieć przy wspólnej krawędzi coś, co się zgadza: linię wody, ciąg muru, przerwany kształt albo ten sam wzór podłogi. Gracz ma to zobaczyć, zanim zajrzy do podpowiedzi, a podpowiedź ma nazwać właśnie tę rzecz. Przeciętych kształtów się nie animuje, bo dwa kafle nie ruszałyby się równo. Szpara między kaflami ma 12 jednostek, więc sąsiad zaczyna się na 412.
+
+| Para | Co przechodzi przez krawędź |
+|---|---|
+| I. Helios i niebo | pas fal (`pasFal` w `art1`) |
+| II. fiord i okręt na kamieniu | fale na tej samej wysokości |
+| II. Norny i wilk | złota nić z luźnym końcem u góry obrazka z wilkiem |
+| III. nisza i tkanina | obręcz z tymi samymi pasami na murze i na wełnie (`hoop` w `art2`) |
+| III. pole i schody | płyty ścieżki (`plyt`) i rzędy cegieł (`ceg`) |
+| III. schody i szczyt | jasne schody w środku muru (`scho`) |
+| III. stela i szczyt | wąż na steli i pusty kształt na niebie (`drogaW`), w którym potem rośnie wąż (`wazSun` w `story`) |
+| IV. brama i grota | ścieżka (`sciJ`) i dwie podstawy pod słupy |
+| IV. kogut i lampion | obłok (`oblP`) i koniec dachu (`dachJ`) |
+| IV. Uzume i grota | bóg siedzący w połowie na jednym, w połowie na drugim obrazku (`kamiP` w `postacie`) i łuki śmiechu |
+| IV. drzewko i grota | smuga światła z groty |
+| V. Ariadna i korzeń | grecki wzór wyryty na korzeniu |
+| V. studnia i cenota | kamienie po bokach szybu (`uStoneW` w `art5`) |
+| V. jaskinia i cenota | poziom wody |
 
 ## Opowieść o świecy
 
@@ -80,15 +97,19 @@ Trzy prządki przyszły do kołyski i najmłodsza powiedziała, że chłopiec b�
   | Rozdział | Miejsca |
   |---|---|
   | I. Grecja | `g` świątynia, `v` malowidło na amforze, `k` koło wycięte z labiryntu, `h` rydwan Heliosa |
-  | II. Północ | `n` port, `nw` brzeg z wilkiem |
+  | II. Północ | `ns` okręt wyryty na kamieniu, `n` pomost, `nw` brzeg z wilkiem |
   | III. Mezoameryka | `a` pole, `as` schody na tkaninie, `ap` szczyt piramidy |
   | IV. Japonia | `j` brama, `jc` grota |
+  | V. Finał | `g` świątynia, `ug` waza obok Ariadny, `un` korzeń przy studni, `ua` łódka w cenocie, `uj` łódka przy japońskiej jaskini, na końcu znowu `ug` |
 
 - `zjK()` liczy z rozdziału i ze świecy, jak dobrze go widać, od 0 (sina, prawie przezroczysta zjawa) do 4 (ciepłe barwy i rumieńce).
-- W każdym obrazku jest narysowany tak jak ten obrazek: na wazach czarną figurą (`zjWaz`), na tkaninach krzyżykami (`zjTka`), gdzie indziej zwykle (`travArt`). Styl wybiera `zjSt`.
-- `walk(punkty, czas, opcje)` w `core` prowadzi go przez kolejne obrazki. Punkt to `[pole, x, y, skala]`, a zamiast punktu może być ścieżka `{s, d}`, na przykład nić w labiryncie. Między kaflami znika za ramą.
+- W każdym obrazku jest narysowany tak jak ten obrazek: na wazach czarną figurą (`zjWaz`), na tkaninach krzyżykami (`zjTka`), na kamieniu runicznym czerwoną farbą (`zjRyt`), na parawanie tuszem i płaskimi barwami (`zjPar`), a gdzie indziej zwykle (`travArt`). Styl wybiera `zjSt`.
+- `walk(punkty, czas, opcje)` w `core` prowadzi go przez kolejne obrazki. Punkt to `[pole, x, y, skala]`, a zamiast punktu może być ścieżka `{s, d}`, na przykład nić w labiryncie. Między kaflami znika za ramą. `flyW({pole: rysunek}, punkty, czas)` robi to samo z rzeczą, która w każdym obrazku ma inny rysunek, na przykład z okrętem.
+- Gdy ma zniknąć za czymś, co stoi bliżej (słup bramy, cembrowina studni, burta), po wywołaniu `walk` dokłada się nad nim kopię tej rzeczy i usuwa ją po dojściu.
+- W finale idzie za nicią: `uRun1`–`uRun4` w `story` prowadzą go razem z kłębkiem, a `init` rozdziału ustawia miejsce w starych zapisach.
+- Do Norn idzie po gałęzi jesionu (`poGal`), widocznej z bliska w obrazku `n_gal`. Ten obrazek służy tylko do tego przejścia.
 - Sceny z podpisami (prolog, koniec rozdziału, ostatnia scena) pokazuje `sceny(lista)` w `opow`. Stuknięcie, Enter, spacja albo strzałka w prawo idą dalej, a „Pomiń” i Esc kończą całość. Przy ograniczeniu ruchu obrazki tylko się przenikają.
-- Zdania są w jednym miejscu: `PROL` (prolog), `OPT` (karty rozdziałów), `OPK` (końce rozdziałów), `PLN` (spotkanie z Nornami, gdy dostaną trzecią runę) i `oKoF` (ostatnia scena). Karta rozdziału czeka na stuknięcie. Gdy ktoś wraca do zaczętego rozdziału, karta jest bez zdania i znika sama.
+- Zdania są w jednym miejscu: `PROL` (prolog), `OPT` (karty rozdziałów), `OPK` (końce rozdziałów), `oKoF` (ostatnia scena) i trzy krótkie sceny w środku rozdziałów, które puszcza `opSc`: `PLN` (Norny, gdy dostaną trzecią runę), `PLA` (świetliki na knocie, gdy maska jaguara ma już oczy i wędrowiec stoi na szczycie; `S.f.sw` pilnuje, żeby była raz) i `PLJ` (pod głazem, zaraz po wejściu do groty). Karta rozdziału czeka na stuknięcie. Gdy ktoś wraca do zaczętego rozdziału, karta jest bez zdania i znika sama.
 
 ## Głośność muzyki
 
@@ -137,7 +158,7 @@ Nowa notka to trzy wpisy, każdy na samym końcu swojej listy: polski w `enotes.
 
 ## Testy
 
-`node testy/wszystko.js` uruchamia wszystko po cztery naraz (około 7 minut na komputerze z 4 rdzeniami). Można podać same grupy, na przykład `node testy/wszystko.js podstawa solver`. Zrzuty ekranu i pełne wyniki trafiają do folderu `wyniki`, którego git nie zapisuje.
+`node testy/wszystko.js` uruchamia wszystko po cztery naraz (około 8 minut na komputerze z 4 rdzeniami). Można podać same grupy, na przykład `node testy/wszystko.js podstawa solver`. Zrzuty ekranu i pełne wyniki trafiają do folderu `wyniki`, którego git nie zapisuje.
 
 | Grupa | Co sprawdza |
 |---|---|
@@ -146,6 +167,7 @@ Nowa notka to trzy wpisy, każdy na samym końcu swojej listy: polski w `enotes.
 | `stany` | świecenie ramek na łatwym poziomie i migotanie w zwykłych poziomach; potrzebuje wcześniejszej grupy `solver` |
 | `obrazki` | zrzuty menu, okien i kart w czterech rozmiarach ekranu i czy nic nie wystaje |
 | `chaos` | losowe klikanie, odświeżanie strony i pomijanie intra w losowych chwilach |
+| `postepy` | czy opowieść zaczętą w grze, która jest teraz publiczna, da się dokończyć w nowej wersji, bez względu na to, w którym miejscu ktoś przerwał |
 | `film` | długość i płynność intra, błyski, wersja bez animacji, głośność muzyki |
 
 Testy działają też pojedynczo. Pierwszy wiersz każdego pliku mówi, jak go uruchomić. Osobno, poza zestawem, są:

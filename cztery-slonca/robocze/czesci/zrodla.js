@@ -78,6 +78,10 @@ litcharts.com=LitCharts
 eurekalert.org=EurekAlert
 audubon.org=Audubon
 blogs.uoregon.edu=University of Oregon
+repository.uwtsd.ac.uk=University of Wales Trinity Saint David
+cambridge.org=Cambridge University Press
+viewingjapaneseprints.net=Viewing Japanese Prints
+the-noh.com=the-Noh.com
 aaeportal.com=A&amp;AePortal
 blogs.loc.gov=Biblioteka Kongresu
 multepal.spanitalport.virginia.edu=University of Virginia
@@ -250,7 +254,7 @@ pl:Rozszczepienie_światła|www.the-scientist.com/newtons-color-theory-ca-1665-3
 pl:Quetzalcoatl|annex.exploratorium.edu/ancientobs/chichen/HTML/castillo.html
 www.heritagedaily.com/2026/04/temporal-patterns-in-light-and-shadow-at-el-castillo-implications-for-maya-archaeoastronomy/157941|archive.archaeology.org/9607/abstracts/chichen.html
 mythopedia.com/topics/tezcatlipoca/|worldhistory.org/Tezcatlipoca
-pl:Egida|en:Gorgons
+pl:Egida|en:Gorgons|www.metmuseum.org/essays/medusa-in-ancient-greek-art
 www.smithsonianmag.com/smart-news/magic-mirror-used-by-queen-elizabeth-is-court-astrologer-has-aztec-origins-180978830/|cambridge.org/core/services/aop-cambridge-core/content/view/S0003598X21001320^Badanie lustra, „Antiquity”
 www.scientificamerican.com/article/the-japanese-magic-mirror/|collection.sciencemuseumgroup.org.uk/objects/co4307/japanese-magic-mirror
 animations.physics.unsw.edu.au/jw/light/Newtons-prisms.htm|exhibits.lib.lehigh.edu/exhibits/show/royalsociety/rd/newton
@@ -268,7 +272,14 @@ www.lesartsturcs.com/?p=73|en:Bülbül_yuvası
 en:Hatip_Mehmed_Efendi|muslimheritage.com/ebru-the-art-of-paper-marbling/
 en:Paper_marbling|www.metmuseum.org/perspectives/playing-with-paper
 daily.jstor.org/marbled-money/|spectrum.ieee.org/ben-franklin-colonial-currency
-people.csail.mit.edu/jaffer/Marbling/Dropping-Paint^Aubrey Jaffer|arxiv.org/pdf/1702.02106^Aubrey Jaffer, arXiv`.split('\n');
+people.csail.mit.edu/jaffer/Marbling/Dropping-Paint^Aubrey Jaffer|arxiv.org/pdf/1702.02106^Aubrey Jaffer, arXiv
+pl:Kościół_klepkowy|en:Urnes_Stave_Church|en:Borgund_Stave_Church
+pl:Fuþark_młodszy|mimisbrunnr.info/cv-st-46-48^„Völuspá” 46, przekłady
+repository.uwtsd.ac.uk/id/eprint/1693/|en:Maya_astronomy
+www.cambridge.org/core/journals/latin-american-antiquity/article/abs/bats-and-the-camazotz-correcting-a-century-of-mistaken-identity/A7EA76CA036831A04D75B2318F2B9BC6
+viewingjapaneseprints.net/texts/topics_faq/faq_inscript_seals.html|d-museum.kokugakuin.ac.jp/eos/detail/?id=9405
+www.the-noh.com/en/world/mask.html|www.metmuseum.org/art/collection/search/45501|pmc.ncbi.nlm.nih.gov/articles/PMC3503996
+pl:Obsydian|www.worldhistory.org/article/2060/obsidian-in-mesoamerica/`.split('\n');
 /* w wersji angielskiej hasła z polskiej Wikipedii zamieniają się w angielskie (PLEN w en.js), a dopisek o języku mają strony, które nie są po angielsku */
 const lnkF=k=>(LNK[k]||'').split('|').filter(Boolean).map(s=>{let[a,p]=s.split('^'),w=/^(pl|en):(.*)/.exec(a);const E=LG!=='pl',h=a.split('/')[0].replace(/^www\./,'');if(E&&w&&w[1]==='pl'&&PLEN[w[2]]){w=[0,'en',PLEN[w[2]]];p=null}if(E)a=a.replace(/^(cordis\..*)\/pl$/,'$1');
  const J=w?w[1]==='en'?'ang.':'':LNJ[h]??'ang.',j=!E?J:J==='ang.'||h.startsWith('cordis')?'':tr(J||'pol.');

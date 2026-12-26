@@ -31,7 +31,7 @@ s Hesiod, “Theogony” and “Works and Days”; “Prometheus Bound”
 t Runestones
 m Runes are the script of the Germanic peoples. Most surviving stones stand in Sweden and date from the 11th century. They usually commemorate the dead: who raised the stone, for whom, and what that person had achieved. The text often runs along the body of a serpent.
 x The gods had a ship of their own: Skidbladnir, which belonged to Freyr. It always had a fair wind, and after a voyage it could be folded up like a piece of cloth.
-g The inscriptions in the game are decoration and do not form words.
+g The inscriptions on the stones in this chapter are decoration and do not form words.
 
 t Yggdrasil
 m A huge ash tree that connects the worlds: its branches reach above the sky, and its three roots lead to different realms. Odin hung on it for nine nights, pierced by a spear, “given to himself”, in order to learn the runes. His ravens Hugin and Munin (Thought and Memory) fly around the world every day and whisper in his ear what they have seen.
@@ -656,7 +656,7 @@ g The serpent that holds this mirror in its mouth.
 
 t The head on the shield
 m When Medusa died, the winged horse Pegasus and Chrysaor sprang from her body. Perseus carried her head in a bag and used it to turn his enemies to stone. Later he gave it to Athena, and the goddess placed it on her shield.
-x The Greeks painted and carved the face of a Gorgon on shields and buildings, because it was meant to scare evil away.
+x The Greeks painted and carved the face of a Gorgon on shields and buildings, because it was meant to scare evil away. In the oldest pictures it has wide-open eyes, fangs and a tongue sticking out. Only later did artists turn Medusa into a beautiful woman.
 g Medusa turns to stone when she sees herself in the shield. In the myth Perseus cut off her head.
 s Apollodorus, “Library”
 
@@ -747,4 +747,38 @@ g A real print is a mirror image. In the game it looks the same as on the water,
 t The mathematics of a drop
 m A drop with radius r pushes every point of the paint away from its center. A point that was at distance d ends up at distance √(d² + r²). So the patches change shape, but none of them loses any area.
 x In 2012 Shufang Lu, Aubrey Jaffer and three other researchers collected the formulas for the drop, the stylus and the swirl in one paper. This game uses them to calculate the paint in every frame.
-s Lu, Jaffer, Jin, Zhao, Mao, “Mathematical Marbling”, 2012`.split('\n\n').map(b=>Object.fromEntries(b.split('\n').map(l=>[l[0],l.slice(2)])));
+s Lu, Jaffer, Jin, Zhao, Mao, “Mathematical Marbling”, 2012
+
+t Dragons carved in wood
+m The frames of the pictures in this window are carved like the portals of Norwegian stave churches, which are built of wood. The church at Urnes dates from about 1132, but carvings from an older church were set into its wall: a large beast fights snakes twisted together like rope. It may be Nidhogg, who gnaws at the roots of Yggdrasil.
+x Dragon heads rise from the gables of the church at Borgund, similar to the ones on the prows of ships.
+g Heimdall’s home, which looks like such a church.
+
+t Runes you can read
+m The inscriptions in this window are made of Viking Age runes, and you can read them with this key. There were only sixteen of these runes, so one sign stood for several sounds. That is why the watchman’s headband says “haimtalr”, that is Heimdall, and the horn says “hurn”, the Old Norse word horn.
+x Next to Heimdall’s ear are the words “grass” and “wool”, because he hears them growing. Along the snake in the rosette a line from “Völuspá” runs three times: loudly blows Heimdall, the horn is aloft.
+g The inscriptions themselves. They are not on any real stone.
+s “Völuspá”
+
+t The sky band
+m Along the top of the pictures in this window runs a row of colored boxes with signs. This is how the Maya drew the sky: as a band divided into boxes, with signs for the sun, the moon, the stars and darkness. It showed that a scene had to do with the sky.
+x In 1895 the German scholar Ernst Förstemann recognized it. The most common sign is two crossed bands. Some scholars think that the whole band is the body of a two-headed sky dragon.
+g The signs are simplified.
+
+t Bats on pottery
+m The Maya painted bats on pottery. At the end of the 19th century the German scholar Eduard Seler took the bats on a vessel found at Chamá for Camazotz from the “Popol Vuh”, and the name stuck. In 2016 James Brady and Jeremy Coltman wrote that it should be dropped.
+x According to them, a bat on pottery can be an emblem, a messenger or a pollinator of flowers. Often it is also one of the wahy, diseases in the shape of animals.
+
+t Names and seals
+m On Japanese woodblock prints there is usually a red seal of the artist next to the signature, and from 1790 a censor’s mark had to be there too. In this window a red seal tells you which moment the picture shows. One stroke means the first moment, two the second, and three the third.
+x From left to right, the names in the picture are: jellyfish, the Floating Bridge of Heaven, the Heavenly Pillar and Hiruko. Jellyfish is written with characters that on their own mean sea and moon, and Hiruko with the characters for water, leech and child.
+g The seals with the number of the moment.
+
+t Faces like masks
+m The gods in this window have faces like the masks of Japanese Noh theater. A wooden mask does not move, but its expression changes as the head moves. When the actor raises it slightly, it seems to smile, and when the actor lowers it, it turns sad.
+x The blurred eyebrows high on the forehead were a fashion of court ladies in the Heian period. They shaved off their own eyebrows and painted new ones higher up. In 2012 Japanese researchers found that people read the mood of a mask mainly from its mouth.
+
+t Glass from a volcano
+m Obsidian is natural glass. It forms when lava cools so fast that crystals have no time to grow in it. It breaks like a thick pane, into smooth shell shapes with fine ripples, and its edges are very sharp. That is why people have made blades from it since the Stone Age.
+x The edge of such a blade can be about three nanometers thick and sharper than a steel scalpel. Obsidian is usually black because it contains microscopic specks of magnetite.
+g The pictures scratched into black glass, which take on color where the light falls.`.split('\n\n').map(b=>Object.fromEntries(b.split('\n').map(l=>[l[0],l.slice(2)])));

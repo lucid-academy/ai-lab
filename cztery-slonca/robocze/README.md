@@ -71,10 +71,20 @@ Z `steps` korzystają podpowiedzi, samouczek i test `solver.js`. Kto zmienia zag
 
 Witraże ogląda się nocą: strona jest prawie czarna (`body.wt` w `head.html`), a świecą tylko kafle. Mrok bierze się z kontrastu, czyli z czystej czerwieni, kobaltu i bursztynu na czerni, a nie z przyciemniania całości, bo wtedy barwy robią się bure.
 
-Każde okno ma być narysowane w stylu kultury, z której pochodzi jego mit. Gotowe jest pierwsze, Iris (`w1`): greckie wazy czarnofigurowe. Mężczyźni są czarni, kobiety mają skórę w kolorze kości, linie w środku postaci są „wydrapane” (`ry19`), a tło to skorupy terakoty (`tlo19`). Pozostałe cztery okna mają jeszcze dawne, jasne obrazki.
+Każde okno jest narysowane w stylu kultury, z której pochodzi jego mit. Barwy i pomocniki okna są na początku jego pliku.
 
-- `sz(kolor)` to pojedyncza szyba, `siatk`, `pasy` i `romb` układają szyby, a `ol` rysuje ołów.
-- Na czarne figury nie kładzie się `szkl`, bo rozjaśnia czerń do szarości. Zamiast niego jest `cie19`: słabe światło i ciemne brzegi.
+| Okno | Styl |
+|---|---|
+| Iris (`w1`, barwy `CZ19`) | Greckie wazy czarnofigurowe. Mężczyźni są czarni, kobiety mają skórę w kolorze kości, linie w środku postaci są „wydrapane” (`ry19`), a tło to skorupy terakoty (`tlo19`). |
+| Bifrost (`w2`, barwy `DR20`) | Rzeźby z drewnianych kościołów Norwegii. Rama to dwa splecione węże (`rmk20`), a jasne są tylko krawędzie drewna. Napisy runami (`run20`, `ruo20`) to prawdziwe słowa, a klucz do nich jest w notce „Runy, które da się przeczytać”. |
+| Pani Tęcza (`w3`, barwy `DM21`) | Kodeksy i malowane naczynia Majów. Kontury kreśli pędzelek (`pd21`), a u góry obrazków biegnie pas nieba ze znakami (`rmm21`). |
+| Pływający most (`w4`, barwy `UK22`) | Japoński drzeworyt i maski z teatru nō (`msk22`). Każda z trzech chwil ma swoje niebo i morze: fioletowe, granatowe albo czerwone. Podpis robi `pis22`, a czerwona pieczęć (`pcz22`) liczy chwile. |
+| Biały promień (`w5`, barwy `OB23`) | Rysunek wyryty w obsydianie. Bez światła szyby są czarne ze srebrną kreską, a w świetle te same szyby nabierają barw. |
+
+- `sz(kolor)` to pojedyncza szyba, `siatk`, `pasy` i `romb` układają szyby, a `ol` rysuje ołów. W piątym oknie zamiast `sz` jest `szk23`.
+- Na czarne figury nie kładzie się `szkl`, bo rozjaśnia czerń do szarości. Zamiast niego jest słabe światło i ciemne brzegi: `cie19`, `cie20`, `cie21`, `cie22` albo `cie23`.
+- W piątym oknie `swt23(funkcja, rysunek)` mówi, ile światła pada na każdy punkt obrazka (od 0 do 1), i z tego liczy się barwa każdej szyby. Część przesuniętą albo obróconą rysuje się przez `grp23`, a nie przez zwykłe `G`, bo inaczej światło policzy się dla złego miejsca.
+- Znaki japońskie to gotowe kształty zapisane w `ZNK22`, wzięte z kroju Yuji Syuku (licencja OFL), więc wyglądają tak samo na każdym urządzeniu. Nowy znak trzeba tam dopisać.
 - Ramkę dużego okna w menu, na planszy trybów i w zakończeniu rysuje jedna funkcja, `opr0`.
 
 ## Teksty i dwa języki

@@ -769,7 +769,7 @@ const EN={
 "Język":"Language",
 "Gra obrazkowa na czterech polach. Obrazy przesuwasz, przybliżasz, nakładasz na siebie i łączysz krawędziami.":"A picture puzzle on four squares. You move the pictures, zoom in on them, lay them on top of each other and join them at the edges.",
 "W tym podglądzie gra nie zapisze postępów. Otwórz plik w przeglądarce, żeby móc do niej wracać.":"This preview cannot save your progress. Open the file in a browser if you want to come back to the game later.",
-"W mitach Grecji, Północy, Majów i Azteków oraz Japonii zgasło słońce. Przeprowadź wędrowca przez te cztery światy.":"In the myths of Greece, the North, the Maya and Aztecs, and Japan, the sun has gone out. Lead the traveler through these four worlds.",
+"W mitach Grecji, Północy, Majów i Azteków oraz Japonii zgasło słońce. Przeprowadź przez te światy wędrowca, któremu została jedna świeca.":"In the myths of Greece, the North, the Maya and Aztecs, and Japan, the sun has gone out. Lead a traveler with one candle left through these worlds.",
 "Bez fabuły, same wzory. Każda mandala to inny pomysł na zagadkę, od najłatwiejszej do najtrudniejszej.":"No story, just patterns. Each mandala is a different idea for a puzzle, from the easiest to the hardest.",
 "Kolorowe szkło odsłania ukryte obrazy, a światło przechodzi z pola na pole. W każdym oknie jest inna tęcza z mitów.":"Colored glass reveals hidden pictures, and light passes from square to square. Each window has a different rainbow from a myth.",
 "Jak się gra":"How to play",

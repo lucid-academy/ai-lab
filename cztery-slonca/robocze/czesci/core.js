@@ -5,7 +5,7 @@ const FAST=/[?&]szybko/.test(location.search)?20:1;
 let EP=0;const poki=p=>{const e=EP;return new Promise(r=>p.then(v=>{if(e===EP)r(v)}))};
 const sleep=ms=>poki(new Promise(r=>setTimeout(r,ms/FAST)));
 const CH=[];
-let S=null,busy=false,nid=1,G0={open:1,md:[],notes:[],seen:[],mute:0};
+let S=null,busy=false,nid=1,G0={open:1,md:[],notes:[],seen:[],mute:0,mv:50};
 const board=$('#board'),ov=$('#ov');
 const store={ok(){try{const k='cztery-slonca.t';localStorage.setItem(k,1);localStorage.removeItem(k);return true}catch(e){return false}},get(k){try{return JSON.parse(localStorage.getItem('cztery-slonca.'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('cztery-slonca.'+k,JSON.stringify(v))}catch(e){}}};
 const lv=()=>CH[S.ch],sk=ch=>CH[ch].w?'witraz':CH[ch].m?'mandala':'gra',mw=c=>!!(c.m||c.w),copy=x=>JSON.parse(JSON.stringify(x));
@@ -222,13 +222,15 @@ async function start(ch,st){const c=$('#card'),l=CH[ch];S=null;busy=true;documen
 
 /* ================= DŹWIĘK ================= */
 let ac,mg,mt;
+/* wyjście efektów. Na filmie idą razem z muzyką, bez echa, żeby jeden suwak ściszał cały film */
+const wyj=()=>IN.mu?mz:mg;
 function audioOn(){if(ac){if(ac.state!=='running')ac.resume();return}try{ac=new (window.AudioContext||webkitAudioContext)();mg=ac.createGain();mg.gain.value=G0.mute?0:.5;mg.connect(ac.destination);echo();hall();tick()}catch(e){ac=null}}
 /* lekkie echo dla nut */
 let dl;function echo(){dl=ac.createDelay(1);dl.delayTime.value=.36;const lp=ac.createBiquadFilter(),fb=ac.createGain(),wet=ac.createGain();lp.type='lowpass';lp.frequency.value=1700;fb.gain.value=.34;wet.gain.value=.3;dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(wet);wet.connect(mg)}
 /* długi, cichy ton, który narasta i gaśnie */
-function swell(f,d=9,g=.05){if(!ac)return;const n=ac.currentTime,a=ac.createGain();a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(g,n+d*.42);a.gain.linearRampToValueAtTime(0,n+d);a.connect(mg);[1,1.0035].forEach(k=>{const o=ac.createOscillator();o.type='sine';o.frequency.value=f*k;o.connect(a);o.start(n);o.stop(n+d+.05)})}
-function note(f,t=0,d=1.6,g=.16,ty='triangle',to){if(!ac)return;const o=ac.createOscillator(),a=ac.createGain(),n=ac.currentTime+t;o.type=ty;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(g,n+.012);a.gain.exponentialRampToValueAtTime(.0005,n+d);o.connect(a).connect(mg);if(dl)a.connect(dl);o.start(n);o.stop(n+d+.05)}
-function noise(d,f0,f1,g){if(!ac)return;g*=2.7;const b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),a=ac.createGain(),n=ac.currentTime;s.buffer=b;q.type='bandpass';q.Q.value=1.2;q.frequency.setValueAtTime(f0,n);q.frequency.exponentialRampToValueAtTime(f1,n+d);a.gain.setValueAtTime(.001,n);a.gain.linearRampToValueAtTime(g,n+d*.35);a.gain.linearRampToValueAtTime(.001,n+d);s.connect(q).connect(a).connect(mg);s.start()}
+function swell(f,d=9,g=.05){if(!ac)return;const n=ac.currentTime,a=ac.createGain();a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(g,n+d*.42);a.gain.linearRampToValueAtTime(0,n+d);a.connect(wyj());[1,1.0035].forEach(k=>{const o=ac.createOscillator();o.type='sine';o.frequency.value=f*k;o.connect(a);o.start(n);o.stop(n+d+.05)})}
+function note(f,t=0,d=1.6,g=.16,ty='triangle',to){if(!ac)return;const o=ac.createOscillator(),a=ac.createGain(),n=ac.currentTime+t;o.type=ty;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(g,n+.012);a.gain.exponentialRampToValueAtTime(.0005,n+d);o.connect(a).connect(wyj());if(dl&&!IN.mu)a.connect(dl);o.start(n);o.stop(n+d+.05)}
+function noise(d,f0,f1,g){if(!ac)return;g*=2.7;const b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),a=ac.createGain(),n=ac.currentTime;s.buffer=b;q.type='bandpass';q.Q.value=1.2;q.frequency.setValueAtTime(f0,n);q.frequency.exponentialRampToValueAtTime(f1,n+d);a.gain.setValueAtTime(.001,n);a.gain.linearRampToValueAtTime(g,n+d*.35);a.gain.linearRampToValueAtTime(.001,n+d);s.connect(q).connect(a).connect(wyj());s.start()}
 const deg=(i,o=1)=>{const c=S?lv():CH[0],s=c.sc;return c.base*o*2**(s[((i%s.length)+s.length)%s.length]/12)};
 function sfx(k){if(!ac)return;({in:()=>noise(.45,300,1400,.12),out:()=>noise(.45,1400,300,.12),move:()=>{noise(.16,500,260,.22)},lift:()=>noise(.1,300,700,.12),ring:()=>noise(.4,180,320,.3),tick:()=>note(deg(2,2),0,.3,.12),thud:()=>{noise(.18,160,80,.5)},match:()=>[0,2,4].forEach((d,i)=>note(deg(d,2),i*.09,1.8,.12)),chime:()=>[0,2,4,5].forEach((d,i)=>note(deg(d,2),i*.13,2.2,.13,'sine')),lit:()=>{noise(.9,400,2200,.14);[0,2,4,5,7].forEach((d,i)=>note(deg(d,1),i*.12,3,.12))},
  fold:()=>{noise(.3,900,2600,.05);setTimeout(()=>noise(.14,2200,900,.05),330)},snip:()=>[0,150,300].forEach(t=>setTimeout(()=>{noise(.05,2600,5200,.09);note(1900,.03,.05,.02,'square')},t)),

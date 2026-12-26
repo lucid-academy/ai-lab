@@ -35,8 +35,8 @@ Grę można złożyć na próbę do innego pliku i sprawdzić tylko jego: `node 
 | `mm`, `m1`–`m15`, `ebru` | mandale (poziomy 5–18 i 24) i farby na wodzie |
 | `w0`–`w6` | witraże (poziomy 19–23) i ich zakończenie |
 | `gal`, `prac` | galeria wzorów i pracownia malowania na wodzie |
-| `intro`, `samo`, `wybor` | film na początku, samouczek, plansza trybów i trudności |
-| `music` | muzyka liczona na żywo |
+| `intro`, `samo`, `wybor` | film na początku (powtórka: przycisk „Intro” w menu), samouczek, plansza trybów i trudności |
+| `music` | muzyka liczona na żywo i jej głośność |
 | `ui` | kodeks, menu, ustawienia, start gry |
 | `notes`, `mnotes`, `wnotes`, `barwy`, `enotes` | notki o mitologii po polsku |
 | `ennot` | te same notki po angielsku |
@@ -67,7 +67,13 @@ Plansza ma cztery pola: 0 i 1 u góry, 2 i 3 na dole. Na polach leżą kafle, a 
 
 Z `steps` korzystają podpowiedzi, samouczek i test `solver.js`. Kto zmienia zagadkę, musi poprawić też jej kroki, inaczej podpowiedzi będą kłamać. Solver to wyłapie.
 
-Dwa obrazki, które trzeba położyć obok siebie, powinny mieć przy wspólnej krawędzi coś, co się zgadza: linię wody, ciąg muru, przerwany kształt albo ten sam wzór podłogi. Helios i niebo mają na przykład ten sam pas fal (`pasFal` w `art1`), którego nie ma na innych malowidłach.
+Dwa obrazki, które trzeba położyć obok siebie, powinny mieć przy wspólnej krawędzi coś, co się zgadza: linię wody, ciąg muru, przerwany kształt albo ten sam wzór podłogi. Helios i niebo mają na przykład ten sam pas fal (`pasFal` w `art1`), którego nie ma na innych malowidłach. Koguta i lampion łączy obłok przecięty krawędzią (`oblP` w `art2`), a Uzume i grotę bóg, który siedzi w połowie na jednym, a w połowie na drugim obrazku (`kamiP` w `art3`). Przeciętych kształtów się nie animuje, bo dwa kafle nie ruszałyby się równo.
+
+## Głośność muzyki
+
+`G0.mv` to położenie suwaka od 5 do 100. Na 50 muzyka gra tak głośno, jak ją napisano, a na 100 około 10 dB głośniej. Muzyka razem z pogłosem przechodzi przez jedną szynę `mz`, a efekty idą prosto na wyjście `mg`. Wyjątkiem jest film: tam efekty też idą przez `mz`, więc nutka wycisza go w całości.
+
+Nutka z suwakiem (`muzP`) stoi w menu i na filmie, sam suwak w ustawieniach, a sama nutka w samouczku, bo tam nie ma ustawień. Nowy suwak wystarczy oznaczyć klasą `glo`, a nową nutkę klasą `nut`: kliknięcia obsługuje `music.js`, a wygląd odświeża `muzU`. Czy dźwięk naprawdę cichnie i wraca, mierzy `testy/glosnosc.js`.
 
 ## Muzyka intra
 
@@ -110,11 +116,11 @@ Nowa notka to trzy wpisy, każdy na samym końcu swojej listy: polski w `enotes.
 
 ## Testy
 
-`node testy/wszystko.js` uruchamia wszystko po cztery naraz (około 6 minut na komputerze z 4 rdzeniami). Można podać same grupy, na przykład `node testy/wszystko.js podstawa solver`. Zrzuty ekranu i pełne wyniki trafiają do folderu `wyniki`, którego git nie zapisuje.
+`node testy/wszystko.js` uruchamia wszystko po cztery naraz (około 7 minut na komputerze z 4 rdzeniami). Można podać same grupy, na przykład `node testy/wszystko.js podstawa solver`. Zrzuty ekranu i pełne wyniki trafiają do folderu `wyniki`, którego git nie zapisuje.
 
 | Grupa | Co sprawdza |
 |---|---|
-| `podstawa` | czy gra wstaje, droga nowego gracza, zapisy (także ze starej wersji), trudność, tłumaczenia, odnośniki, czy podpowiedzi się mieszczą |
+| `podstawa` | czy gra wstaje, droga nowego gracza, głośność muzyki, zapisy (także ze starej wersji), trudność, tłumaczenia, odnośniki, czy podpowiedzi się mieszczą |
 | `solver` | czy każdy poziom da się przejść prawdziwymi kliknięciami, także na telefonie i po polsku |
 | `stany` | świecenie ramek na łatwym poziomie i migotanie w zwykłych poziomach; potrzebuje wcześniejszej grupy `solver` |
 | `obrazki` | zrzuty menu, okien i kart w czterech rozmiarach ekranu i czy nic nie wystaje |

@@ -19,7 +19,7 @@ function drawCodex(){$('#tabs').innerHTML=TABS.map((c,i)=>`<button role="tab" ar
 /* pierwsza nieukończona mandala */
 const nextM=(M=MM())=>M.find(c=>!G0.md.includes(c-4));
 function menu(){S=null;document.body.classList.remove('m','w','wt');tloS();$('#menu').hidden=false;$('#game').hidden=true;document.body.classList.remove('tut');const T=trybT();document.body.classList.remove('nohint');['#go','#goM','#goW'].forEach((b,i)=>{$(b).textContent=tr(T[i]);const q=$(b).nextElementSibling,d=difT(i);q.hidden=d==null;if(d!=null){q.innerHTML=truI(d)+tr(TRU[d][0]);q.setAttribute('aria-label',tr('Poziom trudności')+': '+tr(TRU[d][0]));q.title=tr('Poziom trudności')}});
- $('#chaps').innerHTML=chapArt();$('#mands').innerHTML=mandArt();$('#oks').innerHTML=oknArt();$('.row').classList.toggle('r4',!($('#mGal').hidden=!GL().length));badge()}
+ $('#chaps').innerHTML=chapArt();$('#mands').innerHTML=mandArt();$('#oks').innerHTML=oknArt();$('.row').classList.toggle('r4',$('#mGal').hidden=!GL().length);badge()}
 const chapArt=()=>[0,1,2,3,4].map(i=>{const c=CH[i],o=i<G0.open;return `<button class="c${i}" data-i="${i}" ${o?'':'disabled'} aria-label="${tr(c.n)}${o?'':` (${tr('zablokowany')})`}">${i<4?emblem(c.e,'100%'):`<svg viewBox="-370 -370 740 740" width="100%" height="100%">${quad()}</svg>`}<span>${tr(i===4?'Finał':c.n)}</span></button>`}).join('');
 /* mandale w pierścieniu; kwiat w środku dostaje płatek w kolejnym kolorze tęczy za każdą ukończoną */
 const mandArt=()=>{const M=MM(),n=M.length,dn=c=>G0.md.includes(c-4),all=M.every(dn),w=Math.min(19,198/n),SZ='#cdbcff';return M.map((i,p)=>{const o=mOpen(p),[x,y]=pm(41,p*360/n),N=tr(CH[i].n);return `<button data-i="${i}" style="left:${(50+x).toFixed(2)}%;top:${(50+y).toFixed(2)}%;width:${w.toFixed(1)}%" ${o?'':'disabled'} aria-label="${p+1}. ${N}${dn(i)?` (${tr('ukończona, obejrzyj')})`:o?'':` (${tr('zablokowana')})`}"><svg viewBox="-406 -406 812 812" aria-hidden="true">${o?fulH(i):C(0,0,398,'#ffffff',`fill-opacity=".09" stroke="${SZ}" stroke-width="7" stroke-opacity=".6"`)+ros(['g','n','a','j'][p%4],0,0,370,SZ,.7,5)}</svg></button>`}).join('')
@@ -27,12 +27,12 @@ const mandArt=()=>{const M=MM(),n=M.length,dn=c=>G0.md.includes(c-4),all=M.every
 /* nazwa mandali pod kursorem albo z klawiatury */
 const mName=e=>{const M=e.currentTarget,b=e.target.closest&&e.target.closest('[data-i]'),s=M.querySelector('.nm');if(s)s.textContent=b&&e.type!=='pointerout'&&e.type!=='focusout'?CH[b.dataset.i].num+'. '+tr(CH[b.dataset.i].n):''};
 let rsT;const rsOff=()=>{clearTimeout(rsT);const b=$('#sReset');b.textContent=tr('Zacznij ten poziom od nowa');b.classList.remove('pyt')};
-const snd=()=>{const s=$('#sSnd'),m=$('#sMus'),d=dif();s.checked=!G0.mute;m.checked=!G0.nomus;m.disabled=!!G0.mute;/* trudność dotyczy trybu, w który się właśnie gra; w menu ma przycisk przy każdym trybie */$('#lTru').hidden=d<0;
+const snd=()=>{const s=$('#sSnd'),m=$('#sMus'),d=dif();s.checked=!G0.mute;m.checked=!G0.nomus;m.disabled=$('#sGlo').disabled=!!G0.mute;muzU();/* trudność dotyczy trybu, w który się właśnie gra; w menu ma przycisk przy każdym trybie */$('#lTru').hidden=d<0;
  document.querySelectorAll('#lTru button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===d));document.querySelectorAll('#lJez button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LG));if(d>=0)$('#oTru').textContent=nbs(tr(TRU[d][1]));document.body.classList.toggle('nohint',d===2)};
 function boot(){jezB();document.body.insertAdjacentHTML('afterbegin',DEFS.replace('</defs>',SZT+KL19+KL21+KL22+ZL22+KL23+'</defs>')+farby());
 /* Chrome gubi zapisy strony otwartej z dysku, jeśli sięgnie ona do pamięci w pierwszych 1–2 ms (sprawdzone); 12 ms daje zapas */
 for(const t=performance.now();performance.now()-t<12;);
-G0={...G0,...(store.get('ogolne')||{})};delete G0.hints;LG='pl';NOTES.forEach(n=>['t','m','x','g','s'].forEach(f=>{if(n[f])n[f]=nbs(n[f])}));LG=G0.lg==='pl'?'pl':'en';jezH();$('#nos').hidden=store.ok();
+G0={...G0,...(store.get('ogolne')||{})};delete G0.hints;mvB=G0.mv;$('#menu>div').insertAdjacentHTML('afterbegin',muzP());$('#bMuz').innerHTML=NUT;LG='pl';NOTES.forEach(n=>['t','m','x','g','s'].forEach(f=>{if(n[f])n[f]=nbs(n[f])}));LG=G0.lg==='pl'?'pl':'en';jezH();$('#nos').hidden=store.ok();
 ['#go','#goM','#goW'].forEach((b,i)=>{$(b).onclick=()=>{audioOn();wejdz(i,()=>graj(i),trybT()[i]!=='Graj dalej')};$(b).nextElementSibling.onclick=()=>{audioOn();trud(i)}});
 $('#chaps').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){audioOn();const i=+b.dataset.i;wejdz(0,()=>start(i,savedL(i)))}};
 ['pointerover','pointerout','focusin','focusout'].forEach(k=>['#mands','#oks'].forEach(m=>$(m).addEventListener(k,mName)));
@@ -48,8 +48,8 @@ $('.how').addEventListener('toggle',e=>{if(e.target.open)e.target.scrollIntoView
 /* pierwsze stuknięcie tylko pyta, żeby nikt nie skasował poziomu przypadkiem */
 $('#sReset').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('pyt')){b.classList.add('pyt');b.textContent=tr('Na pewno? Stuknij jeszcze raz');rsT=setTimeout(rsOff,4500);return}rsOff();if(!busy&&S)start(S.ch)};
 $('#notes').onclick=e=>{const b=e.target.closest('button.pic');if(!b)return;const a=b.closest('article'),o=a.classList.toggle('duz');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',tr(o?'Zmniejsz obrazek':'Powiększ obrazek'));a.scrollIntoView({block:o?'start':'nearest',behavior:galRm()?'auto':'smooth'})};
-$('#sSnd').onchange=e=>{G0.mute=e.target.checked?0:1;audioOn();if(mg)mg.gain.value=G0.mute?0:.5;snd();store.set('ogolne',G0)};
-$('#sMus').onchange=e=>{G0.nomus=e.target.checked?0:1;audioOn();if(ac){G0.nomus?musOff():tick()}store.set('ogolne',G0)};
+$('#sSnd').onchange=e=>{const b=muzV();G0.mute=e.target.checked?0:1;muzA(b)};
+$('#sMus').onchange=muzN;
 /* pełny ekran: przełącznik jest tylko tam, gdzie przeglądarka na to pozwala; okno ustawień się zamyka, żeby odsłonić planszę */
 const FD=document.documentElement,fsUI=()=>{$('#sFull').checked=!!(document.fullscreenElement||document.webkitFullscreenElement)};
 $('#lFull').hidden=!(document.fullscreenEnabled||document.webkitFullscreenEnabled);['fullscreenchange','webkitfullscreenchange'].forEach(k=>document.addEventListener(k,fsUI));

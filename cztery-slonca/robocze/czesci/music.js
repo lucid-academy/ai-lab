@@ -1,13 +1,13 @@
 /* ================= MUZYKA ================= */
 /* każdy świat ma własne instrumenty; dźwięk powstaje na żywo, bez plików */
-let mb=null,mch=null,rv=null,nsB=null;const KSB=new Map(),rnd=(a,b)=>a+Math.random()*(b-a),one=a=>a[Math.random()*a.length|0],luck=p=>Math.random()<p;
+let mb=null,mz=null,mch=null,rv=null,nsB=null;const KSB=new Map(),rnd=(a,b)=>a+Math.random()*(b-a),one=a=>a[Math.random()*a.length|0],luck=p=>Math.random()<p;
 /* stopień gamy z przechodzeniem przez oktawy */
 const dg=(i,o=1)=>{const c=S?lv():CH[0],s=c.sc.filter(x=>x<12),n=s.length;return c.base*o*2**(Math.floor(i/n)+s[((i%n)+n)%n]/12)};
-/* pogłos: sala o czasie wybrzmiewania około dwóch sekund */
-function hall(){const sr=ac.sampleRate,n=sr*2.6|0,b=ac.createBuffer(2,n,sr),w=ac.createGain();for(let c=0;c<2;c++){const x=b.getChannelData(c);let p=0;for(let i=0;i<n;i++){const k=i/n;p+=(.85-.72*k)*(Math.random()*2-1-p);x[i]=p*(1-k)**2.6*Math.min(i/(sr*.012),1)}}rv=ac.createConvolver();rv.buffer=b;w.gain.value=.55;rv.connect(w);w.connect(mg);
+/* pogłos: sala o czasie wybrzmiewania około dwóch sekund; mz to głośność całej muzyki razem z pogłosem */
+function hall(){const sr=ac.sampleRate,n=sr*2.6|0,b=ac.createBuffer(2,n,sr),w=ac.createGain();for(let c=0;c<2;c++){const x=b.getChannelData(c);let p=0;for(let i=0;i<n;i++){const k=i/n;p+=(.85-.72*k)*(Math.random()*2-1-p);x[i]=p*(1-k)**2.6*Math.min(i/(sr*.012),1)}}rv=ac.createConvolver();rv.buffer=b;w.gain.value=.55;mz=ac.createGain();mz.gain.value=muzG();mz.connect(mg);rv.connect(w);w.connect(mz);
  nsB=ac.createBuffer(1,sr*2,sr);const y=nsB.getChannelData(0);for(let i=0;i<y.length;i++)y[i]=Math.random()*2-1}
 /* szyna muzyki: przy zmianie poziomu poprzedni utwór cichnie */
-function bus(){const k=S?S.ch:-1;if(mb&&k===mch)return mb;if(mb){const o=mb,n=ac.currentTime;o.gain.setValueAtTime(1,n);o.gain.linearRampToValueAtTime(0,n+1.8);setTimeout(()=>o.disconnect(),2600);KSB.clear()}mch=k;mb=ac.createGain();mb.connect(mg);mb.connect(rv);return mb}
+function bus(){const k=S?S.ch:-1;if(mb&&k===mch)return mb;if(mb){const o=mb,n=ac.currentTime;o.gain.setValueAtTime(1,n);o.gain.linearRampToValueAtTime(0,n+1.8);setTimeout(()=>o.disconnect(),2600);KSB.clear()}mch=k;mb=ac.createGain();mb.connect(mz);mb.connect(rv);return mb}
 /* szarpana struna (Karplus–Strong): b jasność, d długość, p miejsce szarpnięcia */
 function pluck(f,t,g,{d=2.4,b=.45,p=.2}={}){const sr=ac.sampleRate,key=[Math.round(f*4),d,b].join();let z=KSB.get(key);if(!z){const N=Math.max(4,Math.floor(sr/f-.5)),L=sr*d|0,y=new Float32Array(L),r=new Float32Array(N+1),m=Math.max(1,N*p|0),rho=10**(-2.2/(f*d)),e=sr*.12|0;let l=0,s=0,mx=0;for(let i=0;i<=N;i++){l+=b*(Math.random()*2-1-l);r[i]=l}for(let i=0;i<=N;i++)s+=y[i]=r[i]-.7*r[(i-m+N+1)%(N+1)];s/=N+1;for(let i=0;i<=N;i++)y[i]-=s;for(let i=N+1;i<L;i++)y[i]=rho*.5*(y[i-N]+y[i-N-1]);for(const v of y)if(Math.abs(v)>mx)mx=Math.abs(v);for(let i=0;i<L;i++)y[i]*=Math.min(i/50,1)*Math.min((L-i)/e,1)/mx;const B=ac.createBuffer(1,L,sr);B.copyToChannel(y,0);z=[B,f*(N+.5)/sr];KSB.set(key,z)}
  const s=ac.createBufferSource(),a=ac.createGain();s.buffer=z[0];s.playbackRate.value=z[1];a.gain.value=g;s.connect(a);a.connect(bus());s.start(ac.currentTime+t)}
@@ -75,6 +75,23 @@ const MUS={
  hush(o){pad(dg(0,.5),o,8,.026);return rnd(9,14)}};
 const MSTY={sam:'box',5:'bowl',6:'tanp',7:'tanp',8:'org',9:'box',10:'gear',11:'space',12:'bowl',13:'folk',14:'spin',15:'box',16:'hush',17:'walc',18:'pers',24:'woda'};
 const musK=()=>!S?'bowl':S.ch===4?'f':lv().w?'szk':MSTY[S.ch]||lv().e;
-function tick(){clearTimeout(mt);if(IN.mu)return;/* film ma własną muzykę */let w=1.5;if(ac&&ac.state==='running'&&!G0.mute&&!G0.nomus&&!document.hidden){try{w=MUS[musK()](.08)}catch(e){}}mt=setTimeout(tick,w*1000)}
+function tick(){clearTimeout(mt);if(IN.mu)return;/* film ma własną muzykę */let w=1.5;if(ac&&ac.state==='running'&&muzV()&&!document.hidden){try{w=MUS[musK()](.08)}catch(e){}}mt=setTimeout(tick,w*1000)}
 /* wyłączona muzyka cichnie od razu, efekty zostają */
 function musOff(){if(!mb)return;const o=mb,n=ac.currentTime;o.gain.setValueAtTime(1,n);o.gain.linearRampToValueAtTime(0,n+.5);setTimeout(()=>o.disconnect(),900);mb=null}
+
+/* ---------- głośność muzyki: nutka włącza i wyłącza, suwak ścisza i podgłaśnia ---------- */
+/* G0.mv od 5 do 100, a 50 to głośność, w jakiej muzyka powstała. Zero na suwaku to wyłączona muzyka (G0.nomus). Nutka z suwakiem (muzP) stoi w menu i na filmie, sam suwak w ustawieniach, a sama nutka w samouczku, bo tam nie ma ustawień */
+let mvB=50;/* głośność, na której ktoś ostatnio zostawił suwak */
+const muzV=()=>G0.mute||G0.nomus?0:G0.mv,muzG=()=>(muzV()/50)**1.7;
+/* po każdej zmianie ustawień dźwięku; b to głośność muzyki sprzed zmiany. Świeżo włączony dźwięk sam bierze ustawienia i zaczyna grać */
+function muzA(b){const n=ac,v=muzV();audioOn();if(n){mg.gain.value=G0.mute?0:.5;mz.gain.setTargetAtTime(muzG(),ac.currentTime,.03);/* film gra dalej po cichu, żeby po włączeniu dźwięku od razu było go słychać */if(!IN.mu&&!b!==!v)v?tick():musOff()}snd();store.set('ogolne',G0)}
+/* włączenie muzyki włącza też cały dźwięk, jeśli był wyciszony */
+function muzN(){const b=muzV();if(b)G0.nomus=1;else{G0.nomus=G0.mute=0;if(G0.mv<10)G0.mv=50}muzA(b)}
+const NUT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6.500l10-2.300v11.600"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="15.800" r="2.500"/><path class="kre" d="M4 3l16 18"/></svg>',
+ muzP=()=>`<div class="muz"><button class="nut">${NUT}</button><input type="range" class="glo" min="0" max="100" step="5"></div>`;
+const muzU=()=>{const v=muzV(),t=tr(v?'Wyłącz muzykę':'Włącz muzykę');document.querySelectorAll('.glo').forEach(i=>{i.value=v;i.style.setProperty('--n',v/100);i.setAttribute('aria-label',tr('Głośność muzyki'))});document.querySelectorAll('.nut').forEach(b=>{b.classList.toggle('nie',!v);b.setAttribute('aria-label',t);b.title=t})};
+document.addEventListener('input',e=>{if(!e.target.matches('.glo'))return;const b=muzV(),v=+e.target.value;if(v){G0.mv=v;G0.mute=0}G0.nomus=v?0:1;muzA(b)});
+/* suwak puszczony na zerze: po ponownym włączeniu wraca głośność sprzed ściszania, a nie ostatnia mijana po drodze */
+document.addEventListener('change',e=>{if(!e.target.matches('.glo'))return;if(muzV())mvB=G0.mv;else{G0.mv=mvB;store.set('ogolne',G0)}});
+/* przeglądarka nie zagra przed pierwszym stuknięciem: jeśli w menu jest jeszcze cicho, nutka włącza granie, a nie je wyłącza */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.nut'))muzV()&&!IN.e&&!(ac&&ac.state==='running')?audioOn():muzN()});

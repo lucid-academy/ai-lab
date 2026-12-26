@@ -71,10 +71,12 @@ const MUS={
  /* witraże: kościół w nocy. Nisko trzyma się nuta organów, nad nią szklana harmonijka, czasem daleki dzwon albo wiatr, a dalej muzyka danego świata */
  szk(o){const gl=(f,t,d,g)=>[[1,1],[2,.34],[3.01,.1]].forEach(([m,x],i)=>pad(f*m,t+i*.05,d,g*x,d*.34,d*.5)),A=one([[0,2,4],[0,3,5],[2,4,6],[1,3,5]]),b=dg(A[0],.5);[[1,1],[2,.6],[3,.34],[4,.14]].forEach(([m,x])=>pad(b*m,o,rnd(10,12),.03*x,2.6,5));A.forEach((d,i)=>gl(dg(d),o+.7+i*.9,rnd(6,8),.021-.004*i));
   if(luck(.4))dzwo(dg(0),o+rnd(1.5,3.5),.05);if(luck(.5))hiss(o+rnd(0,2),rnd(6,9),rnd(240,460),.024,.7);if(luck(.35))return rnd(7,9);return 2.6+MUS[CH[S.ch].e](o+2.6)},
+ /* kołysanka: motyw opowieści, zawsze ta sama melodia. Pozytywka na tle szarpanych kwint, pod koniec zwalnia, jakby się rozkręcała */
+ kol(o){const F=(n,k)=>220*k*2**(n/12),M=[[7,3],[0,3],[5,2],[-2],[3,0],[-4,0],[2,-1],[0]],B=[[0,7,12],[0,7,12],[-2,5,10],[-2,5,10],[-4,3,8],[-4,3,8],[-5,2,7],[0,7,12]];let t=o+.1;M.forEach((m,i)=>{const b=.5*[1,1,1,1,1,1.04,1.16,1.34][i];B[i].forEach((n,j)=>pluck(F(n,.5),t+j*b,j?.05:.11,{d:2.6,b:.32,p:.16}));m.forEach((n,j)=>{mbox(F(n,2),t+j*2*b,j?.05:.064);if(m.length<2)mbox(F(n+12,2),t+2*b,.018)});t+=3*b});return t-o},
  /* prawie cisza: na tym poziomie dźwięk jest częścią zagadki */
  hush(o){pad(dg(0,.5),o,8,.026);return rnd(9,14)}};
 const MSTY={sam:'box',5:'bowl',6:'tanp',7:'tanp',8:'org',9:'box',10:'gear',11:'space',12:'bowl',13:'folk',14:'spin',15:'box',16:'hush',17:'walc',18:'pers',24:'woda'};
-const musK=()=>!S?'bowl':S.ch===4?'f':lv().w?'szk':MSTY[S.ch]||lv().e;
+const musK=()=>document.querySelector('#pro')?'kol':!S?'bowl':S.ch===4?'f':lv().w?'szk':MSTY[S.ch]||lv().e;
 function tick(){clearTimeout(mt);if(IN.mu)return;/* film ma własną muzykę */let w=1.5;if(ac&&ac.state==='running'&&muzV()&&!document.hidden){try{w=MUS[musK()](.08)}catch(e){}}mt=setTimeout(tick,w*1000)}
 /* wyłączona muzyka cichnie od razu, efekty zostają */
 function musOff(){if(!mb)return;const o=mb,n=ac.currentTime;o.gain.setValueAtTime(1,n);o.gain.linearRampToValueAtTime(0,n+.5);setTimeout(()=>o.disconnect(),900);mb=null}

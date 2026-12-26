@@ -231,8 +231,10 @@ const savedL=ch=>{const g=store.get('p'+ch),q=saved(sk(ch));return q&&q.ch===ch&
 const goNext=(k,ch,nx)=>{store.set('p'+ch,null);const g=savedL(nx);store.set(k,g||{...fresh(nx),ver:SV,st:[]});return g};
 /* tło karty tytułowej: trzy barwy od środka ku brzegom */
 const cardT=l=>{const[a,b,c]=l.kt||(l.pw?l.pw:l.w?[ton(l.bg,-.2,.8),ton(l.bg,-.36,.6,-16),'#07050c']:[ton(l.bg,.05,1.08,16),l.bg,ton(l.bg,-.15,1.04,-32)]);return`radial-gradient(circle at 50% 42%,${a},${b} 48vmax,${c} 88vmax)`};
-async function start(ch,st){const c=$('#card'),l=CH[ch];S=null;busy=true;document.querySelectorAll('dialog[open]').forEach(d=>d.close());c.style.background=cardT(l);c.innerHTML=l.card();nbT(c);c.hidden=false;$('#menu').hidden=true;$('#game').hidden=false;
- await anim(c,[{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)'}],700);load(st||fresh(ch));busy=true;await sleep(st?700:1700);await anim(c,[{opacity:1},{opacity:0}],500);c.hidden=true;c.getAnimations().forEach(a=>a.cancel());busy=false;settle()}
+/* karta z opowieścią czeka na stuknięcie albo klawisz; kaN pilnuje, żeby dawna karta nie zamknęła nowej */
+let kaN=0;const kaCz=(c,d)=>FAST>1?sleep(1700):poki(new Promise(r=>{const n=kaN,k=v=>{const q=v.type==='keydown';if(q&&(v.key==='Tab'||v.ctrlKey||v.metaKey||v.altKey)&&n===kaN)return;removeEventListener('keydown',k,true);if(n!==kaN)return;if(q){v.preventDefault();v.stopPropagation()}c.onclick=null;r()};c.onclick=k;addEventListener('keydown',k,true);d.focus({preventScroll:true})}));
+async function start(ch,st){const c=$('#card'),l=CH[ch],n=++kaN;S=null;c.onclick=null;busy=true;document.querySelectorAll('dialog[open]').forEach(d=>d.close());c.style.background=cardT(l);c.innerHTML=l.card(st?0:1);nbT(c);c.hidden=false;$('#menu').hidden=true;$('#game').hidden=false;
+ await anim(c,[{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)'}],700);load(st||fresh(ch));busy=true;const d=c.querySelector('.dal');await(d?kaCz(c,d):sleep(st?700:1700));if(n!==kaN)return;await anim(c,[{opacity:1},{opacity:0}],500);if(n!==kaN)return;c.hidden=true;c.getAnimations().forEach(a=>a.cancel());busy=false;settle()}
 
 /* ================= DŹWIĘK ================= */
 let ac,mg,mt;

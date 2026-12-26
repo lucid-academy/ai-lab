@@ -6,10 +6,11 @@ const emblem=(e,s)=>`<svg viewBox="-370 -370 740 740" width="${s}" height="${s}"
 /* pierwsze dotknięcie amfory: wędrowiec podchodzi do niej po schodach i wślizguje się w malowidło */
 async function doWazy(t){if(S.ch||S.f.at!=='g'||S.f.thread)return;S.f.at='';paint(t);sfx('out');await walk([[t.slot,80,356,1],[t.slot,180,360,.96],[t.slot,268,356,.78],[t.slot,308,336,.36],[t.slot,319,312,.1]],1700);S.f.at='v';paint(t)}
 const ORDP=['Rozdział pierwszy','Rozdział drugi','Rozdział trzeci','Rozdział czwarty','Finał'];
-const storyCard=i=>`<svg class="big" viewBox="-100 -100 200 200" aria-hidden="true"><g class="spinslow">${ROS['gnajg'[i]]('#fff6df',.5)}</g><g transform="scale(.55)">${ROS['gnajg'[i]]('#fff6df',.8)}</g></svg><div>${i<4?emblem(CH[i].e,170):`<svg viewBox="-370 -370 740 740" width="170" height="170">${quad()}</svg>`}<p>${tr(ORDP[i])}</p><h2>${tr(CH[i].n)}</h2></div>`;
+/* t: ze zdaniami opowieści i przyciskiem, bez nich karta sama znika (wczytany zapis) */
+const storyCard=(i,t=1)=>`<svg class="big" viewBox="-100 -100 200 200" aria-hidden="true"><g class="spinslow">${ROS['gnajg'[i]]('#fff6df',.5)}</g><g transform="scale(.55)">${ROS['gnajg'[i]]('#fff6df',.8)}</g></svg><div>${i<4?emblem(CH[i].e,170):`<svg viewBox="-370 -370 740 740" width="170" height="170">${quad()}</svg>`}<p>${tr(ORDP[i])}</p><h2>${tr(CH[i].n)}</h2>${t?`<p class="op">${tr(OPT[i])}</p><button class="cta dal">${tr('Dalej')}</button>`:''}</div>`;
 const RUNE4=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
 CH.push(
-{n:'Grecja',num:'I',e:'g',bg:'#d5713a',pw:['#1583a0','#0c4a86','#111a5c','#3fa6c4','#7fd0e2'],sc:[0,2,3,5,7,9,10,12],base:220,t:[['g_temple',0]],f:{at:'g'},card:()=>storyCard(0),
+{n:'Grecja',num:'I',e:'g',bg:'#d5713a',pw:['#1583a0','#0c4a86','#111a5c','#3fa6c4','#7fd0e2'],sc:[0,2,3,5,7,9,10,12],base:220,t:[['g_temple',0]],f:{at:'g'},card:t=>storyCard(0,t),
  lock:{m:[1,3,2,1],mv:RUNE4,h:'Stukaj pierścienie. Dwie czerwone nici mają biec bez przerwy od brzegu do środka.'},
  rules:[
  /* idzie po nici Ariadny jak po linie, a w labiryncie nić rozwija się za nim. Kiedy dochodzi do Minotaura, korytarze składają się w koło i zostaje na jego piaście */
@@ -30,7 +31,7 @@ CH.push(
  {done:f=>f.wheel,stack:['g_wheel','g_axle'],h:'Rydwanowi Heliosa brakuje koła. Przyjrzyj się osi z bliska.'},
  {done:f=>f.fire,adj:['g_frieze','g_sky','h'],h:'Konie biegną w prawo. Daj im niebo, które widać przez otwór w dachu dziedzińca.'},
  {done:f=>f.fin,stack:['g_arch','g_court'],h:'W środku płonie ogień, a wędrowiec znowu stoi na schodach. Złóż świątynię z powrotem.'}]},
-{n:'Północ',num:'II',e:'n',bg:'#24406b',pw:['#9a2f96','#4a229c','#0d1a56','#a06ae0','#c9a4ff'],sc:[0,3,5,7,10,12],base:146.8,t:[['n_rune',0],['n_fjord',3]],f:{at:'n'},card:()=>storyCard(1),
+{n:'Północ',num:'II',e:'n',bg:'#24406b',pw:['#9a2f96','#4a229c','#0d1a56','#a06ae0','#c9a4ff'],sc:[0,3,5,7,10,12],base:146.8,t:[['n_rune',0],['n_fjord',3]],f:{at:'n'},card:t=>storyCard(1,t),
  lock:{m:[3,2,1,2],mv:[[1,1,0,0],[0,1,1,0],[0,0,1,1],[0,0,0,1]],h:'Pierścień pociąga za sobą sąsiada bliżej środka. Zacznij więc od zewnątrz, a ostatni ustaw najmniejszy.'},
  rules:[
  {st:0,a:'n_fjord',b:'n_ship',dir:'h',if:f=>!f.ship,run:async(a,b)=>{S.f.ship=1;S.f.sail=1;rr();sfx('wind');await fly(ship('#8a5a30',nN,nBo),[[b.slot,205,284,1.35],[a.slot,262,290,.8]],2800);S.f.sail=0;rr()}},
@@ -49,7 +50,7 @@ CH.push(
  {done:f=>f.i3,adj:['n_mask','n_rav','v'],h:'Na trzecim medalionie ptak łapie kroplę. Kruk na drzewie zadziera dziób, a broda Odyna jest jeszcze mokra od studni.'},
  {done:f=>f.bound,adj:['n_norns','n_wolf','v'],h:'Medaliony świecą i nić Norn spada w dół. Wilk w oku Odyna zatrzyma się dopiero, gdy znajdzie się pod nią.'},
  {done:f=>f.fin,adj:['n_fjord','n_wolf','h'],h:'Wilk leży na wyspie, a okręt czeka we fiordzie. To jedno morze.'}]},
-{n:'Mezoameryka',num:'III',e:'a',bg:'#b8322a',pw:['#0c9a80','#07606c','#0b2650','#38bfa4','#86e6c8'],sc:[0,2,4,7,9,12],base:261.6,t:[['a_terrace',1],['a_weaver',2]],f:{at:'a'},card:()=>storyCard(2),
+{n:'Mezoameryka',num:'III',e:'a',bg:'#b8322a',pw:['#0c9a80','#07606c','#0b2650','#38bfa4','#86e6c8'],sc:[0,2,4,7,9,12],base:261.6,t:[['a_terrace',1],['a_weaver',2]],f:{at:'a'},card:t=>storyCard(2,t),
  lock:{m:[2,1,3,3],mv:[[1,1,0,0],[1,1,1,0],[0,1,1,1],[0,0,1,1]],h:'Każdy pierścień pociąga teraz obu sąsiadów. Najpierw wyrównaj dwa zewnętrzne względem siebie, potem resztę.'},
  rules:[
  {st:0,a:'a_half',b:'a_weft',dir:'v',if:f=>!f.door,run:async(a,b)=>{await sleep(500);const ball=C(0,0,26,'#3a2a22',`stroke="${aB}" stroke-width="4"`)+L('M-18,-8 Q0,8 18,-8 M-14,12 Q0,-4 14,12','#7a5a44',3);sfx('move');await fly(ball,[[a.slot,40,60,1.2],[a.slot,140,220,1.1,120],[a.slot,200,406,.7,300]],1100,{lin:1});S.f.door=1;rr();sfx('chime');await sleep(500);const s=free()[0];const g=await fly(C(0,0,70,'#fff0b0',`stroke="${aB}" stroke-width="6"`),[[a.slot,200,406,1],[s,200,200,1],[s,200,200.5,2.4]],1100,{keep:1});const t=mk('a_peak',s);puls(t.el,[{opacity:0,scale:.4},{opacity:1,scale:1}],600);await sleep(350);g.remove();await sleep(300)}},
@@ -65,7 +66,7 @@ CH.push(
  {done:f=>f.jag,stack:['a_jag','a_sk2'],h:'Maska nie ma oczu, tylko dwa otwory. Nad polem kukurydzy świecą dwie jasne gwiazdy. Muszą być od siebie tak daleko jak oczy.'},
  {done:f=>f.quipu,tap:['a_stela',f=>{const q=f.q||[0,0,0];return [3,5,4].findIndex((n,i)=>n!==q[i])}],h:'Stela pyta o liczby. Policz na polu czerwone kwiaty i kolby kukurydzy, a u jaguara kropki na czole. Kropka to jeden, kreska to pięć.'},
  {done:f=>f.fin,adj:['a_stela','a_peak','h'],h:'Pierzasty Wąż wychodzi poza prawą krawędź steli. Słońce nad piramidą stoi nieruchomo.'}]},
-{n:'Japonia',num:'IV',e:'j',bg:'#20426b',pj:1,kt:['#f4703a','#cf2a4c','#4e1260'],pw:['#ffe27a','#ffae5e','#f0607e','#c8542c','#d8662c'],sc:[0,1,5,7,8,12],base:220,t:[['j_shore',2]],f:{at:'j'},card:()=>storyCard(3),
+{n:'Japonia',num:'IV',e:'j',bg:'#20426b',pj:1,kt:['#f4703a','#cf2a4c','#4e1260'],pw:['#ffe27a','#ffae5e','#f0607e','#c8542c','#d8662c'],sc:[0,1,5,7,8,12],base:220,t:[['j_shore',2]],f:{at:'j'},card:t=>storyCard(3,t),
  lock:{m:[1,2,3,1],mv:[[1,-1,0,0],[-1,1,-1,0],[0,-1,1,-1],[0,0,-1,1]],h:'Pierścienie zazębiają się jak koła: gdy jeden idzie w prawo, sąsiednie cofają się w lewo.'},
  rules:[
  {st:1,stack:1,a:'j_torii',b:'j_cave',if:f=>f.at==='j',run:async(a,b)=>{const s=b.slot;S.f.at='';rr();await walk([[s,56,372,1.05],[s,200,386,1.05],[s,200,356,.85]],2000);S.f.at='jc';rr();await sleep(300)}},
@@ -83,7 +84,7 @@ CH.push(
  {done:f=>f.moonTaken,peel:'j_pond',h:'Księżyc w stawie to odbicie. Tutaj da się je wyłowić.'},
  {done:f=>f.mirror,stack:['j_moon','j_sakaki'],h:'Na drzewku obok bramy jest puste, okrągłe miejsce.'},
  {done:f=>f.fin,adj:['j_sakaki','j_cave','h'],h:'Z groty bije smuga światła w lewo. Gdyby Amaterasu zobaczyła w niej własne odbicie...'}]},
-{n:'Cztery słońca',num:'V',e:'g',bg:'#e3ab3f',kt:['#dd7420','#b02860','#3c1a80'],pw:['#ea8a28','#b02860','#3c1a80','#f0a860','#ffd79a'],sc:[0,2,4,7,9,12],base:196,t:[['u_0',0]],f:{},card:()=>storyCard(4),
+{n:'Cztery słońca',num:'V',e:'g',bg:'#e3ab3f',kt:['#dd7420','#b02860','#3c1a80'],pw:['#ea8a28','#b02860','#3c1a80','#f0a860','#ffd79a'],sc:[0,2,4,7,9,12],base:196,t:[['u_0',0]],f:{},card:t=>storyCard(4,t),
  /* zapis sprzed dodania części z nicią: jest już za graczem */
  init:()=>{if(!S.t.some(t=>t.view[0]==='u')&&!S.f.u4){Object.assign(S.f,{p3:1,u1:1,u2:1,u3:1,u4:1});S.st=[0,1,2,3,4,...S.st.map(i=>i+5)]}},
  settled:()=>uLinks(),
@@ -156,7 +157,9 @@ async function nest(a,b,y,over){const f=S.f,s=b.slot,r=sunR(over?a.view[3]:/^fr/
 /* wszystkie cztery razem: obracają się i rozlatują na cztery pola jako całe tarcze */
 async function suns(b){const f=S.f;await sleep(400);while(kOf(b)<2){await go(b,'f_g'+(kOf(b)+1),'in',hsOf(b.view)[0].r);busy=true;await sleep(150)}
  const g=nsG(),[x,y]=bp(b.slot,200,200),rs=[...'gnaj'].map((c,i,a)=>a.slice(0,i).reduce((r,q)=>r*SRAT[q],sunR('g',2)));g.setAttribute('transform',`translate(${x},${y})`);
- g.innerHTML=[...'gnaj'].map((c,i)=>`<g>${G(`scale(${(rs[i]/100).toFixed(4)})`,SUN[c]())}</g>`).join('')+`<g>${flame(0,14,1.1)}</g>`;const k=[...g.children];b.el.classList.remove('sp');b.el.querySelector('.win').innerHTML=`<svg class="art" viewBox="0 0 400 400">${gateV('g',2)}</svg>`;b.el.querySelector('.out').remove();sfx('lit');anim(k[4],[{opacity:0},{opacity:1}],700);
+ g.innerHTML=[...'gnaj'].map((c,i)=>`<g>${G(`scale(${(rs[i]/100).toFixed(4)})`,SUN[c]())}</g>`).join('')+`<g>${flame(0,14,1.1)}</g>`;const k=[...g.children];b.el.classList.remove('sp');b.el.querySelector('.win').innerHTML=`<svg class="art" viewBox="0 0 400 400">${gateV('g',2)}</svg>`;b.el.querySelector('.out').remove();
+ /* wędrowiec podlatuje do pustego środka i zostawia w nim swój płomień */
+ k[4].style.opacity=0;const wz=await fly(travArt(1,4,1),[[b.slot,336,470,1.5],[b.slot,262,330,1.45],[b.slot,185,262,1.4]],2000,{keep:1,fade:.2});await sleep(350);sfx('lit');wz.innerHTML=travArt(0,4,0,0);wz.animate([{opacity:1},{opacity:1,transform:'translate(60px,110px)',offset:.6},{opacity:0,transform:'translate(120px,190px)'}],{duration:1900/FAST,easing:'ease-in-out',composite:'add',fill:'forwards'}).finished.then(()=>wz.remove(),()=>{});anim(k[4],[{opacity:0},{opacity:1}],700);
  await Promise.all(k.slice(0,4).map((e,i)=>anim(e,[{transform:'rotate(0deg)'},{transform:`rotate(${i%2?-180:180}deg)`}],3400,'ease-in-out')));await sleep(250);
  f.four=1;S.t.filter(t=>t!==b).forEach(kill);const ts=[['a',0],['g',1],['j',2],['n',3]].map(([c,s])=>{const t=mk('e_'+c,s);t.el.style.opacity=0;return[c,s,t]});
  const bs=b.slot;await Promise.all([anim(b.el,[{opacity:1},{opacity:0}],900),anim(k[4],[{opacity:1},{opacity:0}],500)]);kill(b);g.remove();sfx('chime');
@@ -175,7 +178,7 @@ function sunPlan(){let best=null;for(let r=0;r<4;r++){const m={};CW.forEach((sl,
  const w=S.t.find(t=>best.m[t.view[2]]!==t.slot);if(w)return{t:w,slot:best.m[w.view[2]]};const z=S.t.find(t=>t.view[3]!==String(t.slot));return nav(z,z.view.slice(0,3)+z.slot)}
 const endOrd=()=>S&&S.t.length===4&&S.t.every(t=>/^[ez]_/.test(t.view))?CW.map(s=>at(s).view[2]):'gnaj';
 const quad=()=>[[-1,-1],[0,-1],[0,0],[-1,0]].map(([x,y],i)=>[x,y,endOrd()[i]]).map(([x,y,c])=>`<svg x="${x*370}" y="${y*370}" width="370" height="370" viewBox="${x*370} ${y*370} 370 370">${DISC[c]()}</svg>`).join('');
-async function endChapter(){const ch=S.ch;S.f.fin=1;step(lv().steps.length-1);await sleep(900);const m=[...lv().lock.m];S.m=m;save();showMand(m);const e=$('#mand');await anim(e,[{opacity:0,scale:.6,rotate:'-20deg'},{opacity:1,scale:1,rotate:'0deg'}],1100);e.getAnimations().forEach(a=>a.cancel());busy=false}
+async function endChapter(){const ch=S.ch;S.f.fin=1;step(lv().steps.length-1);await sleep(900);const m=[...lv().lock.m];S.m=m;save();await opKon(ch);showMand(m);const e=$('#mand');await anim(e,[{opacity:0,scale:.6,rotate:'-20deg'},{opacity:1,scale:1,rotate:'0deg'}],1100);e.getAnimations().forEach(a=>a.cancel());busy=false}
 /* mandala: pierścienie obracają się co 45 stopni i zależnie od rozdziału pociągają inne */
 const m4=x=>((x%4)+4)%4,lockOK=m=>m.every(r=>m4(r)===m4(m[0]));
 function lockPlan(){const mv=lv().lock.mv,k=m=>m.join(''),s=S.m.map(m4),q=[[s,-1]],seen=new Set([k(s)]);while(q.length){const[m,a]=q.shift();if(lockOK(m))return{h:lv().lock.h,ring:Math.max(a,0)};mv.forEach((d,i)=>{const n=m.map((r,j)=>m4(r+d[j]));if(!seen.has(k(n))){seen.add(k(n));q.push([n,a<0?i:a])}})}return{h:lv().lock.h,ring:0}}
@@ -189,23 +192,7 @@ async function bloom(){busy=true;const q=S,ch=S.ch,e=$('#mand');hintUI();await s
  sfx('lit');step(lv().steps.length);await sleep(3100);if(S!==q)return;S.done=1;G0.open=Math.max(G0.open,ch+2);store.set('ogolne',G0);const ng=goNext('gra',ch,ch+1);await start(ch+1,ng)}
 const ringSun=()=>rot(24,i=>P(petal(330,i%2?440:480,40),[gv('#fff3a8','#ffbe3a','#f2801e'),gv('#ff9c5e','#f23c40','#a8145a'),gv('#fffef2','#ffe6ae')][i%3],`stroke="${INK}" stroke-width="4"`));
 async function finale(){const g=nsG();sfx('chime');await sleep(700);g.innerHTML=`<g transform="translate(406,406)"><g class="sunS"><circle r="620" fill="url(#glow)"/>${ringSun()}<g class="spinslow">${quad()}</g></g></g>`;const s=g.querySelector('.sunS');await anim(s,[{opacity:0},{opacity:1}],1200);sfx('lit');S.f.end=1;
- S.t.forEach(t=>{t.view='z_'+t.view[2];paint(t)});await anim(s,[{scale:1},{scale:1.06},{scale:.5}],2600);sfx('chime');step(8);save();showEnd()}
+ S.t.forEach(t=>{t.view='z_'+t.view[2];paint(t)});await anim(s,[{scale:1},{scale:1.06},{scale:.5}],2600);sfx('chime');step(8);save();await opFin();showEnd()}
 function showEnd(){busy=true;rr();if(!ov.querySelector('.sunS'))ov.innerHTML=`<g transform="translate(406,406)"><g class="sunS" style="scale:.5"><circle r="620" fill="url(#glow)"/>${ringSun()}<g class="spinslow">${quad()}</g></g></g>`;endBox('Słońce wróciło','','nis')}
 const endBox=(h,p,c='')=>{const e=$('#fin');endBox.q=[h,p,c];e.className=c;e.querySelector('h2').textContent=nbs(tr(h));e.querySelector('p').textContent=nbs(tr(p));$('#fBook').textContent=tr(S&&S.ch>4?'Galeria':'Otwórz kodeks');e.hidden=false};
-/* ================= WSTĘP BEZ SŁÓW: jedno słońce rozpada się na cztery, a światy po kolei gasną ================= */
-async function prolog(){if(FAST>1&&!/wstep/.test(location.search)||matchMedia('(prefers-reduced-motion:reduce)').matches)return null;
- const Q={g:[0,0],n:[412,0],a:[0,412],j:[412,412]},O=[...'gnaj'],R0=O.map((c,i)=>O.slice(0,i).reduce((r,q)=>r*SRAT[q],330)),e=document.createElement('div');e.id='pro';
- e.innerHTML=`<svg viewBox="0 0 812 812" aria-hidden="true">${O.map(c=>`<g class="pg" opacity="0"><svg x="${Q[c][0]}" y="${Q[c][1]}" width="400" height="400" viewBox="0 0 400 400">${GATE[c]()}<g class="pd" opacity="0">${R(0,0,400,400,'#0a1030','opacity=".8"')}${stars(90+Q[c][0]+Q[c][1],46,'#fff',220)}${c==='g'?trav(236,364,.92)+`<g class="pl">${C(260,341,74,'url(#glow)')+trav(236,364,.92,1)}</g>`:''}</g></svg></g>`).join('')}<circle class="pw" cx="406" cy="406" r="620" fill="url(#glow)"/>${O.map(c=>`<g class="ps"><g>${SUN[c]()}</g></g>`).join('')}</svg><button class="sec">${tr('Pomiń')}</button>`;
- document.body.append(e);const q=s=>[...e.querySelectorAll(s)],gs=q('.pg'),ds=q('.pd'),ps=q('.ps'),w=q('.pw')[0],root=e.firstChild,T=(x,y,r,k=1)=>`translate(${x}px,${y}px) scale(${(r/100*k).toFixed(4)})`;let off=0;
- ps.forEach((p,i)=>{p.style.transform=T(406,406,R0[i])});
- const run=async()=>{const st=[
-  async()=>{sfx('lit');ps.forEach((p,i)=>anim(p.firstChild,[{transform:'rotate(0deg)'},{transform:`rotate(${i%2?-150:150}deg)`}],3300,'cubic-bezier(.3,0,.3,1)'));await anim(e,[{opacity:0},{opacity:1}],700);await sleep(2300)},
-  async()=>{sfx('rumble');await Promise.all([0,1,2,3].map(j=>anim(ps[j],[0,1,2,3,4,5].map(n=>({transform:T(406+(n%2?5:-5)*(n%5?1:0),406+(n%3-1)*3*(n%5?1:0),R0[j])})),520,'linear')))},
-  async()=>{sfx('wind');anim(w,[{opacity:1},{opacity:0}],900);gs.forEach((g,i)=>anim(g,[{opacity:0},{opacity:1}],1200));await Promise.all(ps.map((p,i)=>anim(p,[{transform:T(406,406,R0[i])},{transform:T(Q[O[i]][0]+200,Q[O[i]][1]+200,sunR(O[i],0))}],1500)));await sleep(900)},
-  ...[3,2,1,0].map((i,k)=>async()=>{note(deg(5-k*2,.5),0,1.8,.2,'sine');const[x,y]=Q[O[i]],r=sunR(O[i],0);anim(ds[i],[{opacity:0},{opacity:1}],800);await anim(ps[i],[{transform:T(x+200,y+200,r),opacity:1},{transform:T(x+200,y+200,r,1.12),opacity:1,offset:.25},{transform:T(x+200,y+200,r,.2),opacity:0}],850);await sleep(120)}),
-  async()=>{await sleep(450);sfx('in');root.style.transformOrigin='0 0';await anim(root,[{transform:'none'},{transform:'scale(2.03)'}],1200);await sleep(500)},
-  async()=>{sfx('out');await anim(q('.pl')[0],[1,.35,.85,.2,.5,0].map(opacity=>({opacity})),1000,'linear');await sleep(600)}];
-  for(const f of st){if(off)return;await f()}};
- const stop=new Promise(r=>{const k=ev=>{if(ev.type==='keydown'&&ev.key==='Tab')return;removeEventListener('keydown',k);off=1;r()};e.onclick=k;addEventListener('keydown',k);e.end=()=>removeEventListener('keydown',k)});
- e.querySelector('button').focus({preventScroll:true});await Promise.race([run(),stop]);e.end();return e}
 async function begin(){busy=true;const e=await prolog();start(0);if(e)setTimeout(()=>e.remove(),800)}

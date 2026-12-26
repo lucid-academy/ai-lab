@@ -61,7 +61,9 @@ const helios=()=>C(4,-82,21,'#f7b72c',`stroke="${gB}" stroke-width="1.6"`)+rep(1
 const chariot=(w)=>L('M166,200 C205,204 250,206 292,204 M168,196 Q230,170 300,186 M168,198 Q236,184 296,194',gB,2.2)+L('M150,262 C184,254 226,246 262,232',gB,6)+G('translate(264,241)',zaprz())+L('M292,204 Q318,204 334,187 M296,194 Q316,196 332,184',gC,1.2)
  +P('M70,215 Q66,262 92,268 H160 L172,214 Q176,204 164,206 L150,240 Q110,250 92,240 L84,212Z',gB)+L('M96,250 Q124,258 150,250','#f7b72c',3)+G('translate(118,248)',helios())
  +(w?G('translate(115,275) scale(.282) translate(-200,-200)',`<g class="spin" style="transform-origin:200px 200px">${wheel()}</g>`):C(115,275,48,'none',`stroke="${gB}" stroke-width="2.4" stroke-dasharray="6 6"`)+C(115,275,6,gB));
-const friezeBg=()=>R(0,0,400,400,gT)+R(0,0,400,62,gB)+meander(0,14,400,40,gT,4)+R(0,68,400,5,gB)+R(0,338,400,62,gB)+rep(20,i=>P(`M${i*20},392 L${i*20+10},350 L${i*20+20},392Z`,gT))+R(0,328,400,5,gB)
+/* dolny pas malowidła; niebo ma dokładnie taki sam, żeby było widać, że oba obrazki leżą obok siebie */
+const fryzDol=()=>R(0,338,400,62,gB)+rep(20,i=>P(`M${i*20},392 L${i*20+10},350 L${i*20+20},392Z`,gT))+R(0,328,400,5,gB);
+const friezeBg=()=>R(0,0,400,400,gT)+R(0,0,400,62,gB)+meander(0,14,400,40,gT,4)+R(0,68,400,5,gB)+fryzDol()
  +rep(7,i=>G(`translate(${30+i*58},${92+(i%2)*14})`,rep(6,k=>G(`rotate(${k*60})`,EL(0,-6,2.2,5,gD)))));
 const vaseShape='M165,62 H235 L229,82 Q226,112 258,132 Q312,168 296,238 Q282,300 232,338 L238,356 H162 L168,338 Q118,300 104,238 Q88,168 142,132 Q174,112 171,82Z';
 const vaseArt=f=>ros('g',200,200,178,'#ffc070',.35)+P('M168,92 C110,82 92,132 118,158 M232,92 C290,82 308,132 282,158','none',`stroke="${gB}" stroke-width="13"`)+P(vaseShape,gB)
@@ -118,8 +120,8 @@ V.g_wheel={cut:1,name:'koło',draw:wheel};
 V.g_sky={name:'niebo',out:'g_court',draw:f=>R(0,0,400,400,f.gone?'url(#gdawn)':'url(#gnight)')+(f.gone?ros('g',330,86,190,'#fff7dc',.7)+ros('g',330,86,80,'#e4682c',.6):ros('g',215,185,165,'#f7b72c',.42)+ros('g',215,185,82,'#f2dfb6',.4))+(f.gone?'':stars(8,90,'#fff',360))
  +L('M0,250 Q180,90 400,70',f.gone?'#fff3c0':'#f7b72c',f.gone?16:2.5,f.gone?'opacity=".6"':'stroke-dasharray="3 11"')
  +(f.gone?C(330,86,80,'url(#glow)')+C(330,86,28,'#fff0b0'):L('M70,80 L110,60 L150,84 L142,126 L98,130Z M150,84 L200,60 M250,220 L290,190 L330,214 L322,262','#f2dfb6',1.2,'opacity=".7"')+[[70,80],[110,60],[150,84],[142,126],[98,130],[200,60],[250,220],[290,190],[330,214],[322,262]].map(([x,y])=>star(x,y,8,'#fff7dc')).join(''))
- +rep(6,i=>G(`translate(${i*76-20},${318+i%2*14})`,P('M0,30 q4,-26 28,-22 q12,-20 34,-4 q28,-4 26,26Z',f.gone?'#fff2c8':'#5c4cb8')+L('M10,24 q6,-14 20,-8 q10,-10 20,2',f.gone?'#e4682c':'#c0acf6',2)))
- +R(0,364,400,36,'#d25a2c')+meander(0,366,400,30,gB,3)+L('M0,364 H400',gB,4)};
+ +rep(6,i=>G(`translate(${i*76-20},${296+i%2*8})`,P('M0,30 q4,-26 28,-22 q12,-20 34,-4 q28,-4 26,26Z',f.gone?'#fff2c8':'#5c4cb8')+L('M10,24 q6,-14 20,-8 q10,-10 20,2',f.gone?'#e4682c':'#c0acf6',2)))
+ +R(0,328,400,72,gT)+fryzDol()};
 
 /* ================= PÓŁNOC ================= */
 const nN='#10194a',nI='#1f459a',nT='#1ea6a6',nY='#c9f3ea',nBo='#f7ebcb',nR='#cc3c2c',nG='#f0ae2c';

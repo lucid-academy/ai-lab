@@ -211,7 +211,81 @@ const PLN=()=>[
    A('.r0',[{opacity:1},{opacity:0}],350);await A('.r1',[{opacity:0},{opacity:1}],350);Z('.ni',{opacity:1});oNu(12,0,.1);await A('.ni path',[{strokeDashoffset:100},{strokeDashoffset:0}],900,'ease-in-out')}},
  {p:'Zapytała, czemu nie zapalił świecy. Przecież po to mu ją dała.',r:async({Z,w})=>{Z('.he,.r1,.ni',oJest);Z('.r0',{opacity:0});Z('.ni path',{strokeDashoffset:0});await w(700);oNu(7,0,.1);oNu(3,.6,.1)}},
  {p:'Najstarsza udawała, że nie słyszy.',r:async({A,Z,w})=>{Z('.he,.r1,.ni',oJest);Z('.r0',{opacity:0});Z('.ni path',{strokeDashoffset:0});await w(500);oNu(-5,.2,.12);await A('.p2',[{transform:'none'},{transform:'translate(16px,0) rotate(5deg)'}],1500,'ease-in-out')}}];
-async function opNor(){const e=await sceny(PLN());await anim(e,[{opacity:1},{opacity:0}],500);e.remove()}
+/* scena w środku rozdziału: gra czeka, aż się skończy albo ktoś ją pominie */
+const opSc=async L=>{const e=await sceny(L());await anim(e,[{opacity:1},{opacity:0}],500);e.remove()};
+
+/* ---- rozdział III, gdy wędrowiec jest już na szczycie, a jaguar ma oczy: próbuje sztuczki bliźniaków z karty tego rozdziału.
+   he wędrowiec, ks Księżyc, sd świt, zg zimne światło na świecy, sk świetliki na knocie, sx wszystkie inne, jo oczy jaguara ---- */
+const /* świetlik: świeci odwłokiem, i to na zimno; si: siedzi ze złożonymi skrzydłami */
+ oSwk=(s=1,si)=>G(`scale(${s})`,C(-7,2,si?46:38,frb('opF',id=>`<radialGradient id="${id}"><stop offset="0" stop-color="#fbffd8" stop-opacity="1"/><stop offset=".14" stop-color="#e6ff8c" stop-opacity=".85"/><stop offset=".45" stop-color="#b9f26a" stop-opacity=".24"/><stop offset="1" stop-color="#a0e860" stop-opacity="0"/></radialGradient>`))
+  +(si?'':P('M3,-3C-3,-13 -11,-18 -17,-15C-19,-10 -11,-4 0,-1ZM4,-3C5,-12 1,-20 -6,-21C-10,-17 -7,-8 1,-2Z','#cfd8ff','opacity=".5"'))
+  +EL(-7,1.6,8,5.4,'#fbffcf')+P('M-2,-4C4,-7 13,-5 14,0C13,5 4,7 -2,4.4C0,2 0,-2 -2,-4Z','#33203c')+P('M10,-3.4C14,-2.6 14,2.6 10,3.6Z','#e0603a')),
+/* miejsca na knocie: razem układają się w płomień */
+ oSwM=[[-13,6],[1,11],[14,4],[-10,-13],[7,-15],[-2,-33],[4,-51]],
+ oSwt=()=>{const nc=s=>oNo(s,.42),r=rng(77);r();const mur=(a,b,y,h,n)=>{const q=rng(n);q();let o=R(a,y,b-a,h,'#3a1438'),i=0;for(let yy=y;yy<y+h-4;yy+=44,i++){let x=a-q()*40;while(x<b){const w=70+q()*60,u=Math.max(x,a),v=Math.min(x+w,b);if(v-u>12)o+=R((u+2.5).toFixed(0),yy+2.5,(v-u-5).toFixed(0),39,['#e58d5c','#d47452','#c96a4e'][q()*3|0],`rx="9" stroke="${aB}" stroke-width="3"`);x+=w}}return nc(o)},
+  taras=(a,b,y,h,n)=>mur(a,b,y+34,h-34,n)+nc(R(a-16,y,b-a+32,34,aR,`stroke="${aB}" stroke-width="5"`)+rep(Math.floor((b-a)/58),i=>jade(a+(b-a)/2+(i-(Math.floor((b-a)/58)-1)/2)*58,y+17,10)));
+  return R(oW0,-1100,oWW,3000,frb('opS',id=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="-420" x2="0" y2="620"><stop offset="0" stop-color="#070a30"/><stop offset=".42" stop-color="#1c1a66"/><stop offset=".74" stop-color="#4a2284"/><stop offset="1" stop-color="#8c2c7c"/></linearGradient>`))
+  +rep(190,()=>C((-1200+r()*3200).toFixed(0),(-820+r()*1330).toFixed(0),(.9+r()*2).toFixed(1),'#fff',`opacity="${(.35+r()*.65).toFixed(2)}"`))
+  +K('ks',C(640,132,190,'url(#moong)')+C(640,132,62,'#fff6d8')+C(640,132,62,'none','stroke="#f0d9a0" stroke-width="4"')
+   /* w Mezoameryce na Księżycu siedzi królik */
+   +G('translate(640,136) scale(.92)',P('M-34,26C-40,10 -28,-6 -10,-8C-4,-14 2,-18 8,-18C0,-34 -2,-46 6,-48C14,-46 16,-32 17,-20C22,-32 30,-42 36,-38C40,-32 32,-20 25,-12C34,-8 36,2 28,6C24,10 18,10 14,10C18,18 18,26 14,30H-26C-32,32 -36,30 -34,26Z','#d9b98a','opacity=".75"')))
+  +`<g class="sd" opacity="0">${R(oW0,-1100,oWW,3000,frb('opSd',id=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="-420" x2="0" y2="620"><stop offset="0" stop-color="#3a3a9c"/><stop offset=".45" stop-color="#8a4aa8"/><stop offset=".78" stop-color="#ee7a6e"/><stop offset="1" stop-color="#ffc06a"/></linearGradient>`))}</g>`
+  /* piramidy wystają z lasu, dalsze są jaśniejsze od mgły */
+  +pyr(-760,600,8,34,38,'#33206e')+pyr(1190,600,9,34,38,'#33206e')+pyr(118,600,9,30,34,'#3a2478')+pyr(706,606,6,28,34,'#2e1c68')+pyr(-330,620,6,30,34,'#291a5e')+pyr(1560,620,6,30,34,'#291a5e')
+  +R(oW0,470,oWW,190,frb('opM2',id=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a878e0" stop-opacity="0"/><stop offset=".6" stop-color="#a878e0" stop-opacity=".3"/><stop offset="1" stop-color="#a878e0" stop-opacity=".1"/></linearGradient>`))
+  +rep(62,i=>{const x=oW0+i*56+r()*20,q=44+r()*30;return EL(x.toFixed(0),(640+r()*26).toFixed(0),q.toFixed(0),(q*.8).toFixed(0),'#17265e')})+rep(52,i=>{const x=oW0+i*68+r()*24,q=50+r()*30;return EL(x.toFixed(0),(712+r()*30).toFixed(0),q.toFixed(0),(q*.8).toFixed(0),'#101a48')+(i%3?'':L(`M${x.toFixed(0)},${(700).toFixed(0)}q-8,-60 4,-96m0,0q-26,-6 -38,14m38,-14q26,-10 40,8m-40,-8q-8,-22 -30,-22m30,22q10,-22 32,-20`,'#0d1540',7))})+R(oW0,740,oWW,1200,'#101a48')
+  /* w ciemności patrzą dwie gwiazdy, które przed chwilą zostały oczami jaguara */
+  +C(-20,566,14,'#0d1540')+C(42,566,14,'#0d1540')+EL(11,596,50,40,'#0d1540')+K('jo',[[-18,0],[18,0]].map(([x,y])=>G(`translate(${10+x*1.2},${590+y})`,C(0,0,26,'url(#glow)','opacity=".9"')+star(0,0,12,'#8af5d8'))).join(''))
+  +taras(-420,1232,1140,900,5)+taras(-250,1062,940,200,4)+taras(-90,902,776,164,3)+taras(70,742,640,136,2)
+  +`<g class="zg" opacity="0">${C(516,392,330,frb('opG',id=>`<radialGradient id="${id}"><stop offset="0" stop-color="#e8ffa0" stop-opacity=".62"/><stop offset=".35" stop-color="#c4f27a" stop-opacity=".2"/><stop offset="1" stop-color="#a8e86a" stop-opacity="0"/></radialGradient>`))}</g>`
+  +K('he',G('translate(210,640) scale(1.7) translate(0,-300)',zjU(0,2,20,7)))
+  +rep(26,i=>{let x=-420+r()*1700,y=330+r()*330;if(Math.abs(x-20)<90&&y>520)y-=190;return K('sx',G(`translate(${x.toFixed(0)},${y.toFixed(0)}) rotate(${(-40+r()*80).toFixed(0)})`,oSwk(.5+r()*.34)))})
+  +oSwM.map(([x,y],i)=>`<g class="sk sk${i}">${G(`translate(${516+x*1.25},${394+y*1.25}) scale(${i%2?-1:1},1) rotate(${[-20,0,-20,-50,-50,-70,-84][i]})`,oSwk(1,1))}</g>`).join('')};
+const PLA=()=>[
+ {p:'Wędrowiec spróbował sztuczki bliźniaków. Świetliki usiadły mu na knocie.',g:oSwt,r:async({q,A,Z,w})=>{Z('.sk',{opacity:0});await w(1200);A('.zg',[{opacity:0},{opacity:1}],3400,'ease-in');
+   await Promise.all(q('.sk').map(async(e,i)=>{await w(i*330);oNu([12,16,19,24,28,31,36][i],.9,.045);const x=[-210,150,230,-120,190,-60,90][i],y=[-90,-170,40,-200,-120,-230,-190][i];
+    await A(e,[{opacity:0,transform:`translate(${x}px,${y}px)`},{opacity:1,transform:`translate(${x*.5+40}px,${y*.6}px)`,offset:.45},{opacity:1,transform:'translate(0px,0px)'}],1500,'ease-in-out')}))}},
+ {p:'Świeciły całą noc, ale ani trochę nie grzały.',r:async({A,Z,w})=>{Z('.sk,.zg',oJest);A('.ks',[{transform:'none'},{transform:'translate(150px,470px)'}],4600,'ease-in-out');A('.zg',[{opacity:1},{opacity:.7},{opacity:1}],2300,'ease-in-out');
+   /* trzęsie się z zimna */
+   for(const o of[900,1300]){await w(o);A('.he',[0,2.6,-2.6,2.6,-2.6,2,-2,0].map(x=>({transform:`translate(${x}px,0px)`})),620,'linear')}await w(900)}},
+ {p:'Nad ranem odleciały, a on był tak samo blady jak przedtem.',r:async({q,A,Z,w})=>{Z('.sk,.zg',oJest);Z('.ks',{opacity:0});A('.sd',[{opacity:0},{opacity:1}],3000,'ease-in-out');A('.jo',[{opacity:1},{opacity:0}],1800);await w(700);A('.zg',[{opacity:1},{opacity:0}],2300);A('.sx',[{opacity:1},{opacity:0}],2000);
+   await Promise.all(q('.sk').reverse().map(async(e,i)=>{await w(i*230);oNu([31,28,24,19,16,12,7][i],0,.035);await A(e,[{opacity:1,transform:'none'},{opacity:1,offset:.6},{opacity:0,transform:`translate(${[130,-90,210,-160,60,260,-40][i]}px,${-250-i%3*50}px)`}],1500,'ease-in')}))}}];
+const opSwt=async()=>{const f=S.f;if(f.sw||!f.jag||f.at!=='ap')return;f.sw=1;await sleep(500);await opSc(PLA)};
+
+/* ---- rozdział IV, gdy wędrowiec siada pod grotą: on na zewnątrz, Amaterasu w środku, między nimi głaz.
+   he wędrowiec, am ona, wn wnętrze groty, sz szpara nad głazem, g1 i g2 jej głos i jego głos, gl głowy ---- */
+const oGla=()=>{const r=rng(41);r();const fal=(y,c,w=4)=>L(`M${oW0},${y}`+rep(43,()=>'q20,-15 40,0t40,0'),c,w);
+  return R(oW0,-1100,oWW,3000,frb('opJ',id=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="-420" x2="0" y2="560"><stop offset="0" stop-color="#070b30"/><stop offset=".5" stop-color="#142465"/><stop offset="1" stop-color="#2f62a4"/></linearGradient>`))
+  +rep(120,()=>C((-1280+r()*1700).toFixed(0),(-800+r()*1180).toFixed(0),(1+r()*2).toFixed(1),'#fff',`opacity="${(.35+r()*.6).toFixed(2)}"`))
+  +[[-560,-160,2.2],[-1120,40,2],[-190,-330,1.8],[-60,96,1.3],[-900,-420,2.2]].map(([x,y,s])=>cloudJ(x,y,s,'#8c96e8',.4)).join('')
+  /* morze, brama, którą przyszedł, i brzeg */
+  +R(oW0,520,1800,140,'#1b3f8c')+[540,562,584,606].map((y,i)=>fal(y,['#6f9ad8','#5a86c8','#4a76ba','#3f6aae'][i],3.4)).join('')
+  +G('translate(-330,640) scale(1.05)',L('M-70,0L-60,-210M70,0L60,-210',jK,26)+L('M-70,0L-60,-210M70,0L60,-210','#9c2438',16)+P('M-120,-232Q0,-206 120,-232L116,-206Q0,-184 -116,-206Z','#7e1c34',`stroke="${jK}" stroke-width="5" stroke-linejoin="round"`)+R(-88,-172,176,16,'#9c2438',`stroke="${jK}" stroke-width="5"`))
+  /* góra w przekroju */
+  +P(`M404,640V318C396,300 380,290 352,292C312,296 262,300 236,262C214,226 250,190 232,150C214,110 168,78 184,20C196,-34 258,-60 262,-124C268,-196 330,-214 388,-290C470,-396 640,-430 780,-520C980,-640 1300,-600 ${oW9+60},-700V1960H${oW0-60}V700Z`,'#262a66')
+  +L('M330,60C480,20 600,80 780,30S1200,-20 1700,60M380,-150C520,-190 640,-120 860,-190S1300,-230 1800,-160M1120,240C1300,200 1500,280 2100,230M1130,460C1360,430 1500,500 2100,450M-1300,860C-700,830 -200,900 300,860S1300,830 2112,880M-1300,1010C-600,980 100,1050 700,1000S1700,980 2112,1030M200,1180C600,1140 1100,1200 2112,1160M420,190C500,160 560,190 620,168','#343984',7)
+  +[[470,-40],[860,120],[1190,110],[1420,340],[620,770],[180,930],[1000,930],[-420,960],[1300,700],[720,-300],[1650,-60]].map(([x,y],i)=>P(`M${x},${y}l${30+i%3*8},-14l26,10l-6,20l-34,10l-22,-8Z`,i%2?'#30357c':'#2c3074',`stroke="#1b1e50" stroke-width="5" stroke-linejoin="round"`)).join('')
+  /* trawa rośnie na brzegu i na zboczu, a pod głazem się kończy */
+  +P(`M${oW0-60},640C-900,626 -500,650 -120,638S300,640 500,640C512,680 420,722 320,734C100,752 -500,740 ${oW0-60},752Z`,'#2f6b62',`stroke="${jK}" stroke-width="7" stroke-linejoin="round"`)+rep(44,i=>{const x=-1260+r()*1480,y=664+r()*52;return L(`M${x.toFixed(0)},${y.toFixed(0)}l-5,-14m5,14l1,-18m-1,18l7,-13`,'#1e4a4e',3.4)})
+  +(d=>L(d,jK,34)+L(d,'#2f8a74',21))(`M356,294C312,298 262,300 236,262C214,226 250,190 232,150C214,110 168,78 184,20C196,-34 258,-60 262,-124C268,-196 330,-214 388,-290C470,-396 640,-430 780,-520C980,-640 1300,-600 ${oW9+60},-700`)
+  +`<g class="wn">`+P('M470,640C520,560 500,440 452,352C520,250 640,206 760,214C900,222 1010,300 1040,430C1056,510 1052,590 1040,640Z','#140c34',`stroke="${jK}" stroke-width="7" stroke-linejoin="round"`)
+  +C(640,470,380,frb('opA',id=>`<radialGradient id="${id}"><stop offset="0" stop-color="#ffcf6a" stop-opacity=".55"/><stop offset=".45" stop-color="#f59a3a" stop-opacity=".2"/><stop offset="1" stop-color="#e8702a" stop-opacity="0"/></radialGradient>`),'clip-path="url(#opAc)"')+`<clipPath id="opAc"><path d="M470,640C520,560 500,440 452,352C520,250 640,206 760,214C900,222 1010,300 1040,430C1056,510 1052,590 1040,640Z"/></clipPath>`
+  +L('M560,300l24,20l-6,26M700,246l18,24M860,262l-14,30l20,18M968,380l-24,20M1000,500l-26,10l-4,26M620,262l8,18','#4a3a86',5)
+  +R(470,632,574,14,'#3a2c70',`stroke="${jK}" stroke-width="5"`)
+  +K('am',G('translate(500,640) scale(1.32) translate(0,-300)',amaU()))+'</g>'
+  /* głaz */
+  +P('M280,644C252,572 262,452 306,372C334,322 392,300 436,318C492,340 530,420 532,506C534,560 526,610 512,644Z',frb('opB',id=>`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="360" cy="400" r="330"><stop offset="0" stop-color="#b9b0f0"/><stop offset=".5" stop-color="#7d76c4"/><stop offset="1" stop-color="#4a4590"/></radialGradient>`),`stroke="${jK}" stroke-width="8" stroke-linejoin="round"`)
+  +L('M330,372Q376,338 426,352M300,480L340,510L326,566M470,398L450,456L490,500M392,560L446,590M368,430l20,30',"#413b86",6)+P('M282,632C300,618 330,628 352,620S400,634 430,622S490,634 516,622L513,646H281Z','#2f8a6c',`stroke="${jK}" stroke-width="5" stroke-linejoin="round"`)
+  /* przez szparę nad głazem wychodzi odrobina światła */
+  +K('sz',P('M350,318C376,296 432,298 456,328L446,336C424,314 386,310 358,328Z','#ffe08a')+P('M366,310L120,250L112,330Z',frb('opZ2',id=>`<linearGradient id="${id}" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffe08a" stop-opacity=".7"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></linearGradient>`)))
+  +K('he',G('translate(310,640) scale(-1.32,1.32) translate(0,-300)',zjU(0,3)))
+  /* głosy: najpierw jej, przez szparę, potem jego */
+  +oGlo('g1',336,322,152,'#ffd98a')+oGlo('g2',236,344,-32,'#cfd8ff')},
+ oGlo=(k,x,y,a,c)=>`<g class="${k}" opacity="0">${G(`translate(${x},${y}) rotate(${a})`,[22,40,58].map(q=>L(`M${(q*.77).toFixed(1)},${(-q*.64).toFixed(1)}A${q},${q} 0 0 1 ${(q*.77).toFixed(1)},${(q*.64).toFixed(1)}`,jK,11)+L(`M${(q*.77).toFixed(1)},${(-q*.64).toFixed(1)}A${q},${q} 0 0 1 ${(q*.77).toFixed(1)},${(q*.64).toFixed(1)}`,c,6)).join(''))}</g>`;
+const PLJ=()=>{const slo=async({q,w,A},k,n)=>{const L=q(k+' path');n.forEach((d,i)=>oNu(d,i*.17,.09));for(let i=0;i<3;i++){A([L[2*i],L[2*i+1]],[{opacity:0},{opacity:1,offset:.25},{opacity:1,offset:.6},{opacity:0}],1500,'linear');await w(210)}};return[
+ {p:'Wędrowiec usiadł pod głazem. Z drugiej strony siedziała Amaterasu.',g:oGla,r:async({A,Z,w})=>{Z('.wn,.sz',{opacity:0});await w(1900);oNu(-5,0,.12);oNu(2,.5,.09);A('.sz',[{opacity:0},{opacity:1}],2200);await A('.wn',[{opacity:0},{opacity:1}],2200,'ease-in-out')}},
+ {p:'Zapytała, kto tam jest. Odpowiedział, że prawie nikt.',r:async T=>{const{q,A,Z,w}=T;Z('.wn,.sz',oJest);q('.g1 path,.g2 path').forEach(e=>e.setAttribute('opacity',0));Z('.g1,.g2',{opacity:1});await w(500);A('.sz',[{opacity:1},{opacity:.45},{opacity:1}],900);await slo(T,'.g1',[12,14,19]);await w(1500);await slo(T,'.g2',[7,5,0]);await w(900)}},
+ {p:'Więc siedzieli dalej, każde po swojej stronie.',r:async({A,Z,w})=>{Z('.wn,.sz',oJest);Z('.g1,.g2',{opacity:0});await w(500);oNu(0,.3,.1);oNu(7,1.2,.07);await A('.gl',[{transform:'none'},{transform:'translate(80px,196px) rotate(-9deg) translate(-80px,-196px)'}],1700,'ease-in-out')}}]};
 
 /* ---- ostatnia scena: to samo miejsce, w którym dorastał, a w górze cztery słońca w jednym. Nie ma już świecy, za to ma cień ---- */
 const oFin=()=>{const q=oLT[0];return R(oW0,-1100,oWW,1700,gl(0,-420,0,560,'#3f98d4','#8fd4e6','#ffeab8'))+C(520,236,560,'url(#glow)')+G('translate(520,236) scale(.4)',`<g class="fs">${ringSun()}<g class="spinslow">${quad()}</g></g>`)

@@ -747,6 +747,7 @@ const EN={
 "Owidiusz, „Metamorfozy” I":"Ovid, “Metamorphoses” I",
 "Owidiusz, „Metamorfozy” IV":"Ovid, “Metamorphoses” IV",
 "Hezjod, „Teogonia”":"Hesiod, “Theogony”",
+"Styl czarnofigurowy":"Black-figure style",
 "Badanie czerwonych szyb":"Study of red window glass",
 "„Völuspá” 27, przekłady":"“Völuspá” 27, translations",
 "„Rígsþula”, tekst":"“Rígsþula”, full text",

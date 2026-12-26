@@ -14,7 +14,7 @@ const inE=(u,a=0,b=1)=>{u=Math.min(1,Math.max(0,(u-a)/(b-a)));return u*u*(3-2*u)
    ile razy wolniej biegnie w nich czas; s to skok do studni, k koniec. Podpisy: [od, do, tekst, klasa]; „du” to nagłówek przed wyliczeniem, „ci” ciemne litery */
 const IT={nur:[[0,0,.02],[4,.08,.05],[7.800,.95,.05],[9.400,1.030,.05],[13.200,1.950,.05],[14.800,2.030,.05],[19.200,2.950,.05],[20.800,3.030,.05],[25,3.950,.05],[26.600,4.030,.05],[31.400,5,0]],
  a:33.900,za:1.95,s:42.100,b:48.500,zb:1.9,tun:[[53.500,0,.03],[54.100,.03,.05],[57.300,.96,.05],[58.300,1.010,.05],[61.500,2,0]],c:61.500,zc:1.9,d:68.800,zd:1.600,k:74.700,
- pod:[[.9,4.7,'Cztery mitologie','du'],[6.800,10.600,'Grecka'],[12.200,16,'Nordycka'],[18.100,22,'Majów i Azteków'],[23.900,28,'Japońska'],[31,33.900,'Trzy tryby gry','du'],[34.500,42.500,'Opowieść'],[49.200,60.300,'Mandale'],[62.200,66.600,'Witraże','ci']],
+ pod:[[.9,4.7,'Cztery mitologie','du'],[6.800,10.600,'Grecka'],[12.200,16,'Nordycka'],[18.100,22,'Majów i Azteków'],[23.900,28,'Japońska'],[31,33.900,'Trzy tryby gry','du'],[34.500,42.500,'Opowieść'],[49.200,60.300,'Mandale'],[62.200,66.600,'Witraże']],
  /* chwile, które przy wyłączonych animacjach zastępują film nieruchomymi obrazami */
  sta:[2.500,8.600,14,20,25.800,32.300,38.300,41.900,50.400,53.900,57.900,62.600,65.800,68.600,73.700]};
 /* każdy lot rozpędza się i zwalnia łagodnie, a po drodze leci równo: dzięki temu nigdzie nie przyspiesza ponad miarę */
@@ -72,7 +72,8 @@ function in1(x,t){const u=(t-IT.a)/IT.za,c=IN.c1,z=inE(u,.72,1.35),d=inE(u,1.8,2
 function in2(x,t){const u=(t-IT.b)/IT.zb,d=inE(u,.45,1.25),lf=inA(u,.36,1.36,.12);inPl(x,IN.c2,()=>{inF(x,'kw',412,0);inF(x,'wi',412*d,412*(1-d),1+.035*lf);inH(x,inM(200,612,d),inM(690,278,d),inE(u,.32,.6),inA(u,.05,1.5,.2))});
  inBl(x,'m1',412,0,inRow(u,1.3,2.6))}
 /* Witraże: przez czerwone szkło z trzech rysunków zostaje jeden */
-function in3(x,t){const u=(t-IT.c)/IT.zc,d=inE(u,.55,1.6),lf=inA(u,.4,1.75,.14);inPl(x,IN.c3,()=>{inF(x,u>1.9?'kr':'ka',0,0);if(u<=1.95){x.save();x.globalCompositeOperation='multiply';inF(x,'sz',412*(1-d),412*(1-d),1+.03*lf);x.restore()}inH(x,inM(612,200,d),inM(650,238,d),inE(u,.42,.7),inA(u,.12,2,.2))});
+function in3(x,t){const u=(t-IT.c)/IT.zc,d=inE(u,.55,1.6),lf=inA(u,.4,1.75,.14);inPl(x,IN.c3,()=>{const q=412*(1-d),k=1+.03*lf;if(u<2.02){/* szkło tylko mnoży barwy, więc na ciemnej planszy świeci od spodu, tak jak w grze */const o=(r,...c)=>{const g=x.createRadialGradient(q+200,q+200,0,q+200,q+200,r);c.forEach(([s,l])=>g.addColorStop(s,l));x.fillStyle=g;x.beginPath();x.arc(q+200,q+200,r,0,7);x.fill()};x.globalAlpha=1-inE(u,1.5,1.9);o(250*k,[.55,'#f0163a80'],[.75,'#f0163a30'],[1,'#f0163a00']);x.globalAlpha=1;o(160*k,[.4,'#ffffff'],[1,'#ffeeda'])}
+ const j=inE(u,1.72,2.02);if(j<1){inF(x,'ka',0,0);x.save();x.globalCompositeOperation='multiply';inF(x,'sz',q,q,k);x.restore()}if(j){x.globalAlpha=j;inF(x,'kr',0,0);x.globalAlpha=1}inH(x,inM(612,200,d),inM(650,238,d),inE(u,.42,.7),inA(u,.12,2,.2))});
  inBl(x,'m5',0,0,inRow(u,2.45,3.7))}
 /* Tytuł: cztery światy zjeżdżają się pod jedno słońce */
 function in4(x,t){const u=(t-IT.d)/IT.zd,D=IN.D,g=x.createRadialGradient(0,IN.H*.62,0,0,IN.H*.62,1.25*Math.max(IN.W,IN.H));['#c2420f','#b81f55','#7d1789','#3a1a96','#171056'].forEach((c,i)=>g.addColorStop([0,.24,.46,.7,1][i],c));x.fillStyle=g;x.fillRect(-D,-D,2*D,2*D);

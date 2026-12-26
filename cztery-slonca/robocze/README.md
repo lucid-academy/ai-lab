@@ -55,7 +55,9 @@ Plansza ma cztery pola: 0 i 1 u góry, 2 i 3 na dole. Na polach leżą kafle, a 
 - `hs` to miejsca do stuknięcia: `r` prostokąt, `to` obrazek po przybliżeniu albo `do` / `act` zmiana stanu, `n` nazwa,
 - `out` obrazek po oddaleniu, `left` i `right` po przewinięciu w bok,
 - `peel` warstwa, którą da się zdjąć i odłożyć: `top` zdejmowana, `under` to, co zostaje,
-- `cut` obrazek wycięty w kształt, bez tła.
+- `cut` obrazek wycięty w kształt, bez tła,
+- `mul` kolorowe szkło, które mnoży barwy tego, co pod nim; `pod()` dokłada mu jasną plamę od spodu i odblask z wierzchu,
+- `po` barwa poświaty wokół kafla w witrażach (0 wyłącza ją, a bez wpisu bierze się `bg` poziomu).
 
 **Poziom** to wpis w `CH`:
 
@@ -64,6 +66,16 @@ Plansza ma cztery pola: 0 i 1 u góry, 2 i 3 na dole. Na polach leżą kafle, a 
 - `steps` kolejne cele: `done` kiedy krok jest zrobiony, `h` tekst podpowiedzi, a `adj`, `stack`, `peel`, `tap` albo `plan` mówi, jak do niego dojść.
 
 Z `steps` korzystają podpowiedzi, samouczek i test `solver.js`. Kto zmienia zagadkę, musi poprawić też jej kroki, inaczej podpowiedzi będą kłamać. Solver to wyłapie.
+
+## Wygląd witraży
+
+Witraże ogląda się nocą: strona jest prawie czarna (`body.wt` w `head.html`), a świecą tylko kafle. Mrok bierze się z kontrastu, czyli z czystej czerwieni, kobaltu i bursztynu na czerni, a nie z przyciemniania całości, bo wtedy barwy robią się bure.
+
+Każde okno ma być narysowane w stylu kultury, z której pochodzi jego mit. Gotowe jest pierwsze, Iris (`w1`): greckie wazy czarnofigurowe. Mężczyźni są czarni, kobiety mają skórę w kolorze kości, linie w środku postaci są „wydrapane” (`ry19`), a tło to skorupy terakoty (`tlo19`). Pozostałe cztery okna mają jeszcze dawne, jasne obrazki.
+
+- `sz(kolor)` to pojedyncza szyba, `siatk`, `pasy` i `romb` układają szyby, a `ol` rysuje ołów.
+- Na czarne figury nie kładzie się `szkl`, bo rozjaśnia czerń do szarości. Zamiast niego jest `cie19`: słabe światło i ciemne brzegi.
+- Ramkę dużego okna w menu, na planszy trybów i w zakończeniu rysuje jedna funkcja, `opr0`.
 
 ## Teksty i dwa języki
 

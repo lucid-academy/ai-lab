@@ -412,9 +412,9 @@ g The round glass in place of one eye.
 s Ovid, “Metamorphoses”, Book I
 
 t The family of Iris
-m Iris’s father was Thaumas, son of the Sea and the Earth, and her mother was Electra, a daughter of Oceanus. Her sisters were the Harpies, winged like her and as fast as the wind.
+m Iris’s father was Thaumas, son of the Sea and the Earth, and her mother was Electra, a daughter of Oceanus. Her sisters were the Harpies, winged like her and as fast as the wind. The name of one of them, Aello, comes from a word for a storm wind.
 x The name Thaumas resembles the Greek word for wonder. Plato joked that whoever gave Iris such a father did well, because philosophy begins in wonder.
-g The beard of waves and the glass in the shell.
+g The beard of waves, the glass in the shell and the Harpies in the storm over the workshop.
 s Hesiod, “Theogony”; Plato, “Theaetetus”
 
 t Styx
@@ -425,11 +425,12 @@ s Hesiod, “Theogony”
 
 t The oath of the gods
 m When a quarrel breaks out on Olympus and someone is lying, Zeus sends Iris for water from the Styx. Iris brings it in a golden pitcher, and the gods pour it out and swear. Whoever swears falsely lies without breath or voice for a whole year, and for the next nine years is not allowed at councils and feasts.
+x The figures in this window are drawn as they were on Greek vases of the 6th century BCE. They were painted with black clay, and the details were scratched in with a sharp tool. Women’s skin was painted white, and men were left black.
 g The storm over the workshop that dies down together with the quarrel.
 s Hesiod, “Theogony”
 
 t Iris
-m In Greek it is both the rainbow and the name of the goddess who carries messages between gods and humans. She is the messenger in the “Iliad”, while in the “Odyssey” Hermes does this job.
+m In Greek it is both the rainbow and the name of the goddess who carries messages between gods and humans. She is the messenger in the “Iliad”, while in the “Odyssey” Hermes does this job. On Greek vases she has wings and a messenger’s staff, and sometimes a jug too.
 x The iris of the eye and the iris flower were named after her, and in the 19th century also the metal iridium, because its compounds come in many colors.
 
 t Light adds, paint takes away

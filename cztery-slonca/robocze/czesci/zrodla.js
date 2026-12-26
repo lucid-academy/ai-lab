@@ -202,8 +202,8 @@ www.cooperhewitt.org/2018/05/28/29795/|www.creativereview.co.uk/carnovskys-rgb-w
 pl:Argos_(syn_Agenora)^Argos|www.uvm.edu/~hag/ovid/garth/garthb1p13.html^Owidiusz, „Metamorfozy” I
 pl:Iris_(córka_Taumasa)^Iris|www.worldhistory.org/Iris/
 www.theoi.com/Khthonios/PotamosStyx.html
-cts.perseids.org/read/greekLit/tlg0020/tlg001/perseus-eng2/770-805^Hezjod, „Teogonia”
-pl:Iris_(córka_Taumasa)^Iris|www.vanderkrogt.net/elements/element.php?sym=Ir
+cts.perseids.org/read/greekLit/tlg0020/tlg001/perseus-eng2/770-805^Hezjod, „Teogonia”|www.colorado.edu/classics/2018/06/14/black-figure-technique^Styl czarnofigurowy
+pl:Iris_(córka_Taumasa)^Iris|www.theoi.com/Pontios/Iris.html|www.vanderkrogt.net/elements/element.php?sym=Ir
 pl:Synteza_addytywna|pl:Barwy_podstawowe
 www.scientificamerican.com/article/fact-fiction-glass-liquid/|www.futurity.org/westminster-abbey-glass-1637732/
 pl:Bifrost^Bifröst|norse-mythology.org/cosmology/bifrost/

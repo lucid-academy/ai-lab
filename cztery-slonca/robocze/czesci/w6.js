@@ -4,7 +4,7 @@ const OX6=406,OY6=8,OK6=1.2,PY6=512,ox6=(u,v)=>[OX6+(u-200)*OK6,OY6+v*OK6];
 const pod6=(u,v)=>{const t=1-(v-18)/368,s=1.06+t*1.02;return[406+(u-200)*OK6*s,PY6+10+Math.pow(t,1.12)*236]};
 const pw6=P0=>'M'+P0.map(([u,v])=>pod6(u,v).map(f2).join(',')).join('L')+'Z';
 const okn6=()=>{const A='M46,386 V178 C46,100 118,40 200,18 C282,40 354,100 354,178 V386Z';return G(`translate(${f2(OX6-200*OK6)},${OY6}) scale(${OK6})`,`<defs><clipPath id="ark6"><path d="${A}"/></clipPath></defs>`+P(A,'none','stroke="#3a2a7a" stroke-width="44" stroke-linejoin="round"')+P(A,'none','stroke="#241a58" stroke-width="30" stroke-linejoin="round"')
- +`<g clip-path="url(#ark6)">${siatk(200,122,[78,106,140,180,230,290],24,(i,j)=>sz(kbr(j/24+i*.05)),{z:1,w:3})}</g>`+P(A,'none',`stroke="${OL}" stroke-width="16" stroke-linejoin="round"`)+P(A,'none','stroke="#ffb23a" stroke-width="6" stroke-linejoin="round"')
+ +`<g clip-path="url(#ark6)">${siatk(200,122,[78,106,140,180,230,290],24,(i,j)=>sz(ton(kbr(j/24+i*.05),-.07,1.03)),{z:1,w:3})}</g>`+opr0(A)
  +WORD.slice(0,4).map((c,p)=>`${G(`translate(${58+p*73},214)`,P(LAN,'#1c1250',`stroke="${OL}" stroke-width="7"`))}<g class="lan6">${lanc(CH[c].lk,c,1).replace('<svg ',`<svg x="${54+p*73}" y="210" width="73" height="170" `).replaceAll('lan'+c,'laE'+c)}</g>`).join('')
  +G('translate(200,122) scale(.198)',C(0,0,404,OL)+FULL[19](1)))};
 /* plamy światła: 0–3 lancety, 4 rozeta z otoczeniem */

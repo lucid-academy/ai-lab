@@ -57,7 +57,7 @@ function mk(view,slot){const t={id:nid++,view,slot};const e=t.el=document.create
 function paint(t){const v=t.view,d=V[v];t.sig=sigOf(v);t.el.classList.toggle('cut',!!d.cut);t.el.classList.toggle('mul',!!d.mul);t.el.classList.toggle('peel',!!peelOf(v));
  t.el.setAttribute('role','group');t.el.setAttribute('aria-label',tr('Kafel')+': '+tr(d.name)+'. '+tr('Strzałki przesuwają, minus oddala.'));
  const h=`<div class="win">${svg(v,t)}</div>${hsSvg(v)}`+(outOf(v)?`<button class="b out${d.obl?' bl':''}" aria-label="${tr('Oddal')}"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7 10h6"/></svg></button>`:'')
- +(sideOf(v,'left')?'<button class="b lt" aria-label="'+tr('W lewo')+'"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>':'')+(sideOf(v,'right')?'<button class="b rt" aria-label="'+tr('W prawo')+'"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>':'');
+ +(sideOf(v,'left')?'<button class="b lt" aria-label="'+tr('W lewo')+'"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>':'')+(sideOf(v,'right')?'<button class="b rt" aria-label="'+tr('W prawo')+'"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>':'')+(d.mul?d.pod():'');
  if(!WKT)t.el.innerHTML=h;else{const q=document.createElement('template');q.innerHTML=h;layers(q.content.firstChild,d.cut);t.el.classList.toggle('sp',!!q.content.querySelector('.wsh'));t.el.replaceChildren(q.content)}}
 const rr=()=>S.t.forEach(paint);
 /* przyciski i miejsca do stuknięcia zależą od stanu gry: gdy się zmienią, kafel trzeba odświeżyć */
@@ -79,8 +79,10 @@ async function zoomOut(t){if(busy||!S)return;const o=outOf(t.view);if(!o)return;
 async function pan(t,d){if(busy||!S)return;const to=sideOf(t.view,d<0?'left':'right');if(!to)return;await go(t,to,V[t.view].still?'fade':d<0?'l':'r');settle()}
 
 /* ---------- przesuwanie, zdejmowanie warstw, nakładanie ---------- */
+/* witraże świecą w ciemności: wokół każdego kafla leży poświata w jego barwie (po w obrazku albo w poziomie); przygasa, gdy coś się rusza */
+const luna=on=>{const e=$('#lun');if(!on||!S||!lv().w||S.m||S.done||S.f.end)return e.classList.remove('on');e.innerHTML=S.t.filter(t=>t.slot!=null).map(t=>{const d=V[t.view],c=val(d.po,S.f)??(d.cut?'':lv().po||lv().bg);return c?`<i style="left:${(t.slot%2)*(400+GAP)/UN*100}%;top:${(t.slot>>1)*(400+GAP)/UN*100}%;--c:${c}"></i>`:''}).join('');e.classList.add('on')};
 /* linie i światło między kaflami (.kl) znikają na czas ruchu i wracają, gdy kafle leżą */
-const unlink=()=>{ov.querySelectorAll('.kl').forEach(e=>e.remove());$('#sw')?.replaceChildren()},relink=()=>{if(S&&!S.m&&!S.done&&lv().settled){lv().settled();/* łączniki czekają, aż przesuwany kafel dojedzie na miejsce */if(jada().length)ov.querySelectorAll('.kl').forEach(e=>e.classList.add('po'))}};
+const unlink=()=>{luna();ov.querySelectorAll('.kl').forEach(e=>e.remove());$('#sw')?.replaceChildren()},relink=()=>{luna(1);if(S&&!S.m&&!S.done&&lv().settled){lv().settled();/* łączniki czekają, aż przesuwany kafel dojedzie na miejsce */if(jada().length)ov.querySelectorAll('.kl').forEach(e=>e.classList.add('po'))}};
 /* kafle, które jeszcze suną na swoje pole; osiad czeka, aż staną */
 const jada=()=>S.t.flatMap(t=>t.el.getAnimations()).filter(a=>/^(left|top)$/.test(a.transitionProperty)&&a.playState!=='finished'),osiad=()=>{const j=jada();return j.length?Promise.race([Promise.all(j.map(a=>a.finished.catch(()=>{}))),sleep(420)]):null};
 function beginPeel(t){const p=peelOf(t.view);if(!p)return null;if(p.set)S.f[p.set]=1;const was=t.view;t.view=p.under;const n=mk(p.top,null);n.from=t.slot;n.src=t;n.was=was;n.set=p.set;place(n);paint(t);return n}
@@ -122,17 +124,19 @@ const swiec=()=>{swR=performance.now()+SWD/FAST;if(S.m)return document.querySele
 board.addEventListener('click',e=>{if(S&&!busy&&!S.m&&!S.done&&!S.f.end&&!dif()&&!e.target.closest('.tile,#fin'))swiec()});
 addEventListener('pointerdown',()=>{trz=1},true);['pointerup','pointercancel','blur'].forEach(k=>addEventListener(k,()=>{trz=0},true));
 setInterval(()=>{const n=performance.now(),l=SWT[dif()];if(l==null||busy||S.done||S.f.end||document.hidden||!$('#card').hidden||$('#game').hidden||document.querySelector('dialog[open],#wyb,#pro,.mark')){swR=n;return}if(!trz&&n-swR>=l*1000/FAST)swiec()},250);
+/* kafel jedzie za palcem; szkło przesuwa margines, bo translate zamknąłby jego warstwy w jednej grupie i barwy by się nie mnożyły */
+const prze=(e,x,y)=>{if(e.classList.contains('mul'))e.style.margin=x==null?'':`${y}px 0 0 ${x}px`;else e.style.translate=x==null?'':`${x}px ${y}px`};
 function bind(t){const e=t.el;let d=null;
  e.addEventListener('pointerdown',ev=>{if(busy||!S||ev.button||d)return;audioOn();const b=ev.target.closest('.b');if(b){return}
   d={x:ev.clientX,y:ev.clientY,hs:ev.target.closest('.hs'),id:ev.pointerId,t,mv:0};
   const mv=v=>{if(!d||v.pointerId!==d.id)return;if(!S)return end(v,1);const dx=v.clientX-d.x,dy=v.clientY-d.y;
     if(!d.mv&&Math.hypot(dx,dy)>8){if(busy)return end(v,1);d.mv=1;if(peelOf(t.view)){const n=beginPeel(t);if(!n){shake(t);d.mv=0;return end(v,1)}d.t=n;d.peel=1}clearMarks();zgas();unlink();d.t.el.classList.add('drag');busy=true;sfx('lift')}
-    if(d.mv)d.t.el.style.translate=`${dx}px ${dy}px`};
+    if(d.mv)prze(d.t.el,dx,dy)};
   const end=(v,cancel)=>{if(!d||v.pointerId!==d.id)return;removeEventListener('pointermove',mv);removeEventListener('pointerup',end);removeEventListener('pointercancel',cx);const q=d;d=null;if(!S)return;
     if(!q.mv){if(cancel===1)return;if(q.hs){const h=hsOf(t.view)[+q.hs.dataset.i];if(h)zoomIn(t,h)}else if(lv().tut)glint(e);else if(!dif())swiec();return}
     busy=false;const el=q.t.el,B=board.getBoundingClientRect(),r=el.getBoundingClientRect(),cx0=(r.left+r.width/2-B.left)/B.width,cy0=(r.top+r.height/2-B.top)/B.height;
     const out=cx0<-.1||cx0>1.1||cy0<-.1||cy0>1.1||cancel===1;const s=(cx0>.5?1:0)+(cy0>.5?2:0);
-    el.style.left=(r.left-B.left)/B.width*100+'%';el.style.top=(r.top-B.top)/B.height*100+'%';el.style.translate='';void el.offsetWidth;el.classList.remove('drag');
+    el.style.left=(r.left-B.left)/B.width*100+'%';el.style.top=(r.top-B.top)/B.height*100+'%';prze(el);void el.offsetWidth;el.classList.remove('drag');
     const back=()=>{q.t.slot==null?(place(q.t),setTimeout(()=>{if(q.t.slot==null&&S&&S.t.includes(q.t)){cancelPeel(q.t);busy=false;relink()}},300/FAST),busy=true):(place(q.t),relink())};
     if(out||(q.peel&&s===q.t.from))return back();
     drop(q.t,s).then(ok=>{if(!ok)back()})};
@@ -198,12 +202,12 @@ function frame(){if(liveOn)return;liveOn=1;let last=performance.now();const f=no
 const slotArt=k=>`<svg viewBox="0 0 400 400" aria-hidden="true">${ros(k,200,200,172,'var(--slot)',.38,1.6)}${ros(k,200,200,70,'var(--slot)',.3,1.6)}</svg>`;
 /* tło strony w barwach poziomu: od środka planszy ku brzegom okna */
 const PV=['--p1','--p2','--p3','--line','--slot'],tloC=c=>{if(c.pw)return c.pw;const H=hx2(c.bg)[2],o=(l,k,h=0)=>ok2([l,k,H+h*Math.PI/180]);
- /* witraże leżą na podświetlonym stole: od bieli przez pastele do nasyconego brzegu */
- if(c.w)return c.pb||[o(.995,.01),o(.93,.07,-25),o(.8,.13,20),o(.72,.1),o(.62,.13)];const q=((290-H*180/Math.PI+900)%360)-180,z=Math.abs(q)<25?55:Math.max(-70,Math.min(70,q));return[...(c.pb||[o(.35,.17),o(.26,.16,z/2),o(.18,.12,z)]),o(.56,.13),o(.72,.13)]},
+ /* witraże wiszą w ciemności: na środku ledwie widać barwę okna, a brzegi są prawie czarne */
+ if(c.w)return c.pb||[o(.29,.07),o(.185,.055,-12),o(.09,.03,-24),o(.46,.09),o(.62,.09)];const q=((290-H*180/Math.PI+900)%360)-180,z=Math.abs(q)<25?55:Math.max(-70,Math.min(70,q));return[...(c.pb||[o(.35,.17),o(.26,.16,z/2),o(.18,.12,z)]),o(.56,.13),o(.72,.13)]},
  tloK=c=>{const s=document.body.style,k=c&&tloC(c);PV.forEach((x,i)=>{if(!c)s.removeProperty(x);else if(k[i])s.setProperty(x,k[i])})};
 /* pasek przeglądarki w telefonie przejmuje kolor górnego brzegu planszy */
 const tloS=c=>{tloK(c);const s=document.body.style,[a,b]=['--p2','--p3'].map(k=>(s.getPropertyValue(k).trim().match(/^#(..)(..)(..)$/)||[]).slice(1).map(x=>parseInt(x,16)));$('meta[name=theme-color]').content=a.length&&b.length?`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*.64))})`:'#1e1263'};
-function load(st){S={ch:st.ch,f:copy(st.f),t:[],st:[...(st.st||[])]};const c=lv();tloS(c);$('#mand')?.remove();$('#sand')?.remove();$('#sw')?.remove();$('#plt')?.remove();$('#samk')?.remove();document.body.classList.remove('tut');board.querySelectorAll('.slot').forEach(e=>e.innerHTML=slotArt(c.e));board.querySelectorAll('.tile,.mark').forEach(e=>e.remove());ov.innerHTML='';$('#fin').hidden=true;document.body.classList.toggle('m',!c.w&&!c.pj);document.body.classList.toggle('w',!!(c.w||c.pj));document.body.classList.toggle('nohint',dif()===2);
+function load(st){S={ch:st.ch,f:copy(st.f),t:[],st:[...(st.st||[])]};const c=lv();tloS(c);$('#mand')?.remove();$('#sand')?.remove();$('#sw')?.remove();$('#plt')?.remove();$('#samk')?.remove();document.body.classList.remove('tut');board.querySelectorAll('.slot').forEach(e=>e.innerHTML=slotArt(c.e));board.querySelectorAll('.tile,.mark').forEach(e=>e.remove());ov.innerHTML='';$('#fin').hidden=true;document.body.classList.toggle('m',!c.w&&!c.pj);document.body.classList.toggle('w',!!c.pj);document.body.classList.toggle('wt',!!c.w);luna();document.body.classList.toggle('nohint',dif()===2);
  st.t.forEach(([v,s])=>mk(v,s));$('#title').textContent=c.num+'. '+tr(c.n);hintLvl=0;hintUI();busy=false;if(c.init)c.init(st);if(c.live)frame();/* zagadki rusza dopiero start(), gdy zniknie karta tytułowa */S.f.end&&!mw(c)?showEnd():st.m?showMand(st.m):relink()}
 const fresh=ch=>({ch,f:copy(CH[ch].f),t:copy(CH[ch].t)});
 /* zapis z innej wersji gry albo uszkodzony: ten sam poziom od początku */
@@ -212,7 +216,7 @@ const saved=k=>{const g=store.get(k);return!g||!CH[g.ch]||sk(g.ch)!==k?null:okS(
 const savedL=ch=>{const g=store.get('p'+ch),q=saved(sk(ch));return q&&q.ch===ch&&!q.f.end&&q.st?q:g&&g.ch===ch&&okS(g)?g:null};
 const goNext=(k,ch,nx)=>{store.set('p'+ch,null);const g=savedL(nx);store.set(k,g||{...fresh(nx),ver:SV,st:[]});return g};
 /* tło karty tytułowej: trzy barwy od środka ku brzegom */
-const cardT=l=>{const[a,b,c]=l.kt||(l.pw?l.pw:[ton(l.bg,.05,1.08,16),l.bg,ton(l.bg,-.15,1.04,-32)]);return`radial-gradient(circle at 50% 42%,${a},${b} 48vmax,${c} 88vmax)`};
+const cardT=l=>{const[a,b,c]=l.kt||(l.pw?l.pw:l.w?[ton(l.bg,-.2,.8),ton(l.bg,-.36,.6,-16),'#07050c']:[ton(l.bg,.05,1.08,16),l.bg,ton(l.bg,-.15,1.04,-32)]);return`radial-gradient(circle at 50% 42%,${a},${b} 48vmax,${c} 88vmax)`};
 async function start(ch,st){const c=$('#card'),l=CH[ch];S=null;busy=true;document.querySelectorAll('dialog[open]').forEach(d=>d.close());c.style.background=cardT(l);c.innerHTML=l.card();nbT(c);c.hidden=false;$('#menu').hidden=true;$('#game').hidden=false;
  await anim(c,[{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)'}],700);load(st||fresh(ch));busy=true;await sleep(st?700:1700);await anim(c,[{opacity:1},{opacity:0}],500);c.hidden=true;c.getAnimations().forEach(a=>a.cancel());busy=false;settle()}
 

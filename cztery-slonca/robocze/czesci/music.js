@@ -16,6 +16,8 @@ function hit(f,t,d,g,at=.012,to){const o=ac.createOscillator(),a=ac.createGain()
 function pad(f,t,d,g,at=d*.4,re=d*.4){const n=ac.currentTime+t,a=ac.createGain();a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(g,n+at);a.gain.setValueAtTime(g,n+d-re);a.gain.linearRampToValueAtTime(0,n+d);a.connect(bus());[1,1.003].forEach(k=>{const o=ac.createOscillator();o.frequency.value=f*k;o.connect(a);o.start(n);o.stop(n+d+.05)})}
 function hiss(t,d,f,g,q=1){const n=ac.currentTime+t,s=ac.createBufferSource(),l=ac.createBiquadFilter(),a=ac.createGain();s.buffer=nsB;s.loop=true;l.type='bandpass';l.frequency.value=f;l.Q.value=q;a.gain.setValueAtTime(0,n);a.gain.linearRampToValueAtTime(g,n+Math.min(d*.3,.4));a.gain.linearRampToValueAtTime(0,n+d);s.connect(l);l.connect(a);a.connect(bus());s.start(n,Math.random());s.stop(n+d+.05)}
 const bowl=(f,t,g)=>[[1,11,1],[2.71,6.5,.4],[5.2,3,.12],[8.3,1,.04]].forEach(([m,d,a])=>[-.4,.45].forEach(x=>hit(f*m+x,t,d,g*a*.5,.02)));
+/* daleki dzwon: buczenie oktawę niżej i mała tercja, którą mają prawdziwe dzwony */
+const dzwo=(f,t,g)=>[[.5,8,.8],[1,6.5,.7],[1.19,5.5,.5],[1.5,3.5,.2],[2,4.5,.5],[2.51,2.2,.14],[3.01,1.6,.1],[4.1,.9,.05]].forEach(([m,d,a])=>[-.3,.35].forEach(x=>hit(f*m+x,t,d,g*a*.5,.03)));
 const kal=(f,t,g)=>{hit(f,t,1.2,g);hit(f*2,t,.5,g*.14);hit(f*5.4,t,.11,g*.16,.003)};
 const mbox=(f,t,g)=>{hit(f,t,1.7,g,.004);hit(f*3.93,t,.4,g*.2,.003);hit(f*8.9,t,.07,g*.06,.002)};
 const wood=(f,t,g)=>{hit(f,t,.3,g,.003,f*.985);hit(f*2.76,t,.07,g*.3,.002)};
@@ -66,8 +68,9 @@ const MUS={
   else mel(6,one([4,7]),0,9).forEach(d=>{pluck(dg(d),t,.12,K);pluck(dg(d,.5),t+.16,.05,K);t+=one([.34,.34,.51])});return t-o+rnd(2,4.5)},
  /* kosmos: długie tony i rzadkie dzwonki */
  space(o){pad(dg(0,.5),o,10,.035);pad(dg(one([2,3,4]),.5),o+2,9,.024);pad(dg(one([4,5]),1),o+3,7,.01);for(let i=one([2,3,4]);i--;)mbox(dg(one([0,2,3,4,6]),2),o+rnd(.5,7),.032);return rnd(6,8.5)},
- /* witraże: szklana harmonijka pod muzyką danego świata, czasem sama */
- szk(o){const gl=(f,t,d,g)=>[[1,1],[2,.34],[3.01,.1]].forEach(([m,x],i)=>pad(f*m,t+i*.05,d,g*x,d*.34,d*.5));const A=one([[0,2,4],[0,3,5],[2,4,6],[1,3,5]]);A.forEach((d,i)=>gl(dg(d,i?1:.5),o+i*.7,rnd(5,7),.03-.006*i));if(luck(.6))[0,1,2,3].forEach(i=>mbox(dg(one([0,2,4,5,7]),2),o+1.4+i*rnd(.5,.9),.022));if(luck(.3))return rnd(6,8);return 1.2+MUS[CH[S.ch].e](o+1.2)},
+ /* witraże: kościół w nocy. Nisko trzyma się nuta organów, nad nią szklana harmonijka, czasem daleki dzwon albo wiatr, a dalej muzyka danego świata */
+ szk(o){const gl=(f,t,d,g)=>[[1,1],[2,.34],[3.01,.1]].forEach(([m,x],i)=>pad(f*m,t+i*.05,d,g*x,d*.34,d*.5)),A=one([[0,2,4],[0,3,5],[2,4,6],[1,3,5]]),b=dg(A[0],.5);[[1,1],[2,.6],[3,.34],[4,.14]].forEach(([m,x])=>pad(b*m,o,rnd(10,12),.03*x,2.6,5));A.forEach((d,i)=>gl(dg(d),o+.7+i*.9,rnd(6,8),.021-.004*i));
+  if(luck(.4))dzwo(dg(0),o+rnd(1.5,3.5),.05);if(luck(.5))hiss(o+rnd(0,2),rnd(6,9),rnd(240,460),.024,.7);if(luck(.35))return rnd(7,9);return 2.6+MUS[CH[S.ch].e](o+2.6)},
  /* prawie cisza: na tym poziomie dźwięk jest częścią zagadki */
  hush(o){pad(dg(0,.5),o,8,.026);return rnd(9,14)}};
 const MSTY={sam:'box',5:'bowl',6:'tanp',7:'tanp',8:'org',9:'box',10:'gear',11:'space',12:'bowl',13:'folk',14:'spin',15:'box',16:'hush',17:'walc',18:'pers',24:'woda'};

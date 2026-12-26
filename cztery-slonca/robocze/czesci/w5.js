@@ -167,7 +167,7 @@ const swi23=(R,old)=>{let m=$('#sw');if(!m){m=document.createElementNS('http://w
  let h='';R.forEach((e,i)=>{if(!old&&i)kot22([4,5,7,8,9][i%5]+(e.k==='t'?2:0),t/1000/FAST,.08);h+=grp(e.s,kro23(e))});S.rt=old?0:t;
  const e=R.at(-1);if(e&&e.v==='m_g'&&e.i==='d'){t+=700;h+=grp(e.s,wzr23(e.s%2?(at(e.s-1)||{}).view??null:'x'))}S.rg=old?0:t;m.innerHTML=h};
 /* mgła na stole i światło po znalezieniu słońca */
-const MG23=['#e6e5f2','#cfcde4','#aeaad0','#918cbc','#8d88ba'],SL23=['#ffe6a8','#ffae9a','#a474f2','#c06ad0','#8a3ad8'];
+const MG23=['#3b3d54','#252638','#0f101b','#585a76','#7d80a0'],SL23=['#6e3012','#3a1328','#10071a','#8a4c3c','#c07a52'];
 /* Meduza w świetle: L skąd pada (1 z góry, 2 z lewej), T czy to tęcza */
 const obu23=async(L,T)=>{const g=has('m_g'),f=S.f;if(!g||(f.gl||0)===L&&(f.gt||0)===T)return;const b=f.gl;f.gl=L;f.gt=T;if(L&&!b){noise(.5,700,2400,.07);note(deg(1,1),0,1.1,.08,'sawtooth',deg(0,1))}await kol21(g,L===2?0:200,L===2?200:0,800)};
 const kto23=()=>{const f=S.f,q=S,P=new Set(),u=(k,v,w)=>{if((f[k]||0)!==v){f[k]=v;const t=has(w);if(t)P.add(t)}},n=has('m_n'),g=has('m_g');if(f.w===.5)delete f.w;if(f.k===.5)f.k=0;if(f.pl===1)f.pl=0;

@@ -18,7 +18,7 @@ const MORD=[5,6,7,13,8,14,9,15,10,18,24,17,16,11,12],MM=()=>MORD.filter(i=>CH[i]
 const mOpen=(p,M=MM())=>!p||M.slice(p-1).some(c=>G0.md.includes(c-4));
 const mandCard=i=>{const k=i-5;return `<svg class="big" viewBox="-406 -406 812 812" aria-hidden="true"><g class="spinslow">${FULL[k+1](1)}</g></svg><div><svg class="rmk" viewBox="-406 -406 812 812" width="190" height="190" aria-hidden="true">${FULL[k+1](0,undefined,1)}</svg><p>${tr(CH[i].w?'Witraż':'Mandala')} ${mPos(i)+1} ${tr('z')} ${ML(i).length}</p><h2>${tr(CH[i].n)}</h2></div>`};
 /* poziom ukończony: z kafla (albo z całej planszy) wyrasta pełna mandala, potem kamera wpada w jej środek */
-async function finishM(slot){busy=true;const ch=S.ch,k=ch-4,q=S;if(q.kon)return;q.kon=1;clearMarks();S.f.fin=1;step(lv().steps.length-1);await sleep(500);
+async function finishM(slot){busy=true;const ch=S.ch,k=ch-4,q=S;if(q.kon)return;q.kon=1;clearMarks();luna();S.f.fin=1;step(lv().steps.length-1);await sleep(500);
  const ml=slot!=null&&slot>=0&&lv().mal&&await lv().mal(slot);if(S!==q)return;
  const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.id='mand';e.setAttribute('viewBox','-406 -406 812 812');e.innerHTML=FULL[k]();board.append(e);
  if(ml){await anim(e,[{opacity:0},{opacity:1}],400);ml.remove()}

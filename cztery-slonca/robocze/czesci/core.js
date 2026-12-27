@@ -151,6 +151,21 @@ function bind(t){const e=t.el;let d=null;
   const D={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];if(D&&t.slot!=null){ev.preventDefault();const x=t.slot%2+D[0],y=(t.slot>>1)+D[1];if(x>=0&&x<2&&y>=0&&y<2)moveTile(t,x+y*2)}});
 }
 
+/* ---------- kamera ----------
+   Scena, która dzieje się na jednym polu, rośnie na całą planszę, a potem plansza wraca: kam(pole) i kam(). Z powiększonego pola kamera może też przejechać na sąsiednie
+   albo jeszcze bliżej, na kwadrat o boku w wewnątrz obrazka: kam([pole,x,y,w]).
+   Po drodze skaluje się gotowy obraz, bo to idzie płynnie, a na miejscu plansza dostaje nowy rozmiar i rysunki są znowu ostre. Resztę zasłania brzeg ramki #wrap.
+   KA to powiększone pole, kaI pilnuje, żeby przerwany ruch niczego już nie ustawił. Tylko do opowieści: w witrażach skalowana plansza nie mnożyłaby barw z tłem */
+let KA=null,kaI=0,kaQ=Promise.resolve();
+const kaP=s=>{if(s==null)return[0,0,1];const[q,x,y,w]=Array.isArray(s)?s:[s,0,0,400],[X,Y]=bp(q,x,y);return[X/w,Y/w,UN/w]},
+ kaZ=s=>{if(Array.isArray(s))s=s[0];S&&S.t.forEach(t=>t.el.classList.toggle('poza',s!=null&&(t.over??t.slot)!==s));board.querySelectorAll('.slot').forEach((e,i)=>e.classList.toggle('poza',s!=null&&i!==s))};
+/* od razu, bez ruchu; kaU() to zwykła plansza */
+function kaU(s=null){if(s==null&&KA==null&&!board.getAnimations().length)return;kaI++;const w=board.parentNode,[x,y,k]=kaP(s);KA=s;[...board.getAnimations(),...w.getAnimations()].forEach(a=>a.cancel());document.body.classList.toggle('kam',s!=null);
+ board.style.cssText=s==null?'':`position:absolute;left:${-x*100}%;top:${-y*100}%;width:${k*100}%;height:${k*100}%`;kaZ(s)}
+async function kaR(s,ms){if(!S||KA===s)return;const n=++kaI,[x,y,k]=kaP(KA),[u,v,z]=kaP(s),o={duration:galRm()?1:ms/FAST,easing:'cubic-bezier(.45,0,.2,1)',fill:'both'},c=q=>({clipPath:`inset(${q==null?-40:0}px round 4px)`});kaZ();document.body.classList.add('kam');
+ board.parentNode.animate([c(KA),c(s)],o);await board.animate([{transform:'none',transformOrigin:'0 0'},{transform:`translate(${(x-u)/k*100}%,${(y-v)/k*100}%) scale(${z/k})`,transformOrigin:'0 0'}],o).finished.catch(()=>{});if(n===kaI)kaU(s)}
+const kam=(s=null,ms=1000)=>kaQ=kaQ.then(()=>kaR(s,ms));
+
 /* ---------- animacje nad planszą ---------- */
 const bp=(s,x,y)=>[(s%2)*(400+GAP)+x,(s>>1)*(400+GAP)+y];
 const nsG=()=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');ov.append(g);return g};
@@ -167,15 +182,16 @@ function droga(pts){const W=[],od={},Q=pts.map(p=>Array.isArray(p)?[...bp(p[0],p
  Q.forEach((q,i)=>{const b=kon(q,0);if(i){const a=kon(Q[i-1],1),h=Math.hypot(b[0]-a[0],b[1]-a[1])/3,A=Array.isArray(Q[i-1])?kier(i-1):[0,0],B=Array.isArray(q)?kier(i):[0,0];for(let j=1;j<16;j++){const t=j/16,u=1-t;W.push([0,1].map(m=>u*u*u*a[m]+3*u*u*t*(a[m]+A[m]*h)+3*u*t*t*(b[m]-B[m]*h)+t*t*t*b[m]).concat(a[2]+(b[2]-a[2])*t))}}
   if(Array.isArray(q))W.push(q);else{od[i]=[W.length,W.length+q.W.length-1];W.push(...q.W)}});return{W,od}}
 /* wędrowiec sunie nad ziemią przez kolejne obrazki. W każdym jest narysowany w jego stylu i widać go tylko wewnątrz tego obrazka, więc między kaflami znika na chwilę za ramą.
-   o.keep: zostaje na planszy, o.fade: rozpływa się pod koniec, o.lean: jak mocno się pochyla, o.nf: nie odwraca się, o.f0 i o.f1: w którą stronę patrzy na początku i na końcu (1 w prawo, -1 w lewo), o.on(ile): którą część ścieżki {s,d} już przeszedł, o.st: styl, jeśli ma być inny niż w obrazku */
+   o.keep: zostaje na planszy, o.fade: rozpływa się pod koniec, o.lean: jak mocno się pochyla, o.nf: nie odwraca się, o.f0 i o.f1: w którą stronę patrzy na początku i na końcu (1 w prawo, -1 w lewo), o.on(ile): którą część ścieżki {s,d} już przeszedł, o.gdy(x,y): gdzie jest na planszy, o.st: styl, jeśli ma być inny niż w obrazku */
 function walk(pts,ms,o={}){const g=nsG(),id='wk'+nid++,{W,od}=droga(pts),len=[0];for(let i=1;i<W.length;i++)len.push(len[i-1]+Math.hypot(W[i][0]-W[i-1][0],W[i][1]-W[i-1][1])+.001);const T=len.at(-1),z=Object.values(od)[0],St=[...new Set(pts.map(p=>Array.isArray(p)?p[0]:p.s))].map(s=>{const t=at(s);return[s,...o.st||zjSt(t?t.view:'')]});
  g.innerHTML=St.map(([s,f])=>{const[x,y]=bp(s,0,0);return`<clipPath id="${id}${s}"><rect x="${x}" y="${y}" width="400" height="400" rx="14"/></clipPath><g clip-path="url(#${id}${s})"><g>${f(S.f.lit)}</g></g>`}).join('');
  const el=[...g.querySelectorAll('[clip-path]')].map(e=>e.firstChild),r=.16;ms/=FAST;let j=1,fl=o.f0||1,was=0;
  return poki(new Promise(res=>{const t0=performance.now();const f=now=>{const u=Math.min(Math.max((now-t0)/ms,0),1),e=(u<r?u*u/(2*r):u>1-r?1-r-(1-u)**2/(2*r):u-r/2)/(1-r),q=e*T;while(j<W.length-1&&len[j]<q)j++;const a=W[j-1],b=W[j],w=Math.min(1,(q-len[j-1])/(len[j]-len[j-1])),m=i=>a[i]+(b[i]-a[i])*w,ru=Math.min(1,u*7,(1-u)*7),dx=(b[0]-a[0])/(len[j]-len[j-1]);
   if(!o.nf&&u>0){const c=o.f1&&u>.84?o.f1:Math.abs(dx)>.25?Math.sign(dx):fl<0?-1:1;fl=u<1?fl+(c-fl)*Math.min(1,(now-was)*FAST/110):c}was=now;const k=m(2),x=m(0),y=m(1)-Math.sin(now/370)*2*k*ru,l=dx*(o.lean??5)*ru;
   el.forEach((n,i)=>{const sk=St[i][2];/* tkanina: przeskakuje o całe oczka, jakby ktoś ją tkał od nowa */if(sk){const c=sk*k;if(n.kl&&now-n.kl<95/FAST&&u<1)return;n.kl=now;n.setAttribute('transform',`translate(${(Math.round(m(0)/c)*c).toFixed(1)},${(Math.round(m(1)/c)*c).toFixed(1)}) scale(${(fl<0?-k:k).toFixed(3)},${k.toFixed(3)})`)}else n.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${l.toFixed(2)}) scale(${(fl*k).toFixed(3)},${k.toFixed(3)})`)});
-  if(o.on&&z)o.on(Math.max(0,Math.min(1,(q-len[z[0]])/(len[z[1]]-len[z[0]]))));if(o.fade&&u>1-o.fade)g.setAttribute('opacity',(1-u)/o.fade);if(u<1)requestAnimationFrame(f);else{if(!o.keep)g.remove();res(g)}};f(t0)}))}
-async function trace(s,d,col,w,ms){const g=nsG(),[x,y]=bp(s,0,0);g.setAttribute('transform',`translate(${x},${y})`);g.innerHTML=L(d,INK,w+3)+L(d,col,w);await Promise.all([...g.children].map(p=>{const l=p.getTotalLength();p.style.strokeDasharray=l;return anim(p,[{strokeDashoffset:l},{strokeDashoffset:0}],ms,'ease-in-out')}));return g}
+  if(o.gdy)o.gdy(x,y);if(o.on&&z)o.on(Math.max(0,Math.min(1,(q-len[z[0]])/(len[z[1]]-len[z[0]]))));if(o.fade&&u>1-o.fade)g.setAttribute('opacity',(1-u)/o.fade);if(u<1)requestAnimationFrame(f);else{if(!o.keep)g.remove();res(g)}};f(t0)}))}
+/* linia rysuje się po ścieżce d; sw: promień światła, bez ciemnej obwódki */
+async function trace(s,d,col,w,ms,sw){const g=nsG(),[x,y]=bp(s,0,0);g.setAttribute('transform',`translate(${x},${y})`);g.innerHTML=sw?L(d,col,w*2.4,'opacity=".3"')+L(d,col,w,'opacity=".6"')+L(d,'#fffdf2',w*.4):L(d,INK,w+3)+L(d,col,w);await Promise.all([...g.children].map(p=>{const l=p.getTotalLength();p.style.strokeDasharray=l;return anim(p,[{strokeDashoffset:l},{strokeDashoffset:0}],ms,'ease-in-out')}));return g}
 /* obiekt sunie po ścieżce svg podanej we współrzędnych planszy */
 function slide(art,d,ms,o={}){const g=nsG();g.innerHTML=(o.trail?`<path d="${d}" fill="none" stroke="${o.trail}" stroke-width="${o.w||6}" stroke-linecap="round" stroke-linejoin="round"/>`:`<path d="${d}" fill="none"/>`)+`<g>${art}</g>`;const[p,b]=g.children,T=p.getTotalLength();if(o.trail)p.style.strokeDasharray=`${T} ${T}`;ms/=FAST;
  return poki(new Promise(res=>{const t0=performance.now();const f=now=>{const u=Math.min(Math.max((now-t0)/ms,0),1),e=o.ease?u*u*(3-2*u):u,q=p.getPointAtLength(e*T);if(o.trail)p.style.strokeDashoffset=T*(1-e);b.setAttribute('transform',`translate(${q.x},${q.y}) scale(${o.k0!=null?o.k0+(o.k1-o.k0)*e:1})`);if(o.on)o.on(e,q);if(u<1)requestAnimationFrame(f);else{if(!o.keep)g.remove();res(g)}};f(t0)}))}
@@ -225,7 +241,7 @@ const PV=['--p1','--p2','--p3','--line','--slot'],tloC=c=>{if(c.pw)return c.pw;c
  tloK=c=>{const s=document.body.style,k=c&&tloC(c);PV.forEach((x,i)=>{if(!c)s.removeProperty(x);else if(k[i])s.setProperty(x,k[i])})};
 /* pasek przeglądarki w telefonie przejmuje kolor górnego brzegu planszy */
 const tloS=c=>{tloK(c);const s=document.body.style,[a,b]=['--p2','--p3'].map(k=>(s.getPropertyValue(k).trim().match(/^#(..)(..)(..)$/)||[]).slice(1).map(x=>parseInt(x,16)));$('meta[name=theme-color]').content=a.length&&b.length?`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*.64))})`:'#1e1263'};
-function load(st){S={ch:st.ch,f:copy(st.f),t:[],st:[...(st.st||[])]};const c=lv();tloS(c);$('#mand')?.remove();$('#sand')?.remove();$('#sw')?.remove();$('#plt')?.remove();$('#samk')?.remove();document.body.classList.remove('tut');board.querySelectorAll('.slot').forEach(e=>e.innerHTML=slotArt(c.e));board.querySelectorAll('.tile,.mark').forEach(e=>e.remove());ov.innerHTML='';$('#fin').hidden=true;document.body.classList.toggle('m',!c.w&&!c.pj);document.body.classList.toggle('w',!!c.pj);document.body.classList.toggle('wt',!!c.w);luna();document.body.classList.toggle('nohint',dif()===2);
+function load(st){kaU();S={ch:st.ch,f:copy(st.f),t:[],st:[...(st.st||[])]};const c=lv();tloS(c);$('#mand')?.remove();$('#sand')?.remove();$('#sw')?.remove();$('#plt')?.remove();$('#samk')?.remove();document.body.classList.remove('tut');board.querySelectorAll('.slot').forEach(e=>e.innerHTML=slotArt(c.e));board.querySelectorAll('.tile,.mark').forEach(e=>e.remove());ov.innerHTML='';$('#fin').hidden=true;document.body.classList.toggle('m',!c.w&&!c.pj);document.body.classList.toggle('w',!!c.pj);document.body.classList.toggle('wt',!!c.w);luna();document.body.classList.toggle('nohint',dif()===2);
  st.t.forEach(([v,s])=>mk(v,s));$('#title').textContent=c.num+'. '+tr(c.n);hintLvl=0;hintUI();busy=false;if(c.init)c.init(st);if(c.live)frame();/* zagadki rusza dopiero start(), gdy zniknie karta tytułowa */S.f.end&&!mw(c)?showEnd():st.m?showMand(st.m):relink()}
 const fresh=ch=>({ch,f:copy(CH[ch].f),t:copy(CH[ch].t)});
 /* zapis z innej wersji gry albo uszkodzony: ten sam poziom od początku */

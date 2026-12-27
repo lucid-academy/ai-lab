@@ -135,7 +135,7 @@ async function sceny(L,kon){
  const rm=galRm(),e=document.createElement('div');let n=-1,stop=0,t0=0,dalej=()=>{},sv=null;
  e.id='pro';e.tabIndex=-1;if(kon)e.className='kon';
  e.innerHTML=`<div class="sce" aria-hidden="true"></div><div class="opp"><p aria-live="polite"></p>${kon?`<button class="cta">${tr('Dalej')}</button>`:''}</div>${kon?'':`<button class="sec">${tr('Pomiń')}</button>`}`;
- document.body.append(e);anim(e,[{opacity:0},{opacity:1}],600);const p=e.querySelector('p'),ram=e.firstChild;
+ document.body.append(e);anim(e,[{opacity:0},{opacity:1}],600);/* gdy scena zasłoni planszę, kamera wraca pod nią na miejsce */sleep(640).then(()=>e.isConnected&&kaU());const p=e.querySelector('p'),ram=e.firstChild;
  /* stuknięcie tuż po zmianie sceny to zwykle drugie stuknięcie w poprzednią */
  const nast=()=>{if(performance.now()-t0>350/FAST)dalej()},
   kl=v=>{if(!e.isConnected)return removeEventListener('keydown',kl,true);if(v.key==='Tab'||v.ctrlKey||v.metaKey||v.altKey)return;v.stopPropagation();if(v.key==='Escape'){v.preventDefault();stop=1;dalej()}else if([' ','Enter','ArrowRight'].includes(v.key)&&v.target.tagName!=='BUTTON'){v.preventDefault();if(!v.repeat)nast()}};
@@ -150,7 +150,7 @@ async function sceny(L,kon){
   p.textContent=nbs(tr(s.p));anim(p,[{opacity:0},{opacity:1}],600);
   const czas=sleep(1300+p.textContent.length*50),kr=(async()=>{await s.r(T);await tu(czas);if(kon&&FAST===1)return new Promise(()=>{});while(document.hidden)await tu(sleep(300))})();
   await Promise.race([kr,new Promise(r=>dalej=r)]);if(stop||!e.isConnected)break}
- n=-1;removeEventListener('keydown',kl,true);oMuz(500);return e}
+ n=-1;kaU();removeEventListener('keydown',kl,true);oMuz(500);return e}
 /* pod scenami gra kołysanka; po nich muzyka wraca do poziomu */
 const oMuz=ms=>{clearTimeout(mt);if(ac)musOff();mt=setTimeout(tick,ms)};
 

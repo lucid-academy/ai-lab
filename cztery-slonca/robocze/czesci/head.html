@@ -25,7 +25,9 @@ button{font-size:18px;color:inherit;background:none;border:0;cursor:pointer;padd
 #bar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .cnt{position:absolute;top:2px;right:0;min-width:19px;height:19px;border-radius:10px;background:#b8362a;color:#fff;font:13px/19px Georgia,serif;text-align:center;padding:0 5px}
 #wrap{align-self:center;width:min(100%,calc(100dvh - 130px));aspect-ratio:1}
-#board{position:relative;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+#wrap{position:relative}#board{position:relative;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+/* kamera: jedno pole na całej planszy (core.js) */
+.kam #wrap{clip-path:inset(0 round 4px)}.kam .b{opacity:0;pointer-events:none}.poza{visibility:hidden}
 .slot{position:absolute;width:49.261%;height:49.261%;border:2px dashed var(--line);border-radius:6px;opacity:.75}
 .tile{position:absolute;width:49.261%;height:49.261%;cursor:grab;transition:left .3s,top .3s,filter .2s;z-index:1;border-radius:4px;contain:layout}
 .tile:not(.cut){box-shadow:0 1px 3px #4a382466,0 6px 16px #4a38242e;overflow:hidden}body.m .tile:not(.cut){box-shadow:0 2px 5px #0008,0 8px 22px #0006}
@@ -53,7 +55,7 @@ body.wt .tile:not(.cut){box-shadow:0 0 0 1px #000,0 3px 8px #000c,0 14px 34px #0
 .tile.rusz.show::after{content:"";position:absolute;inset:0;border-radius:4px;z-index:4;pointer-events:none;opacity:0;box-shadow:inset 0 0 0 5px #ffc23d,inset 0 0 0 7px #2a211b8c,inset 0 0 30px 6px #ffe9a0;animation:gk 2.4s ease-in-out}@keyframes gk{25%,75%{opacity:1}}
 .show.peel{animation:gp .55s ease-in-out 2}@keyframes gp{50%{translate:5px -5px}}
 .nohint .hs{cursor:inherit}.nohint .hs:hover{stroke:transparent}
-.b{position:absolute;width:max(38px,11.5%);aspect-ratio:1;border-radius:50%;background:#fbf4e2e6;display:grid;place-items:center;box-shadow:0 1px 4px #0005;z-index:3}
+.b{transition:opacity .3s;position:absolute;width:max(38px,11.5%);aspect-ratio:1;border-radius:50%;background:#fbf4e2e6;display:grid;place-items:center;box-shadow:0 1px 4px #0005;z-index:3}
 .b::after{content:"";position:absolute;inset:-4px;border-radius:50%}
 .b svg{width:56%;fill:none;stroke:#2a211b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .b:hover{background:#fff}body.wt .b{background:#150c14d9;box-shadow:0 0 0 1.5px #d9b98a99,0 2px 8px #000c}body.wt .b svg{stroke:#f6e6c8}body.wt .b:hover{background:#3a2230}.out{top:2.5%;right:2.5%}.out.bl{top:auto;right:auto;bottom:2.5%;left:2.5%}.lt{left:2%;top:44%}.rt{right:2%;top:44%}

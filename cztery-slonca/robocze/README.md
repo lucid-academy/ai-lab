@@ -32,12 +32,12 @@ Grę można złożyć na próbę do innego pliku i sprawdzić tylko jego: `node 
 | `art1`–`art5`, `mand`, `farby` | obrazki opowieści, wspólne pomocniki rysunkowe, wzory mandal, przejścia kolorów |
 | `core` | silnik: kafle, przesuwanie, przybliżanie, podpowiedzi, trudność, zapis gry, dźwięki |
 | `story` | pięć rozdziałów opowieści (poziomy 0–4): zagadki, karty rozdziałów, finał |
-| `postacie` | wędrowiec w stylu każdego świata i postacie z mitów |
+| `postacie` | wędrowiec (zjawa bez twarzy) w stylu każdego świata i postacie z mitów |
 | `opow` | opowieść o świecy: prolog, zdania na kartach, sceny na końcu rozdziałów i ostatnia scena |
 | `mm`, `m1`–`m15`, `ebru` | mandale (poziomy 5–18 i 24) i farby na wodzie |
 | `w0`–`w6` | witraże (poziomy 19–23) i ich zakończenie |
 | `gal`, `prac` | galeria wzorów i pracownia malowania na wodzie |
-| `intro`, `samo`, `wybor` | film na początku (powtórka: przycisk „Intro” w menu), samouczek, plansza trybów i trudności |
+| `intro`, `samo`, `wybor` | film przy każdym otwarciu strony (powtórka: przycisk „Intro” w menu), samouczek, plansza trybów i trudności |
 | `music` | muzyka liczona na żywo i jej głośność |
 | `ui` | kodeks, menu, ustawienia, start gry |
 | `notes`, `mnotes`, `wnotes`, `barwy`, `enotes` | notki o mitologii po polsku |
@@ -45,7 +45,13 @@ Grę można złożyć na próbę do innego pliku i sprawdzić tylko jego: `node 
 | `zrodla` | odnośniki pod notkami |
 | `en`, `jez` | słownik polsko-angielski i przełączanie języka |
 
-W folderze `font` jest krój pisma Forum (licencja OFL, tekst w pliku `LICENSE`).
+W folderze `font` są dwa kroje pisma: Amarante do tytułów, przycisków i zdań opowieści oraz Alegreya do dłuższych tekstów. Oba mają licencję OFL, jej tekst leży obok w plikach `LICENSE-…`. `build.js` wkleja je do gry tam, gdzie w `head.html` stoi `@@F:nazwa-pliku@@`.
+
+Zmiana kroju to dwie zmienne na początku `head.html`: `--fn` (tytuły) i `--ft` (tekst). Nowy krój musi mieć polskie znaki (`latin-ext`), a po zmianie trzeba uruchomić grupę testów `obrazki`, bo litery mają inną szerokość i napisy mogą się nie zmieścić.
+
+## Od otwarcia strony do gry
+
+Film leci przy każdym otwarciu strony. Potem nowy gracz trafia do samouczka, ktoś po samouczku na planszę trybów, a ktoś, kto już wybrał tryb, do menu. Pamięta to `G0.pw`: 1 po filmie, 2 po samouczku, 3 po planszy trybów. Prowadzi przez to `pierw` w pliku `wybor.js`.
 
 ## Jak zbudowany jest poziom
 
@@ -88,6 +94,16 @@ Dwa obrazki, które trzeba położyć obok siebie, muszą mieć przy wspólnej k
 | V. studnia i cenota | kamienie po bokach szybu (`uStoneW` w `art5`) |
 | V. jaskinia i cenota | poziom wody |
 
+## Kamera
+
+Gdy ważna scena dzieje się na jednym polu, pole rośnie na całą planszę, a po scenie plansza wraca. Robi to `kam` w `core`:
+
+- `await kam(pole)` powiększa pole, `await kam()` wraca do całej planszy,
+- `kam([pole,x,y,w],czas)` podjeżdża bliżej, na kwadrat o boku `w` wewnątrz obrazka,
+- `kaU()` wraca od razu, bez ruchu. Robi to też wczytanie poziomu i scena na całe okno.
+
+Każde powiększenie musi mieć swój powrót, bo inaczej gracz zostanie na jednym polu. Kamera jest tylko w opowieści: w witrażach powiększona plansza nie mnożyłaby barw szkieł z tłem, a w mandalach gotowy wzór i tak rośnie sam.
+
 ## Opowieść o świecy
 
 Trzy prządki przyszły do kołyski i najmłodsza powiedziała, że chłopiec będzie żył, dopóki nie wypali się świeca. Najstarsza ją zdmuchnęła, mama schowała. Przez trzysta lat nikt jej nie palił, więc żył, tylko coraz mniej było go widać. W każdym świecie zapala ją od nowa: świecy ubywa, a jego widać coraz lepiej. Na końcu zostawia płomień w środku czterech słońc. Pomysł ze świecą pochodzi z sagi o Norna-Geście (notka „Świeca przy kołysce”), reszta jest wymyślona.
@@ -102,7 +118,9 @@ Trzy prządki przyszły do kołyski i najmłodsza powiedziała, że chłopiec b�
   | IV. Japonia | `j` brama, `jc` grota |
   | V. Finał | `g` świątynia, `ug` waza obok Ariadny, `un` korzeń przy studni, `ua` łódka w cenocie, `uj` łódka przy japońskiej jaskini, na końcu znowu `ug` |
 
-- `zjK()` liczy z rozdziału i ze świecy, jak dobrze go widać, od 0 (sina, prawie przezroczysta zjawa) do 4 (ciepłe barwy i rumieńce).
+- Wędrowiec nie ma twarzy ani dłoni. Pod kapturem widać niebo, a świecę trzyma przez materiał. Rysuje go `zjF` (stoi) albo `zjU` (siedzi), oba w `postacie`.
+- `zjK()` liczy z rozdziału i ze świecy, jak dobrze go widać, od 0 (pod kapturem noc, zjawa sina i prawie przezroczysta) do 4 (pod kapturem pełny dzień, ciepłe barwy).
+- Światło trafia na knot na oczach gracza: w rozdziałach III i IV robi to `iskra` w `story`, a w rozdziale II zlatuje tam całe małe słońce.
 - W każdym obrazku jest narysowany tak jak ten obrazek: na wazach czarną figurą (`zjWaz`), na tkaninach krzyżykami (`zjTka`), na kamieniu runicznym czerwoną farbą (`zjRyt`), na parawanie tuszem i płaskimi barwami (`zjPar`), a gdzie indziej zwykle (`travArt`). Styl wybiera `zjSt`.
 - `walk(punkty, czas, opcje)` w `core` prowadzi go przez kolejne obrazki. Punkt to `[pole, x, y, skala]`, a zamiast punktu może być ścieżka `{s, d}`, na przykład nić w labiryncie. Między kaflami znika za ramą. `flyW({pole: rysunek}, punkty, czas)` robi to samo z rzeczą, która w każdym obrazku ma inny rysunek, na przykład z okrętem.
 - Gdy ma zniknąć za czymś, co stoi bliżej (słup bramy, cembrowina studni, burta), po wywołaniu `walk` dokłada się nad nim kopię tej rzeczy i usuwa ją po dojściu.
@@ -115,7 +133,7 @@ Trzy prządki przyszły do kołyski i najmłodsza powiedziała, że chłopiec b�
 
 `G0.mv` to położenie suwaka od 5 do 100. Na 50 muzyka gra tak głośno, jak ją napisano, a na 100 około 10 dB głośniej. Muzyka razem z pogłosem przechodzi przez jedną szynę `mz`, a efekty idą prosto na wyjście `mg`. Wyjątkiem jest film: tam efekty też idą przez `mz`, więc nutka wycisza go w całości.
 
-Nutka z suwakiem (`muzP`) stoi w menu i na filmie, sam suwak w ustawieniach, a sama nutka w samouczku, bo tam nie ma ustawień. Nowy suwak wystarczy oznaczyć klasą `glo`, a nową nutkę klasą `nut`: kliknięcia obsługuje `music.js`, a wygląd odświeża `muzU`. Czy dźwięk naprawdę cichnie i wraca, mierzy `testy/glosnosc.js`.
+Nutka z suwakiem (`muzP`) stoi w menu, sam suwak w ustawieniach, a sama nutka na filmie (`nutP`, żeby nie zasłaniać obrazu) i w samouczku, bo tam nie ma ustawień. Nowy suwak wystarczy oznaczyć klasą `glo`, a nową nutkę klasą `nut`: kliknięcia obsługuje `music.js`, a wygląd odświeża `muzU`. Czy dźwięk naprawdę cichnie i wraca, mierzy `testy/glosnosc.js`.
 
 ## Muzyka intra
 
@@ -158,7 +176,7 @@ Nowa notka to trzy wpisy, każdy na samym końcu swojej listy: polski w `enotes.
 
 ## Testy
 
-`node testy/wszystko.js` uruchamia wszystko po cztery naraz (około 8 minut na komputerze z 4 rdzeniami). Można podać same grupy, na przykład `node testy/wszystko.js podstawa solver`. Zrzuty ekranu i pełne wyniki trafiają do folderu `wyniki`, którego git nie zapisuje.
+`node testy/wszystko.js` uruchamia wszystko po cztery naraz (około 9 minut na komputerze z 4 rdzeniami). Można podać same grupy, na przykład `node testy/wszystko.js podstawa solver`. Zrzuty ekranu i pełne wyniki trafiają do folderu `wyniki`, którego git nie zapisuje.
 
 | Grupa | Co sprawdza |
 |---|---|
@@ -187,10 +205,6 @@ Gry nie sprawdzano na prawdziwym telefonie ani w prawdziwym Safari.
 - Jeśli zmiana poziomu sprawia, że stare zapisy przestają pasować, trzeba podnieść `SV` w `core.js`. Rozpoczęte poziomy zaczną się wtedy od początku, a ukończone zostaną.
 - Intro ma być powolne i bez błysków. Granica z normy WCAG 2.3.1 to najwyżej 25% okna 341 × 256 pikseli z więcej niż trzema błyskami na sekundę. Po każdej zmianie filmu trzeba uruchomić `film-blyski.js`.
 - Przed pierwszym rozdziałem jest prolog (około 40 sekund, z przyciskiem pomijania), a karta rozdziału czeka na „Dalej”. Testy bez `?szybko` w adresie muszą kliknąć jedno i drugie.
-- Dopiski do adresu dla testów: `?menu` otwiera od razu menu zamiast intra, a `?szybko` robi to samo, przyspiesza animacje 20 razy i opuszcza prolog (`?szybko&wstep` go zostawia). Karty i sceny na końcu rozdziałów idą wtedy dalej same.
+- Dopiski do adresu dla testów: `?menu` otwiera od razu menu zamiast intra, a `?szybko` robi to samo, przyspiesza animacje 20 razy i opuszcza prolog (`?szybko&wstep` go zostawia). `?intro` mimo tych dopisków puszcza zwykły początek z filmem. Karty i sceny na końcu rozdziałów idą wtedy dalej same.
 - W jednym programie może działać naraz tylko jedna przeglądarka WebKit, bo dwie wchodzą sobie w drogę.
 - WebKit na Linuksie nie miesza barw osobnych warstw, więc kolorowe szkła i snopy światła wyglądają w nim inaczej niż w Chrome. Gra to rozpoznaje (klasa `nomix`) i robi je półprzezroczyste. Według kodu WebKita Safari na iPhonie i Macu miesza je normalnie, ale na urządzeniu nikt tego nie sprawdził.
-
-## Znany drobiazg
-
-Przy włączonym w systemie ograniczeniu ruchu zorza na obrazku z planszy trybów nadal powoli faluje. Wystarczy dopisać `.aur` do reguły `prefers-reduced-motion` w `head.html`.

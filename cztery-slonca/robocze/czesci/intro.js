@@ -142,7 +142,7 @@ const inMu=(()=>{const M=[],m=(t,f)=>M.push([t,f]),e=(t,f)=>M.push([t,f,1]),ly={
 /* ---------- brama i odtwarzanie ---------- */
 /* oddaje warstwę z ostatnią klatką: zdejmuje ją ten, kto otwiera następny ekran. od=1 pomija bramę, bo dźwięk jest już odblokowany */
 async function intro(od){if(IN.e)return null;IN.off=IN.gt=0;IN.k=1;IN.b={};IN.mu=1;clearTimeout(mt);if(ac)musOff();const rm=galRm(),e=IN.e=document.createElement('div'),q=s=>e.querySelector(s);e.id='int';
- e.innerHTML='<canvas aria-hidden="true"></canvas><p class="ip"></p><h1></h1><button class="ig"><span></span></button><button class="sec"></button>'+(rm?'':muzP())+(od?'':jezP());
+ e.innerHTML='<canvas aria-hidden="true"></canvas><p class="ip"></p><h1></h1><button class="ig"><span></span></button><button class="sec"></button>'+(rm?'':nutP())+(od?'':jezP());
  document.body.append(e);IN.v=q('canvas');IN.x=IN.v.getContext('2d');IN.p=q('.ip');IN.h=q('h1');IN.g=q('.ig');(IN.jz=()=>{IN.h.textContent=tr('Cztery Słońca');IN.g.setAttribute('aria-label',tr('Dotknij słońca, żeby zacząć'));q('.ig span').textContent=tr('Dotknij słońca');q('.sec').textContent=tr('Pomiń')})();muzU();inRo();const z0=performance.now(),b=q('.ig');let t0=0,dn,hd=0,k=0,st=-1,bu=null;
  const kon=new Promise(r=>dn=r),ro=()=>inRo(),kl=v=>{if(v.key==='Escape')IN.stop();else if((v.key==='Enter'||v.key===' ')&&!t0&&!e.contains(document.activeElement)){v.preventDefault();b.click()}},vi=()=>{if(document.hidden)hd=performance.now();else if(hd){if(t0)t0+=performance.now()-hd;hd=0}};IN.stop=()=>{if(!IN.off){IN.off=1;dn()}};
  /* nieruchome obrazy przechodzące jeden w drugi, gdy ktoś wyłączył animacje */

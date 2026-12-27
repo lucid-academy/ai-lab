@@ -82,7 +82,7 @@ function tick(){clearTimeout(mt);if(IN.mu)return;/* film ma własną muzykę */l
 function musOff(){if(!mb)return;const o=mb,n=ac.currentTime;o.gain.setValueAtTime(1,n);o.gain.linearRampToValueAtTime(0,n+.5);setTimeout(()=>o.disconnect(),900);mb=null}
 
 /* ---------- głośność muzyki: nutka włącza i wyłącza, suwak ścisza i podgłaśnia ---------- */
-/* G0.mv od 5 do 100, a 50 to głośność, w jakiej muzyka powstała. Zero na suwaku to wyłączona muzyka (G0.nomus). Nutka z suwakiem (muzP) stoi w menu i na filmie, sam suwak w ustawieniach, a sama nutka w samouczku, bo tam nie ma ustawień */
+/* G0.mv od 5 do 100, a 50 to głośność, w jakiej muzyka powstała. Zero na suwaku to wyłączona muzyka (G0.nomus). Nutka z suwakiem (muzP) stoi w menu, sam suwak w ustawieniach, a sama nutka (nutP) na filmie, żeby nie zasłaniać obrazu, i w samouczku, bo tam nie ma ustawień */
 let mvB=50;/* głośność, na której ktoś ostatnio zostawił suwak */
 const muzV=()=>G0.mute||G0.nomus?0:G0.mv,muzG=()=>(muzV()/50)**1.7;
 /* po każdej zmianie ustawień dźwięku; b to głośność muzyki sprzed zmiany. Świeżo włączony dźwięk sam bierze ustawienia i zaczyna grać */
@@ -90,7 +90,7 @@ function muzA(b){const n=ac,v=muzV();audioOn();if(n){mg.gain.value=G0.mute?0:.5;
 /* włączenie muzyki włącza też cały dźwięk, jeśli był wyciszony */
 function muzN(){const b=muzV();if(b)G0.nomus=1;else{G0.nomus=G0.mute=0;if(G0.mv<10)G0.mv=50}muzA(b)}
 const NUT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6.500l10-2.300v11.600"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="15.800" r="2.500"/><path class="kre" d="M4 3l16 18"/></svg>',
- muzP=()=>`<div class="muz"><button class="nut">${NUT}</button><input type="range" class="glo" min="0" max="100" step="5"></div>`;
+ nutP=()=>`<button class="nut">${NUT}</button>`,muzP=()=>`<div class="muz">${nutP()}<input type="range" class="glo" min="0" max="100" step="5"></div>`;
 const muzU=()=>{const v=muzV(),t=tr(v?'Wyłącz muzykę':'Włącz muzykę');document.querySelectorAll('.glo').forEach(i=>{i.value=v;i.style.setProperty('--n',v/100);i.setAttribute('aria-label',tr('Głośność muzyki'))});document.querySelectorAll('.nut').forEach(b=>{b.classList.toggle('nie',!v);b.setAttribute('aria-label',t);b.title=t})};
 document.addEventListener('input',e=>{if(!e.target.matches('.glo'))return;const b=muzV(),v=+e.target.value;if(v){G0.mv=v;G0.mute=0}G0.nomus=v?0:1;muzA(b)});
 /* suwak puszczony na zerze: po ponownym włączeniu wraca głośność sprzed ściszania, a nie ostatnia mijana po drodze */

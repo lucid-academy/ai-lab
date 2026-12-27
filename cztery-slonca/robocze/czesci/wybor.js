@@ -42,8 +42,9 @@ const trud=(i,go,wr)=>{const wst=()=>wr?otwT():zamW();return okW(e=>{const d=dif
  e.innerHTML=`<div><h1>${tr('Poziom trudności')}</h1><div class="wyk tru">${kaW(TRU.map(([n,o],k)=>[n,o,'',truO(k),d===k]),()=>go?'Graj':'Wybierz')}</div><p>${tr('Zagadki są na każdym poziomie takie same. Trudność zmienisz w ustawieniach, kiedy chcesz.')}</p><div class="row"><button class="sec">${tr('Wróć')}</button></div></div>`;
  e.querySelectorAll('.wyk button').forEach((b,k)=>b.onclick=()=>{G0.df={...G0.df,[TK[i]]:k};snd();zamW(go||menu,go?850:0)});e.querySelector('.sec').onclick=wst},wst)};
 
-/* ================= PIERWSZE URUCHOMIENIE: intro, samouczek, plansza trybów ================= */
+/* ================= OTWARCIE STRONY: zawsze intro, a po nim przy pierwszej wizycie samouczek i plansza trybów, potem już od razu menu ================= */
 /* G0.pw: 1 po intrze, 2 po samouczku, 3 po planszy; dzięki temu strona otwarta na nowo wraca w to samo miejsce */
-async function pierw(){$('#menu').hidden=true;let e=null;if(!G0.pw){e=await intro();G0.pw=1;store.set('ogolne',G0)}if(G0.pw<2)start('sam');else wybor(1);if(e)setTimeout(()=>e.remove(),760)}
+const zInt=async e=>{menu();await anim(e,[{opacity:1},{opacity:0}],400);e.remove()};
+async function pierw(){$('#menu').hidden=true;const e=await intro();if(!G0.pw){G0.pw=1;store.set('ogolne',G0)}if(G0.pw>2)return zInt(e);if(G0.pw<2)start('sam');else wybor(1);setTimeout(()=>e.remove(),760)}
 /* powtórka z menu */
-async function intoP(){const e=await intro(1);if(!e)return;menu();await anim(e,[{opacity:1},{opacity:0}],400);e.remove()}
+async function intoP(){const e=await intro(1);if(e)await zInt(e)}

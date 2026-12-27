@@ -58,5 +58,5 @@ $('#lTru').onclick=e=>{const b=e.target.closest('button');if(!b||!S)return;G0.df
 $('#lJez').onclick=e=>{const b=e.target.closest('button');if(b)jezyk(b.dataset.l)};
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=+b.dataset.i;drawCodex();$('#notes').scrollTop=0}};
 document.querySelectorAll('.cx').forEach(b=>b.onclick=()=>b.closest('dialog').close());document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d&&d.id!=='gal'&&d.id!=='pra')d.close()});
-snd();menu();/* ?szybko i ?menu są dla testów */if((G0.pw||0)<3&&[].at&&document.createElement('dialog').showModal&&(!/[?&](szybko|menu)/.test(location.search)||/[?&]intro/.test(location.search)))pierw()}
-boot();window.gotowe=1;
+snd();menu();/* ?szybko i ?menu są dla testów */if([].at&&document.createElement('dialog').showModal&&(!/[?&](szybko|menu)/.test(location.search)||/[?&]intro/.test(location.search)))pierw()}
+/* kroje pisma rozpakowują się od razu, żeby żaden napis nie mignął zastępczym */['18px Amarante','18px Alegreya','700 18px Alegreya'].forEach(f=>document.fonts?.load(f,'aą'));boot();window.gotowe=1;

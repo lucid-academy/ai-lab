@@ -21,8 +21,7 @@ if(brak.size){console.log('BRAK TŁUMACZENIA NA STRONIE (dopisz w czesci/en.js):
 const skrypt="'use strict';\n"+`const HTP=${JSON.stringify(HTP)};\n`+js;
 new vm.Script(skrypt);/* błędy składni i kolizje nazw między plikami wychodzą tutaj, a nie w przeglądarce */
 
-const font=f=>fs.readFileSync(path.join(__dirname,'font',`forum-${f}-400-normal.woff2`)).toString('base64');
-fs.writeFileSync(WYJ,(gora+dol).replace('@@LAT@@',()=>font('latin')).replace('@@EXT@@',()=>font('latin-ext')).replace('@@IKS@@',()=>r('ikona.svg').replace(/[%#<>]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase())).replace('@@IKP@@',()=>fs.readFileSync(cz('ikona_q.png')).toString('base64'))+skrypt+`</script>
+fs.writeFileSync(WYJ,(gora+dol).replace(/@@F:([\w-]+)@@/g,(m,f)=>fs.readFileSync(path.join(__dirname,'font',f+'.woff2')).toString('base64')).replace('@@IKS@@',()=>r('ikona.svg').replace(/[%#<>]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase())).replace('@@IKP@@',()=>fs.readFileSync(cz('ikona_q.png')).toString('base64'))+skrypt+`</script>
 <script>/* gdyby przeglądarka była za stara: prosty komunikat zamiast martwych przycisków */
 if(!window.gotowe||![].at||!document.createElement('dialog').showModal){var n=document.getElementById('nos'),q=document.querySelectorAll('.modes,.row,.how,#skr,.jez,.muz'),i;n.hidden=false;n.innerHTML='The game did not start. Update your browser or open the file in a newer one.<br><span lang="pl">Gra się nie uruchomiła. Zaktualizuj przeglądarkę albo otwórz plik w innej, nowszej.</span>';for(i=0;i<q.length;i++)q[i].style.display='none'}</script></body></html>
 `);

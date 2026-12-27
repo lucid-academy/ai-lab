@@ -786,7 +786,7 @@ g The pictures scratched into black glass, which take on color where the light f
 t A candle by the cradle
 m In an Icelandic tale from the early 14th century, Norna-Gest remembers lying in his cradle with two candles burning above him. Three seeresses had come to foretell his fate. The youngest had been pushed off her seat, so she said in anger that the boy would live only as long as the candle beside him burned. The eldest put that candle out at once and gave it to his mother to keep.
 x Gest later carried it inside his harp. He was three hundred years old when it was lit at the court of King Olaf, and he died as it went out. The Greeks told something similar about Meleager: he was to live until a log from the hearth burned up, so his mother hid it in a chest.
-g Our traveler is not Norna-Gest. He has the candle and the three hundred years from him, and the game added the scarf, the fading and the road through four worlds.
+g Our traveler is not Norna-Gest. He has the candle and the three hundred years from him, but Gest lived through those years, while ours has long been a ghost. The game also added the scarf, the house under the hood and the road through four worlds.
 s “Norna-Gests þáttr”
 
 t The House of Darkness

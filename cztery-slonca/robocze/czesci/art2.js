@@ -10,7 +10,7 @@ const maize=(x,y)=>G(`translate(${x},${y})`,L('M0,0 V-34','#2c8a3a',4)+P('M0,-8 
 const kant=(x,y)=>G(`translate(${x},${y})`,L('M0,0 V-20 M0,-8 l8,-6','#2c8a3a',3)+rep(8,i=>G(`translate(0,-28) rotate(${i*45})`,EL(0,-8,4,7,aR,`stroke="${aB}" stroke-width="1.5"`)))+C(0,-28,4.5,aO,`stroke="${aB}" stroke-width="1.5"`));
 const bird=(x,y,fl)=>G(`translate(${x},${y}) scale(${fl?-1:1},1)`,L('M-10,-4 Q-30,2 -26,26 M-8,-2 Q-22,6 -18,24','#0c7c78',4)+P('M-14,-4 Q-10,-18 4,-20 Q14,-28 20,-18 L28,-15 L20,-11 Q18,2 4,5 Q-10,6 -14,-4Z',aT,`stroke="${aB}" stroke-width="2.2" stroke-linejoin="round"`)+P('M-2,4 Q8,6 16,-6 Q8,-10 0,-4Z',aR)+C(15,-18,1.8,aB)+P('M10,-25 l2,-8 l3,6 l5,-6 l0,8Z',aT,`stroke="${aB}" stroke-width="1.5"`)+L('M2,5 v6 M7,4 v6',aB,2));
 const agave=(x,y,s)=>G(`translate(${x},${y}) scale(${s})`,[-70,-45,-22,0,22,45,70].map(a=>G(`rotate(${a})`,P('M-7,0 Q-9,-26 0,-46 Q9,-26 7,0Z','#3cbca2',`stroke="${aB}" stroke-width="2"`))).join(''));
-const stone=(x,y,w,h,s)=>{const r=rng(s);let o='',yy=y;while(yy<y+h){const hh=Math.min(26+r()*12,y+h-yy);let xx=x;while(xx<x+w){const ww=Math.min(34+r()*34,x+w-xx);o+=R(xx+1.5,yy+1.5,Math.max(ww-3,1),Math.max(hh-3,1),['#e58d5c','#d47452','#f0a670'][r()*3|0],`rx="5" stroke="${aB}" stroke-width="1.6"`);xx+=ww}yy+=hh}return R(x,y,w,h,'#7e2a38')+o};
+const stone=(x,y,w,h,s)=>{const r=rng(s);let o='',yy=y;while(yy<y+h){let hh=26+r()*12;if(yy+hh>y+h-12)hh=y+h-yy;let xx=x;while(xx<x+w){let ww=34+r()*34;const k=r()*3|0,e=x+w-xx;if(ww<e&&ww>e-14){r();r()}if(ww>e-14)ww=e;o+=R(xx+1.5,yy+1.5,ww-3,hh-3,['#e58d5c','#d47452','#f0a670'][k],`rx="5" stroke="${aB}" stroke-width="1.6"`);xx+=ww}yy+=hh}return R(x,y,w,h,'#7e2a38')+o};
 /* Dwa obrazki do złożenia zawsze mają na krawędzi coś wspólnego: ten sam mur, tę samą ścieżkę albo te same schody.
    Rząd cegieł liczony jest na wspólnej linii przez oba kafle (dx: drugi zaczyna się 412 dalej), więc cegła przecięta krawędzią ma obok swoją drugą połowę */
 const ceg=(y,h,n,dx=0,x0=-9,x1=409)=>{const r=rng(n);r();let o=R(x0,y,x1-x0,h,'#7e2a38'),x=-50;while(x<860){const w=36+r()*32,k=['#e58d5c','#d47452','#f0a670'][r()*3|0],a=Math.max(x-dx,x0),b=Math.min(x+w-dx,x1);if(b-a>7)o+=R((a+1.5).toFixed(1),(y+1.5).toFixed(1),(b-a-3).toFixed(1),(h-3).toFixed(1),k,`rx="5" stroke="${aB}" stroke-width="1.6"`);x+=w}return o};
@@ -24,7 +24,7 @@ V.a_terrace={name:'pole kukurydzy',draw:f=>R(0,0,400,400,'url(#asky)')+rep(6,i=>
  +R(0,180,400,120,gv('#b4d23a','#3f9e4a'))+grza()
  +stone(228,92,150,90,4)+P('M218,92 L232,72 H374 L388,92Z',aR,`stroke="${aB}" stroke-width="3"`)+rep(6,i=>jade(245+i*23,82,6))+`<svg x="262" y="104" width="80" height="76" viewBox="0 20 400 380">${stone(0,0,400,400,9)}${hoop(200,400,f,1)}</svg>`+R(262,104,80,76,'none',`stroke="${aB}" stroke-width="4"`)
  +[24,66,150,186,222].map(x=>maize(x,228)).join('')+[290,326,362].map(x=>kant(x,226)).join('')+agave(130,290,.8)+agave(318,290,.8)+agave(238,288,.6)
- +bird(110,160)+bird(300,60,1)
+ +bird(148,178)+bird(300,60,1)
  +[0,1,2].map(i=>ceg(316+i*28,28,71+i)).join('')+plyt(0,300,410)+(f.at==='a'?trav(70,302,1,f.lit):''),
  hs:[{r:[262,104,80,76],to:'a_half',n:'mur boiska'},{r:[126,4,88,88],to:'a_sk1',n:'niebo',if:f=>f.door}]};
 V.a_half={name:'obręcz na boisku',out:'a_terrace',draw:f=>stone(0,0,400,400,9)+R(0,0,400,400,'#4a1040','opacity=".12"')+R(0,0,400,26,aR,`stroke="${aB}" stroke-width="3"`)+rep(10,i=>jade(20+i*40,13,9))+hoop(200,400,f,1)};

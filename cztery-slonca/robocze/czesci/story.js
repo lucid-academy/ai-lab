@@ -57,7 +57,7 @@ CH.push(
  {done:f=>f.mask,peel:'n_face',h:'Za kamieniem runicznym rośnie drzewo. Ktoś patrzy z jego pnia, a za tą twarzą coś świeci.'},
  {done:f=>f.vision,stack:['n_mask','n_well'],h:'Odyn oddał oko studni. Pusty oczodół potrzebuje jej wody.'},
  {done:f=>f.i1,adj:['n_mnt','n_root','v'],h:'Norny nie mają z czego prząść, a trzy medaliony nad nimi są ciemne. Na pierwszym góra ma korzenie. Prawdziwa góra ich nie ma, ale mogłaby je od kogoś pożyczyć.'},
- {done:f=>f.i2,adj:['n_bre','n_fish','h'],h:'Na drugim medalionie ryba wypuszcza parę z pyska. Ryba z runicznego kamienia nie oddycha, za to na mrozie nad fiordem ktoś oddycha bardzo wyraźnie.'},
+ {done:f=>f.i2,adj:['n_bre','n_fish','h'],h:'Na drugim medalionie ryba wypuszcza parę z pyska. Ryba z runicznego kamienia nie oddycha, za to na mrozie nad fiordem komuś leci para spod kaptura.'},
  {done:f=>f.i3,adj:['n_mask','n_rav','v'],h:'Na trzecim medalionie ptak łapie kroplę. Kruk na drzewie zadziera dziób, a broda Odyna jest jeszcze mokra od studni.'},
  {done:f=>f.bound,adj:['n_norns','n_wolf','v'],h:'Medaliony świecą i nić Norn spada w dół. Luźny koniec tej samej nici wisi nad wilkiem w oku Odyna.'},
  {done:f=>f.fin,adj:['n_fjord','n_wolf','h'],h:'Wilk leży na wyspie, a okręt czeka we fiordzie. To jedno morze.'}]},

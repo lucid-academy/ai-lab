@@ -17,8 +17,8 @@ const band7=(a,q,r)=>[
  ()=>qrot(q,24,i=>P(`M${-r*.13},${-r*1.18} L0,${-r*(i%2?1.72:1.9)} L${r*.13},${-r*1.18}Z`,i%2?F7.o:F7.g,k7(Math.max(1.3,r*.016))))+qrot(q,48,()=>C(0,-r*1.12,r*.028,A7.w)),
  ()=>qrot(q,20,()=>C(0,-r*1.5,r*.34,'none',sk1(A7.v,Math.max(1.6,r*.028))))+qrot(q,20,i=>C(0,-r*1.5,r*.11,gj(i%2?'#ff5fb0':'#4fc4ff',.18,.14),k7(Math.max(1.2,r*.014)))+C(0,-r*1.84,r*.035,A7.g))][((a%4)+4)%4]();
 const core7=()=>C(0,0,58,A7.d)+rot(16,i=>P(petal(24,56,14),i%2?F7.o:F7.g,k7(1.6)))+C(0,0,30,gr('#fff6a8','#ffb52e'),k7(2.4))+rot(8,()=>P(petal(5,27,11),A7.w,k7(1.4)))+C(0,0,8,A7.o,k7(1.6));
-const chev7=(r,q,a,w)=>{const[x,y]=pm(r,q*90-90+a);return G(`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${q*90+a})`,L(`M${-w},${w} L0,0 L${-w},${-w}`,'#a83a12',Math.max(2,w*.45)))};
-const track7=(i,q,on)=>{const r=r7(i),w=[7,9,11][i],d=arc7(r,q);return on?L(d,A7.d,w+6)+L(d,A7.g,w)+L(d,A7.w,w*.28)+[22,45,68].map(a=>chev7(r,q,a,w*.72)).join('')
+const chev7=(r,q,a,w)=>{const[x,y]=pm(r,q*90-90+a);return G(`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${q*90-90+a})`,L(`M${(-w*.5).toFixed(1)},${w} L${(w*.5).toFixed(1)},0 L${(-w*.5).toFixed(1)},${-w}`,'#a83a12',Math.max(1.7,w*.6)))};
+const track7=(i,q,on)=>{const r=r7(i),w=[7,9,11][i],d=arc7(r,q);return on?L(d,A7.d,w+6)+L(d,A7.g,w)+L(d,A7.w,w*.28)+[22,45,68].map(a=>chev7(r,q,a,w*.36)).join('')
  :L(d,A7.d,w+3)+L(arc7(r,q,4,86),A7.c,2.6,'stroke-dasharray="2 10"')+(([x,y])=>G(`translate(${x.toFixed(1)},${y.toFixed(1)})`,C(0,0,11+i*5,A7.d,sk1(A7.r2,3))+C(0,0,5+i*2.500,'none',sk1(A7.c,1.6))))(pm(r,q*90-45))};
 for(let q=0;q<4;q++)for(let z=0;z<3;z++)V[`o_${q}${z}`]={name:'ćwiartka nieba',obl:q===3,out:z<2?`o_${q}${z+1}`:undefined,
  hs:z?[{r:[C7[q][0]>0?200:0,C7[q][1]>0?200:0,200,200],to:`o_${q}${z-1}`,n:'okolice słońca',sq:1}]:[],

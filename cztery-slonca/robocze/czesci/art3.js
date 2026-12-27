@@ -7,7 +7,7 @@ const S9=[52,112,160,204,248,296,348],RID=[[[204,58],[170,128],[140,206],[116,24
 const ROCK=['#3a3eb4','#4f90e4','#3c66d0','#2c3aa0','#5aaaf0','#3550bc'],BARK=['#8e3c24','#d27e34','#ac5a28','#7e3224','#e4983e','#984628'];
 const ply=(p,z=1)=>'M'+p.map(q=>q.join(',')).join('L')+(z?'Z':'');
 V.n_mnt={name:'góra',out:'n_fjord',draw:f=>R(0,0,400,400,'url(#nsky)')+stars(52,60,'#fff',260)+aurora()
- +P('M-20,402 L-20,300 L44,226 L84,276 L128,330 L160,402Z','#1f2c84')+P('M44,226 L26,248 L40,246 L48,262 L60,246Z',nY,'opacity=".8"')+P('M240,402 L330,236 L362,280 L420,250 V402Z','#1f2c84')+P('M330,236 L314,264 L328,258 L338,274 L350,262Z',nY,'opacity=".8"')
+ +P('M-20,402 L-20,300 L44,226 L84,276 L128,330 L160,402Z',gv('#4456bc','#24308e'),`stroke="${nN}" stroke-width="2.6" stroke-linejoin="round"`)+P('M44,227.6 L27.4,246.8 L38,244 L46,258 L52,246 L62,249Z','#c4e4f4')+P('M240,402 L330,236 L362,280 L420,250 V402Z',gv('#4456bc','#24308e'),`stroke="${nN}" stroke-width="2.6" stroke-linejoin="round"`)+P('M330,237.8 L316.2,263.4 L326,258 L336,272 L342,261 L350,265.4Z','#c4e4f4')
  +ros('n',204,200,168,nY,.24)
  +ROCK.map((c,i)=>P(ply([...RID[i],...[...RID[i+1]].reverse()]),c)).join('')+RID.slice(1,6).map(r=>L(ply(r,0),nN,2,'opacity=".55"')).join('')
  +P('M204,58 L170,128 L156,164 L170,156 L178,186 L192,158 L202,196 L214,160 L226,186 L236,152 L252,172 L256,148 L246,122Z',nY)+P('M204,58 L210,120 L202,196 L214,160 L226,186 L236,152 L252,172 L256,148 L246,122Z','#a9daf6')
@@ -33,7 +33,7 @@ const fishN=on=>{const a=on?'#7cf2de':'#e8eaff',b=on?'#0f748a':nR;return P('M-14
 const stoneN=()=>R(0,0,400,400,KAM())+rep(40,i=>{const r=rng(i+90);r();return EL(r()*400,r()*400,3+r()*22,2+r()*6,r()>.5?'#8a7eda':'#b0a4f2')});
 V.n_fish={name:'ryba w kamieniu',out:'n_ship',draw:f=>stoneN()+ros('n',230,200,190,'#5f52b8',.5,2)+rep(12,i=>rune(i*3+1,26+i*32,30,1,nR))+rep(12,i=>rune(i*4+2,26+i*32,372,1,nR))+L('M0,56 H400 M0,346 H400',nR,4)
  +G('translate(196,200) scale(1.94)',fishN(f.i2))+(f.i2?L('M-6,200 C20,196 24,214 10,218 M-6,186 C16,180 26,190 22,198','#eafcff',5):'')};
-/* oddech wędrowca wychodzi z kadru w prawo na wysokości 200 */
+/* para spod kaptura wędrowca wychodzi z kadru w prawo na wysokości 200 */
 const puff=()=>{const d='M222,186 C250,158 282,214 312,190 S 372,212 408,200',e='M258,184 C262,140 312,138 312,164 C312,184 288,184 290,168 M318,204 C324,246 370,244 368,218 C366,202 346,206 350,218 M236,190 C232,224 268,232 268,210',f='opacity=".38"';return L(d,'#bfe9f5',34,f)+L(e,'#bfe9f5',14,f)+L(d,'#eafcff',15,'opacity=".9"')+L(e,'#eafcff',6.5,'opacity=".95"')+L(d,'#ffffff',5)};
 V.n_bre={name:'wędrowiec na mrozie',out:'n_fjord',draw:f=>R(0,0,400,400,'url(#nsky)')+stars(73,70,'#fff',330)+aurora()+ros('n',300,120,150,nY,.25)
  +zjP(f.lit,zjK()||1)+(f.i2?'':K('puffy',puff()))+rep(22,i=>{const r=rng(i+300);r();const x=r()*400,y=r()*400;return Math.hypot(x-186,y-148)<86?'':C(x.toFixed(0),y.toFixed(0),(2+r()*3).toFixed(1),'#fff','opacity=".75"')})};

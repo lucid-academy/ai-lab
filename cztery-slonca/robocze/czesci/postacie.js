@@ -2,126 +2,142 @@
    Nikt się tu nie uśmiecha bez powodu: twarze są spuszczone, w cieniu albo odwrócone, a nastrój niosą sylwetki i światło.
    Miejsca dłoni, nici, oczodołu i wachlarza są częścią zagadek, więc przy zmianie rysunku muszą zostać tam, gdzie są. */
 
-/* ---- wędrowiec: zjawa z ogarkiem świecy i czerwonym szalem, z którego pruje się nitka.
-   k od 0 do 4 mówi, ile razy zapalił już świecę: za każdym razem widać go lepiej i ma cieplejszą barwę, a świeca jest krótsza ---- */
-const zjB=['#f6f9ff','#f8f9ff','#fcf9f5','#fdf6e8','#fff3da'],zjC=['#a6b6f8','#aeb6f4','#c4bce8','#dcc6c4','#e6c79c'],zjL=['#343a92','#343286','#40306c','#4a2c50','#3a2430'],zjT=['#e9efff','#ecefff','#f3e8ea','#f6dfcb','#f4cfa6'];
-const ZJGR0=[0,1,2,3,4].map(k=>{const st=a=>a.map(([o,c,q])=>`<stop offset="${o.toFixed(2)}" stop-color="${c}" stop-opacity="${q}"/>`).join(''),v=(id,a)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${st(a)}</linearGradient>`,m=.4+k*.08;
- return v('zja'+k,[[0,zjB[k],.92],[m,mix(zjB[k],zjC[k],.3),.8+k*.045],[Math.min(m+.3,.94),zjC[k],.42+k*.1],[1,zjC[k],k*.09]])+v('zjs'+k,[[0,zjB[k],.97],[1,mix(zjB[k],zjC[k],.55),.9]])+v('zjo'+k,[[0,zjL[k],.95],[m,zjL[k],.75],[Math.min(m+.34,.96),zjL[k],.24+k*.1],[1,zjL[k],k*.08]])+v('zjt'+k,[[0,zjT[k],1],[.4,zjT[k],1],[1,'#ffcf78',1]])}).join('');
-/* rysunek ma 300 jednostek wysokości i stoi na y=300; patrzy w prawo, a dół rozpływa się we mgle */
-const ZJD='M106,10C92,-4 68,-5 50,7C38,15 24,20 10,18C22,28 33,40 35,60C36,82 28,98 20,116C4,152 4,200 -6,240C-13,266 -32,286 -58,296C-40,298 -22,294 -10,286C-16,298 -24,306 -36,314C-12,312 6,302 14,286C16,298 13,308 7,318C26,310 38,296 42,280C47,292 48,303 46,314C62,302 71,286 74,270C80,280 83,291 82,303C96,284 103,256 106,226C110,190 112,160 108,136C120,118 129,98 129,70C129,44 120,22 106,10Z';
+/* ---- wędrowiec: umarł dawno temu, ale świeca, która odmierzała mu życie, jest prawie cała, więc nie może odejść. Zostały z niego welon na wietrze i czerwony szal.
+   Twarzy nie ma i nigdzie jej nie widać: pod kapturem jest niebo. k od 0 do 4 mówi, ile razy zapalił już świecę: za każdym razem robi się w tym niebie jaśniej,
+   a jego samego widać trochę lepiej i ma cieplejszą barwę. Dłoni też nie widać, trzyma świecę przez materiał ---- */
+const zjB=['#f6f9ff','#f8f9ff','#fcf9f5','#fdf6e8','#fff3da'],zjC=['#a6b6f8','#aeb6f4','#c4bce8','#dcc6c4','#e6c79c'],zjL=['#343a92','#343286','#40306c','#4a2c50','#3a2430'],
+ /* niebo pod kapturem, od nocy do pełnego dnia: barwa i miejsce */
+ zjN=[[['#050720',0],['#111750',.5],['#2c358c',1]],[['#070a2c',0],['#262270',.42],['#75409a',.74],['#e58392',1]],[['#151858',0],['#54308e',.34],['#cc5e88',.68],['#ffb06a',1]],[['#452c88',0],['#b04a8a',.28],['#ff9458',.62],['#ffdb80',1]],[['#ff9f4c',0],['#ffcf6a',.36],['#fff0b4',.72],['#fffdf0',1]]];
+const ZJGR=[0,1,2,3,4].map(k=>{const B=zjB[k],K=zjC[k],O=zjL[k],e=k*.05,pion='x1="0" y1="0" x2="0" y2="1"',poz='gradientUnits="userSpaceOnUse" x1="-78" y1="16" x2="32" y2="42"',v=(id,a,x=pion)=>`<linearGradient id="${id}${k}" ${x}>${a.map(([o,c,q=1])=>`<stop offset="${o.toFixed(2)}" stop-color="${c}" stop-opacity="${q}"/>`).join('')}</linearGradient>`;
+ return v('zjn',zjN[k].map(([c,o])=>[o,c]),'x1=".7" y1="0" x2=".3" y2="1"')
+ /* tułów, kaptur z rozwianym końcem i materiał na rękach: przy brzegach rozpływają się razem z konturem */
+ +v('zja',[[0,mix(B,K,.2),.95],[.3,mix(B,K,.45),.86],[.66,K,.5+e],[1,K,.03+e]])+v('zjo',[[0,O,.95],[.4,O,.7+e],[.78,O,.2+e],[1,O,e]])
+ +v('zjh',[[0,B,0],[.55,B,.6],[1,B,.98]],poz)+v('zji',[[0,O,0],[.5,O,.35],[1,O,.95]],poz)
+ +v('zjs',[[0,B,.98],[.5,mix(B,K,.4),.92],[1,K,.25+e]])+v('zjr',[[0,O,.95],[.45,O,.85],[1,O,.12+e]])
+ +v('zjp',[[0,B,.97],[.5,mix(B,K,.5),.86+e/3],[1,K,.24+e*2]])}).join('')
+ +[['zjg','#fff2b8',.95,'#ffdc7c',.6,'#ffc04a',.24,'#ffb030',.06],['zjm','#cfd8ff',.55,'#cfd8ff',.38,'#cfd8ff',.2,'#cfd8ff',.06]].map(([id,...a])=>`<radialGradient id="${id}">${[0,.22,.5,.78].map((o,i)=>`<stop offset="${o}" stop-color="${a[2*i]}" stop-opacity="${a[2*i+1]}"/>`).join('')}<stop offset="1" stop-color="${a[6]}" stop-opacity="0"/></radialGradient>`).join('')
+ +'<linearGradient id="zjw" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#6af6e4" stop-opacity="0"/><stop offset="1" stop-color="#6af6e4" stop-opacity=".5"/></linearGradient>';
+/* rysunek ma 300 jednostek wysokości, dół nad y=300; patrzy w prawo. Kaptur, tułów i otwór kaptura (cały i samo niebo, bez podszewki) */
+const ZJH='M142,60C136,46 126,30 112,19C98,9 82,4 67,6C50,8 42,20 28,25C10,32 -12,14 -36,17C-52,19 -62,27 -80,21C-62,34 -46,32 -32,35C-14,39 -4,50 8,57C22,65 31,70 35,84C38,95 34,105 28,116L112,118C126,108 137,93 140,78C141,71 142,66 142,60Z',
+ ZJB='M34,98C24,108 14,124 9,146C1,180 4,218 -10,246C-24,268 -54,281 -96,280C-70,290 -44,290 -22,280C-32,294 -52,304 -76,308C-40,314 -10,304 10,287C9,300 2,312 -12,321C18,318 36,302 44,279C50,292 50,306 44,319C64,306 77,286 79,262C86,273 89,284 87,297C101,278 106,250 109,222C112,190 114,144 110,104Z',
+ ZJO='M142,60C126,55 112,58 103,68C92,81 92,98 104,116L112,118C126,108 137,93 140,78C141,71 142,66 142,60Z',ZJOi='M142,60C130,59 119,63 112,72C103,83 103,100 112,117C126,108 137,93 140,78C141,71 142,66 142,60Z',ZJOr='M142,60C126,55 112,58 103,68C92,81 92,98 104,116',ZJOf='M142,61C142,66 141,71 140,78C137,93 126,108 112,118',
+ /* materiał, przez który trzyma świecę */
+ ZJR='M52,126C74,134 94,157 128,164C144,166 158,164 167,170C172,177 167,185 157,188C156,213 146,237 128,259C129,243 124,231 115,221C112,241 100,258 83,272C87,250 80,228 66,208C48,184 38,150 52,126Z',
+ ZJD=ZJH+ZJB+ZJR;
 const zjZ=(p,t)=>{const u=1-t;return[0,1].map(i=>u*u*u*p[0][i]+3*u*u*t*p[1][i]+3*u*t*t*p[2][i]+t*t*t*p[3][i])};
 /* dzianinowy pas między krzywymi A i B; d: widać oczka ściegu, b: barwy pasa, konturu i ściegu */
 const zjS=(A,B,q=1,d=0,n=9,rz=2,b=['#d93527','#6e1616','#ff7a5e'])=>{const f=p=>p.map(v=>v.toFixed(1)).join(','),c=p=>`C${f(p[1])} ${f(p[2])} ${f(p[3])}`,at=(t,v)=>{const a=zjZ(A,t),b=zjZ(B,t);return[a[0]+(b[0]-a[0])*v,a[1]+(b[1]-a[1])*v]};
  return P(`M${f(A[0])}${c(A)}L${f(B[3])}${c([...B].reverse())}Z`,b[0],`stroke="${b[1]}" stroke-width="${6*q}" stroke-linejoin="round"`)+(d?L(Array.from({length:n},(_,i)=>Array.from({length:rz},(_,j)=>{const h=1/n,t=(i+.5)*h,v=(j+.5)/rz,g=.36/rz;return`M${f(at(t-h*.42,v-g))}L${f(at(t+h*.18,v))}L${f(at(t-h*.42,v+g))}`}).join('')).join(''),'#ff8468',2.6*q):L(`M${f(at(.06,.5))}C${f([(A[1][0]+B[1][0])/2,(A[1][1]+B[1][1])/2])} ${f([(A[2][0]+B[2][0])/2,(A[2][1]+B[2][1])/2])} ${f(at(.94,.5))}`,b[2],4*q,'stroke-dasharray="1 9"'))};
-/* l: świeca się pali, h: wysokość świecy (0: bez świecy), q: grubość kresek, d: drobne szczegóły do dużych obrazków, an: płomień migocze */
-const zjF=(l,k=0,q=1,d=0,an,h=[32,26,20,14,9][k])=>{const w=8*q,c=zjL[k];
- return P(ZJD,`url(#zja${k})`,`stroke="url(#zjo${k})" stroke-width="${w}" stroke-linejoin="round"`)
- +L('M34,126C20,160 24,206 10,250M56,196C52,226 50,248 40,270M88,196C88,222 84,242 74,260',zjC[k],6*q,'opacity=".8"')+(d?L('M52,10C62,14 68,22 68,30M36,60C44,52 52,46 58,44',zjC[k],5*q):'')
- +P('M102,18C76,20 61,44 61,69C61,94 77,112 98,112C116,112 125,92 125,68C125,44 119,20 102,18Z',c,'opacity=".88"')
- +P('M102,34C84,36 76,53 76,70C76,90 87,103 101,103C113,103 119,88 119,69C119,51 114,34 102,34Z',l?`url(#zjt${k})`:zjT[k])
- +L('M81,69q9,8 18,1M106,69q6,6 11,1',c,5*q)+(d?L('M82,57q8,-6 16,-2M105,55q6,-3 11,1',c,2.6*q,'opacity=".6"')+L('M104,68q3,9 5,12q-2,3 -6,2',c,2.6*q,'opacity=".6"')+L('M98.5,90.5q4.4,.8 8,-.4',c,2.8*q,'opacity=".75"'):'')
- +zjS([[36,96],[60,122],[98,126],[124,108]],[[24,118],[54,150],[100,152],[126,130]],q,d)+zjS([[34,100],[10,88],[-6,106],[-34,98]],[[28,124],[8,112],[-10,130],[-42,120]],q,d)+L('M-38,108C-58,98 -64,122 -86,112S-108,130 -128,118','#8f1f1a',5*q,'opacity=".5"')+L('M-38,108C-58,98 -64,122 -86,112S-108,130 -128,118','#ee4634',3.6*q)
- +P('M92,150C114,148 130,140 142,120C146,110 153,104 157,108C161,112 160,122 158,130C152,152 130,170 100,176Z',`url(#zjs${k})`,`stroke="${c}" stroke-width="${6*q}" stroke-linejoin="round"`)+(d?L('M146,124q4,-6 7,-10M150,130q4,-5 6,-9',c,2.4*q,'opacity=".6"'):'')
- +(h?G('translate(127,172)',(l?C(0,-h-26,104,'url(#zjg)'):'')+EL(0,2,31,9.5,'#d8a03a',`stroke="${INK}" stroke-width="${5*q}"`)+EL(0,-1,20,5,'#f3c65a')
-  +P(`M-15,0V${-h+3}C-15,${-h-3} -9,${-h-1} -6,${-h-3}C-2,${-h-6} 6,${-h-5} 9,${-h-2}C13,${-h-1} 15,${-h+1} 15,${-h+5}V0Q0,7 -15,0Z`,l?'#fff0c4':'#efe6d2',`stroke="${INK}" stroke-width="${5*q}" stroke-linejoin="round"`)
-  +(h>12?L(`M-9,${-h+5}V${-h*.36}M9,${-h+7}V${-h*.55}`,'#d2bb8a',4*q):'')+L(`M0,${-h-5}V${-h-13}`,INK,4*q)
-  +(l?(t=>G(`translate(0,${-h-8})`,an?K('flick',t):t))(P('M0,1C-18,-5 -13,-25 0,-52C13,-25 18,-5 0,1Z','#f79a2a')+P('M0,0C-9,-5 -7,-17 0,-31C7,-17 9,-5 0,0Z','#fff4c2')):L(`M0,${-h-20}q-11,-14 0,-28t0,-30`,'#dfe6ff',5*q,'opacity=".7"'))):'')
- /* rękaw z szerokim mankietem i dłoń na świeczniku */
- +P('M96,166C104,160 114,162 119,168C122,173 119,179 113,180C106,182 99,180 95,176Z',l?mix(zjT[k],'#ffd98a',.4):zjT[k],`stroke="${c}" stroke-width="${5*q}" stroke-linejoin="round"`)
- +P('M42,134C32,158 38,182 56,194C64,206 76,216 92,220C95,206 98,196 103,186C104,176 102,168 98,160C90,156 84,148 78,136Z',`url(#zjs${k})`,`stroke="${c}" stroke-width="${7*q}" stroke-linejoin="round"`)+(d?L('M60,150C58,168 68,186 86,206M98,162C94,176 92,190 90,206',zjC[k],4*q):'')};
-/* wędrowiec siedzi z podciągniętymi kolanami: ziemia na y=300, patrzy w prawo, świeczka na (178,192). Głowa w grupie gl, żeby mogła się pochylić; kat to jej pochylenie */
-const zjU=(l,k=0,h=[32,26,20,14,9][k],kat=0)=>{const c=zjL[k];
- return P('M30,190C18,206 4,228 -8,244C-20,262 -28,274 -36,284C-44,294 -58,301 -74,304C-54,312 -34,310 -18,303C-22,312 -32,319 -44,323C-18,324 4,318 20,308C60,312 120,312 168,306C172,314 168,322 160,328C182,326 198,318 206,306C212,312 214,320 210,328C228,318 234,302 228,288C222,262 212,232 196,212C186,198 170,194 156,204C144,212 132,220 120,224L118,196Z',`url(#zja${k})`,`stroke="url(#zjo${k})" stroke-width="8" stroke-linejoin="round"`)
- +L('M30,222C18,242 8,262 -4,284M150,218C152,248 156,276 166,298M176,210C192,240 200,268 204,296M66,268C88,286 106,296 128,302',zjC[k],6,'opacity=".8"')
- +`<g class="gl">${G(`rotate(${kat} 80 196)`,P('M104,96C90,80 66,78 48,90C36,98 22,104 8,102C20,112 31,124 33,144C34,160 30,174 24,186L44,216H112C124,196 131,176 130,152C128,128 120,106 104,96Z',`url(#zjs${k})`,`stroke="${c}" stroke-width="8" stroke-linejoin="round"`)+L('M50,92C62,96 68,104 68,112M34,142C44,134 50,128 58,126',zjC[k],5)
- +P('M102,98C76,100 61,124 61,149C61,174 77,192 98,192C116,192 125,172 125,148C125,124 119,100 102,98Z',c,'opacity=".88"')
- +P('M102,114C84,116 76,133 76,150C76,170 87,183 101,183C113,183 119,168 119,149C119,131 114,114 102,114Z',l?`url(#zjt${k})`:zjT[k])
- +L('M81,149q9,8 18,1M106,149q6,6 11,1',c,5)+L('M82,137q8,-6 16,-2M105,135q6,-3 11,1',c,2.6,'opacity=".6"')+L('M104,148q3,9 5,12q-2,3 -6,2',c,2.6,'opacity=".6"')+L('M98.5,170.5q4.4,.8 8,-.4',c,2.8,'opacity=".75"'))}</g>`
- +zjS([[34,176],[60,202],[98,206],[124,188]],[[22,198],[54,230],[100,232],[126,210]],1,1)+zjS([[34,180],[10,172],[-2,196],[-30,196]],[[28,204],[8,196],[-10,222],[-40,218]],1,1)+L('M-36,206C-56,200 -60,226 -80,222S-98,246 -120,240','#8f1f1a',5,'opacity=".5"')+L('M-36,206C-56,200 -60,226 -80,222S-98,246 -120,240','#ee4634',3.6)
- +G('translate(180,190)',(l?C(0,-h-26,104,'url(#zjg)'):'')+EL(0,2,31,9.5,'#d8a03a',`stroke="${INK}" stroke-width="5"`)+EL(0,-1,20,5,'#f3c65a')
-  +P(`M-15,0V${-h+3}C-15,${-h-3} -9,${-h-1} -6,${-h-3}C-2,${-h-6} 6,${-h-5} 9,${-h-2}C13,${-h-1} 15,${-h+1} 15,${-h+5}V0Q0,7 -15,0Z`,l?'#fff0c4':'#efe6d2',`stroke="${INK}" stroke-width="5" stroke-linejoin="round"`)+(h>12?L(`M-9,${-h+5}V${-h*.36}M9,${-h+7}V${-h*.55}`,'#d2bb8a',4):'')+L(`M0,${-h-5}V${-h-13}`,INK,4))
- +P('M146,186C154,177 165,178 171,184C174,190 171,197 164,199C156,202 149,200 145,195Z',l?mix(zjT[k],'#ffd98a',.4):zjT[k],`stroke="${c}" stroke-width="5" stroke-linejoin="round"`)
- +P('M40,210C30,234 34,262 58,268C88,272 112,258 128,242C130,254 134,264 142,270C155,250 161,218 152,188C136,194 118,212 102,228C94,234 88,226 86,212Z',`url(#zjs${k})`,`stroke="${c}" stroke-width="7" stroke-linejoin="round"`)+L('M56,222C52,238 56,250 68,254M112,238C124,230 134,220 140,210M144,214C147,226 146,238 143,248',zjC[k],4)};
+/* koniec szala na wietrze: wstęga dwa razy się skręca, więc widać też jej lewą stronę. K: oś z dwóch krzywych, w: połowa szerokości, n: trzy nitki, które się z niego prują */
+const ZJK=[[[34,104],[6,116],[-14,76],[-52,86]],[[-52,86],[-92,97],[-112,128],[-156,102]]],
+ zjW=(q=1,K=ZJK,w=10,n='M-154,97C-168,90 -178,103 -196,94M-153,102C-168,105 -172,116 -190,113M-150,107C-160,113 -162,124 -178,126',b=['#d93527','#9c211d','#6e1616','#ee4634'])=>{const N=30,p=Array.from({length:N+1},(_,i)=>{const t=i/N,u=t*2,j=Math.min(u|0,1),[x,y]=zjZ(K[j],u-j),z=[-.02,.02].map(h=>zjZ(K[j],Math.min(Math.max(u-j+h,0),1))),a=Math.atan2(z[1][1]-z[0][1],z[1][0]-z[0][0]),e=(t-.44)*(t-.74),s=w*(e>0?Math.sqrt(e)*(1.7-.3*t):-Math.sqrt(-e)*4.6);return[x,y,-Math.sin(a)*s,Math.cos(a)*s,e>0]});
+  let o='',s=0;for(let i=1;i<=N;i++)if(i===N||p[i][4]!==p[s][4]){const c=p.slice(s?s-1:0,i+1),F=m=>c.map(z=>`${(z[0]+m*z[2]).toFixed(1)},${(z[1]+m*z[3]).toFixed(1)}`);o=P('M'+F(1).join('L')+'L'+F(-1).reverse().join('L')+'Z',b[p[s][4]?0:1],`stroke="${b[2]}" stroke-width="${4.4*q}" stroke-linejoin="round"`)+o;s=i}
+  return o+L(n,b[3],3*q)};
+/* świeca na spodku, na małych rysunkach. l: pali się, h: wysokość, q: grubość kresek, an: płomień migocze */
+const zjOg=(l,h,q=1,an)=>(l?C(0,-h-26,104,'url(#zjg)'):'')+EL(0,1,27,7.6,'#d8a03a',`stroke="${INK}" stroke-width="${4.6*q}"`)+EL(0,-1,17,4,'#f3c65a')
+ +P(`M-13,0V${-h+3}C-13,${-h-3} -8,${-h-1} -5,${-h-3}C-2,${-h-6} 5,${-h-5} 8,${-h-2}C11,${-h-1} 13,${-h+1} 13,${-h+5}V0Q0,6 -13,0Z`,l?'#fff0c4':'#efe6d2',`stroke="${INK}" stroke-width="${4.6*q}" stroke-linejoin="round"`)+(h>12?L(`M-7,${-h+5}V${-h*.36}M7,${-h+7}V${-h*.55}`,'#d2bb8a',3.4*q):'')+L(`M0,${-h-5}V${-h-13}`,INK,4*q)
+ +(l?(t=>G(`translate(0,${-h-8})`,an?K('flick',t):t))(P('M0,1C-18,-5 -13,-25 0,-52C13,-25 18,-5 0,1Z','#f79a2a')+P('M0,0C-9,-5 -7,-17 0,-31C7,-17 9,-5 0,0Z','#fff4c2')):'');
+/* głowa: kaptur, a w nim niebo; brzeg od strony świecy łapie jej światło. Gwiazdy tylko na dużych rysunkach, bo na małych wyglądałyby jak oczy */
+const zjGl=(l,k,q,d)=>P(ZJH,`url(#zjh${k})`,`stroke="url(#zji${k})" stroke-width="${5.6*q}" stroke-linejoin="round"`)+P(ZJO,mix(zjC[k],zjL[k],.5))+P(ZJOi,`url(#zjn${k})`)
+ +(k<4?[[121,73,1.8],[131,68,1],[131,83,2.1],[114,86,1],[122,95,1.5],[114,103,1.1],[126,78,.8]].slice(0,d?[7,6,4,1][k]:0).map(([x,y,r])=>C(x,y,r,'#fff',`opacity="${(.7+r/8).toFixed(2)}"`)).join(''):'')
+ +L('M91,71C78,58 62,54 48,59M86,94C74,86 60,88 48,97M117,45C105,31 88,22 70,23C52,24 44,34 28,39',zjC[k],3.8*q)
+ +L(ZJOr,l?'#ffe6b0':zjB[k],4.2*q)+L(ZJOf,l?'#ffe0a0':zjL[k],3.4*q,l?'':'opacity=".8"');
+/* cała postać. l: świeca się pali, h: wysokość świecy (0: bez świecy), sz: z szalem, q: grubość kresek, d: drobne szczegóły do dużych obrazków, an: płomień migocze */
+const zjF=(l,k=0,q=1,d=0,an,h=[32,26,20,14,9][k],sz=1)=>(d?C(50,150,210,'url(#zjm)','opacity=".42"'):'')
+ +P('M30,112C6,156 0,204 -36,234C-62,256 -98,258 -134,246C-106,268 -70,274 -40,264C-60,284 -92,294 -124,290C-72,310 -14,298 18,270L70,130Z',zjC[k],'opacity=".3"')
+ +P(ZJB,`url(#zja${k})`,`stroke="url(#zjo${k})" stroke-width="${5.6*q}" stroke-linejoin="round"`)+L('M30,130C15,164 19,204 3,242M52,152C46,192 46,234 32,268M94,208C94,230 88,248 78,260',zjC[k],4.4*q,'opacity=".7"')
+ /* dół rozsypuje się w drobinki światła */
+ +(d?[[-112,262,3],[-134,272,2],[-98,296,2.4],[-128,300,1.6],[-60,320,2.2],[-150,256,1.4],[-28,332,1.8],[24,330,1.5],[-88,318,1.3]].map(([x,y,r])=>C(x,y,r,zjB[k],`opacity="${(.25+r*.16).toFixed(2)}"`)).join(''):'')
+ +(sz?zjW(q):'')+zjGl(l,k,q,d)+(sz?zjS([[34,94],[52,114],[90,117],[115,103]],[[28,111],[50,135],[92,138],[118,119]],q*.9,d,8,2):L('M27,112C48,132 92,135 114,116',zjC[k],5*q))
+ +P(ZJR,`url(#zjs${k})`,`stroke="url(#zjr${k})" stroke-width="${5.2*q}" stroke-linejoin="round"`)+L('M64,146C76,169 98,184 130,187M70,174C80,194 94,208 110,217M139,190C139,210 136,228 131,246',zjC[k],4*q)+(l?L('M96,156C112,164 132,167 162,170','#ffe0a0',3.2*q):'')
+ +(h?G('translate(140,167)',zjOg(l,h,q,an)+(l?'':L(`M1,${-h-20}q16,-12 9,-28t9,-32`,'#dfe6ff',4.4*q,'opacity=".6"'))):'');
+/* siedzi skulony z podciągniętymi kolanami, a welon rozlewa się po ziemi: ziemia na y=300, świeczka na (180,190). Głowa w grupie gl, żeby mogła się pochylić; kat to jej pochylenie */
+const zjU=(l,k=0,h=[32,26,20,14,9][k],kat=0)=>C(70,210,190,'url(#zjm)','opacity=".34"')
+ +P('M10,216C-14,250 -34,276 -72,286C-104,294 -134,290 -164,278C-136,304 -100,312 -66,307C-84,320 -110,326 -138,322C-92,340 -36,330 0,312L60,230Z',zjC[k],'opacity=".32"')
+ +P('M34,184C10,196 -10,218 -20,246C-28,270 -44,288 -72,297C-92,303 -112,303 -130,299C-102,315 -68,318 -40,309C-50,318 -64,325 -80,328C-48,333 -18,327 6,313C16,312 24,310 28,306C32,272 68,234 116,210L112,188Z',`url(#zja${k})`,`stroke="url(#zjo${k})" stroke-width="6" stroke-linejoin="round"`)
+ +L('M26,214C6,238 -4,264 -22,288M50,232C36,258 28,284 14,306',zjC[k],4.6,'opacity=".75"')
+ +G('translate(-2,84)',zjW(1,[[[34,104],[8,114],[-8,96],[-40,108]],[[-40,108],[-72,120],[-82,152],[-118,146]]],10,'M-116,141C-130,137 -138,151 -154,146M-115,146C-128,151 -132,161 -148,162M-112,151C-122,158 -126,167 -140,172'))
+ /* kolana i golenie */
+ +P('M26,306C30,272 66,232 116,208C146,194 184,190 200,206C214,222 206,246 192,268C184,282 186,296 204,306C222,312 236,310 250,303C238,318 218,324 200,320C190,328 172,332 156,328C164,322 166,316 162,311C122,317 70,316 26,306Z',`url(#zjs${k})`,`stroke="url(#zjr${k})" stroke-width="6" stroke-linejoin="round"`)
+ +L('M52,298C70,262 104,234 142,220M86,306C102,272 126,248 160,230M190,224C190,244 180,262 168,280C162,290 160,298 162,306M150,256C142,272 128,290 122,306',zjC[k],4.4,'opacity=".85"')
+ +`<g class="gl">${G(`rotate(${kat} 80 196) translate(-2,84)`,zjGl(l,k,1,1))}</g>`+G('translate(-2,84)',zjS([[34,94],[52,114],[90,117],[115,103]],[[28,111],[50,135],[92,138],[118,119]],.95,1,8,2))
+ /* ręce pod materiałem obejmują kolana i trzymają na nich świecę */
+ +P('M40,212C54,230 88,234 114,222C138,211 152,200 172,195C190,190 210,192 213,201C215,209 208,214 198,216C194,226 186,234 174,239C172,231 166,226 158,224C146,236 130,244 112,247C115,239 110,233 101,231C76,240 48,236 40,212Z',`url(#zjs${k})`,`stroke="${zjL[k]}" stroke-opacity=".75" stroke-width="5.4" stroke-linejoin="round"`)+L('M58,224C82,236 108,230 130,218C150,208 166,204 188,204',zjC[k],4)
+ +G('translate(182,192)',zjOg(l,h));
 /* świeca z bliska: h to jej wysokość, dół w punkcie (0,0) */
 const zjSw=(l,h,an)=>P(`M-27,0V${-h+5}C-27,${-h-5} -17,${-h-1} -11,${-h-5}C-4,${-h-10} 10,${-h-8} 16,${-h-3}C23,${-h-2} 27,${-h+2} 27,${-h+9}V0Q0,12 -27,0Z`,l?'#fff0c4':'#ece2cc',`stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"`)+L(`M-16,${-h+9}V${-h*.4}M15,${-h+12}V${-h*.6}M-6,${-h+4}V${-h*.72}`,'#d2bb8a',5)+L(`M0,${-h-7}q1,-8 -1,-14`,INK,4)
   +(l?(t=>an?G(`translate(0,${-h-11})`,K('flick',t)):G(`translate(0,${-h-11})`,t))(P('M0,0C-26,-9 -19,-39 0,-81C19,-39 26,-9 0,0Z','#f79a2a')+P('M0,-1C-13,-9 -10,-27 0,-49C10,-27 13,-9 0,-1Z','#fff4c2')):L(`M-1,${-h-28}c-18,-22 8,-34 -2,-58s14,-32 4,-56`,'#e6ecff',4.4,'opacity=".6"'));
-/* z bliska: głowa w kapturze. Usta są w (222,186), bo stamtąd wychodzi oddech na n_bre. sw: ze świecą, oo: otwarte oczy */
-const zjP=(l,k=1,sw=1,oo=0,an)=>{const c=zjL[k],hf=zjT[k];return P('M150,18C96,14 52,44 22,40C36,62 50,86 50,126C50,170 38,204 20,240C2,280 -14,330 -20,404H330C322,350 306,300 280,262C268,244 256,230 250,214C270,186 280,152 274,116C266,62 222,22 150,18Z',`url(#zjp${k})`,`stroke="${c}" stroke-width="5" stroke-linejoin="round"`)
- +L('M54,250C40,300 34,350 34,404M112,300C104,336 100,370 100,404M196,300C206,334 214,370 218,404M262,268C284,310 296,356 300,404',zjC[k],4.6,'opacity=".9"')+L('M120,24C146,34 164,52 166,74M52,112C76,96 98,86 116,82M50,150C66,144 78,142 88,144',zjC[k],4.4,'opacity=".9"')
- +P('M188,46C138,46 104,84 102,136C100,190 130,232 180,234C222,234 252,196 254,142C256,90 230,48 188,46Z',c,'opacity=".9"')+P('M188,46C138,46 104,84 102,136C100,190 130,232 180,234C150,222 126,186 128,136C130,92 152,58 188,46Z','#0e1040','opacity=".28"')
- /* twarz zwrócona w prawo, oczy przymknięte */
- +P('M196,74C162,72 140,100 138,138C136,176 158,214 190,219C200,220 208,217 214,211C224,204 229,196 230,188C234,186 233,181 230,179C234,175 233,171 229,168C231,162 236,160 243,157C247,154 246,150 242,146C238,140 235,134 235,126C236,98 222,76 196,74Z',`url(#zjf${k})`,`stroke="${c}" stroke-width="3.4" stroke-linejoin="round"`)
- +(l?P('M196,74C162,72 140,100 138,138C136,176 158,214 190,219C200,220 208,217 214,211C224,204 229,196 230,188C234,186 233,181 230,179C234,175 233,171 229,168C231,162 236,160 243,157C247,154 246,150 242,146C238,140 235,134 235,126C236,98 222,76 196,74Z','url(#zjl)'):'')
- +(oo?P('M162,140Q180,122 199,139Q181,150 162,140Z','#fffdf6',`stroke="${c}" stroke-width="2.6" stroke-linejoin="round"`)+C(185,137,7.4,'#2f6f8c')+C(185,137,3.6,'#0e1040')+C(187.6,134,1.9,'#fff')+L('M161,139Q180,121 200,139',c,4)+P('M213,139Q225,124 235,138Q225,147 213,139Z','#fffdf6',`stroke="${c}" stroke-width="2.6" stroke-linejoin="round"`)+C(228,136,6.4,'#2f6f8c')+C(228,136,3.2,'#0e1040')+C(230,133.4,1.6,'#fff')+L('M212,139Q225,123 236,137',c,4):L('M164,136Q180,148 198,138M215,136Q225,144 235,138',c,4))+L('M160,118Q178,106 198,114M213,113Q225,107 234,114',c,3,'opacity=".55"')
- +L('M222,142C224,150 230,152 233,156',c,2.4,'opacity=".5"')+L('M216,182Q223,179 231,180',c,3,'opacity=".8"')+L('M208,184q4,4 9,5M212,199q6,2 11,0',c,2.2,'opacity=".4"')
- +(k>1?EL(176,166,14,9,'#ff8a78',`opacity="${k*.07}"`):'')
- +zjS([[40,206],[-4,190],[-16,214],[-40,206]],[[34,262],[0,246],[-20,268],[-40,260]],.8,1,5,3)+zjS([[40,206],[96,262],[200,268],[258,214]],[[18,250],[84,322],[214,326],[276,254]],.8,1,17,3)
- +(sw?G('translate(318,366)',(l?C(0,-74,150,'url(#zjg)'):'')+EL(0,4,52,14,'#d8a03a',`stroke="${INK}" stroke-width="4.5"`)+EL(0,0,34,8,'#f3c65a')+K('sw',zjSw(l,[62,52,42,32,20][k],an)))
-  +P('M252,372C262,352 284,346 296,354C304,362 300,378 286,382C272,386 258,384 252,372Z',l?mix(hf,'#ffd98a',.4):hf,`stroke="${c}" stroke-width="4" stroke-linejoin="round"`)+L('M280,352q10,6 10,16M268,354q10,8 9,20',c,2.6,'opacity=".5"')+P('M58,408C66,362 92,334 126,340C166,350 214,352 250,344C263,354 267,380 258,408Z',`url(#zjs${k})`,`stroke="${c}" stroke-width="5" stroke-linejoin="round"`)+L('M126,352C116,366 108,384 106,404M160,372C190,378 222,374 244,366M250,352C258,366 256,388 250,404',zjC[k],4.4):'')};
-const ZJGR1=[0,1,2,3,4].map(k=>`<linearGradient id="zjp${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${zjB[k]}" stop-opacity=".96"/><stop offset=".5" stop-color="${mix(zjB[k],zjC[k],.5)}" stop-opacity="${.8+k*.04}"/><stop offset="1" stop-color="${zjC[k]}" stop-opacity="${.24+k*.16}"/></linearGradient><linearGradient id="zjf${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${mix(zjT[k],zjC[k],.75)}"/><stop offset=".5" stop-color="${zjT[k]}"/><stop offset="1" stop-color="${mix(zjT[k],'#ffffff',.5)}"/></linearGradient>`).join('')+'<linearGradient id="zjl" x1=".3" y1="0" x2=".7" y2="1"><stop offset=".25" stop-color="#ffc766" stop-opacity="0"/><stop offset="1" stop-color="#ffb347" stop-opacity=".85"/></linearGradient>';
-const ZJGR=ZJGR0+ZJGR1+`<radialGradient id="zjg"><stop offset="0" stop-color="#fff2b8" stop-opacity=".95"/><stop offset=".22" stop-color="#ffdc7c" stop-opacity=".6"/><stop offset=".5" stop-color="#ffc04a" stop-opacity=".24"/><stop offset=".78" stop-color="#ffb030" stop-opacity=".06"/><stop offset="1" stop-color="#ffb030" stop-opacity="0"/></radialGradient>`+'<linearGradient id="zjw" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#6af6e4" stop-opacity="0"/><stop offset="1" stop-color="#6af6e4" stop-opacity=".5"/></linearGradient>';
+/* z bliska pod kapturem widać już, co to za niebo: to pagórek z domem i drzewem, przy którym dorastał (oLat i oFin w opow.js), najpierw nocą, a z każdą świecą bliżej rana.
+   Para na n_bre wychodzi z punktu (222,186). sw: ze świecą */
+const ZJPo='M270,64C226,46 172,52 141,92C110,133 112,200 152,256L206,264C240,232 264,196 274,156C281,126 282,92 270,64Z',ZJPi='M270,64C236,54 190,62 162,98C136,133 136,202 168,258L206,264C240,232 264,196 274,156C281,126 282,92 270,64Z',
+ zjDom=k=>{const a=['#0b1040','#1a1450','#43246c','#7d4066','#7fae66'][k],b=['#070a2c','#100c3a','#2a1650','#55284e','#4c8a56'][k],c=['#04061c','#0a0828','#1d0f3c','#3c1c40','#2f5f4a'][k];
+  return P('M100,222C140,196 176,190 206,196S256,204 292,188V270H100Z',a)+G('translate(180,198) scale(.42)',P('M-30,0V-26H30V0Z',c)+P('M-42,-23L-26,-58H26L42,-23Z',c)+R(12,-20,11,11,'#ffd77a',`opacity="${[.95,.95,.9,.7,0][k]}"`))+G('translate(242,200) scale(.36)',L('M0,4C-4,-40 6,-70 0,-128M0,-70C-14,-92 -34,-100 -44,-122M0,-86C16,-104 32,-110 40,-134M-20,-98C-26,-112 -24,-126 -28,-142M20,-107C22,-122 16,-138 20,-152',c,11)+(k>2?[[0,-150,36],[-34,-134,27],[36,-138,28],[0,-172,26]].map(([x,y,r])=>EL(x,y,r,r*.9,k>3?'#ffd3dc':'#8e4a68')).join(''):''))+P('M100,244C150,216 200,212 292,222V280H100Z',b)};
+const zjP=(l,k=1,sw=1,an)=>{const c=zjL[k],zan=(id,q,a)=>frb(id+k,n=>`<linearGradient id="${n}" gradientUnits="userSpaceOnUse" x1="-150" y1="20" x2="24" y2="60">${[0,.55,1].map((o,i)=>`<stop offset="${o}" stop-color="${q}" stop-opacity="${a[i]}"/>`).join('')}</linearGradient>`);return zjW(1,[[[40,234],[-20,262],[-70,176],[-150,198]],[[-150,198],[-230,220],[-270,282],[-350,236]]],26,'M-346,226C-372,212 -392,238 -424,222M-344,236C-374,240 -384,262 -416,258M-338,246C-358,258 -362,278 -390,284')
+ +P('M36,232C14,250 2,274 -6,306C-14,340 -20,372 -24,404H330C326,356 312,308 284,268C276,256 268,246 262,236C214,290 90,292 36,232Z',`url(#zjp${k})`,`stroke="${c}" stroke-width="5" stroke-linejoin="round"`)+L('M42,276C30,316 26,360 26,404M106,312C98,344 94,374 94,404M204,312C212,342 216,374 218,404M262,276C284,316 296,360 300,404',zjC[k],4.6,'opacity=".9"')
+ +P('M270,64C252,32 214,8 168,5C126,3 98,20 68,34C28,52 -18,22 -66,26C-94,28 -118,40 -150,30C-118,54 -86,50 -58,56C-28,62 -8,72 12,86C38,104 48,128 45,160C42,190 34,212 28,232C70,292 206,296 262,238C268,212 270,190 274,156C281,126 282,92 270,64Z',zan('zjz',mix(zjB[k],zjC[k],.2),[0,.6,.96]),`stroke="${zan('zjy',c,[0,.4,1])}" stroke-width="5" stroke-linejoin="round"`)
+ +L('M216,38C184,16 146,18 112,32C84,44 50,60 8,52M150,64C122,52 94,60 74,78M126,118C100,106 78,112 60,130M122,174C102,166 82,172 62,190',zjC[k],4.6,'opacity=".9"')
+ +P(ZJPo,mix(zjC[k],c,.55))+P('M152,256C112,200 110,133 141,92C172,52 226,46 270,64C190,62 126,130 168,258Z',c,'opacity=".3"')
+ +`<g clip-path="${frb('zjc',id=>`<clipPath id="${id}"><path d="${ZJPi}"/></clipPath>`)}">${P(ZJPi,frb('zjn_'+k,id=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="56" x2="0" y2="216">${zjN[k].map(([q,o])=>`<stop offset="${o}" stop-color="${q}"/>`).join('')}</linearGradient>`))}`
+ +(k<4?rep([26,18,9,1][k],i=>{const r=rng(i*7+13);r();return i||k<3?C((146+r()*124).toFixed(0),(66+r()*r()*120).toFixed(0),(.9+r()*1.5).toFixed(1),'#fff',`opacity="${(.5+r()*.5).toFixed(2)}"`):''}):'')+(k===3?G('translate(196,104)',star(0,0,7,'#fff6d8')):'')
+ +(k?C(212,206,[0,70,86,100,130][k],'url(#glow)',`opacity="${[0,.35,.55,.8,1][k]}"`):'')+(k>3?C(212,190,25,'#fffbe6'):'')+zjDom(k)+'</g>'
+ +L('M270,64C226,46 172,52 141,92C110,133 112,200 152,256',l?'#ffe6b0':zjB[k],6)+L('M270,64C282,92 281,126 274,156C264,196 240,232 206,264',l?'#ffdf98':c,l?5:4)
+ +zjS([[40,206],[96,262],[200,268],[258,214]],[[18,250],[84,322],[214,326],[276,254]],.8,1,17,3)
+ +(sw?P('M40,412C56,366 88,338 128,344C176,352 226,350 270,342C312,334 356,340 376,358C390,372 384,392 364,400L352,412Z',`url(#zjs${k})`,`stroke="${c}" stroke-width="5" stroke-linejoin="round"`)+L('M124,356C114,370 106,388 104,410M160,374C206,382 250,378 290,376M348,392C336,398 320,402 300,404',zjC[k],4.6)
+  +G('translate(318,366)',(l?C(0,-74,150,'url(#zjg)'):'')+EL(0,4,52,14,'#d8a03a',`stroke="${INK}" stroke-width="4.5"`)+EL(0,0,34,8,'#f3c65a')+K('sw',zjSw(l,[62,52,42,32,20][k],an))):'')};
 /* który to raz ze świecą: rozdział opowieści, a po zapaleniu o jeden więcej */
 const zjK=()=>!S?0:S.ch==='sam'?2:S.ch<5?Math.min(S.ch+(S.f.lit?1:0),4):0;
-/* w grze: stopy w punkcie (0,0), wzrost 60, świeca na (11,-37) */
-const travArt=(l,k=zjK(),an,h)=>G('translate(-14,0) scale(.2) translate(0,-300)',zjF(l,k,1,0,an,h));
-
-/* ---- ten sam wędrowiec w stylu obrazka, przez który właśnie przechodzi ---- */
-/* grecka waza: czarna sylwetka, linie ryte w glinie, jasna twarz. ob: glina dookoła, gdy przechodzi przed inną czarną postacią */
-const zjWaz=(l,ob=1)=>{return G('translate(-14,0) scale(.2) translate(0,-300)',
+/* w grze: stopy w punkcie (0,0), wzrost 60, świeca na (14,-40) */
+const travArt=(l,k=zjK(),an,h)=>G('translate(-14,0) scale(.2) translate(0,-300)',zjF(l,k,1.1,0,an,h));
+/* ---- ta sama zjawa w stylu obrazka, przez który właśnie przechodzi ---- */
+/* grecka waza: czarna sylwetka, linie ryte w glinie, a pod kapturem sama czerń. ob: glina dookoła, gdy przechodzi przed inną czarną postacią */
+const zjWaz=(l,ob=1)=>G('translate(-14,0) scale(.2) translate(0,-300)',
  (ob?P(ZJD,gT,`stroke="${gT}" stroke-width="20" stroke-linejoin="round"`):'')+P(ZJD,gB)
- +L('M46,30C52,52 48,84 38,104',gC,5)+L('M34,128C20,160 22,206 8,250M58,190C54,222 52,246 42,268M88,186C88,216 84,240 74,258',gC,4.6)
- +rep(5,i=>P(`M${24+i*17},${214+i%2*5}l7,10 -7,10 -7,-10Z`,'#f7b72c'))+L('M8,238C30,246 72,246 100,232',gC,4)
- +P('M102,20C76,22 61,46 61,71C61,96 78,113 98,113C116,113 125,93 125,69C125,46 119,22 102,20Z',gB,`stroke="${gC}" stroke-width="4.6"`)
- +P('M104,36C86,38 77,54 77,72C77,90 86,101 98,102C106,103 113,99 116,92L123,88L118,83L122,79L119,75L125,68C119,62 119,54 117,48C114,40 110,36 104,36Z',gC)
- +L('M98,68q8,7 16,1M97,57q8,-6 17,-2',gB,4.6)
- +zjS([[36,96],[60,122],[98,126],[124,108]],[[24,118],[54,150],[100,152],[126,130]],1,0,9,2,['#a8321f',gB,'#f7b72c'])+zjS([[34,100],[10,88],[-6,106],[-34,98]],[[28,124],[8,112],[-10,130],[-42,120]],1,0,9,2,['#a8321f',gB,'#f7b72c'])+L('M-38,108C-58,98 -64,122 -86,112S-108,130 -128,118','#c8352b',5)
- +P('M92,150C114,148 130,140 142,120C146,110 153,104 157,108C161,112 160,122 158,130C152,152 130,170 100,176Z',gC,`stroke="${gB}" stroke-width="5" stroke-linejoin="round"`)
- +G('translate(127,172)',P('M-32,0Q0,16 32,0L24,-4H-24Z','#f7b72c',`stroke="${gB}" stroke-width="5" stroke-linejoin="round"`)+P('M-13,0V-29H13V0Z',gC,`stroke="${gB}" stroke-width="5" stroke-linejoin="round"`)+L('M-5,-23V-9M5,-23V-14',gB,3)+L('M0,-31V-42',gB,5)+(l?P('M0,-38C-17,-44 -13,-64 0,-92C13,-64 17,-44 0,-38Z','#f7b72c',`stroke="${gB}" stroke-width="4"`)+P('M0,-42C-7,-46 -6,-56 0,-70C6,-56 7,-46 0,-42Z','#a8321f'):''))
- +P('M42,134C32,158 38,182 56,194C64,206 76,216 92,220C95,206 98,196 103,186C104,176 102,168 98,160C90,156 84,148 78,136Z',gB,`stroke="${gC}" stroke-width="4.6" stroke-linejoin="round"`)+L('M84,214L95,180',"#f7b72c",6))};
+ +L('M112,36C98,24 84,18 68,20C52,22 44,34 24,39M90,70C76,58 60,54 48,59M86,94C74,86 60,88 48,97',gC,4.6)+L('M26,132C12,166 16,204 0,242M50,196C46,226 42,250 30,268M94,212C92,230 88,246 78,258',gC,4.6)
+ +rep(5,i=>P(`M${22+i*17},${222+i%2*5}l7,10 -7,10 -7,-10Z`,'#f7b72c'))
+ +P(ZJO,gB)+L(ZJOr,gC,6)+L(ZJOf,gC,4)
+ +zjW(1.1,ZJK,10,'M-154,97C-168,90 -178,103 -196,94M-153,102C-168,105 -172,116 -190,113M-150,107C-160,113 -162,124 -178,126',['#a8321f','#741d14',gB,'#c8352b'])+zjS([[34,94],[52,114],[90,117],[115,103]],[[28,111],[50,135],[92,138],[118,119]],1,0,9,2,['#a8321f',gB,'#f7b72c'])
+ +P(ZJR,gB,`stroke="${gC}" stroke-width="4.6" stroke-linejoin="round"`)+L('M66,150C80,172 100,186 130,189',gC,4)
+ +G('translate(140,168)',P('M-32,0Q0,16 32,0L24,-4H-24Z','#f7b72c',`stroke="${gB}" stroke-width="5" stroke-linejoin="round"`)+P('M-13,0V-29H13V0Z',gC,`stroke="${gB}" stroke-width="5" stroke-linejoin="round"`)+L('M-5,-23V-9M5,-23V-14',gB,3)+L('M0,-31V-42',gB,5)+(l?P('M0,-38C-17,-44 -13,-64 0,-92C13,-64 17,-44 0,-38Z','#f7b72c',`stroke="${gB}" stroke-width="4"`)+P('M0,-42C-7,-46 -6,-56 0,-70C6,-56 7,-46 0,-42Z','#a8321f'):'')));
 /* tkanina: postać z kwadratowych oczek, każde ma 3 jednostki. Litery to kolory nitek */
-const TKZ=`..kkk...............
-.kwwwkkkkkk.........
-..kkwwwwwwwk........
-...kwwwwwwwwk.......
-..kwwwkkkkkwwk......
-..kwwkkffffkwk......
-..kwwkfffffkwk......
-..kwwkfkkfkkwk......
-..kwwkfffffkwk......
-..kwwwkfffkwwk......
+const TKZ=`......kkkkk.........
+....kkwwwwwkk.......
+.kkkwwwwwwwwwk......
+kwwwwwwwwwwwwwk.....
+.kkkkwwwwwwkkkkk....
+....kwwwwwkkkkkk....
+....kwwwwkkkkkkk....
+....kwwwwkkkkkk.....
+....kwwwwwkkkkk.....
+....kwwwwwwkkk......
 r.rrrrrrrrrrrk..k...
-.rroorroorroorkkwkk.
-r.rrrrrrrrrrrkwkwwk.
-..kwbwwwwwwwwwwfwwk.
-.kwwbwwwwwwwwwffoook
-.kwbwwwwwwbkkkkkkkk.
-kwwbwwwbwwbwk.......
-kwbwwwwbwwbwk.......
-kwbwwwbwwwbwwk......
-.kwwkwbwkwwbwk......
-..kk.kkk.kkkkk......`.split('\n'),TKF={k:()=>aB,w:()=>aC,f:()=>'#f6c98c',r:()=>aR,o:()=>'#f7c65a',R:()=>aR,b:()=>aT};
-const zjTka=l=>G('translate(-27,-63)',TKZ.map((w,j)=>{let o='',i=0;while(i<w.length){let n=i;while(w[n]===w[i])n++;if(w[i]!=='.')o+=R(i*3,j*3,(n-i)*3,3.1,TKF[w[i]]());i=n}return o}).join('')+(l?R(45,18,12,9,aO)+R(48,12,6,18,aO)+R(48,18,6,9,'#ffe9a8'):'')+L(rep(20,j=>`M0,${j*3+3}H60`),aB,.35,'opacity=".3"'));
-/* kamień runiczny: ryte kontury zapuszczone czerwoną farbą, tak samo jak okręt obok */
-const zjRyt=l=>{const o=(q=13)=>`stroke="${nR}" stroke-width="${q}" stroke-linejoin="round"`,W='#eef0ff',D='#d4dcff';return G('translate(-14,0) scale(.2) translate(0,-300)',
- P('M106,10C92,-4 68,-5 50,7C38,15 24,20 10,18C22,28 33,40 35,60C36,82 28,98 20,116C4,152 4,200 -6,240C-13,266 -32,286 -58,296C-40,304 -10,304 8,298H86C100,282 104,256 106,226C110,190 112,160 108,136C120,118 129,98 129,70C129,44 120,22 106,10Z',W,o(15))
- +L('M36,132C22,170 22,214 6,262M62,196C58,230 56,254 50,278M88,192C88,222 86,250 80,276',nR,8)
- +P('M102,26C80,28 66,48 66,71C66,94 80,108 98,108C114,108 122,92 122,69C122,48 116,28 102,26Z',D,o(10))+L('M80,66q9,9 18,0M106,66q5,6 11,0M96,92h10',nR,8)
- +P('M36,98C60,124 98,128 124,110L126,132C100,154 54,152 24,120ZM34,102C10,90 -6,108 -40,98L-46,122C-12,132 6,114 28,126Z',nR,o(6))+L('M-44,110C-62,100 -70,124 -92,114S-114,132 -134,120',nR,9)
- +P('M98,160C118,154 132,142 142,122C146,110 155,106 159,112C162,122 158,140 150,150C138,166 122,174 104,180Z',W,o(10))
- +G('translate(130,170)',P('M-34,0Q0,18 34,0L24,-6H-24Z',nG,o(8))+P('M-14,-2V-30H14V-2Z',W,o(8))+(l?P('M0,-34C-17,-42 -13,-64 0,-92C13,-64 17,-42 0,-34Z',nG,o(8)):L('M0,-34V-48',nR,8)))
- +P('M42,136C32,160 38,184 58,196C68,210 80,220 96,224C98,208 104,196 108,186C108,174 104,164 98,156C88,152 82,146 78,138Z',W,o(12))+L('M62,160C62,176 72,190 88,204',nR,7))};
+.rroorroorroorkwwwk.
+r.rrrrrrrrrrrrkwwwk.
+...kwwbwwwwwwwkwwwk.
+..kwwbwwwwwwwooooook
+..kwbwwwbwwwwwwwwwk.
+.kwwbwwbwwwwkkkkkk..
+.kwbwwwbwwwwk.......
+kwwbwwbwwkwwk.......
+kwkwwkbwk.kwk.......
+k..kk.kk...k........`.split('\n'),TKF={k:()=>aB,w:()=>aC,f:()=>'#fff3c4',r:()=>aR,o:()=>'#f7c65a',R:()=>aR,b:()=>aT};
+const zjTka=l=>G('translate(-27,-63)',TKZ.map((w,j)=>{let o='',i=0;while(i<w.length){let n=i;while(w[n]===w[i])n++;if(w[i]!=='.')o+=R(i*3,j*3,(n-i)*3,3.1,TKF[w[i]]());i=n}return o}).join('')+(l?R(42,18,15,9,aO)+R(45,12,9,18,aO)+R(48,18,3,9,'#ffe9a8'):'')+L(rep(20,j=>`M0,${j*3+3}H60`),aB,.35,'opacity=".3"'));
+/* kamień runiczny: ryte kontury zapuszczone czerwoną farbą, tak samo jak okręt obok; w kapturze ciemniejszy kamień */
+const zjRyt=l=>{const o=(q=13)=>`stroke="${nR}" stroke-width="${q}" stroke-linejoin="round" stroke-linecap="round"`,W='#eef0ff';return G('translate(-14,0) scale(.2) translate(0,-300)',
+ P('M34,98C24,108 14,124 9,146C1,180 4,218 -10,246C-26,272 -60,284 -98,276C-76,298 -40,302 -10,290C-18,304 -32,312 -50,313C-18,324 16,312 36,288C42,300 40,312 32,321C58,311 76,290 82,264C91,276 95,290 92,304C106,282 108,250 109,222C112,190 114,144 110,104Z',W,o(15))+L('M30,146C18,176 20,208 6,240M58,208C54,234 50,252 40,270M92,214C92,234 88,248 80,262',nR,8)
+ +P('M148,64C132,56 114,56 100,66C84,78 84,100 98,120L112,122C132,108 146,88 148,64Z','#40358f',o(9))+P('M148,64C142,42 126,20 104,10C88,2 70,2 56,10C42,18 34,28 14,29C-6,30 -22,16 -52,20C-32,40 -8,46 8,58C24,70 32,82 28,112L98,120C84,100 84,78 100,66C114,56 132,56 148,64Z',W,o(14))+L('M100,36C88,26 74,24 62,30C50,38 40,48 26,50M80,70C68,62 58,60 48,64',nR,7)
+ +P('M26,92C52,118 92,122 118,104L122,128C94,148 48,146 18,116Z',nR,o(7))+L('M36,108C60,126 90,128 112,118',W,5,'stroke-dasharray="1 11"')+P('M24,94C4,88 -14,70 -48,80L-50,102C-20,94 -2,112 18,116Z',nR,o(7))+L('M-50,91C-70,92 -80,114 -102,105S-124,122 -144,111',nR,9)
+ +P(ZJR,W,o(12))+L('M70,156C82,176 102,190 130,194',nR,7)
+ +G('translate(142,168)',P('M-34,0Q0,18 34,0L24,-6H-24Z',nG,o(7))+P('M-13,-2V-32H13V-2Z',W,o(7))+(l?P('M0,-34C-17,-42 -13,-64 0,-92C13,-64 17,-42 0,-34Z',nG,o(8)):L('M0,-34V-48',nR,8))))};
 /* malowany parawan: płaskie barwy, cienki tusz, wzór fal na szacie i dół, który rozpływa się w nic */
-const zjPar=l=>{const o=(q=7)=>`stroke="${jK}" stroke-width="${q}" stroke-linejoin="round" stroke-linecap="round"`;return G('translate(-14,0) scale(.2) translate(0,-300)',
- P('M106,10C92,-4 68,-5 50,7C38,15 24,20 10,18C22,28 33,40 35,60C36,82 28,98 20,116C6,150 10,192 2,226C-6,256 -26,280 -62,294C-30,304 16,296 44,272C54,288 48,306 30,322C66,318 92,292 98,258C108,222 112,176 108,136C120,118 129,98 129,70C129,44 120,22 106,10Z',frb('zjq',id=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#fffaf0"/><stop offset=".72" stop-color="#cfdcf6" stop-opacity=".95"/><stop offset="1" stop-color="#7fa6e0" stop-opacity=".15"/></linearGradient>`),`stroke="${frb('zjr',id=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="${jK}"/><stop offset="1" stop-color="${jK}" stop-opacity=".25"/></linearGradient>`)}" stroke-width="8" stroke-linejoin="round"`)
- +[[22,214],[46,214],[70,214],[34,236],[58,236],[82,236],[18,196],[92,212],[22,258],[46,256],[70,256]].map(([x,y])=>L(`M${x-11},${y}a11,11 0 0 1 22,0M${x-5.5},${y}a5.5,5.5 0 0 1 11,0`,'#5b86d2',3)).join('')
- +L('M50,8C62,12 69,20 69,30M34,62C44,52 52,48 60,46',jK,3.4,'opacity=".5"')
- +P('M102,18C76,20 61,44 61,69C61,94 77,112 98,112C116,112 125,92 125,68C125,44 119,20 102,18Z','#1c1640',o(5))
- +P('M104,32C84,32 75,50 75,70C75,90 86,104 100,105C113,104 120,90 120,70C120,50 116,32 104,32Z','#fff6e8',o(4))
- +L('M80,64q9,4 19,0M106,64q6,3 11,0',jK,5)+L('M80,53q9,-6 18,-2M105,51q6,-4 11,0',jK,3,'opacity=".6"')+L('M103,62l5,13q-3,3 -7,1',jK,3)+L('M98,90h8',jV,5)
- +zjS([[36,96],[60,122],[98,126],[124,108]],[[24,118],[54,150],[100,152],[126,130]],1,0,9,2,[jV,jK,'#ffd9c4'])+zjS([[34,100],[10,88],[-6,106],[-34,98]],[[28,124],[8,112],[-10,130],[-42,120]],1,0,9,2,[jV,jK,'#ffd9c4'])+L('M-38,108C-58,98 -64,122 -86,112S-108,130 -128,118',jV,5)
- +P('M92,150C114,148 130,140 142,120C146,110 153,104 157,108C161,112 160,122 158,130C152,152 130,170 100,176Z','#fffaf0',o(6))
- +G('translate(127,172)',(l?C(0,-44,90,'url(#zjg)'):'')+P('M-32,0Q0,16 32,0L24,-5H-24Z',jG,o(5))+P('M-13,-2V-26H13V-2Z','#fff6e8',o(5))+(l?P('M0,-30C-20,-38 -15,-60 -4,-72C-3,-62 4,-62 3,-88C18,-66 20,-40 0,-30Z','#f2622e',o(4))+P('M0,-34C-8,-40 -5,-52 1,-58C7,-50 8,-40 0,-34Z','#ffe28a'):L('M0,-28V-40',jK,5)))
- +P('M42,134C32,158 38,182 56,194C64,206 76,216 92,220C95,206 98,196 103,186C104,176 102,168 98,160C90,156 84,148 78,136Z','#fffaf0',o(7))+P('M92,220C95,206 98,196 103,186L96,180C90,190 84,200 80,212Z',jV,o(4))+L('M58,152C58,168 66,182 80,196',jK,3,'opacity=".5"'))};
+const zjPar=l=>{const o=(q=7)=>`stroke="${jK}" stroke-width="${q}" stroke-linejoin="round" stroke-linecap="round"`,tusz=frb('zjr',id=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="${jK}"/><stop offset="1" stop-color="${jK}" stop-opacity=".2"/></linearGradient>`);return G('translate(-14,0) scale(.2) translate(0,-300)',
+ P(ZJB,frb('zjq',id=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#fffaf0"/><stop offset=".66" stop-color="#cfdcf6" stop-opacity=".95"/><stop offset="1" stop-color="#7fa6e0" stop-opacity=".15"/></linearGradient>`),`stroke="${tusz}" stroke-width="7" stroke-linejoin="round"`)
+ +[[22,214],[46,214],[34,236],[58,236],[82,236],[18,196],[92,212],[14,258],[38,258],[62,258]].map(([x,y])=>L(`M${x-11},${y}a11,11 0 0 1 22,0M${x-5.5},${y}a5.5,5.5 0 0 1 11,0`,'#5b86d2',3)).join('')
+ +zjW(1.1,ZJK,10,'M-154,97C-168,90 -178,103 -196,94M-153,102C-168,105 -172,116 -190,113M-150,107C-160,113 -162,124 -178,126',[jV,'#8e2a22',jK,jV])
+ +P(ZJH,'#fffaf0',o(7))+L('M112,42C100,30 86,22 70,24C52,26 44,36 28,41M88,72C76,60 62,56 48,62',jK,3.2,'opacity=".5"')
+ +P(ZJO,'#1c1640',o(5))+[[118,70,1.6],[131,72,2.2],[125,80,1.3],[133,86,1.5],[117,92,1.8],[126,96,1.3],[111,84,1.2],[113,106,1.4]].map(([x,y,r])=>C(x,y,r,jG)).join('')+L(ZJOr,jG,4.6)
+ +zjS([[34,94],[52,114],[90,117],[115,103]],[[28,111],[50,135],[92,138],[118,119]],1,0,9,2,[jV,jK,'#ffd9c4'])
+ +P(ZJR,'#fffaf0',o(6.4))+P('M157,188C156,213 146,237 128,259C129,243 124,231 115,221C126,214 142,204 157,188Z',jV,o(4))+L('M66,150C78,172 100,186 130,189',jK,3,'opacity=".5"')
+ +G('translate(140,168)',(l?C(0,-44,90,'url(#zjg)'):'')+P('M-32,0Q0,16 32,0L24,-5H-24Z',jG,o(5))+P('M-13,-2V-26H13V-2Z','#fff6e8',o(5))+(l?P('M0,-30C-20,-38 -15,-60 -4,-72C-3,-62 4,-62 3,-88C18,-66 20,-40 0,-30Z','#f2622e',o(4))+P('M0,-34C-8,-40 -5,-52 1,-58C7,-50 8,-40 0,-34Z','#ffe28a'):L('M0,-28V-40',jK,5))))};
 /* którym stylem rysować go w danym obrazku; w tkaninie przesuwa się o całe oczka */
 const zjSt=v=>/^a_(steps|cloth|weft)$/.test(v)?[zjTka,3]:/^(g_(frieze2?|laby)|u_g2)$/.test(v)?[zjWaz]:v==='n_ship'?[zjRyt]:v==='j_cave'?[zjPar]:[l=>travArt(l,undefined,1)];
 
@@ -157,16 +173,20 @@ const odin=(f,w)=>{const o=(q=4)=>`stroke="${INK}" stroke-width="${q}" stroke-li
  /* wąsy opadają wzdłuż brody i zawijają się na końcach jak na kamieniach runicznych */
  +(d=>L(d,INK,20)+L(d,'#cfc5ec',13))('M114,348C114,342 106,340 102,348C96,362 114,372 126,358C140,340 130,314 138,286C146,258 176,252 200,266C224,252 254,258 262,286C270,314 260,340 274,358C286,372 304,362 298,348C294,340 286,342 286,348')
  +bh('M195,260C172,252 149,262 143,286C137,314 145,338 131,357M205,260C228,252 251,262 257,286C263,314 255,338 269,357')+L('M200,262V272',INK,3.4)};
-/* Norny: wysokie, w spiczastych kapturach; oczy w cieniu, brody i dłonie oświetla złota nić. k: 0 młoda, 1 dorosła, 2 stara */
-const norn=(x,H,k,f)=>{const w=n3(f),[c,d,h,s,sk,wl]=[['#2c5fb8','#16265f','#4f86dc','#b8cdf2','#f2d2ae','#e2b45c'],['#b8322e','#5a1030','#dd5a3c','#f0a070','#e9bd94','#6b3a22'],['#6a4aa8','#2e1c62','#9477d2','#cdbcf0','#d9c3a8','#cfc8be']][k],o=(q=3)=>`stroke="${INK}" stroke-width="${q}" stroke-linejoin="round"`,y=-H,b=k===2?6:0;
+/* Norny: wysokie, w spiczastych kapturach i pelerynach; oczy w cieniu, brody i dłonie oświetla złota nić. k: 0 młoda, 1 dorosła, 2 stara */
+const nKol=[['#2c5fb8','#16265f','#4f86dc','#b8cdf2','#f2d2ae','#e2b45c'],['#b8322e','#5a1030','#dd5a3c','#f0a070','#e9bd94','#6b3a22'],['#6a4aa8','#2e1c62','#9477d2','#cdbcf0','#d9c3a8','#cfc8be']];
+const norn=(x,H,k,f)=>{const w=n3(f),[c,d,h,s,sk,wl]=nKol[k],o=(q=3)=>`stroke="${INK}" stroke-width="${q}" stroke-linejoin="round"`,y=-H,b=k===2?6:0;
  return G(`translate(${x},322)`,
  P(`M${b},${y}C${b-9},${y+5} ${-25+b},${y+25} ${-27+b},${y+50}C${-28+b},${y+62} -35,${y+68} -39,${y+84}C-45,${((y+84)*.72).toFixed(1)} -48,${((y+84)*.34).toFixed(1)} -52,0H52C48,${((y+84)*.34).toFixed(1)} 45,${((y+84)*.72).toFixed(1)} 39,${y+84}C35,${y+68} ${28+b},${y+62} ${27+b},${y+50}C${25+b},${y+25} ${9+b},${y+5} ${b},${y}Z`,gh(d,c,d),o(3.2))
  /* suknia między połami płaszcza, na dole haft */
  +P(`M-8,${y+80}C-13,${((y+80)*.7).toFixed(1)} -19,${((y+80)*.35).toFixed(1)} -24,0H24C19,${((y+80)*.35).toFixed(1)} 13,${((y+80)*.7).toFixed(1)} 8,${y+80}Z`,gv(h,c),o(2.2))+P('M-22.4,-13H22.4L24,-2H-24Z',nG,o(1.8))+L('M-21,-4l5.2,-7 5.2,7 5.2,-7 5.2,7 5.2,-7 5.2,7 5.2,-7 5.2,7',nR,1.8)
- +L(`M-31,${y+96}C-36,${((y+96)*.7).toFixed(1)} -38,${((y+96)*.35).toFixed(1)} -41,-4M31,${y+96}C36,${((y+96)*.7).toFixed(1)} 38,${((y+96)*.35).toFixed(1)} 41,-4M-8,-18Q-6,-34 -5,-46M9,-18Q7,-34 6,-46`,INK,1.8,'opacity=".5"')
- +L(`M-24,${y+78}C-31,${y+96} -36,${((y+84)*.5).toFixed(1)} -44,-8M24,${y+78}C31,${y+96} 36,${((y+84)*.5).toFixed(1)} 44,-8`,s,1.8,`opacity="${w?.75:.35}"`)
+ +L(`M-31,${y+122}C-35,${((y+122)*.7).toFixed(1)} -38,${((y+122)*.35).toFixed(1)} -41,-4M31,${y+122}C35,${((y+122)*.7).toFixed(1)} 38,${((y+122)*.35).toFixed(1)} 41,-4M-8,-18Q-6,-30 -5,-38M9,-18Q7,-30 6,-38`,INK,1.8,'opacity=".5"')
  +P(`M-13.4,${y+122}H13.4L14.6,${y+129}H-14.6Z`,nG,o(1.6))
- /* kaptur od środka, twarz spuszczona, na oczach cień */
+ /* peleryna: od szyi na ramiona, z przodu rozchylona; pod nią cień */
+ +[-1,1].map(z=>P(`M${z*47},${y+114}C${z*40},${y+124} ${z*30},${y+130} ${z*18},${y+131}L${z*17},${y+122}Z`,'#120826','opacity=".35"')+P(`M${z*6},${y+80}C${z*18},${y+74} ${z*33},${y+70} ${z*39},${y+83}C${z*44},${y+93} ${z*47},${y+103} ${z*48.5},${y+113}C${z*40},${y+121} ${z*30},${y+125} ${z*18.5},${y+126}C${z*15},${y+112} ${z*11},${y+94} ${z*6},${y+80}Z`,z<0?gh(d,c):gh(c,d),o(2.8))
+  +L(`M${z*46},${y+107.6}C${z*38},${y+115} ${z*29},${y+119} ${z*18},${y+120}`,nG,2)+L(`M${z*36},${y+88}C${z*39},${y+94} ${z*40},${y+99} ${z*40.6},${y+104}M${z*22},${y+92}C${z*25},${y+99} ${z*27},${y+106} ${z*27.6},${y+113}`,s,1.7,`opacity="${w?.6:.32}"`)).join('')
+ /* kaptur: osobno od ramion, od środka ciemny; twarz spuszczona, na oczach cień */
+ +P(`M${b},${y}C${b-9},${y+5} ${-25+b},${y+25} ${-27+b},${y+50}C${-28+b},${y+59} ${-29+b},${y+65} ${-31+b*.7},${y+72}C${-22+b*.5},${y+83} ${-10+b*.4},${y+88} ${b*.3},${y+88}C${10+b*.4},${y+88} ${22+b*.6},${y+83} ${31+b*.7},${y+72}C${29+b},${y+65} ${28+b},${y+59} ${27+b},${y+50}C${25+b},${y+25} ${9+b},${y+5} ${b},${y}Z`,gh(d,c,d),o(3))
  +P(`M${b},${y+17}C${-15+b},${y+22} ${-20+b},${y+42} ${-17+b},${y+58}C${-15+b},${y+72} ${-7+b},${y+80} ${b},${y+83}C${7+b},${y+80} ${15+b},${y+72} ${17+b},${y+58}C${20+b},${y+42} ${15+b},${y+22} ${b},${y+17}Z`,'#1d0f2e',o(2.2))
  +(k===0?[-1,1].map(z=>L(`M${z*11},${y+62}q${z*7},14 ${z*3},30q${-z*3},13 ${z},27`,INK,9)+L(`M${z*11},${y+62}q${z*7},14 ${z*3},30q${-z*3},13 ${z},27`,wl,5.8)+rep(6,i=>L(`M${z*(13.6+(i<3?i:4-i*.6))-2.5},${y+70+i*8}l5,4`,'#94692a',1.5))+L(`M${z*13-3.4},${y+118}h7`,nR,3)).join(''):'')
  +P(`M${b},${y+34}C${-10+b},${y+34} ${-13.6+b},${y+46} ${-12.6+b},${y+57}C${-11.6+b},${y+68} ${-5+b},${y+75} ${b},${y+75.6}C${5+b},${y+75} ${11.6+b},${y+68} ${12.6+b},${y+57}C${13.6+b},${y+46} ${10+b},${y+34} ${b},${y+34}Z`,gv(mix(sk,'#4a2a5a',.6),sk,w?'#ffe0a0':sk))
@@ -176,13 +196,19 @@ const norn=(x,H,k,f)=>{const w=n3(f),[c,d,h,s,sk,wl]=[['#2c5fb8','#16265f','#4f8
  +P(`M${b},${y+17}C${-15+b},${y+22} ${-20+b},${y+42} ${-17+b},${y+56}C${-8+b},${y+48} ${8+b},${y+48} ${17+b},${y+56}C${20+b},${y+42} ${15+b},${y+22} ${b},${y+17}Z`,'#1d0f2e',`opacity="${w?.5:.68}"`)
  +L(`M${b},${y+3}C${-8+b},${y+9} ${-22+b},${y+28} ${-23.4+b},${y+50}`,s,1.8,'opacity=".6"')
  /* dwie owalne zapinki i sznur paciorków */
- +rep(7,i=>C((-7.5+i*2.5).toFixed(1),(y+99+Math.sin(i/6*Math.PI)*5).toFixed(1),1.8,['#3cc6ee',nR,'#f4ead0'][i%3]))+[-1,1].map(z=>EL(z*10.6,y+97,4.4,6,nG,o(1.8))+EL(z*10.6,y+97,1.5,2.8,'#8c5a14')).join(''))};
-const norny=f=>{const w=n3(f),rek=(d,x,y,c1,c2,sk)=>L(d,INK,19)+L(d,c1,14)+L(d,c2,2.4,'opacity=".6"')+EL(x,y,6.6,5.6,sk,`stroke="${INK}" stroke-width="2.2"`);
- return L('M32,322L42,186','#4a1a16',7)+L('M32,322L42,186','#c9803a',3.4)+(w?C(43,190,42,'url(#zjg)')+P('M41,160C27,170 26,196 38,212C46,214 54,208 57,196C59,180 54,166 41,160Z','#fff0c0',`stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"`)+L('M34,176q8,6 19,1M31,186q10,6 25,1M33,197q9,5 21,1M41,160L43,150',nG,1.8):L('M30,182L54,178M30,198L55,194M41,186V160',INK,5)+L('M30,182L54,178M30,198L55,194M41,186V160','#c9803a',2.4))
- +norn(84,150,0,f)+(w?L('M44,213C48,250 76,262 113,241',nG,2.6):'')+L('M60,238C52,246 46,254 41,262',INK,17)+L('M60,238C52,246 46,254 41,262','#2c5fb8',12)+EL(39,264,5.8,6.2,'#f2d2ae',`stroke="${INK}" stroke-width="2"`)
- +norn(316,138,2,f)+norn(200,192,1,f)
- +rek('M178,214C156,220 138,228 122,237',113,240,'#b8322e','#f0a070','#e9bd94')+rek('M222,214C242,220 262,230 280,240',289,244,'#b8322e','#f0a070','#e9bd94')+L('M126,229l6,11M275,232l-6,11',nG,3.4)
- +G('translate(356,268) rotate(9)',R(-8,-40,16,72,'#c9803a',`stroke="${INK}" stroke-width="2.4" rx="2"`)+rune(3,0,-26,.66,INK,0,2.4)+rune(7,0,-7,.66,INK,0,2.4)+rune(9,0,13,.66,INK,0,2.4))+L('M350,262C362,272 362,282 357,287',INK,17)+L('M350,262C362,272 362,282 357,287','#5a3c96',12)+EL(353,290,6.2,5.4,'#d9c3a8',`stroke="${INK}" stroke-width="2"`)};
+ +rep(7,i=>C((-7.5+i*2.5).toFixed(1),(y+100+Math.sin(i/6*Math.PI)*5).toFixed(1),1.8,['#3cc6ee',nR,'#f4ead0'][i%3]))+[-1,1].map(z=>EL(z*10.6,y+98,4.4,6,nG,o(1.8))+EL(z*10.6,y+98,1.5,2.8,'#8c5a14')).join(''))};
+/* Przedramię w rękawie: E łokieć wystaje spod peleryny, W nadgarstek; ręka celuje dalej w tę samą stronę. m: 0 dwa palce trzymają nitkę, 1 pięść na kiju, 2 otwarta dłoń; z=-1 odbija dłoń */
+const nDlo=[['M-6,-4.4C1,-7 7,-7.2 12,-5C15.4,-3.6 17,-1.6 16,0C14.6,1.4 11.6,.2 9.6,.6C11.6,2 11.8,4 10,4.8C7.6,6.6 2,6.8 -6,4.4Z','M9.6,.6C7.4,.8 5.4,.4 3.6,-.6M10,4.8C7.8,5 6.2,4.4 5.2,3.4'],['M-6,-4.6C0,-7.4 6,-8.4 9.6,-7.4C12.8,-6.4 13.4,-3.4 12.6,0C13.2,3.4 12,6.6 9,7.2C5,7.8 0,6.8 -6,4.6Z','M4,-3.4C7,-3.2 10,-3.2 12.4,-3.4M3.6,.2C7,.4 10,.4 12.6,.2M4,3.8C7,4 10,4 12,3.8'],['M-6,-4.2C1,-4.8 6,-3.6 10.6,-5.6C14,-7.2 17,-6.6 16,-4.2C13.4,.6 8,5.2 1.6,5.4C-2,5.4 -4.6,5 -6,4.4Z','M15,-3.4C11,-.6 7,.4 3,.6']];
+const nRek=(E,W,s,k,m=0,z=1,w0=15,w1=19)=>{const[c,d,h,j,sk]=nKol[k],a=Math.atan2(W[1]-E[1],W[0]-E[0]),l=Math.hypot(W[1]-E[1],W[0]-E[0])/s,g=w0/2,q=w1/2,o=t=>`stroke="${INK}" stroke-width="${t}" stroke-linejoin="round"`;
+ return G(`translate(${E}) rotate(${(a*180/Math.PI).toFixed(1)}) scale(${s},${s*z})`,P(`M${l-2},${-q+1}C${l+4},${-q+5} ${l+4},${q-5} ${l-2},${q-1}Z`,'#1d0f2e',o(2.2))+G(`translate(${l+3},0)`,P(nDlo[m][0],sk,o(2))+L(nDlo[m][1],mix(sk,'#5a2a2a',.55),1.3))
+  +P(`M0,${-g}C${l*.4},${-g-1} ${l*.7},${-q-.6} ${l},${-q}C${l-3.6},${-q*.4} ${l-3.6},${q*.4} ${l},${q}C${l*.7},${q+1.6} ${l*.4},${g+2} 0,${g}C${-g*1.3},${g} ${-g*1.3},${-g} 0,${-g}Z`,gv(h,c,d),o(2.8))+L(`M${l-3},${-q+.4}C${l-6.4},${-q*.4} ${l-6.4},${q*.4} ${l-3},${q-.4}`,nG,2.2)+L(`M${l*.12},${-g*.2}C${l*.36},${g*.1} ${l*.52},0 ${l*.68},${-q*.3}M${l*.2},${g*.55}C${l*.4},${g*.8} ${l*.56},${q*.5} ${l*.7},${q*.4}`,j,1.5,'opacity=".55"'))};
+const norny=f=>{const w=n3(f);
+ return G('translate(-14,0)',L('M32,322L42,186','#4a1a16',7)+L('M32,322L42,186','#c9803a',3.4)+(w?C(43,190,42,'url(#zjg)')+P('M41,160C27,170 26,196 38,212C46,214 54,208 57,196C59,180 54,166 41,160Z','#fff0c0',`stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"`)+L('M34,176q8,6 19,1M31,186q10,6 25,1M33,197q9,5 21,1M41,160L43,150',nG,1.8):L('M30,182L54,178M30,198L55,194M41,186V160',INK,5)+L('M30,182L54,178M30,198L55,194M41,186V160','#c9803a',2.4)))
+ +norn(84,150,0,f)+norn(316,138,2,f)+norn(200,192,1,f)
+ +G('translate(371,264) rotate(7)',R(-8,-40,16,72,'#c9803a',`stroke="${INK}" stroke-width="2.4" rx="2"`)+rune(3,0,-26,.66,INK,0,2.4)+rune(7,0,-7,.66,INK,0,2.4)+rune(9,0,13,.66,INK,0,2.4))
+ /* nić idzie przez wszystkie trzy: z kądzieli, przez palce młodej i dorosłej, do starej */
+ +(w?L('M36,212C42,246 64,268 92,266C122,262 152,252 188,248H212C230,254 246,266 263,274',INK,5)+L('M36,212C42,246 64,268 92,266C122,262 152,252 188,248H212C230,254 246,266 263,274',nG,2.8):'')
+ +nRek([54,304],[34,276],1,0,1)+nRek([118,306],[103,279],1,0,0,-1)+nRek([160,270],[175,257],1,1,0)+nRek([240,270],[225,257],1,1,0,-1)+nRek([350,314],[362,292],1,2,1,-1)+nRek([284,314],[272,289],1,2,0)};
 /* trzy postacie patrzą w słońce: widać je od tyłu, w płaszczach do ziemi, a ich cienie leżą na śniegu */
 const fiordL=(x,y,s,c,k)=>G(`translate(${x},${y}) scale(${s})`,P('M-9,0C-11,8 -16,20 -26,32H14C10,20 9,8 9,0Z','#20347a','opacity=".34"')
  +P('M0,-57C-6,-54 -9,-48 -9,-42C-9,-37 -12,-34 -14,-28C-17,-18 -17,-8 -18,1Q0,5 18,1C17,-8 17,-18 14,-28C12,-34 9,-37 9,-42C9,-48 6,-54 0,-57Z',gh(ton(c,-.16),c,ton(c,-.16)),`stroke="${nN}" stroke-width="2.4" stroke-linejoin="round"`)

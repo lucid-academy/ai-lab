@@ -20,14 +20,13 @@ const oW0=-1300,oW9=2112,oWW=oW9-oW0,
   +[-1,1].map(z=>P(`M${z*130},64L${z*150},-62C${z*152},-84 ${z*168},-92 ${z*176},-80C${z*182},-70 ${z*172},-62 ${z*166},-68L${z*150},64Z`,'#a8602a',`stroke="${INK}" stroke-width="5" stroke-linejoin="round"`)+C(z*166,-79,3,INK)).join('')),
  /* trzy prządki: stopy na y=640 */
  oPrz=(X,H,k,w,s=2.2)=>G(`translate(${X},${640-322*s}) scale(${s})`,norn(0,H,k,w?{i1:1,i2:1,i3:1}:{})),
- oRek=(d,c1,c2,x,y,sk)=>L(d,INK,37)+L(d,c1,28)+L(d,c2,4,'opacity=".6"')+EL(x,y,13.5,11.5,sk,`stroke="${INK}" stroke-width="4.4"`),
  /* klasy do ruchu: p0 najmłodsza, p1 średnia, p2 najstarsza (każda ze swoimi rzeczami), ni nić, kl kołyska, fl płomień, cp ciepłe światło i cienie, mx promień księżyca, nc noc, kr mrok dookoła świecy, dm dmuchnięcie, dy dym */
  oIzb=()=>oSci()+oOkn(640,206)+K('mx',oPro())+`<g class="cp" opacity="0">${oCie()+oCip()}</g>`+K('p0',oPrz(192,150,0))+K('p2',oPrz(626,138,2))+K('p1',oPrz(406,194,1))
-  +K('p0',L('M92,640V300','#170e2e',13)+L('M92,640V300','#a8602a',7)+P('M92,232C62,250 58,312 84,344C104,350 122,334 128,310C134,276 122,244 92,232Z','#c8352b',`stroke="${INK}" stroke-width="5" stroke-linejoin="round"`)+L('M74,268q18,12 44,2M66,292q24,14 60,2M70,316q22,12 50,0','#ff7a5e',3.4))
-  +K('ni',['#6e1616','#ee4634'].map((c,i)=>L('M124,300C170,330 220,372 296,384C340,420 470,420 516,384C528,470 580,546 672,550',c,i?4.6:8,'pathLength="100" stroke-dasharray="101"')).join(''))
-  +K('p1',oRek('M372,344C340,352 318,366 300,380','#b8322e','#f0a070',294,386,'#e9bd94')+oRek('M440,344C472,352 494,366 512,380','#b8322e','#f0a070',518,386,'#e9bd94'))
-  +K('p2',G('translate(34,52)',C(660,508,30,'#d93527',`stroke="${INK}" stroke-width="5"`)+L('M634,496q26,-18 52,2M632,510q28,-18 56,4M638,524q22,-16 44,2','#8f1f1a',3.4)+L('M646,484q-10,24 4,48M664,480q-10,26 8,54','#ff8468',2.8))+oRek('M690,470C726,506 738,556 722,582','#5a3c96','#cdbcf0',710,590,'#d9c3a8'))
-  +K('p0',oSwi(404,540,1.25)+`<g class="fl" opacity="0">${oSwi(404,540,1.25,1)+oPlo(404,540,1.25)}</g>`+oRek('M236,430C270,470 320,520 376,540','#2c5fb8','#b8cdf2',384,544,'#f2d2ae'))
+  +K('p0',L('M70,640V300','#170e2e',13)+L('M70,640V300','#a8602a',7)+P('M70,232C40,250 36,312 62,344C82,350 100,334 106,310C112,276 100,244 70,232Z','#c8352b',`stroke="${INK}" stroke-width="5" stroke-linejoin="round"`)+L('M52,268q18,12 44,2M44,292q24,14 60,2M48,316q22,12 50,0','#ff7a5e',3.4)+nRek([118,604],[86,548],2.2,0,1))
+  +K('ni',['#6e1616','#ee4634'].map((c,i)=>L('M102,300C150,334 206,404 278,426C340,470 472,470 534,426C552,486 596,546 664,548',c,i?4.6:8,'pathLength="100" stroke-dasharray="101"')).join(''))
+  +K('p1',nRek([322,492],[294,446],2.2,1,0)+nRek([490,492],[518,446],2.2,1,0,-1))
+  +K('p2',C(680,574,30,'#d93527',`stroke="${INK}" stroke-width="5"`)+L('M654,562q26,-18 52,2M652,576q28,-18 56,4M658,590q22,-16 44,2','#8f1f1a',3.4)+L('M666,550q-10,24 4,48M684,546q-10,26 8,54','#ff8468',2.8)+nRek([736,628],[712,614],2.2,2,2,-1))
+  +K('p0',oSwi(404,540,1.25)+`<g class="fl" opacity="0">${oSwi(404,540,1.25,1)+oPlo(404,540,1.25)}</g>`+nRek([262,566],[344,548],2.2,0,2,-1))
   +K('kl',oKol())+K('nc',oNoc())+`<g class="kr" opacity="0">${oKra()}</g>`
   +`<g class="dm" opacity="0">${['M618,486C560,462 500,458 440,452','M614,498C560,484 510,474 452,466','M610,508C570,502 520,494 470,482'].map((d,i)=>L(d,'#eef2ff',5-i,'pathLength="100" stroke-dasharray="46 200"')).join('')}</g>`
   +`<g class="dy" opacity="0">${L('M404,482c-20,-22 14,-40 0,-68s-16,-40 2,-66s2,-40 -8,-60','#e6ecff',6,'opacity=".75"')}</g>`;
@@ -60,7 +59,7 @@ const oTob=()=>P('M-62,-20C-40,-34 30,-34 56,-24C74,-16 74,16 56,24C28,34 -40,34
  oScho=()=>oSci()+oOkn(640,206)+oPro()+G('translate(120,70) scale(.62)',oKol().replace('translate(406,640)','translate(60,914)'))
   +K('sa',G('translate(628,700)',oSkr(1))+K('tb',G('translate(500,520) rotate(-8)',oTob()))+G('translate(628,700)',oSkP())+oMam({})+EL(470,540,17,14,'#f2cdb0',`stroke="${INK}" stroke-width="5"`)+L('M388,466C428,482 468,492 502,497',INK,39)+L('M388,466C428,482 468,492 502,497','#38a29a',29)+EL(516,500,16,13,'#f2cdb0',`stroke="${INK}" stroke-width="5"`))
   +`<g class="sb" opacity="0">${G('translate(628,700)',oSkr(0)+oSkP())+oMam({z:1})}</g>`+oNoc(.24);
-/* ---- trzysta lat: pięć pór w jednym pejzażu. Dom się starzeje, a jego jest coraz mniej ---- */
+/* ---- całe życie i trzysta lat po nim: pięć pór w jednym pejzażu. Ten dom i to drzewo wracają potem pod jego kapturem (zjDom w postacie.js) i w ostatniej scenie ---- */
 const oLT=[
  {n:['#7ec8d8','#f7d9c0','#ffd9a8'],g:['#6fbf62','#3f8f58'],b:'#8fcf9a'},
  {n:['#3f9fd8','#8fd6e0','#ffe9a6'],g:['#4fae4a','#25784a'],b:'#5fb878'},
@@ -73,15 +72,29 @@ const oLT=[
  oDrz=(i,x,y,s)=>{const r=rng(i*31+9);r();const pien=c=>L('M0,4C-4,-40 6,-70 0,-128M0,-70C-14,-92 -34,-100 -44,-122M0,-86C16,-104 32,-110 40,-134M-20,-98C-26,-112 -24,-126 -28,-142M20,-107C22,-122 16,-138 20,-152',INK,17)+L('M0,4C-4,-40 6,-70 0,-128M0,-70C-14,-92 -34,-100 -44,-122M0,-86C16,-104 32,-110 40,-134M-20,-98C-26,-112 -24,-126 -28,-142M20,-107C22,-122 16,-138 20,-152',c,10),
   kor=C=>[[0,-150,38],[-36,-132,30],[36,-138,31],[-18,-172,28],[20,-176,29]].map(([a,b,q],j)=>C[0]&&EL(a,b,q,q*.9,C[j%C.length],`stroke="${INK}" stroke-width="4"`)).join('')+[[0,-150,34],[-34,-134,25],[34,-140,26],[-16,-170,24],[18,-174,24]].map(([a,b,q],j)=>EL(a,b,q,q*.9,C[j%C.length])).join('')+rep(26,()=>EL((-58+r()*116).toFixed(0),(-198+r()*92).toFixed(0),(3+r()*3).toFixed(1),(3+r()*2.4).toFixed(1),C[3],'opacity=".9"'));
   return G(`translate(${x},${y}) scale(${s})`,pien(['#8a5a3a','#7a4a2c','#6a3a34','#5a4a78','#3a3a7c'][i])+(i===0?kor(['#ffc2d4','#ffb0c8','#ffd6e0','#fff4f6']):i===1?kor(['#3f9c4a','#2f8a4c','#57b052','#a4dc6a']):i===2?kor(['#f08a2e','#e0622a','#f7a83a','#ffd76a'])+rep(9,j=>EL((-90+r()*170).toFixed(0),(-90+r()*96).toFixed(0),5,3.4,['#f08a2e','#e0622a','#f7c04a'][j%3],`stroke="${INK}" stroke-width="1.4"`)):L('M-5,-128q5,-7 10,0M-52,-122q8,-8 14,1M32,-136q8,-8 15,1M-34,-143q6,-6 11,0M14,-153q6,-6 12,0M-10,-74q-14,-14 -28,-24M12,-90q14,-10 26,-26','#f4f8ff',6)))},
- /* chłopiec: jeszcze zupełnie zwyczajny, w za długim szaliku */
- oMal=()=>{const o=(q=4.4)=>`stroke="${INK}" stroke-width="${q}" stroke-linejoin="round"`;return P('M-18,-40L-22,-6H-4L-2,-34ZM4,-34L10,-6H28L20,-40Z','#3f4f9c',o())+P('M-26,-12H-3V0H-30Q-31,-9 -26,-12ZM8,-12H28Q36,-8 38,0H8Z','#6a3a20',o())
-  +P('M-15,-92C-28,-86 -36,-66 -38,-52L-26,-46C-24,-56 -20,-66 -14,-72Z','#3f9c6a',o())+EL(-33,-46,6.4,6,'#f4cdb0',o(3))
-  +P('M-22,-34C-26,-60 -22,-86 -8,-94H10C24,-86 28,-60 26,-34C10,-28 -8,-28 -22,-34Z',gv('#4fae78','#2f8060'),o())+P('M-23,-41C-8,-35 12,-35 27,-41L26,-33C10,-27 -8,-27 -22,-33Z','#f2b632',o(3))+R(-20,-62,44,7,'#6a3a20')
-  +P('M12,-92C26,-88 38,-74 44,-62L34,-54C28,-64 20,-70 12,-74Z','#4fae78',o())+EL(41,-55,6.4,6,'#f4cdb0',o(3))
-  +P('M-4,-146C-26,-148 -34,-128 -30,-112C-27,-98 -14,-92 4,-92C20,-92 30,-100 32,-114L37,-120L32,-124C32,-140 16,-147 -4,-146Z','#f4cdb0',o())+C(16,-119,2.7,INK)+C(28,-119,2.3,INK)+L('M11,-127q5,-3 9,-1M26,-128q3,-1 5,1','#8a4a2a',2.4)+L('M20,-104h6','#a8483c',3)+EL(9,-109,5,3.4,'#ee9a86','opacity=".7"')
-  +P('M-32,-108C-42,-132 -24,-158 4,-156C24,-156 34,-142 33,-130C22,-136 14,-138 6,-134C-4,-130 -14,-128 -18,-116C-20,-110 -28,-104 -32,-108Z','#e0a24a',o())+L('M-24,-124C-18,-140 -4,-148 10,-146M-10,-134C-4,-142 8,-146 20,-142','#b8762c',2.6)
-  +zjS([[-24,-104],[-8,-88],[14,-86],[30,-98]],[[-28,-88],[-10,-70],[18,-68],[33,-84]],.62,1,8,2)+zjS([[-22,-100],[-46,-104],[-58,-74],[-92,-80]],[[-26,-84],[-42,-86],[-56,-56],[-96,-62]],.62,1,9,2)+L('M-94,-72C-108,-78 -112,-60 -126,-66S-140,-52 -152,-58','#ee4634',3.4)},
- oOso=(x,y,s,k,tl,op,b,h=30)=>G(`translate(${x},${y}) scale(${s}) translate(-60,-300)`,(b?P('M10,284H40V304H2Q0,290 10,284ZM60,284H88Q100,292 104,304H60Z','#6a3a20',`stroke="${INK}" stroke-width="7" stroke-linejoin="round"`):'')+(tl?P(ZJD,tl[0],`opacity="${tl[1]}"`):'')+zjF(0,k,1,1,0,h),op<1?`opacity="${op}"`:''),
+ /* póki żyje, widać go tylko od tyłu, bo jego twarzy nie widać w całej grze. Stopy w (0,0): chłopiec z mamą, mężczyzna z kosą, staruszek z laską */
+ oZy=[...'cms'].map(c=>()=>{const o=(q=4.4)=>`stroke="${INK}" stroke-width="${q}" stroke-linejoin="round"`,sk='#f0c4a0',rek=(d,q,w=13)=>L(d,INK,w+8)+L(d,q,w),wl=(d,f,k)=>P(d,f,o())+L(k,mix(f,'#5a2c12',.4),2.6),z=gv('#3f9c6a','#25684e');
+  return c==='c'?rek('M-44,-148C-58,-130 -62,-112 -57,-94','#38a29a')+EL(-56,-88,6.4,6.8,sk,o(3))+rek('M-10,-148C6,-130 18,-110 24,-94','#38a29a')
+   +P('M-54,-102C-64,-70 -76,-30 -80,0H24C20,-34 12,-74 2,-102Z',gv('#2f8f8a','#1b5a6e'),o())+P('M-78,-13H22L24,0H-80Z','#f2b632',o(3.4))+L('M-56,-20C-52,-50 -46,-74 -40,-94M-27,-18V-92M2,-20C0,-50 -6,-74 -13,-94','#123f54',3,'opacity=".7"')
+   +P('M-54,-100C-60,-124 -58,-148 -46,-158H-8C4,-148 8,-124 2,-100C-14,-94 -38,-94 -54,-100Z',gv('#38a29a','#257880'),o())+P('M-55,-108C-38,-100 -14,-100 3,-108L2,-97C-14,-91 -38,-91 -54,-97Z','#f2b632',o(3))
+   +P('M-27,-208C-46,-208 -54,-194 -53,-179C-52,-167 -46,-160 -43,-150L-27,-120L-11,-150C-8,-160 -2,-167 -1,-179C0,-194 -8,-208 -27,-208Z','#f4ead8',o())+L('M-42,-150C-34,-144 -20,-144 -12,-150M-40,-196C-36,-182 -38,-168 -42,-158M-14,-196C-18,-182 -16,-168 -12,-158','#b9a58c',2.8)
+   +P('M40,-36L38,-6H51L53,-32ZM55,-32L57,-6H70L66,-36Z','#3f4f9c',o())+P('M33,-12H52V0H30Q30,-9 33,-12ZM56,-12H72Q77,-7 77,0H56Z','#6a3a20',o())+rek('M66,-74C76,-64 78,-54 76,-44','#4fae78',7)+EL(76,-40,4.8,5,sk,o(2.6))+rek('M42,-74C36,-82 32,-86 29,-88','#4fae78',7)
+   +P('M35,-30C33,-54 36,-76 45,-82H61C71,-76 75,-54 72,-30C60,-25 47,-25 35,-30Z',gv('#4fae78','#2f8060'),o())+P('M35,-37C47,-32 60,-32 72,-37L72,-30C60,-25 47,-25 35,-30Z','#f2b632',o(2.6))+L('M36,-52H71','#6a3a20',5)+EL(27,-90,6.6,6.4,sk,o(3))
+   +wl('M53,-126C36,-126 30,-112 32,-99C33,-88 41,-79 53,-79C65,-79 73,-88 74,-99C76,-112 70,-126 53,-126Z','#e0a24a','M41,-113C45,-101 43,-92 41,-86M53,-119V-84M65,-113C61,-101 63,-92 65,-86')
+  :c==='m'?P('M-25,-70L-27,-8H-5L-2,-66ZM2,-66L5,-8H27L25,-70Z','#3f4f9c',o())+P('M-31,-18H-3V0H-36Q-36,-12 -31,-18ZM3,-18H31Q37,-9 37,0H3Z','#6a3a20',o())
+   /* kosa na ramieniu, bo to lato i sianokosy */
+   +L('M46,-78L4,-232',INK,12)+L('M46,-78L4,-232','#a8602a',6)+P('M4,-234C34,-246 74,-234 92,-200C68,-220 36,-222 8,-216Z','#dfe6f4',o())
+   +rek('M-30,-138C-46,-120 -50,-102 -46,-84','#3f9c6a')+EL(-45,-78,6.8,7,sk,o(3))+P('M-36,-58C-40,-96 -42,-130 -30,-146C-18,-155 18,-155 30,-146C42,-130 40,-96 36,-58C14,-50 -14,-50 -36,-58Z',z,o())+P('M-37,-68C-14,-60 14,-60 37,-68L36,-58C14,-50 -14,-50 -36,-58Z','#f2b632',o(3))+L('M-37,-94C-14,-88 14,-88 37,-94','#6a3a20',7)+L('M-14,-140C-18,-122 -18,-108 -16,-98M14,-140C18,-122 18,-108 16,-98','#1c5440',3,'opacity=".7"')
+   +rek('M30,-138C48,-128 52,-112 42,-98','#3f9c6a')+EL(40,-96,7,7,sk,o(3))+wl('M0,-206C-19,-206 -27,-191 -25,-175C-23,-160 -14,-149 0,-149C14,-149 23,-160 25,-175C27,-191 19,-206 0,-206Z','#c98a3a','M-14,-192C-10,-178 -12,-166 -15,-157M0,-199V-155M14,-192C10,-178 12,-166 15,-157')
+  :L('M66,2L58,-88q-2,-14 9,-13',INK,12)+L('M66,2L58,-88q-2,-14 9,-13','#a8602a',6)+P('M-24,-14H4V0H-28Q-29,-10 -24,-14ZM10,-14H36Q42,-7 42,0H10Z','#6a3a20',o())
+   +P('M-36,-8C-40,-50 -36,-94 -18,-112C-2,-126 28,-124 38,-108C48,-88 46,-44 48,-8C20,2 -10,2 -36,-8Z',gv('#8a5a7c','#523458'),o())+L('M-16,-10C-18,-46 -14,-78 -4,-100M10,-6C10,-44 12,-76 18,-100M32,-10C34,-44 34,-74 32,-96','#3a2444',3,'opacity=".7"')+P('M-37,-18C-10,-9 20,-9 48,-18V-8C20,2 -10,2 -36,-8Z','#b98a9a',o(3))
+   +rek('M34,-102C48,-102 58,-96 60,-86','#8a5a7c')+EL(60,-84,7,7,sk,o(3))+wl('M26,-158C9,-158 1,-145 3,-131C5,-118 14,-109 28,-109C42,-109 51,-119 51,-133C51,-148 43,-158 26,-158Z','#f1eef4','M14,-146C18,-134 16,-124 13,-117M27,-152V-114M39,-146C36,-134 38,-124 41,-117')}),
+ /* grób: w zimie leży przy nim to, co mama schowała do skrzyni (g=1); po trzystu latach kamień się pochylił */
+ oGro=g=>{const o=(q=4)=>`stroke="${INK}" stroke-width="${q}" stroke-linejoin="round"`;return G(`rotate(${g?0:-11})`,P('M-26,-2L-31,-90C-29,-118 -8,-132 7,-128C27,-123 34,-104 32,-82L29,-2Z',g?gv('#a7acd6','#6f73aa'):gv('#6a74bc','#3f478c'),o())+G('translate(1,-88) scale(.17)',ringN(8,()=>P('M-16,-62L0,-112L16,-62Z',g?'#5a5e98':'#2f3778'))+C(0,0,44,'none',`stroke="${g?'#5a5e98':'#2f3778'}" stroke-width="18"`))
+   +(g?P('M-32,-92C-30,-122 -8,-138 8,-133C28,-128 36,-108 33,-86C24,-98 12,-94 0,-100S-20,-96 -32,-92Z','#f8faff',o(3.4)):''))
+  +(g?zjW(.62,[[[-22,-52],[-44,-58],[-52,-26],[-78,-34]],[[-78,-34],[-104,-42],[-112,-14],[-138,-24]]],7,'M-137,-27C-146,-32 -152,-24 -162,-30M-136,-23C-146,-22 -150,-14 -160,-17')+zjS([[-31,-66],[-14,-52],[16,-50],[34,-62]],[[-31,-46],[-12,-32],[16,-30],[34,-42]],.66,1,8,2):'')
+  +P(g?'M-88,30C-70,-8 -32,-20 6,-18C44,-16 74,-4 90,30Z':'M-74,26C-56,-2 -26,-8 4,-7C36,-6 60,2 76,26Z',frb('opGr'+g,id=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="${g?'#f4f7ff':'#7c90d8'}"/><stop offset="1" stop-color="${g?'#dbe5fd':'#7488cf'}" stop-opacity="0"/></linearGradient>`))+(g?oSwi(52,4,.66,0,30):'')},
+ oOso=(x,y,s,k,h=30,sz=1)=>G(`translate(${x},${y}) scale(${s}) translate(-50,-300)`,zjF(0,k,1,1,0,h,sz)),
  /* pięć pór: każda następna nasuwa się z prawej i zostawia z poprzedniej tylko pas */
  oLat=()=>[0,1,2,3,4].map(i=>{const a=i?i*162.4:oW0,b=i*162.4+(i?0:162.4),q=oLT[i],m=i*162.4+81.2,r=rng(i+500),S=(n,f)=>rep(n,j=>f((i?a:0)+r()*(i>3?900:812),j));r();
   return`<g class="opl opl${i}"><clipPath id="lt${i}"><path d="M${a},-700H${oW9+1700}V1560H${a}Z"/></clipPath><g clip-path="url(#lt${i})">`+R(a,-700,oW9-a+1700,1440,gl(0,-60,0,560,...q.n))+(i===4?S(60,x=>C(x.toFixed(0),(-260+r()*680).toFixed(0),(1+r()*1.8).toFixed(1),'#fff','opacity=".85"')):'')
@@ -90,9 +103,8 @@ const oLT=[
   +P(`M${oW0},640C-200,600 40,590 200,596S520,560 680,566S1100,540 ${oW9},530H${oW9+1700}V1560H${oW0}Z`,gl(0,540,0,820,...q.g))+oDrz(i,m+(i%2?-38:40),574-i*7,.86)
   +P(`M${oW0},736C-200,700 60,690 240,690S560,664 700,664S1160,640 ${oW9},636H${oW9+1700}V1560H${oW0}Z`,gl(0,640,0,960,ton(q.g[0],-.05),ton(q.g[1],-.06)))+(i<3?S(26,x=>L(`M${x.toFixed(0)},${(728+r()*300).toFixed(0)}l-4,-13m4,13l1,-16m-1,16l6,-12`,ton(q.g[1],-.1),3)):S(i===3?60:80,x=>C(x.toFixed(0),(-300+r()*1500).toFixed(0),(2+r()*3).toFixed(1),'#fff','opacity=".8"')))
   +(i?L(`M${a},-700V1560`,'#120e24',9):'')
-  /* z każdą porą znika mu też cień */
-  +(i<3?EL(m+(i?-30:-26),[720,716,710][i],58,9,ton(q.g[1],-.16),`opacity="${[.55,.45,.2][i]}" transform="rotate(-3 ${m} 716)"`):'')
-  +K('os'+i,i===0?G('translate(92,716) scale(1.06)',oMal()):oOso(m-3,[0,712,706,698,692][i],.68,[4,4,3,1,0][i],[0,['#f1dcb4',.95],['#e9d2c4',.55],0,0][i],[1,1,1,.9,.62][i],i===1))+'</g></g>'}).join('');
+  +(i<3?EL(m-8,[718,714,708][i],[66,50,48][i],8,ton(q.g[1],-.16),`opacity=".5" transform="rotate(-3 ${m} 716)"`)+G(`translate(${m},${[716,712,706][i]}) scale(${[.98,1.02,1.04][i]})`,oZy[i]()):G(`translate(${m+(i>3?-30:4)},${i>3?690:704}) scale(${i>3?.92:1.1})`,oGro(i===3)))
+  +(i>3?K('os4',oOso(m+10,698,.54,0)):'')+'</g></g>'}).join('');
 
 /* ---- świątynia w nocy: ta sama, od której zaczyna się pierwszy rozdział ---- */
 const oNo=(s,o)=>s.replace(/#[0-9a-f]{6}\b/gi,c=>mix(c,'#10154c',o)),
@@ -111,9 +123,9 @@ const oNo=(s,o)=>s.replace(/#[0-9a-f]{6}\b/gi,c=>mix(c,'#10154c',o)),
  +G('translate(236,352) scale(1.5)',C(0,-34,58,frb('opZ',id=>`<radialGradient id="${id}"><stop offset="0" stop-color="#c9d4ff" stop-opacity=".36"/><stop offset="1" stop-color="#c9d4ff" stop-opacity="0"/></radialGradient>`)))+trav(236,364,.92));
 
 /* ---- portret na koniec rozdziału: z tyłu ornament świata, z przodu wędrowiec z bliska. ka: tuż po zapaleniu, kb: świeca już krótsza, a on wyraźniejszy ---- */
-const oPor=(ch,oo)=>{const c=CH[ch].pw;return R(oW0,-1100,oWW,3000,frb('opT'+ch,id=>`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="430" cy="330" r="1050"><stop offset="0" stop-color="${ton(c[0],-.1)}"/><stop offset=".42" stop-color="${ton(c[1],-.08)}"/><stop offset="1" stop-color="${ton(c[2],-.09)}"/></radialGradient>`))
+const oPor=ch=>{const c=CH[ch].pw;return R(oW0,-1100,oWW,3000,frb('opT'+ch,id=>`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="430" cy="330" r="1050"><stop offset="0" stop-color="${ton(c[0],-.1)}"/><stop offset=".42" stop-color="${ton(c[1],-.08)}"/><stop offset="1" stop-color="${ton(c[2],-.09)}"/></radialGradient>`))
  +G('translate(416,330)',`<g class="spinslow">${G('scale(6.2)',ROS['gnaj'[ch]]('#fff6df',.32))}</g>`,'opacity=".3"')
- +C(655,606,460,'url(#zjg)','opacity=".55"')+['ka','kb'].map((k,i)=>`<g class="${k}"${i?' opacity="0"':''}>${G('translate(70,96) scale(1.84)',zjP(1,ch+i,1,oo,1))}</g>`).join('')
+ +C(655,606,460,'url(#zjg)','opacity=".55"')+['ka','kb'].map((k,i)=>`<g class="${k}"${i?' opacity="0"':''}>${G('translate(70,96) scale(1.84)',zjP(1,ch+i,1,1))}</g>`).join('')
  +R(oW0,690,oWW,1400,frb('opU'+ch,id=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="700" x2="0" y2="836"><stop offset="0" stop-color="${mix(ton(c[2],-.13),'#0c0920',.5)}" stop-opacity="0"/><stop offset="1" stop-color="${mix(ton(c[2],-.13),'#0c0920',.5)}"/></linearGradient>`))};
 
 /* ---- odtwarzanie ----
@@ -160,16 +172,17 @@ const oNu=(n,o,g=.15)=>note(110*2**(n/12),o,2.6,g,'sine'),oJest={opacity:1,trans
    A('.fl',[oJest,{opacity:1,transform:'skewX(24deg) scale(1,.8)',offset:.45},{opacity:0,transform:'skewX(38deg) scale(.8,.3)'}],420,'linear');await w(200);A('.cp,.kr',[{opacity:1},{opacity:0}],450);A('.nc,.mx',[{opacity:0},{opacity:1}],650);oNu(-5,.1,.2);
    Z('.dy',{opacity:1});A('.dy path',[{strokeDasharray:'0 400',opacity:.9},{strokeDasharray:'230 400',opacity:.8,offset:.6},{strokeDasharray:'230 400',opacity:0}],3000,'ease-out');await w(700);await A('.p2',[{opacity:1,transform:'rotate(-4.5deg)'},oJest],900)}},
  {p:'Mama zawinęła świecę w czerwony szalik i schowała.',g:oScho,r:async({A,w})=>{await w(1700);A('.tb',[{transform:'none'},{transform:'translate(112px,96px)'}],1000);await w(620);await A('.sb',[{opacity:0},{opacity:1}],350);sfx('thud');await A('.sa',[{opacity:1},{opacity:0}],200)}},
- {p:'Nikt jej nie palił przez trzysta lat. On żył, tylko z każdym rokiem było go trochę mniej widać.',g:oLat,r:async({A,Z,w})=>{Z('.opl1,.opl2,.opl3,.opl4',{transform:'translateX(1700px)'});await w(1600);
-   for(const i of[1,2,3,4]){oNu([7,5,3,-2][i-1],0);noise(.7,300,900,.05);A('.opl'+i,[{transform:'translateX(1700px)'},{transform:'none'}],1100,'cubic-bezier(.1,.75,.25,1)');await w(1150)}
-   await w(400);await A('.os4',[{opacity:1},{opacity:.42}],1500)}},
+ {p:'Dorósł, zestarzał się i umarł.',g:oLat,r:async({A,Z,w})=>{Z('.opl1,.opl2,.opl3,.opl4',{transform:'translateX(1700px)'});await w(1500);
+   for(const i of[1,2,3]){oNu([7,5,0][i-1],0);noise(.7,300,900,.05);await A('.opl'+i,[{transform:'translateX(1700px)'},{transform:'none'}],1100,'cubic-bezier(.1,.75,.25,1)');await w(i<3?350:900)}}},
+ {p:'Ale świeca się nie wypaliła, więc nie mógł odejść. Tak minęło trzysta lat.',r:async({A,Z,w})=>{Z('.opl1,.opl2,.opl3',{transform:'none'});Z('.os4',{opacity:0});await w(300);oNu(-5,0);noise(.7,300,900,.05);
+   await A('.opl4',[{transform:'translateX(1700px)'},{transform:'none'}],1100,'cubic-bezier(.1,.75,.25,1)');await w(400);oNu(-12,.2,.1);oNu(3,1.1,.07);await A('.os4',[{opacity:0},{opacity:1}],2600,'ease-in-out')}},
  {p:'Potem słońce pękło na cztery części i wszędzie zrobiła się noc.',g:oPek,r:async({q,A,w,e})=>{const ps=q('.ps'),gs=q('.pg'),ds=q('.opd'),O=oSlo,Q=oSloQ,B=oSloR,D=oSloT;sfx('lit');
    ps.forEach((p,i)=>A(p.firstChild,[{transform:'rotate(0deg)'},{transform:`rotate(${i%2?-130:130}deg)`}],2400,'cubic-bezier(.3,0,.3,1)'));await w(2300);
    clearTimeout(mt);if(ac)musOff();sfx('rumble');await Promise.all(ps.map((p,j)=>A(p,[0,1,2,3,4,5].map(n=>({transform:D(406+(n%2?5:-5)*(n%5?1:0),406+(n%3-1)*3*(n%5?1:0),B[j])})),520,'linear')));
    sfx('wind');A('.pw',[{opacity:1},{opacity:0}],900);A(gs,[{opacity:0},{opacity:1}],1200);await Promise.all(ps.map((p,i)=>A(p,[{transform:D(406,406,B[i])},{transform:D(Q[O[i]][0]+200,Q[O[i]][1]+200,sunR(O[i],0))}],1500)));await w(700);
    for(const i of[3,2,1,0]){oNu([0,3,7,12][i],0);const[x,y]=Q[O[i]],r=sunR(O[i],0);A(ds[i],[{opacity:0},{opacity:1}],800);await A(ps[i],[{transform:D(x+200,y+200,r),opacity:1},{transform:D(x+200,y+200,r,1.12),opacity:1,offset:.25},{transform:D(x+200,y+200,r,.2),opacity:0}],800);await w(90)}
    sfx('in');A(ps,[{opacity:0},{opacity:0}],1);await A(gs[0].ownerSVGElement,[{transform:'none'},{transform:'scale(2.03)'}],1200)}},
- {p:'Została jedna świeca. Jeśli ją zapali, zacznie jej ubywać.',g:()=>K('ob',oTem()),r:async({A,w})=>{A('.ob',[{transform:'none'},{transform:'scale(1.32)'}],9000,'cubic-bezier(.3,0,.5,1)');await w(900);oNu(12,0,.1);oNu(7,1.1,.1)}}];
+ {p:'Ma tylko tę świecę i szuka do niej ognia. Kiedy się wypali, będzie mógł odejść.',g:()=>K('ob',oTem()),r:async({A,w})=>{A('.ob',[{transform:'none'},{transform:'scale(1.32)'}],9000,'cubic-bezier(.3,0,.5,1)');await w(900);oNu(12,0,.1);oNu(7,1.1,.1)}}];
 /* oglądany raz, przed pierwszym rozdziałem. Pomijany w szybkich testach, chyba że w adresie jest wstep */
 const prolog=async()=>FAST>1&&!/wstep/.test(location.search)?null:sceny(PROL());
 
@@ -180,10 +193,10 @@ const OPT=['W świątyni zgasł ogień. Wędrowiec stoi na schodach ze świecą,
  'Amaterasu schowała się w grocie i zabrała światło ze sobą. Dobrze ją rozumiał.',
  'Cztery słońca mieszczą się jedno w drugim. W samym środku jest lustro i brakuje w nim już tylko ognia.'],
  OPK=['Pierwszy raz od trzystu lat świeca się pali. I od razu jej ubywa.',
- 'Norny znowu przędą. Zapalił świecę drugi raz i na mrozie widać już jego oddech.',
+ 'Norny znowu przędą. Zapalił świecę drugi raz i zaczyna mu świtać.',
  'Tutaj jeden z bogów skoczył w ogień, żeby było słońce. Po czymś takim zapalić świecę trzeci raz to drobiazg.',
- 'W lustrze zobaczył siebie, pierwszy raz od trzystu lat. Ze świecy został już tylko ogarek.'];
-async function opKon(ch){if(!OPK[ch])return;const e=await sceny([{p:OPK[ch],g:()=>oPor(ch,ch===3),r:async({q,A,w})=>{await w(1100);oNu(12,0,.1);oNu(19,.5,.07);
+ 'W lustrze zamiast twarzy zobaczył dom, w którym się urodził. Ze świecy został już tylko ogarek.'];
+async function opKon(ch){if(!OPK[ch])return;const e=await sceny([{p:OPK[ch],g:()=>oPor(ch),r:async({q,A,w})=>{await w(1100);oNu(12,0,.1);oNu(19,.5,.07);
   /* świeca dopala się na oczach o tyle, o ile będzie krótsza w następnym rozdziale */
   const H=[62,52,42,32,20],sw=q('.sw'),t=performance.now(),D=3200/FAST,f=now=>{const u=Math.min(1,Math.max(0,(now-t)/D)),h=H[ch]+(H[ch+1]-H[ch])*(1-(1-u)**2);sw.forEach(e=>e.innerHTML=zjSw(1,+h.toFixed(1),1));if(u<1&&sw[0].isConnected)requestAnimationFrame(f)};requestAnimationFrame(f);
   A('.kb',[{opacity:0},{opacity:1}],2200,'ease-in-out');await w(1900);await A('.ka',[{opacity:1},{opacity:0}],1200,'ease-in-out')}}],1);await anim(e,[{opacity:1},{opacity:0}],500);e.remove()}
@@ -199,17 +212,16 @@ const oSpo=()=>{const N=(X,H,k)=>oPrz(X,H,k,1,2.05),kor=['M-10,60C80,90 60,-20 1
  +G('scale(2.03)',L(kor[0],'#7a2f1c',22)+L(kor[0],'#a85a28',6))+[-812,812].map(x=>G(`translate(${x},0) scale(2.03)`,L(kor[1],'#7a2f1c',22)+L(kor[1],'#a85a28',6))).join('')
  +R(oW0,640,oWW,1400,gl(0,640,0,900,'#3a1240','#1a0828'))+L(`M${oW0},640H${oW9}`,'#5a2050',5)+P('M-560,640C-300,652 40,640 150,644C120,664 20,672 -80,668S-420,680 -560,672Z','#a9bcf2','opacity=".8"')
  +[[430,196],[580,122],[730,196]].map(([x,y],k)=>C(x,y,104,'url(#glow)','opacity=".75"')+G(`translate(${x},${y}) scale(1.5)`,med(k,1))).join('')
- +K('p1',N(578,194,1)+oRek('M536,436C524,486 540,520 562,528','#b8322e','#f0a070',568,530,'#e9bd94')+oRek('M620,436C632,486 616,520 594,528','#b8322e','#f0a070',588,530,'#e9bd94'))
- +K('p2',N(704,138,2)+C(764,566,29,'#d93527',`stroke="${INK}" stroke-width="5"`)+L('M740,555q24,-17 48,2M737,569q27,-18 54,3M744,582q20,-15 41,2','#8f1f1a',3.4)+L('M750,542q-9,23 4,46M768,538q-9,25 8,52','#ff8468',2.8)+oRek('M762,478C796,512 806,560 792,584','#5a3c96','#cdbcf0',781,592,'#d9c3a8'))
- +L('M516,640V318','#170e2e',13)+L('M516,640V318','#a8602a',7)+P('M516,240C487,257 484,316 508,347C528,353 545,338 551,315C557,282 545,251 516,240Z','#c8352b',`stroke="${INK}" stroke-width="5" stroke-linejoin="round"`)+L('M499,275q17,11 41,2M491,298q23,13 56,2M495,321q21,11 47,0','#ff7a5e',3.4)
- +N(446,150,0)+oRek('M480,462C500,500 514,508 516,486','#2c5fb8','#b8cdf2',516,476,'#f2d2ae')
- +K('r0',oRek('M410,462C398,508 396,540 404,560','#2c5fb8','#b8cdf2',406,570,'#f2d2ae'))+`<g class="r1" opacity="0">${oRek('M412,464C400,504 376,506 346,484','#2c5fb8','#b8cdf2',337,477,'#f2d2ae')}</g>`
- +K('he',`<g class="ni" opacity="0">${['#6e1616','#ee4634'].map((c,i)=>L('M250,452C270,476 304,486 336,476',c,i?4.6:8,'pathLength="100" stroke-dasharray="101"')).join('')}</g>`+oOso(186,646,1.05,1,['#8f9ae6',.5],1,0,26))};
+ +K('p1',N(578,194,1)+nRek([528,520],[556,527],2.05,1,1,-1)+nRek([632,520],[602,528],2.05,1,1))
+ +K('p2',N(704,138,2)+C(752,582,29,'#d93527',`stroke="${INK}" stroke-width="5"`)+L('M728,571q24,-17 48,2M725,585q27,-18 54,3M732,598q20,-15 41,2','#8f1f1a',3.4)+L('M738,558q-9,23 4,46M756,554q-9,25 8,52','#ff8468',2.8)+nRek([806,632],[784,619],2.05,2,2,-1))
+ +N(446,150,0)+L('M516,640V318','#170e2e',13)+L('M516,640V318','#a8602a',7)+P('M516,240C487,257 484,316 508,347C528,353 545,338 551,315C557,282 545,251 516,240Z','#c8352b',`stroke="${INK}" stroke-width="5" stroke-linejoin="round"`)+L('M499,275q17,11 41,2M491,298q23,13 56,2M495,321q21,11 47,0','#ff7a5e',3.4)+nRek([530,598],[521,548],2.05,0,1)
+ +K('r0',nRek([372,588],[408,606],2.05,0,2))+`<g class="r1" opacity="0">${nRek([384,592],[352,524],2.05,0,0)}</g>`
+ +K('he',`<g class="ni" opacity="0">${['#6e1616','#ee4634'].map((c,i)=>L('M250,452C270,476 304,486 336,476',c,i?4.6:8,'pathLength="100" stroke-dasharray="101"')).join('')}</g>`+oOso(176,646,1.05,1,26))};
 /* zdania i ruch: PLN */
 const PLN=()=>[
  {p:'Najmłodsza prządka od razu poznała szalik.',g:oSpo,r:async({A,Z,w})=>{oNu(3,.2,.1);oNu(7,.7,.1);await A('.he',[{opacity:0,transform:'translate(-190px,-10px)'},{opacity:1,transform:'none'}],2300,'cubic-bezier(.2,.6,.3,1)');await w(250);
    A('.r0',[{opacity:1},{opacity:0}],350);await A('.r1',[{opacity:0},{opacity:1}],350);Z('.ni',{opacity:1});oNu(12,0,.1);await A('.ni path',[{strokeDashoffset:100},{strokeDashoffset:0}],900,'ease-in-out')}},
- {p:'Zapytała, czemu nie zapalił świecy. Przecież po to mu ją dała.',r:async({Z,w})=>{Z('.he,.r1,.ni',oJest);Z('.r0',{opacity:0});Z('.ni path',{strokeDashoffset:0});await w(700);oNu(7,0,.1);oNu(3,.6,.1)}},
+ {p:'Zapytała, czemu jeszcze tu jest. Świeca dawno powinna się wypalić.',r:async({Z,w})=>{Z('.he,.r1,.ni',oJest);Z('.r0',{opacity:0});Z('.ni path',{strokeDashoffset:0});await w(700);oNu(7,0,.1);oNu(3,.6,.1)}},
  {p:'Najstarsza udawała, że nie słyszy.',r:async({A,Z,w})=>{Z('.he,.r1,.ni',oJest);Z('.r0',{opacity:0});Z('.ni path',{strokeDashoffset:0});await w(500);oNu(-5,.2,.12);await A('.p2',[{transform:'none'},{transform:'translate(16px,0) rotate(5deg)'}],1500,'ease-in-out')}}];
 /* scena w środku rozdziału: gra czeka, aż się skończy albo ktoś ją pominie */
 const opSc=async L=>{const e=await sceny(L());await anim(e,[{opacity:1},{opacity:0}],500);e.remove()};
@@ -248,7 +260,7 @@ const PLA=()=>[
  {p:'Świeciły całą noc, ale ani trochę nie grzały.',r:async({A,Z,w})=>{Z('.sk,.zg',oJest);A('.ks',[{transform:'none'},{transform:'translate(150px,470px)'}],4600,'ease-in-out');A('.zg',[{opacity:1},{opacity:.7},{opacity:1}],2300,'ease-in-out');
    /* trzęsie się z zimna */
    for(const o of[900,1300]){await w(o);A('.he',[0,2.6,-2.6,2.6,-2.6,2,-2,0].map(x=>({transform:`translate(${x}px,0px)`})),620,'linear')}await w(900)}},
- {p:'Nad ranem odleciały, a on był tak samo blady jak przedtem.',r:async({q,A,Z,w})=>{Z('.sk,.zg',oJest);Z('.ks',{opacity:0});A('.sd',[{opacity:0},{opacity:1}],3000,'ease-in-out');A('.jo',[{opacity:1},{opacity:0}],1800);await w(700);A('.zg',[{opacity:1},{opacity:0}],2300);A('.sx',[{opacity:1},{opacity:0}],2000);
+ {p:'Nad ranem odleciały, a świecy nie ubyło ani trochę.',r:async({q,A,Z,w})=>{Z('.sk,.zg',oJest);Z('.ks',{opacity:0});A('.sd',[{opacity:0},{opacity:1}],3000,'ease-in-out');A('.jo',[{opacity:1},{opacity:0}],1800);await w(700);A('.zg',[{opacity:1},{opacity:0}],2300);A('.sx',[{opacity:1},{opacity:0}],2000);
    await Promise.all(q('.sk').reverse().map(async(e,i)=>{await w(i*230);oNu([31,28,24,19,16,12,7][i],0,.035);await A(e,[{opacity:1,transform:'none'},{opacity:1,offset:.6},{opacity:0,transform:`translate(${[130,-90,210,-160,60,260,-40][i]}px,${-250-i%3*50}px)`}],1500,'ease-in')}))}}];
 const opSwt=async()=>{const f=S.f;if(f.sw||!f.jag||f.at!=='ap')return;f.sw=1;await sleep(500);await opSc(PLA)};
 
@@ -287,11 +299,16 @@ const PLJ=()=>{const slo=async({q,w,A},k,n)=>{const L=q(k+' path');n.forEach((d,
  {p:'Zapytała, kto tam jest. Odpowiedział, że prawie nikt.',r:async T=>{const{q,A,Z,w}=T;Z('.wn,.sz',oJest);q('.g1 path,.g2 path').forEach(e=>e.setAttribute('opacity',0));Z('.g1,.g2',{opacity:1});await w(500);A('.sz',[{opacity:1},{opacity:.45},{opacity:1}],900);await slo(T,'.g1',[12,14,19]);await w(1500);await slo(T,'.g2',[7,5,0]);await w(900)}},
  {p:'Więc siedzieli dalej, każde po swojej stronie.',r:async({A,Z,w})=>{Z('.wn,.sz',oJest);Z('.g1,.g2',{opacity:0});await w(500);oNu(0,.3,.1);oNu(7,1.2,.07);await A('.gl',[{transform:'none'},{transform:'translate(80px,196px) rotate(-9deg) translate(-80px,-196px)'}],1700,'ease-in-out')}}]};
 
-/* ---- ostatnia scena: to samo miejsce, w którym dorastał, a w górze cztery słońca w jednym. Nie ma już świecy, za to ma cień ---- */
+/* ---- ostatnia scena: miejsce, w którym dorastał, a w górze cztery słońca w jednym. Świeca się wypaliła, szalik został na drzewie, a on odchodzi w światło.
+   du on, dr drobinki, które po nim zostają ---- */
 const oFin=()=>{const q=oLT[0];return R(oW0,-1100,oWW,1700,gl(0,-420,0,560,'#3f98d4','#8fd4e6','#ffeab8'))+C(520,236,560,'url(#glow)')+G('translate(520,236) scale(.4)',`<g class="fs">${ringSun()}<g class="spinslow">${quad()}</g></g>`)
  +P(`M${oW0},560C-300,470 -60,500 90,470S340,500 470,456S760,470 900,430S1300,450 ${oW9},420V900H${oW0}Z`,q.b)+oCha(0,96,484,1)
  +P(`M${oW0},640C-200,600 40,590 200,596S520,560 680,566S1100,540 ${oW9},530V1560H${oW0}Z`,gl(0,540,0,820,...q.g))+oDrz(0,692,612,1.35)
  +P(`M${oW0},736C-200,700 60,690 240,690S560,664 700,664S1160,640 ${oW9},636V1560H${oW0}Z`,gl(0,640,0,960,ton(q.g[0],-.05),ton(q.g[1],-.06)))+rep(34,i=>{const r=rng(i*11+7);r();const x=-420+r()*1700,y=742+r()*300;return i%3?L(`M${x.toFixed(0)},${y.toFixed(0)}l-4,-13m4,13l1,-16m-1,16l6,-12`,ton(q.g[1],-.1),3):C(x.toFixed(0),y.toFixed(0),4.4,['#fff','#ffd7e6','#ffe28a'][i%9/3|0],`stroke="${INK}" stroke-width="1.6"`)})
- +`<g class="cie" opacity="0">${G('translate(290,722) skewX(-46) scale(.94,-.56) translate(-60,-300)',P(ZJD,'#123f3a','opacity=".5"'))}</g>`+oOso(296,726,.94,4,['#f6dfb2',.98],1,1,0)};
+ +G('translate(692,612)',zjW(.86,[[[-6,-46],[-34,-58],[-46,-6],[-84,-22]],[[-84,-22],[-122,-36],[-136,14],[-176,-6]]],10,'M-174,-10C-188,-18 -198,-4 -214,-14M-173,-5C-188,-3 -192,9 -210,5M-170,0C-180,7 -182,17 -198,18')+zjS([[-13,-58],[-5,-51],[7,-51],[14,-57]],[[-13,-38],[-5,-30],[7,-30],[14,-37]],.7,1,3,2))
+ +EL(296,722,210,44,'url(#glow)','class="du"')+K('du',oOso(292,716,.94,4,0,0))
+ +K('dr',rep(26,i=>{const r=rng(i*5+3);r();const t=i/25;return C((300+t*170+(r()-.5)*110).toFixed(0),(640-t*330+(r()-.5)*70).toFixed(0),(2.2+r()*3.4).toFixed(1),'#fffbe0','opacity="0"')}))};
 const oKoF='Prządka powiedziała, że będzie żył, dopóki świeca się nie wypali. Teraz jego świecą jest słońce.';
-async function opFin(){const e=await sceny([{p:oKoF,g:oFin,r:async({A,w})=>{await w(900);oNu(12,0,.1);oNu(16,.4,.08);oNu(19,.8,.08);await A('.cie',[{opacity:0},{opacity:1}],2200,'ease-out')}}],1);await anim(e,[{opacity:1},{opacity:0}],600);e.remove()}
+async function opFin(){const e=await sceny([{p:oKoF,g:oFin,r:async({q,A,w})=>{await w(900);oNu(12,0,.1);oNu(16,.4,.08);oNu(19,.8,.08);await w(500);
+  A('.du',[{transform:'none'},{transform:'translate(96px,-190px)'}],6400,'ease-in');A('.du',[{opacity:1},{opacity:.94,offset:.4},{opacity:0}],6400,'ease-in-out');await w(1500);
+  await Promise.all([...q('.dr circle')].map(async(e,i)=>{await w(i*130);await A(e,[{opacity:0},{opacity:.95,offset:.3},{opacity:.35+i%3*.2}],1900,'ease-out')}))}}],1);await anim(e,[{opacity:1},{opacity:0}],600);e.remove()}

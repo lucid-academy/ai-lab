@@ -126,7 +126,7 @@ const oNo=(s,o)=>s.replace(/#[0-9a-f]{6}\b/gi,c=>mix(c,'#10154c',o)),
 const oPor=ch=>{const c=CH[ch].pw;return R(oW0,-1100,oWW,3000,frb('opT'+ch,id=>`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="430" cy="330" r="1050"><stop offset="0" stop-color="${ton(c[0],-.1)}"/><stop offset=".42" stop-color="${ton(c[1],-.08)}"/><stop offset="1" stop-color="${ton(c[2],-.09)}"/></radialGradient>`))
  +G('translate(416,330)',`<g class="spinslow">${G('scale(6.2)',ROS['gnaj'[ch]]('#fff6df',.32))}</g>`,'opacity=".3"')
  +C(655,606,460,'url(#zjg)','opacity=".55"')+['ka','kb'].map((k,i)=>`<g class="${k}"${i?' opacity="0"':''}>${G('translate(70,96) scale(1.84)',zjP(1,ch+i,1,1))}</g>`).join('')
- +R(oW0,690,oWW,1400,frb('opU'+ch,id=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="700" x2="0" y2="836"><stop offset="0" stop-color="${mix(ton(c[2],-.13),'#0c0920',.5)}" stop-opacity="0"/><stop offset="1" stop-color="${mix(ton(c[2],-.13),'#0c0920',.5)}"/></linearGradient>`))};
+ +R(oW0,690,oWW,1400,frb('opU'+ch,id=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="690" x2="0" y2="1040"><stop offset="0" stop-color="${mix(ton(c[2],-.13),'#0c0920',.5)}" stop-opacity="0"/><stop offset=".4" stop-color="${mix(ton(c[2],-.13),'#0c0920',.6)}"/><stop offset="1" stop-color="#0c0920"/></linearGradient>`))};
 
 /* ---- odtwarzanie ----
    L: sceny po kolei {p: podpis, g: rysunek (bez niego scena dzieje się dalej na poprzednim), r: ruch}. Stuknięcie albo klawisz przechodzi do następnej, Pomiń i Esc kończą wszystkie.

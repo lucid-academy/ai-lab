@@ -94,7 +94,7 @@ KXS[2]=()=>kxTlo('x')
   +kxRe([10,-66],[30,-58],[42,-70],'#4a3a34',3))
  +G('translate(188,112) rotate(-32)',kxKs([-20,-6],[20,-8])+kxKs([-22,1],[18,0])+kxKs([-20,8],[20,9])+R(-5,-13,8,27,KX.r,kxO(1.600)))
  +kxKl(152,142,24)+kxKl(128,175,-14,.9)+kxKl(172,170,196,.8)+kxKl(98,164,-40,.8)
- +zwS('pan umarłych',57,34,{m:1})+zwS('Quetzalcoatl',238,34,{m:1})+zwS('przepiórki',146,34,{m:1});
+ +zwS('pan umarłych',57,34,{m:1})+zwS('Quetzalcoatl',238,34,{m:1})+zwS('przepiórki',149,34,{m:1});
 /* świetlik na końcu cygara */
 const kxSw=(x,y)=>C(x,y,13,frb('kxs',id=>`<radialGradient id="${id}"><stop offset="0" stop-color="#fff2a0"/><stop offset=".45" stop-color="#ffc53a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc53a" stop-opacity="0"/></radialGradient>`))+G(`translate(${x},${y})`,P('M-1,-2C-6,-9 -11,-9 -12,-6C-11,-2 -5,0 -1,0Z M1,-2C6,-9 11,-9 12,-6C11,-2 5,0 1,0Z','#cfe8e2',kxO(1.100))+EL(0,2,3,5.600,KX.k,kxO(1))+EL(0,4,2.400,3.200,'#fff2a0'));
 /* bliźniak siedzi na (0,0) z cygarem */
@@ -106,7 +106,7 @@ KXS[3]=()=>kxTlo('x')
  +G('translate(72,175)',kxSi(0))+G('translate(181,175) scale(-1,1)',kxSi(1))
  /* sowa, posłaniec podziemi, pilnuje na zewnątrz */
  +G('translate(274,181)',L('M-6,-3V2M6,-3V2',KX.z,3)+kxP('M-16,-6C-22,-26 -18,-46 -12,-54L12,-54C18,-46 22,-26 16,-6C8,2 -8,2 -16,-6Z',KX.b)+[[-8,-24],[0,-22],[8,-24],[-8,-14],[0,-12],[8,-14]].map(([x,y])=>L(`M${x-3},${y-2}Q${x},${y+3} ${x+3},${y-2}`,KX.k,1.300)).join('')+kxP('M-15,-50L-17,-72L-7,-64H7L17,-72L15,-50C10,-40 -10,-40 -15,-50Z',KX.b)+[-7,7].map(x=>kxC(x,-55,5.600,KX.z,1.700)+C(x,-55,2.500,KX.k)).join('')+kxP('M-3,-50H3L0,-42Z',KX.r,1.400))
- +zwS('Hunahpu',62,74,{m:'j'})+zwS('Xbalanque',186,74,{m:'j'})+zwS('świetlik',127,96,{m:'j'})+zwS('strażnik',266,98,{m:1});
+ +zwS('Hunahpu',62,74,{m:'j'})+zwS('Xbalanque',186,74,{m:'j'})+zwS('świetlik',127,96,{m:'j'})+zwS('strażnik',268,98,{m:1});
 /* jaguar idzie w prawo, łapy na (0,0) */
 const kxRo=A=>A.map(([x,y,r])=>C(x,y,r||3.400,'none',`stroke="${KX.k}" stroke-width="2.200" stroke-dasharray="${f2((r||3.400)*1.500)} ${f2((r||3.400)*.600)}"`)).join('');
 const kxJl=(P1,c,L0)=>kxP(zwL(P1,L0),c)+G(`translate(${P1[2]})`,P('M-6,-3H7C12,-3 13,1 12,4H-7Z',c,kxO(1.700))+P('M6,1L8,6L9.500,1ZM10,1L12.500,5.500L13,.500Z',KX.w,kxO(.9)));

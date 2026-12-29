@@ -73,7 +73,7 @@ TPS[1]=()=>tpTlo('k')+rep(9,i=>G(`translate(${88+i*15.500},30) scale(.8)`,P('M3,
   +tpP('M-3,-9L30,-6C42,-5 49,4 46,14C42,21 33,22 26,20L6,9Z',TP.s,-66)+L('M-3,-9L6,9',TP.k,7)+L('M-3,-9L6,9',TP.b,4.600)
   +tpP('M50,20C50,32 50,44 57,56C65,46 68,34 66,24Z',TP.w,4)+G('translate(62,7) rotate(36)',tpG({w:TP.w,o:2,br:1}))+tpRe([33,8],[28,34],[34,56],TP.s,1))
  +[[0,201,172],[4,184,172],[2,236,173],[5,277,169],[7,291,173]].map(([i,x,y])=>tpRu(i,x,y,.8)).join('')
- +zwS('Hugin',30,38)+zwS('Munin',268,33)+zwS('Odyn',274,96)+zwS('runy',276,152,{m:1});
+ +zwS('Hugin',30,38)+zwS('Munin',268,35)+zwS('Odyn',274,96)+zwS('runy',276,144,{m:1});
 /* wilk: stoi na (0,0), patrzy w prawo; o.m: paszcza otwarta, o.c: barwa, o.s: siedzi */
 const tpVi=(o={})=>{const c=o.c||TP.s,d=ton(c,-.13),e=tpO(1.7);return tpP(zwL([[-44,-52],[-62,-52],[-74,-36],[-72,-18],[-78,-8]],[5,7,8,6,1.500]),d,30)
  +tpP(zwL([[-30,-40],[-22,-22],[-30,-14],[-26,-3]],[11,6,4,3.600]),d,0)+tpP('M-30,-5H-18C-15,-4 -14,0 -16,0H-31Z',d)+tpP(zwL([[34,-42],[36,-22],[33,-4]],[8,5,4]),d,0)+tpP('M29,-5H41C44,-4 45,0 43,0H28Z',d)
@@ -89,7 +89,7 @@ const tpLa=(p,r=0)=>p.map(([x,y,a],i)=>G(`translate(${x},${y}) rotate(${a})`,i%2
 /* studnia Mimira w przekroju: na dnie leży oko */
 TPS[2]=()=>tpTlo('k')
  +tpGa([[146,24],[128,54],[118,74],[122,92]],[9,6,3.800,1.500])+tpGa([[154,28],[178,58],[186,78],[180,94]],[9,6,3.800,1.500])+tpGa([[150,10],[148,40],[156,66],[150,92],[156,124]],[17,12,9,5.500,2])+tpL('M146,18C142,36 150,56 150,74M156,20C156,40 162,54 160,70',TP.k,1.2)
- +R(110,117,80,65,tpW(TP.n,90))+[121,130,170,178].map((y,j)=>`<path d="M110,${y}q5,-4 10,0t10,0t10,0t10,0t10,0t10,0t10,0t10,0" fill="none" stroke="${j%2?TP.m:TP.w}" stroke-width="1.8"/>`).join('')
+ +R(110,117,80,65,tpW(TP.n,90))+[121,130].map((y,j)=>`<path d="M110,${y}q5,-4 10,0t10,0t10,0t10,0t10,0t10,0t10,0t10,0" fill="none" stroke="${j%2?TP.m:TP.w}" stroke-width="1.8"/>`).join('')
  +C(150,151,19,frb('tpo',id=>`<radialGradient id="${id}"><stop offset=".3" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>`))+P('M132,151C140,140 160,140 168,151C160,162 140,162 132,151Z',TP.w,tpO(1.8))+C(150,151,7.4,TP.n,tpO(1.3))+C(150,151,3.2,TP.k)+C(152.600,148.600,1.6,'#fff')
  +[0,1,2,3].map(j=>[0,1].map(k=>[0,1].map(i=>{const x=(k?186:94)+(j%2?(i?9:0):(i?5:-1)),w=j%2?(i?7:9):(i?11:6);return R(f2(x),118+j*16,w,16,tpW(['#a9a4b2','#8f8b9c','#bdb7c2'][(i+j+k)%3],0),tpO(1.2)+' rx="2"')}).join('')).join('')).join('')
  +tpP('M88,110H114V119H88ZM186,110H212V119H186Z',TP.s,90)
@@ -97,7 +97,7 @@ TPS[2]=()=>tpTlo('k')
   +tpRe([10,-88],[30,-74],[52,-66],TP.g,1)+G('translate(4,-108)',tpG({w:TP.w,b:TP.w})))
  +G('translate(248,181) scale(-1,1)',tpPe(TP.n)+tpNo([-4,-40],[-10,-22],[-14,-6])+tpNo([5,-40],[12,-22],[14,-6])+tpTu(TP.r,TP.z)
   +G('translate(3,-106) rotate(-16)',tpG({b:TP.w,w:TP.w,o:2,h:tpHat()}))+tpP('M17,-107C24,-104 34,-108 41,-118C44,-124 45,-130 44,-136C40,-126 34,-120 26,-118L12,-117Z',TP.z,20)+tpL('M17,-107L12,-117M27,-107L22,-118',TP.k,2)+tpRe([10,-88],[30,-84],[30,-104],TP.r,0))
- +zwS('Mimir',46,37)+zwS('Odyn',250,37)+zwS('oko',150,178.500,{m:'j'});
+ +zwS('Mimir',46,37)+zwS('Odyn',250,37)+zwS('oko',150,177,{m:'j'});
 /* wstęga Gleipnir: jedwabna, w ukośne paski */
 const tpWs=(d,w=4.4)=>`<path d="${d}" fill="none" stroke="${TP.k}" stroke-width="${w+2.2}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff0c0" stroke-width="${w}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${TP.r}" stroke-width="${w}" stroke-dasharray="3.600 4.400" stroke-linejoin="round"/>`;
 /* krasnolud: ta sama postać, ale niska i z dużą głową */
@@ -116,7 +116,7 @@ TPS[3]=()=>tpTlo('w')+TPK.map((f,i)=>G(`translate(${27+i*49.200},41)`,C(0,0,18.5
  +G('translate(70,181) scale(.8)',tpVi({m:1})+tpLa([[22,-70,-38],[29,-62,60],[34,-53,48],[41,-46,30]]))+tpLa([[118,149,24],[127,156,60],[139,143,-30]])+tpLa([[116,174,0],[125,173,10],[134,174,0]])+tpLa([[18,122,-40],[25,114,10]])
  +tpWs('M197,142C212,152 230,152 247,142')+tpWs('M197,142C189,160 203,166 193,176M247,142C257,158 247,168 259,176',4)
  +G('translate(178,181)',tpKs(TP.g,{w:TP.r,b:TP.r,h:tpKap(TP.n)},[tpRe([10,-86],[18,-68],[30,-62],TP.g,0),tpRe([-6,-86],[8,-62],[28,-64],TP.g,0)]))+G('translate(266,181) scale(-1,1)',tpKs(TP.r,{w:TP.w,b:TP.w,h:tpKap(TP.g)},[tpRe([10,-86],[18,-68],[30,-62],TP.r,0),tpRe([-6,-86],[8,-62],[28,-64],TP.r,0)]))
- +zwS('Fenrir',44,88)+zwS('karły',222,92);
+ +zwS('Fenrir',44,88)+zwS('karły',222,84);
 /* orzeł siedzi na (0,0), patrzy w prawo */
 const tpOs=()=>L('M-3,-2V3M3,-2V3',TP.z,2.4)+tpP('M-10,-6L-22,15L-12,13L-6,19L2,-2Z',TP.b,20)+tpP('M-12,-2C-20,-16 -18,-32 -8,-41L0,-52C5,-59 15,-59 20,-52L21,-42C21,-34 18,-24 12,-14C8,-6 2,0 -4,0Z',TP.b,10)+tpP('M2,-54C6,-60 15,-59 20,-52L20,-44C14,-40 4,-40 -2,-47Z',TP.w,0,1.400)+P('M19,-52C27,-52 31,-47 30,-41C27,-45 23,-45 19.500,-45Z',TP.z,tpO(1.400))+C(13,-51,1.700,TP.k)+L('M8,-55L17,-54',TP.k,1.300)
  +tpP('M-12,-38C-26,-32 -34,-12 -31,8C-20,4 -4,-8 0,-24C1,-34 -4,-40 -12,-38Z',ton(TP.b,-.1),14)+tpL('M-24,-8L-28,2M-17,-10L-20,-1M-10,-14L-12,-6M-16,-28L-22,-16M-8,-28L-13,-18',TP.z,1.400);
@@ -157,12 +157,12 @@ TPS[5]=()=>tpTlo('k')
  +G('translate(58,72) scale(.94)',tpLo({c:TP.c}))
  +G('translate(186,68) scale(1.02)',tpLo({b:1}))
  /* miód leci z dzioba do kadzi, a jedna struga spada za mur */
- +L('M239,75C244,92 228,112 227,146',TP.k,6.600)+L('M239,75C244,92 228,112 227,146',TP.z,4)+tpKl(253,130)+tpKl(280,133)+tpKl(249,92,.8)
+ +L('M239,75C244,92 228,112 227,146',TP.k,6.600)+L('M239,75C244,92 228,112 227,146',TP.z,4)+tpKl(253,130)+tpKl(280,133)+tpKl(251,83,.8)
  +[[143,83,.9],[138,95,1],[134,108,1.100]].map(q=>tpKl(...q)).join('')
  /* kiepski poeta z harfą łapie krople */
  +G('translate(112,181) scale(.62)',tpNo([-4,-40],[-10,-22],[-14,-6],1,TP.g)+tpNo([5,-40],[12,-22],[14,-6],1,TP.g)+tpTu(TP.z,TP.r)+G('translate(2,-106) rotate(-34)',P('M-7,-9C-3,-13 5,-13 8,-9L9.400,-5L14.800,2C15.400,3.800 13.600,4.600 11.200,4.600L6,7.500L12,12C9,15.600 5,15.600 1.400,14.400L2,23H-9L-9,6Z',TP.l,tpO(1.700))+tpG({w:TP.r,br:1}).split('stroke-width="1.5"').join('stroke-width="1.5"'))
    +tpP('M20,-50C14,-74 24,-88 44,-92L48,-84C36,-80 30,-70 34,-52L42,-46L22,-42Z',TP.b,20)+[0,1,2,3].map(i=>L(`M${27+i*2.500},${-52+i*1.500}L${31+i*4.500},${-78-i*2.500}`,TP.k,1.200)).join('')+tpRe([10,-88],[16,-66],[30,-62],TP.z,0)+tpRe([-6,-88],[-20,-104],[-22,-124],TP.z,1))
- +zwS('Suttung',46,122)+zwS('Odyn',274,40)+zwS('Asgard',270,107,{m:1})+zwS('kiepski poeta',14,158,{m:1,a:'start'});
+ +zwS('Suttung',46,122)+zwS('Odyn',274,40)+zwS('Asgard',270,107,{m:1})+zwS('kiepski poeta',95,158,{m:1,a:'end'});
 /* kobieta w sukni na szelkach spiętych owalnymi broszami; c suknia, f fartuch */
 const tpKo=(c,f,k=1)=>tpP(`M-10,-93C-4,-98 7,-98 12,-92L14,-62L${27*k},-3C14,2 -14,2 ${-26*k},-3L-13,-62Z`,c,2)+tpP(`M-9,-82H10L13,-60L${21*k},-12C8,-8 -8,-8 ${-20*k},-12L-12,-60Z`,f,90)+tpP(`M${-18.600*k},-18L${-20*k},-12C-8,-8 8,-8 ${21*k},-12L${19.600*k},-18C8,-14 -8,-14 ${-18.600*k},-18Z`,TP.w,0,1.100)+tpL('M-8,-82L-7,-94M9,-82L8,-94',TP.k,2.200)+L('M-5,-80C-2,-74 4,-74 7,-80',TP.k,1.200)+[[-3,-77],[1,-75.500],[5,-77]].map(([x,y],i)=>C(x,y,1.700,[TP.r,TP.m,TP.z][i],`stroke="${TP.k}" stroke-width=".7"`)).join('')+EL(-6,-81,3.200,4.200,TP.z,tpO(1.100))+EL(8,-81,3.200,4.200,TP.z,tpO(1.100))
  +P(`M${8*k},-2C${12*k},-5 ${20*k},-4 ${26*k},0L${24*k},2H${8*k}Z`,TP.b,tpO(1.200));

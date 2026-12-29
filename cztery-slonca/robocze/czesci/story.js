@@ -34,7 +34,7 @@ CH.push(
  {st:4,a:'g_frieze',b:'g_sky',dir:'h',if:f=>f.wheel&&!f.gone,run:async(a,b)=>{const z=S.f.at==='h',B=b.slot;await sleep(500);S.f.gone=1;if(z)S.f.at='';rr();sfx('gallop');const lot=(z,p,ms,o)=>fly(G('translate(-200,-250)',chariot(1,z)),p,ms,o),p=[B,330,86,.3,-8];
   await lot(z,[[a.slot,200,250,1,0],[B,-10,240,.9,-14],[B,170,130,.6,-22],p],2700,{keep:1}).then(g=>g.remove());sfx('lit');
   await Promise.all([lot(0,[p,[B,390,76,.12,0]],600,{fade:.7}),z?walk([[B,300,96,.36],[B,236,140,.6],[B,300,196,.8],[B,206,250,.95],[B,236,300,1.02],[B,222,328,1.05]],3400,{nf:1,lean:13,fade:.14}):0]);S.f.at='g';S.f.fire=1;await sleep(400);await go(b,'g_court','out',[130,0,140,66]);busy=true;await sleep(500)}},
- {st:5,stack:1,a:'g_arch',b:'g_court',if:f=>f.fire,run:async(a,b)=>{const s=b.slot;await kam(s,1200);S.f.at='';rr();await walk([[s,80,356,1],[s,116,361,1],[s,150,357,.93],[s,176,342,.8]],2400);const g=nsG(),[x,y]=bp(s,0,0);const put=l=>g.innerHTML=G(`translate(${x},${y})`,trav(176,342,.8,l));put(0);await kam([s,92,170,216],1500);put(1);await lit();await endChapter()}}],
+ {st:5,stack:1,a:'g_arch',b:'g_court',if:f=>f.fire,run:async(a,b)=>{const s=b.slot;await kam(s,1200);S.f.at='';rr();await walk([[s,80,356,1],[s,116,361,1],[s,150,357,.93],[s,176,342,.8]],2400);const g=nsG(),[x,y]=bp(s,0,0);const put=l=>g.innerHTML=G(`translate(${x},${y})`,trav(176,342,.8,l));put(0);await kam([s,92,170,216],1500);await zwojP();put(1);await lit();await endChapter()}}],
  steps:[
  {done:f=>f.open,peel:'g_temple',h:'Fasada świątyni to tylko pierwsza warstwa. Spróbuj ją odsunąć na wolne pole.'},
  {done:f=>f.thread,adj:['g_frieze2','g_laby','h'],h:'Amfora ma dwie strony. Kobieta z kłębkiem trzyma nić, która chce biec dalej, do wejścia labiryntu.'},
@@ -205,7 +205,7 @@ async function endChapter(){const ch=S.ch;S.f.fin=1;step(lv().steps.length-1);aw
 const m4=x=>((x%4)+4)%4,lockOK=m=>m.every(r=>m4(r)===m4(m[0]));
 function lockPlan(){const mv=lv().lock.mv,k=m=>m.join(''),s=S.m.map(m4),q=[[s,-1]],seen=new Set([k(s)]);while(q.length){const[m,a]=q.shift();if(lockOK(m))return{h:lv().lock.h,ring:Math.max(a,0)};mv.forEach((d,i)=>{const n=m.map((r,j)=>m4(r+d[j]));if(!seen.has(k(n))){seen.add(k(n));q.push([n,a<0?i:a])}})}return{h:lv().lock.h,ring:0}}
 const ringT=()=>document.querySelectorAll('#mand .ring').forEach((g,i)=>g.style.transform=`rotate(${S.m[i]*45}deg)`);
-function showMand(m){S.m=[...m];clearMarks();hintLvl=0;hintUI(dif()===2?'':lv().lock.h);const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.id='mand';e.setAttribute('viewBox','-406 -406 812 812');e.innerHTML=mandala(lv().e);board.append(e);ringT();
+function showMand(m){S.m=[...m];zwojU();clearMarks();hintLvl=0;hintUI(dif()===2?'':lv().lock.h);const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.id='mand';e.setAttribute('viewBox','-406 -406 812 812');e.innerHTML=mandala(lv().e);board.append(e);ringT();
  const tap=g=>{if(busy||!g)return;audioOn();const i=+g.dataset.i;lv().lock.mv[i].forEach((d,j)=>S.m[j]+=d);ringT();sfx('ring');note(deg(i*2),0,1.8,.14);save();if(lockOK(S.m))bloom()};
  e.addEventListener('click',v=>tap(v.target.closest('.ring')));e.addEventListener('keydown',v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();tap(v.target.closest('.ring'))}})}
 async function bloom(){busy=true;const q=S,ch=S.ch,e=$('#mand');hintUI();await sleep(650);sfx('match');

@@ -316,10 +316,10 @@ V.v_b={po:f=>f.tr?'#1a8a4a':'#1d5aa8',name:'łąka',out:'v_a',draw:f=>lak20(f)};
 V.v_p={po:'#2a5ab0',name:'Heimdall, strażnik bogów',hs:[{r:[205,144,86,86],to:'v_e',n:'oko'},{r:[284,166,62,88],to:'v_u',n:'ucho'},{r:[158,254,84,56],to:'v_m',n:'usta'}],draw:por20};
 V.v_e={po:'#1c5ac8',name:'oko Heimdalla',out:'v_p',hs:[{r:[127,127,146,146],to:'v_1',n:'źrenica'}],draw:oko20};
 V.v_1={po:'#146a78',name:'dal',out:'v_e',hs:[{r:[60,326,116,74],to:'v_w',n:'studnia pod jesionem'},{r:[304,216,96,84],to:'v_2',n:'łuna na horyzoncie'}],draw:dal20};
-V.v_w={po:'#1a7a9a',name:'studnia Mimira',out:'v_1',peel:{top:'v_h',under:'v_w',set:'hw',if:f=>!f.hw},draw:stu20};
+V.v_w={po:'#1a7a9a',name:'studnia Mimira',out:'v_1',peel:{top:'v_h',under:'v_w',set:'hw',if:f=>!f.hw,wr:'v_p'},draw:stu20};
 V.v_2={po:'#c8301a',name:'Muspelheim z daleka',out:'v_1',hs:[{r:[120,157,160,160],to:'v_3',n:'olbrzym w płomieniach'}],draw:mdal20};
 V.v_3={po:'#e0501a',name:'Surt',out:'v_2',draw:mus20};
-V.v_u={po:'#148a86',name:'ucho Heimdalla',out:'v_p',peel:{top:'v_h',under:'v_u',set:'nu',if:f=>!f.nu},draw:ucho20};
+V.v_u={po:'#148a86',name:'ucho Heimdalla',out:'v_p',peel:{top:'v_h',under:'v_u',set:'nu',if:f=>!f.nu,wr:'v_p'},draw:ucho20};
 V.v_m={po:f=>f.dz&&!f.cb?'#2a7ae8':'#9a3a2a',name:'usta Heimdalla',out:'v_p',hs:[{r:[150,214,100,96],act:t=>dmie20(t),n:'róg',if:f=>!f.nm&&!f.dz&&!f.cb}],peel:{top:'v_h',under:'v_m',set:'nm',if:f=>!f.nm},draw:usta20};
 V.v_f={cut:1,name:'ołowiana rama tęczy',draw:ram20};
 V.v_h={cut:1,name:'róg',draw:()=>rog20()};
@@ -358,7 +358,7 @@ function obok20(){const A=pick('v_b')[0],B=pick('v_u')[0],n=nav(B,'v_u')||nav(A,
 FULL[16]=ln=>(ln?'':tlr20())+roz20();
 CH[20]={n:'Bifrost',w:1,e:'n',bg:'#1c5ae8',pb:['#10233f','#0a1226','#04060c','#3d6a96','#7fb0d6'],kt:['#123a6c','#0a1836','#04060e'],lk:['#ff3a1c','#12c850','#1c7af0'],sc:[0,2,3,5,7,10],base:146.83,t:[['v_a',0],['v_p',3]],f:{nu:1,nm:1},card:()=>mandCard(20),
  rules:[
- {stack:1,mute:1,a:'v_f',b:'v_3',if:f=>!f.cr,run:lap20('r')},{stack:1,mute:1,a:'v_f',b:'v_b',if:f=>f.tr&&!f.cg,run:lap20('g')},{stack:1,mute:1,a:'v_f',b:'v_m',if:f=>f.dz&&!f.nm&&!f.cb,run:lap20('b')},
+ {stack:1,mute:1,a:'v_f',b:'v_3',wr:'v_1',if:f=>!f.cr,run:lap20('r')},{stack:1,mute:1,a:'v_f',b:'v_b',wr:'v_a',if:f=>f.tr&&!f.cg,run:lap20('g')},{stack:1,mute:1,a:'v_f',b:'v_m',wr:'v_p',if:f=>f.dz&&!f.nm&&!f.cb,run:lap20('b')},
  {stack:1,mute:1,eat:1,a:'v_f',b:'v_a',if:f=>f.cr&&f.cg&&f.cb,run:most20},
  ...[['v_b','v_u','v'],['v_u','v_b','v'],['v_u','v_b','h'],['v_b','v_u','h']].map(([a,b,dir])=>({a,b,dir,mute:1,if:f=>!f.nu&&!f.tr,run:slu20})),
  {a:'v_2',b:'v_a',dir:'h',mute:1,if:f=>f.zr,run:async(a,b)=>{const q=S;await fin20(a,b);if(S===q)await finishM(b.slot)}}],

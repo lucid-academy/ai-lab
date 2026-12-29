@@ -36,6 +36,8 @@ Grę można złożyć na próbę do innego pliku i sprawdzić tylko jego: `node 
 | `opow` | opowieść o świecy: prolog, zdania na kartach, sceny na końcu rozdziałów i ostatnia scena |
 | `mm`, `m1`–`m15`, `ebru` | mandale (poziomy 5–18 i 24) i farby na wodzie |
 | `w0`–`w6` | witraże (poziomy 19–23) i ich zakończenie |
+| `zwoj` | panel z opowieścią obok planszy i pytania ognia |
+| `zw0`, `zw1` | treść panelu: `zw0` sceny z mitów greckich (rozdział I), `zw1` dwa pierwsze witraże |
 | `gal`, `prac` | galeria wzorów i pracownia malowania na wodzie |
 | `intro`, `samo`, `wybor` | film przy każdym otwarciu strony (powtórka: przycisk „Intro” w menu), samouczek, plansza trybów i trudności |
 | `music` | muzyka liczona na żywo i jej głośność |
@@ -62,7 +64,7 @@ Plansza ma cztery pola: 0 i 1 u góry, 2 i 3 na dole. Na polach leżą kafle, a 
 - `draw(f)` oddaje rysunek SVG w układzie 400 × 400; `f` to stan poziomu (co już się wydarzyło),
 - `hs` to miejsca do stuknięcia: `r` prostokąt, `to` obrazek po przybliżeniu albo `do` / `act` zmiana stanu, `n` nazwa,
 - `out` obrazek po oddaleniu, `left` i `right` po przewinięciu w bok,
-- `peel` warstwa, którą da się zdjąć i odłożyć: `top` zdejmowana, `under` to, co zostaje,
+- `peel` warstwa, którą da się zdjąć i odłożyć: `top` zdejmowana, `under` to, co zostaje, `wr` obrazek, do którego kafel sam się potem oddali,
 - `cut` obrazek wycięty w kształt, bez tła,
 - `mul` kolorowe szkło, które mnoży barwy tego, co pod nim; `pod()` dokłada mu jasną plamę od spodu i odblask z wierzchu,
 - `po` barwa poświaty wokół kafla w witrażach (0 wyłącza ją, a bez wpisu bierze się `bg` poziomu).
@@ -70,8 +72,10 @@ Plansza ma cztery pola: 0 i 1 u góry, 2 i 3 na dole. Na polach leżą kafle, a 
 **Poziom** to wpis w `CH`:
 
 - `t` kafle na początku, `f` stan na początku,
-- `rules` co się dzieje, gdy obrazek `a` leży obok `b` (`dir:'h'` w poziomie, `dir:'v'` w pionie) albo na nim (`stack:1`); `run` to animacja i zmiana stanu,
+- `rules` co się dzieje, gdy obrazek `a` leży obok `b` (`dir:'h'` w poziomie, `dir:'v'` w pionie) albo na nim (`stack:1`); `run` to animacja i zmiana stanu, a `wr` obrazek, do którego kafel `b` sam wraca po ruchu,
 - `steps` kolejne cele: `done` kiedy krok jest zrobiony, `h` tekst podpowiedzi, a `adj`, `stack`, `peel`, `tap` albo `plan` mówi, jak do niego dojść.
+
+`wr` jest po to, żeby gracz nie musiał po każdym ruchu kilka razy oddalać obrazka. W witrażach 1 i 2 mniej więcej co trzeci ruch był samym wychodzeniem z obrazków i tam się utykało (okno 1: 31 ruchów, teraz 21; okno 2: 31, teraz 23). Nie dodawaj `wr` tam, gdzie gracz ma sam odkryć, dokąd wrócić.
 
 Z `steps` korzystają podpowiedzi, samouczek i test `solver.js`. Kto zmienia zagadkę, musi poprawić też jej kroki, inaczej podpowiedzi będą kłamać. Solver to wyłapie.
 
@@ -129,6 +133,18 @@ Trzy prządki przyszły do kołyski i najmłodsza powiedziała, że chłopiec b�
 - Sceny z podpisami (prolog, koniec rozdziału, ostatnia scena) pokazuje `sceny(lista)` w `opow`. Stuknięcie, Enter, spacja albo strzałka w prawo idą dalej, a „Pomiń” i Esc kończą całość. Przy ograniczeniu ruchu obrazki tylko się przenikają.
 - Zdania są w jednym miejscu: `PROL` (prolog), `OPT` (karty rozdziałów), `OPK` (końce rozdziałów), `oKoF` (ostatnia scena) i trzy krótkie sceny w środku rozdziałów, które puszcza `opSc`: `PLN` (Norny, gdy dostaną trzecią runę), `PLA` (świetliki na knocie, gdy maska jaguara ma już oczy i wędrowiec stoi na szczycie; `S.f.sw` pilnuje, żeby była raz) i `PLJ` (pod głazem, zaraz po wejściu do groty). Karta rozdziału czeka na stuknięcie. Gdy ktoś wraca do zaczętego rozdziału, karta jest bez zdania i znika sama.
 
+## Opowieść obok planszy
+
+Notki w kodeksie zbierały się dziesiątkami i mało kto je czytał po grze. Dlatego obok planszy może stać panel, który opowiada mit w trakcie gry: obrazek, dwa, trzy zdania i linijka, co dalej. Zmienia się razem z ruchami. Na razie mają go rozdział I (Grecja) i dwa pierwsze witraże.
+
+- Panel ma każdy poziom z polem `zw`. Wszystkie jego pola opisuje początek pliku `zwoj.js`, a treść jest w `zw0` i `zw1`.
+- Karta to trójka: tytuł, opowieść, co dalej. Opowieść ma od razu przydawać się w zagadce, bo wtedy czyta się ją chętnie. `null` zamiast tytułu znaczy, że zostaje poprzednia opowieść, a zmienia się tylko „co dalej”.
+- Obrazek w Grecji to scena na pasie waz, który przesuwa się w lewo. W witrażach to cel całego okna: co już jest, czego brakuje, a świecąca obręcz pokazuje, czego trzeba teraz.
+- Na końcu rozdziału ogień pyta o postacie z opowieści (`pyt`): losuje trzy pytania z czterech. Zła odpowiedź nic nie kosztuje, tylko mówi, kto to jest, żarówka pokazuje scenę z odpowiedzią, a „Pomiń” kończy pytania.
+- Notka pokazana w panelu od razu jest w kodeksie jako przeczytana. Pozostałe notki takiego poziomu też dochodzą bez dymka i czerwonej kropki. W kodeksie nad notkami rozdziału leży cały pas scen, do których gracz już doszedł.
+- Na trudnym panel tylko opowiada, bez „co dalej”. W ustawieniach da się go wyłączyć (`G0.zw`), a wtedy poziom wygląda i działa jak bez panelu.
+- Na szerokim ekranie panel stoi z prawej, w pionie pod planszą. Im mniej miejsca, tym mniejszy obrazek, a na najmniejszych telefonach nie ma go wcale. Nowa karta musi zmieścić się wszędzie po polsku i po angielsku: sprawdza to `node testy/zwoj.js karty pl`.
+
 ## Głośność muzyki
 
 `G0.mv` to położenie suwaka od 5 do 100. Na 50 muzyka gra tak głośno, jak ją napisano, a na 100 około 10 dB głośniej. Muzyka razem z pogłosem przechodzi przez jedną szynę `mz`, a efekty idą prosto na wyjście `mg`. Wyjątkiem jest film: tam efekty też idą przez `mz`, więc nutka wycisza go w całości.
@@ -176,16 +192,16 @@ Nowa notka to trzy wpisy, każdy na samym końcu swojej listy: polski w `enotes.
 
 ## Testy
 
-`node testy/wszystko.js` uruchamia wszystko po cztery naraz (około 9 minut na komputerze z 4 rdzeniami). Można podać same grupy, na przykład `node testy/wszystko.js podstawa solver`. Zrzuty ekranu i pełne wyniki trafiają do folderu `wyniki`, którego git nie zapisuje.
+`node testy/wszystko.js` uruchamia wszystko po cztery naraz (około 11 minut na komputerze z 4 rdzeniami). Można podać same grupy, na przykład `node testy/wszystko.js podstawa solver`. Zrzuty ekranu i pełne wyniki trafiają do folderu `wyniki`, którego git nie zapisuje.
 
 | Grupa | Co sprawdza |
 |---|---|
-| `podstawa` | czy gra wstaje, droga nowego gracza, głośność muzyki, zapisy (także ze starej wersji), trudność, tłumaczenia, odnośniki, czy podpowiedzi się mieszczą |
+| `podstawa` | czy gra wstaje, droga nowego gracza, panel obok planszy i pytania ognia, głośność muzyki, zapisy (także ze starej wersji), trudność, tłumaczenia, odnośniki, czy podpowiedzi się mieszczą |
 | `solver` | czy każdy poziom da się przejść prawdziwymi kliknięciami, także na telefonie i po polsku |
 | `stany` | świecenie ramek na łatwym poziomie i migotanie w zwykłych poziomach; potrzebuje wcześniejszej grupy `solver` |
 | `obrazki` | zrzuty menu, okien i kart w czterech rozmiarach ekranu i czy nic nie wystaje |
 | `chaos` | losowe klikanie, odświeżanie strony i pomijanie intra w losowych chwilach |
-| `postepy` | czy opowieść zaczętą w grze, która jest teraz publiczna, da się dokończyć w nowej wersji, bez względu na to, w którym miejscu ktoś przerwał |
+| `postepy` | czy opowieść albo jeden z dwóch pierwszych witraży zaczęty w grze, która jest teraz publiczna, da się dokończyć w nowej wersji, bez względu na to, w którym miejscu ktoś przerwał |
 | `film` | długość i płynność intra, błyski, wersja bez animacji, głośność muzyki |
 
 Testy działają też pojedynczo. Pierwszy wiersz każdego pliku mówi, jak go uruchomić. Osobno, poza zestawem, są:
@@ -201,6 +217,7 @@ Gry nie sprawdzano na prawdziwym telefonie ani w prawdziwym Safari.
 ## Pułapki
 
 - Wszystkie części to jeden wspólny skrypt. Nazwa użyta na najwyższym poziomie w jednym pliku nie może się powtórzyć w innym. `build.js` wtedy się zatrzyma i ją pokaże.
+- Nazwy klas też są wspólne, a powtórki nic nie zatrzyma. Klasa `zo` oznacza kafel w trakcie przybliżania i gdy panel użył tej samej nazwy, kafle znikały na pół sekundy przy każdym przybliżeniu. Przed dodaniem klasy trzeba sprawdzić, czy jej już nie ma. Zniknięcie kafla wyłapie `solver.js`.
 - Nowe poziomy i notki dopisuje się tylko na końcu, bo zapisy graczy pamiętają ich numery. Kolejność mandal i witraży w menu ustala lista `MORD` / `WORD` w `mm.js`.
 - Jeśli zmiana poziomu sprawia, że stare zapisy przestają pasować, trzeba podnieść `SV` w `core.js`. Rozpoczęte poziomy zaczną się wtedy od początku, a ukończone zostaną.
 - Intro ma być powolne i bez błysków. Granica z normy WCAG 2.3.1 to najwyżej 25% okna 341 × 256 pikseli z więcej niż trzema błyskami na sekundę. Po każdej zmianie filmu trzeba uruchomić `film-blyski.js`.

@@ -254,17 +254,17 @@ const pod19=c=>`<i class="pod" style="--c:${G19[c]}8c"></i><svg class="art pol" 
 /* ---- widoki: d_w… pracownia, d_k… karton i to, co za nim ---- */
 const m19=s=>G('translate(200,200)',s);
 V.d_w={name:'pracownia szklarza',hs:f=>[...Q19.map(c=>({r:[PW19[c][0]-43,PW19[c][1]-43,86,86],to:'d_w'+c,n:'okrągły otwór w oknie'})),{r:[8,94,128,134],sq:1,to:f.ks?'d_w0':'d_ws',n:'sztaluga'}],po:f=>f.prz?'#c8622a':'#a83a12',draw:war19};
-Q19.forEach((c,i)=>{V['d_w'+c]={name:'otwór w oknie',out:'d_w',left:i?'d_w'+Q19[i-1]:undefined,right:i<2?'d_w'+Q19[i+1]:undefined,peel:{top:'d_s'+c,under:'d_w'+c,set:'n'+c,if:f=>!f['n'+c]},po:f=>f['n'+c]?f.prz?'#c8622a':'#4a34b8':G19[c],draw:f=>otw19(c,f)};
+Q19.forEach((c,i)=>{V['d_w'+c]={name:'otwór w oknie',out:'d_w',left:i?'d_w'+Q19[i-1]:undefined,right:i<2?'d_w'+Q19[i+1]:undefined,peel:{top:'d_s'+c,under:'d_w'+c,set:'n'+c,if:f=>!f['n'+c],wr:'d_w'},po:f=>f['n'+c]?f.prz?'#c8622a':'#4a34b8':G19[c],draw:f=>otw19(c,f)};
  V['d_s'+c]={cut:1,mul:1,name:N19[c],po:0,draw:()=>m19(tarcz(G19[c])),pod:()=>pod19(c)};
  V['d_k'+c]={name:'karton pod szkłem',hs:[[{r:[118,104,164,136],to:'d_k1',n:'świątynia na górze'}],[{r:[108,132,184,136],to:'d_km',n:'muszla'}],[{r:[146,86,108,176],to:'d_kx',n:'wodospad'}]][i],peel:{top:'d_s'+c,under:'d_k'},po:G19[c],draw:()=>kar19(c)+mnoz(m19(tarcz(G19[c])))+rmb19()}});
-V.d_ws={name:'karton na sztaludze',out:'d_w',peel:{top:'d_k',under:'d_w0',set:'ks'},po:'#b8864a',draw:()=>kar19()+rmb19()};
+V.d_ws={name:'karton na sztaludze',out:'d_w',peel:{top:'d_k',under:'d_w0',set:'ks',wr:'d_w'},po:'#b8864a',draw:()=>kar19()+rmb19()};
 V.d_w0={name:'pobielona deska ze szkicem',out:'d_w',po:'#8a5a2c',draw:des19};
 V.d_k={name:'karton z trzema rysunkami',po:'#b8864a',draw:()=>kar19()+rmb19()};
 V.d_k1={name:'Olimp: Zeus i dwoje skłóconych bogów',out:'d_kr',right:'d_kp',peel:{top:'d_d',under:'d_k1',set:'dw',if:f=>!f.dw},po:'#d8481a',draw:oly19};
 V.d_kp={name:'paw Hery',out:'d_kr',left:'d_k1',hs:[{r:[OKO[0]-40,OKO[1]-40,80,80],to:'d_ke',n:'oko w pawim ogonie'}],po:'#0c6a5a',draw:paw19};
-V.d_ke={name:'oko w pawim ogonie',out:'d_kp',peel:{top:'d_sg',under:'d_ke',set:'gz',if:f=>!f.gz},po:f=>f.gz?'#0c4a5a':G19.g,draw:oko19};
+V.d_ke={name:'oko w pawim ogonie',out:'d_kp',peel:{top:'d_sg',under:'d_ke',set:'gz',if:f=>!f.gz,wr:'d_kr'},po:f=>f.gz?'#0c4a5a':G19.g,draw:oko19};
 V.d_km={name:'bóg mórz i muszla',out:'d_kg',hs:[{r:[156,274,88,88],to:'d_kq',n:'perła w muszli'}],po:'#0c6a72',draw:mor19};
-V.d_kq={name:'perła w muszli',out:'d_km',peel:{top:'d_sb',under:'d_kq',set:'bz',if:f=>!f.bz},po:f=>f.bz?'#7a4a34':G19.b,draw:per19};
+V.d_kq={name:'perła w muszli',out:'d_km',peel:{top:'d_sb',under:'d_kq',set:'bz',if:f=>!f.bz,wr:'d_kg'},po:f=>f.bz?'#7a4a34':G19.b,draw:per19};
 V.d_kx={name:'Styks, bogini podziemnej rzeki',out:'d_kb',po:'#1c6ac8',draw:sty19};
 V.d_d={cut:1,name:'pusty złoty dzban',draw:()=>dzb19(0)};
 V.d_dp={cut:1,name:'dzban pełen wody ze Styksu',draw:()=>dzb19(1)};
@@ -280,7 +280,7 @@ async function lec19(c,[s,x,y,k],[t,u,v,l],ms){const e=document.createElement('d
  await tween(ms,w=>{const q=w*w*(3-2*w),r=400*(k+(l-k)*q);p('left',ax+(bx-ax)*q-r/2);p('top',ay+(by-ay)*q-60*Math.sin(q*Math.PI)-r/2);p('width',r);p('height',r)});e.remove()}
 /* szkło wraca do swojego otworu w oknie */
 const cel19=(W,c)=>W.view==='d_w'?[W.slot,PW19[c][0],PW19[c][1],.26]:[W.slot,200,200,1];
-async function wraca19(c,z){const W=W19();/* okno pokazuje otwór, do którego wraca szkło */if(W.view!=='d_w'&&W.view!=='d_w'+c){const u=Q19.indexOf(W.view[3]),v=Q19.indexOf(c);await(u<0?go(W,'d_w','out'):go(W,'d_w'+c,v>u?'r':'l'));busy=true}sfx('move');await lec19(c,z,cel19(W,c),850);delete S.f['n'+c];paint(W);note(deg(4,2),0,1.4,.1,'sine')}
+async function wraca19(c,z){const W=W19();/* z bliska innego otworu nie widać, dokąd wraca szkło, więc najpierw widać całe okno */if(W.view!=='d_w'&&W.view!=='d_w'+c){await wyjdz(W,'d_w');busy=true}sfx('move');await lec19(c,z,cel19(W,c),850);delete S.f['n'+c];paint(W);note(deg(4,2),0,1.4,.1,'sine')}
 /* światło z okna: trzy smugi przechodzą na karton i schodzą się w biel */
 async function fin19(a,b){const[bx,by]=bp(b.slot,0,0),[ax,ay]=bp(a.slot,0,0),w=b.el.querySelector('.art'),g=nsG(),Z={r:[200,60],g:[70,300],b:[330,300]};g.style.opacity='.8';
  w.insertAdjacentHTML('beforeend',`<g style="mix-blend-mode:multiply"><rect class="cz" width="400" height="400" fill="#0a0428" opacity="0"/>${Q19.map(c=>`<circle class="s${c}" r="4" fill="${{r:'#ff1a1a',g:'#12f02a',b:'#1a2cff'}[c]}" style="mix-blend-mode:screen"/>`).join('')}</g>`);
@@ -296,7 +296,7 @@ const odl19=()=>{const g=gl19(),W=W19();return g&&(okw19(W.view)?{t:g,slot:W.slo
 const zdj19=()=>free().length?{t:K19(),slot:free()[0],peel:1}:odl19();
 /* zaprowadź karton do widoku v, który widać tylko pod szkłem c */
 function dok19(v,c){const K=K19(),p=route(K.view,v),W=W19();if(p)return p.length?{t:K,e:p[0]}:0;if(!kr19(K.view)){const z=Q19.map(x=>route(K.view,'d_k'+x)).find(x=>x&&x.length);return{t:K,e:z[0]}}
- const g=has('d_s'+c);return g?{t:g,slot:K.slot}:nav(W,'d_w'+c)||{t:W,slot:free()[0]??K.slot,peel:1}}
+ const g=has('d_s'+c);return g?{t:g,slot:K.slot}:nav(W,'d_w'+c)||{t:W,slot:K.slot,peel:1}}
 function kon19(){const K=K19(),W=W19(),g=gl19();if(g)return odl19();if(!kr19(K.view))return dok19('d_kr','r');if(K.view!=='d_k')return okw19(W.view)?{t:K,slot:W.slot,peel:1}:nav(W,'d_w');return toPair('d_w','d_k','h')}
 /* ---- rozeta ---- */
 const mot19=[()=>P('M-26,-7 L0,-26 L26,-7Z',CZ19.n)+R(-24,-5,48,4,CZ19.n)+[-20,-7,5,16].map(x=>R(x,1,5,17,CZ19.n)).join('')+R(-26,20,52,5,CZ19.n),
@@ -315,9 +315,9 @@ CH[19]={n:'Iris',w:1,e:'g',bg:'#c2411a',pb:['#331512','#1b0b0d','#080406','#7a46
  /* szkło do okna */
  {stack:1,mute:1,eat:1,a:v=>/^d_s[rgb]$/.test(v),b:v=>okw19(v),run:async(a,b)=>{const c=a.view[3];a.el.style.opacity=0;kill(a);await wraca19(c,[b.slot,200,200,1])}},
  /* dzban pod strumień */
- {stack:1,mute:1,a:'d_d',b:'d_kx',run:async(a,b)=>{S.f.woda=1;paint(b);const[x,y]=bp(b.slot,0,0),g=await lot19(`M${x-60},${y+40} C${x+40},${y-30} ${x+330},${y+10} ${x+330},${y+120} C${x+330},${y+230} ${x+110},${y+250} ${x+104},${y+176} C${x+110},${y+130} ${x+150},${y+130} ${x+176},${y+156}`,2100);noise(1.4,1200,2600,.1);a.view='d_dp';paint(a);S.f.dz=1;[0,1,2,3,4].forEach(i=>note(deg(i,2),i*.12,1.2,.1,'sine'));await sleep(700);await anim(g,[{opacity:1},{opacity:0}],500);g.remove();delete S.f.woda;paint(b)}},
+ {stack:1,mute:1,a:'d_d',b:'d_kx',wr:'d_kb',run:async(a,b)=>{S.f.woda=1;paint(b);const[x,y]=bp(b.slot,0,0),g=await lot19(`M${x-60},${y+40} C${x+40},${y-30} ${x+330},${y+10} ${x+330},${y+120} C${x+330},${y+230} ${x+110},${y+250} ${x+104},${y+176} C${x+110},${y+130} ${x+150},${y+130} ${x+176},${y+156}`,2100);noise(1.4,1200,2600,.1);a.view='d_dp';paint(a);S.f.dz=1;[0,1,2,3,4].forEach(i=>note(deg(i,2),i*.12,1.2,.1,'sine'));await sleep(700);await anim(g,[{opacity:1},{opacity:0}],500);g.remove();delete S.f.woda;paint(b)}},
  /* dzban z wodą na stół: przysięga */
- {stack:1,mute:1,eat:1,a:'d_dp',b:'d_k1',run:async(a,b)=>{const g=nsG(),[x,y]=bp(b.slot,200,196);g.innerHTML=G(`translate(${x},${y})`,rep(3,()=>C(0,0,30,'none','stroke="#8af0ff" stroke-width="7"')));sfx('match');[...g.querySelectorAll('circle')].forEach((c,i)=>{c.style.opacity=0;setTimeout(()=>anim(c,[{opacity:1,transform:'scale(.4)'},{opacity:0,transform:'scale(6)'}],1500,'ease-out'),i*320/FAST)});await sleep(1500);g.remove();S.f.prz=1;const W=W19();sfx('lit');kill(a);await Promise.all([fade(b),fade(W)]);busy=true;await sleep(500)}},
+ {stack:1,mute:1,eat:1,a:'d_dp',b:'d_k1',wr:'d_kr',run:async(a,b)=>{const g=nsG(),[x,y]=bp(b.slot,200,196);g.innerHTML=G(`translate(${x},${y})`,rep(3,()=>C(0,0,30,'none','stroke="#8af0ff" stroke-width="7"')));sfx('match');[...g.querySelectorAll('circle')].forEach((c,i)=>{c.style.opacity=0;setTimeout(()=>anim(c,[{opacity:1,transform:'scale(.4)'},{opacity:0,transform:'scale(6)'}],1500,'ease-out'),i*320/FAST)});await sleep(1500);g.remove();S.f.prz=1;const W=W19();sfx('lit');kill(a);await Promise.all([fade(b),fade(W)]);busy=true;await sleep(500)}},
  {a:'d_w',b:'d_k',dir:'h',if:f=>f.prz&&!f.nr&&!f.ng&&!f.nb,run:async(a,b)=>{await fin19(a,b);await finishM(b.slot)}}],
  steps:[
  {done:f=>f.ks,plan:()=>toPeel('d_ws'),h:'Na sztaludze stoi karton, na którym wszystko się miesza. Podejdź do niego i zdejmij go.'},

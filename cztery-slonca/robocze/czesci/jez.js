@@ -13,5 +13,5 @@ const jezP=()=>`<button class="jez" lang="${LG==='pl'?'en':'pl'}">${LG==='pl'?'E
 /* zmiana języka działa od razu: odświeża wszystko, co akurat widać */
 function jezyk(l){if(l===LG)return;LG=l;G0.lg=l;store.set('ogolne',G0);jezH();rsOff();snd();if(IN.jz)IN.jz();if(WY.jz)WY.jz();if($('#codex').open)drawCodex();
  if(!$('#menu').hidden)return menu();
- if(S){const c=lv();$('#title').textContent=c.num+'. '+tr(c.n);S.t.forEach(paint);document.querySelectorAll('#mand .ring').forEach((g,i)=>g.setAttribute('aria-label',ringL(i)));clearMarks();hintLvl=0;hintUI(S.m&&!S.done&&dif()!==2?c.lock.h:'');if(!$('#fin').hidden)endBox(...endBox.q)}}
+ if(S){const c=lv();$('#title').textContent=c.num+'. '+tr(c.n);S.t.forEach(paint);document.querySelectorAll('#mand .ring').forEach((g,i)=>g.setAttribute('aria-label',ringL(i)));clearMarks();hintLvl=zwH0();hintUI(S.m&&!S.done&&dif()!==2?c.lock.h:'');zwojR();if(!$('#fin').hidden)endBox(...endBox.q)}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.jez');if(b)jezyk(LG==='pl'?'en':'pl')});

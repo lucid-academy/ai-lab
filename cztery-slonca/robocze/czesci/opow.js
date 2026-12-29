@@ -59,7 +59,7 @@ const oTob=()=>P('M-62,-20C-40,-34 30,-34 56,-24C74,-16 74,16 56,24C28,34 -40,34
  oScho=()=>oSci()+oOkn(640,206)+oPro()+G('translate(120,70) scale(.62)',oKol().replace('translate(406,640)','translate(60,914)'))
   +K('sa',G('translate(628,700)',oSkr(1))+K('tb',G('translate(500,520) rotate(-8)',oTob()))+G('translate(628,700)',oSkP())+oMam({})+EL(470,540,17,14,'#f2cdb0',`stroke="${INK}" stroke-width="5"`)+L('M388,466C428,482 468,492 502,497',INK,39)+L('M388,466C428,482 468,492 502,497','#38a29a',29)+EL(516,500,16,13,'#f2cdb0',`stroke="${INK}" stroke-width="5"`))
   +`<g class="sb" opacity="0">${G('translate(628,700)',oSkr(0)+oSkP())+oMam({z:1})}</g>`+oNoc(.24);
-/* ---- całe życie i trzysta lat po nim: pięć pór w jednym pejzażu. Ten dom i to drzewo wracają potem pod jego kapturem (zjDom w postacie.js) i w ostatniej scenie ---- */
+/* ---- całe życie i trzysta lat po nim: pięć pór w jednym pejzażu. Ten dom i to drzewo wracają w ostatniej scenie ---- */
 const oLT=[
  {n:['#7ec8d8','#f7d9c0','#ffd9a8'],g:['#6fbf62','#3f8f58'],b:'#8fcf9a'},
  {n:['#3f9fd8','#8fd6e0','#ffe9a6'],g:['#4fae4a','#25784a'],b:'#5fb878'},
@@ -195,7 +195,7 @@ const OPT=['W świątyni zgasł ogień. Wędrowiec stoi na schodach ze świecą,
  OPK=['Pierwszy raz od trzystu lat świeca się pali. I od razu jej ubywa.',
  'Norny znowu przędą. Zapalił świecę drugi raz i zaczyna mu świtać.',
  'Tutaj jeden z bogów skoczył w ogień, żeby było słońce. Po czymś takim zapalić świecę trzeci raz to drobiazg.',
- 'W lustrze zamiast twarzy zobaczył dom, w którym się urodził. Ze świecy został już tylko ogarek.'];
+ 'W lustrze zamiast twarzy zobaczył jasny dzień. Ze świecy został już tylko ogarek.'];
 async function opKon(ch){if(!OPK[ch])return;const e=await sceny([{p:OPK[ch],g:()=>oPor(ch),r:async({q,A,w})=>{await w(1100);oNu(12,0,.1);oNu(19,.5,.07);
   /* świeca dopala się na oczach o tyle, o ile będzie krótsza w następnym rozdziale */
   const H=[62,52,42,32,20],sw=q('.sw'),t=performance.now(),D=3200/FAST,f=now=>{const u=Math.min(1,Math.max(0,(now-t)/D)),h=H[ch]+(H[ch+1]-H[ch])*(1-(1-u)**2);sw.forEach(e=>e.innerHTML=zjSw(1,+h.toFixed(1),1));if(u<1&&sw[0].isConnected)requestAnimationFrame(f)};requestAnimationFrame(f);

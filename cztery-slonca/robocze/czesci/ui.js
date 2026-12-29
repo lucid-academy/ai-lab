@@ -7,7 +7,9 @@ const badge=()=>{const n=G0.notes.filter(k=>!G0.seen.includes(k)).length;documen
 const nOrd=n=>n.ch<5?n.ch:5+mPos(n.ch);/* opowieść, mandale (5–18 i 24), witraże (19–23) */
 const TABS=['Grecja','Północ','Mezoameryka','Japonia','Finał','Mandale','Witraże'],tabOf=n=>CH[n.ch].w?6:Math.min(n.ch,5);
 let tab=0;
-function codex(k){const d=$('#codex');if(k!=null)tab=tabOf(NOTES[k]);else if(S)tab=tabOf(S);drawCodex();if(!d.open)d.showModal();$('#toast').classList.remove('on');if(k!=null){const e=$('#n'+k);e&&e.scrollIntoView({block:'start'})}else $('#notes').scrollTop=0}
+/* otwarta zakładka staje na środku paska; na telefonie zakładki nie mieszczą się naraz */
+const tabW=()=>{const t=$('#tabs'),a=t.querySelector('[aria-selected=true]');if(a)t.scrollLeft=a.offsetLeft-t.offsetLeft-(t.clientWidth-a.offsetWidth)/2};
+function codex(k){const d=$('#codex');if(k!=null)tab=tabOf(NOTES[k]);else if(S)tab=tabOf(S);drawCodex();if(!d.open)d.showModal();tabW();$('#toast').classList.remove('on');if(k!=null){const e=$('#n'+k);e&&e.scrollIntoView({block:'start'})}else $('#notes').scrollTop=0}
 const noteF={g_temple:{at:'g'},n_fjord:{at:'n'},a_terrace:{at:'a'},j_shore:{at:'j'},g_court:{fire:1},g_sky:{gone:1},a_peak:{tied:1},n_norns:{i1:1,i2:1,i3:1}};
 const notePic=n=>n.pic?n.pic():n.ros?`<g transform="translate(200,200) scale(.55)">${R(-364,-364,728,728,EBG[n.ros][0])}${DISC[n.ros]()}</g>`:V[n.v].draw(n.f||{crow:0,q:[3,5,4],jag:1,wheel:1,mirror:1,...noteF[n.v]},{});
 function drawCodex(){$('#tabs').innerHTML=TABS.map((c,i)=>`<button role="tab" aria-selected="${i===tab}" data-i="${i}">${tr(c)}${NOTES.some((n,k)=>tabOf(n)===i&&G0.notes.includes(k)&&!G0.seen.includes(k))?'<i></i>':''}</button>`).join('');
@@ -56,7 +58,7 @@ $('#lFull').hidden=!(document.fullscreenEnabled||document.webkitFullscreenEnable
 $('#sFull').onchange=async e=>{$('#set').close();try{await(e.target.checked?FD.requestFullscreen||FD.webkitRequestFullscreen:document.exitFullscreen||document.webkitExitFullscreen).call(e.target.checked?FD:document)}catch{}fsUI()};
 $('#lTru').onclick=e=>{const b=e.target.closest('button');if(!b||!S)return;G0.df={...G0.df,[sk(S.ch)]:+b.dataset.d};zgas();snd();store.set('ogolne',G0);zwojT()};
 $('#lJez').onclick=e=>{const b=e.target.closest('button');if(b)jezyk(b.dataset.l)};
-$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=+b.dataset.i;drawCodex();$('#notes').scrollTop=0}};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=+b.dataset.i;drawCodex();tabW();$('#notes').scrollTop=0}};
 document.querySelectorAll('.cx').forEach(b=>b.onclick=()=>b.closest('dialog').close());document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d&&d.id!=='gal'&&d.id!=='pra')d.close()});
 snd();menu();/* ?szybko i ?menu są dla testów */if([].at&&document.createElement('dialog').showModal&&(!/[?&](szybko|menu)/.test(location.search)||/[?&]intro/.test(location.search)))pierw()}
 /* kroje pisma rozpakowują się od razu, żeby żaden napis nie mignął zastępczym */['18px Amarante','18px Alegreya','700 18px Alegreya'].forEach(f=>document.fonts?.load(f,'aą'));boot();window.gotowe=1;

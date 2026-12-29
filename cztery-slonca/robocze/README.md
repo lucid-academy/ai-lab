@@ -37,7 +37,7 @@ Grę można złożyć na próbę do innego pliku i sprawdzić tylko jego: `node 
 | `mm`, `m1`–`m15`, `ebru` | mandale (poziomy 5–18 i 24) i farby na wodzie |
 | `w0`–`w6` | witraże (poziomy 19–23) i ich zakończenie |
 | `zwoj` | panel z opowieścią obok planszy i pytania ognia |
-| `zw0`, `zw1` | treść panelu: `zw0` sceny z mitów greckich (rozdział I), `zw1` dwa pierwsze witraże |
+| `zw0`–`zw4` | treść panelu: `zw0` Grecja, `zw2` Północ, `zw3` Mezoameryka, `zw4` Japonia, a `zw1` dwa pierwsze witraże |
 | `gal`, `prac` | galeria wzorów i pracownia malowania na wodzie |
 | `intro`, `samo`, `wybor` | film przy każdym otwarciu strony (powtórka: przycisk „Intro” w menu), samouczek, plansza trybów i trudności |
 | `music` | muzyka liczona na żywo i jej głośność |
@@ -122,7 +122,7 @@ Trzy prządki przyszły do kołyski i najmłodsza powiedziała, że chłopiec b�
   | IV. Japonia | `j` brama, `jc` grota |
   | V. Finał | `g` świątynia, `ug` waza obok Ariadny, `un` korzeń przy studni, `ua` łódka w cenocie, `uj` łódka przy japońskiej jaskini, na końcu znowu `ug` |
 
-- Wędrowiec nie ma twarzy ani dłoni. Pod kapturem widać niebo, a świecę trzyma przez materiał. Rysuje go `zjF` (stoi) albo `zjU` (siedzi), oba w `postacie`.
+- Wędrowiec nie ma twarzy ani dłoni. Pod kapturem widać samo niebo, bez ziemi, domów i drzew, a świecę trzyma przez materiał. Rysuje go `zjF` (stoi) albo `zjU` (siedzi), oba w `postacie`.
 - `zjK()` liczy z rozdziału i ze świecy, jak dobrze go widać, od 0 (pod kapturem noc, zjawa sina i prawie przezroczysta) do 4 (pod kapturem pełny dzień, ciepłe barwy).
 - Światło trafia na knot na oczach gracza: w rozdziałach III i IV robi to `iskra` w `story`, a w rozdziale II zlatuje tam całe małe słońce.
 - W każdym obrazku jest narysowany tak jak ten obrazek: na wazach czarną figurą (`zjWaz`), na tkaninach krzyżykami (`zjTka`), na kamieniu runicznym czerwoną farbą (`zjRyt`), na parawanie tuszem i płaskimi barwami (`zjPar`), a gdzie indziej zwykle (`travArt`). Styl wybiera `zjSt`.
@@ -135,15 +135,26 @@ Trzy prządki przyszły do kołyski i najmłodsza powiedziała, że chłopiec b�
 
 ## Opowieść obok planszy
 
-Notki w kodeksie zbierały się dziesiątkami i mało kto je czytał po grze. Dlatego obok planszy może stać panel, który opowiada mit w trakcie gry: obrazek, dwa, trzy zdania i linijka, co dalej. Zmienia się razem z ruchami. Na razie mają go rozdział I (Grecja) i dwa pierwsze witraże.
+Notki w kodeksie zbierały się dziesiątkami i mało kto je czytał po grze. Dlatego obok planszy może stać panel, który opowiada mit w trakcie gry: obrazek, dwa, trzy zdania i linijka, co dalej. Zmienia się razem z ruchami. Mają go rozdziały I–IV i dwa pierwsze witraże. Finał i witraże 3–5 na razie go nie mają.
 
-- Panel ma każdy poziom z polem `zw`. Wszystkie jego pola opisuje początek pliku `zwoj.js`, a treść jest w `zw0` i `zw1`.
+- Panel ma każdy poziom z polem `zw`. Wszystkie jego pola opisuje początek pliku `zwoj.js`, a treść jest w `zw0`–`zw4`.
 - Karta to trójka: tytuł, opowieść, co dalej. Opowieść ma od razu przydawać się w zagadce, bo wtedy czyta się ją chętnie. `null` zamiast tytułu znaczy, że zostaje poprzednia opowieść, a zmienia się tylko „co dalej”.
-- Obrazek w Grecji to scena na pasie waz, który przesuwa się w lewo. W witrażach to cel całego okna: co już jest, czego brakuje, a świecąca obręcz pokazuje, czego trzeba teraz.
+- W opowieści obrazek to scena na długim pasie, który przesuwa się w lewo. Każda mitologia ma pas w swoim stylu:
+
+  | Rozdział | Pas |
+  |---|---|
+  | I. Grecja (`zw0`) | malowidło z wazy czarnofigurowej |
+  | II. Północ (`zw2`) | haft na płótnie, jak na skandynawskich tkaninach z końca epoki wikingów |
+  | III. Mezoameryka (`zw3`) | malowany kodeks składany w harmonijkę |
+  | IV. Japonia (`zw4`) | zwój ze złotymi obłokami; ciemnieje, gdy słońce chowa się w grocie, a na końcu znowu jaśnieje |
+
+- Scena ma 300 × 200 jednostek, a ziemia leży na wysokości 181. Sceny stoją na pasie jedna obok drugiej, więc nic nie może kończyć się równym cięciem na brzegu, chyba że sąsiednia scena ma w tym miejscu to samo.
+- W witrażach obrazek to cel całego okna: co już jest, czego brakuje, a świecąca obręcz pokazuje, czego trzeba teraz.
+- Pismo jest jasne na ciemnym tle, a w Japonii ciemne na jasnym. Barwy to zmienne `--z1`–`--z5` w `head.html`, a `ci` w opisie poziomu przyciemnia tło pod samym panelem.
 - Na końcu rozdziału ogień pyta o postacie z opowieści (`pyt`): losuje trzy pytania z czterech. Zła odpowiedź nic nie kosztuje, tylko mówi, kto to jest, żarówka pokazuje scenę z odpowiedzią, a „Pomiń” kończy pytania.
 - Notka pokazana w panelu od razu jest w kodeksie jako przeczytana. Pozostałe notki takiego poziomu też dochodzą bez dymka i czerwonej kropki. W kodeksie nad notkami rozdziału leży cały pas scen, do których gracz już doszedł.
 - Na trudnym panel tylko opowiada, bez „co dalej”. W ustawieniach da się go wyłączyć (`G0.zw`), a wtedy poziom wygląda i działa jak bez panelu.
-- Na szerokim ekranie panel stoi z prawej, w pionie pod planszą. Im mniej miejsca, tym mniejszy obrazek, a na najmniejszych telefonach nie ma go wcale. Nowa karta musi zmieścić się wszędzie po polsku i po angielsku: sprawdza to `node testy/zwoj.js karty pl`.
+- Na szerokim ekranie panel stoi z prawej, w pionie pod planszą. Im mniej miejsca, tym mniejszy obrazek, a na najmniejszych telefonach nie ma go wcale. Nowa karta musi zmieścić się wszędzie po polsku i po angielsku, czyli opowieść może mieć około 150 znaków, a „co dalej” około 80. Miejsce, kontrast pisma i podpisy na obrazkach sprawdza `node testy/zwoj.js karty pl`, a pytania ognia i koniec rozdziału `node testy/zwoj.js koniec pc pl`.
 
 ## Głośność muzyki
 
